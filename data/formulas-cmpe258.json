@@ -51,5 +51,14 @@
       { "name": "Scaled Dot-Product Attention", "latex": "$$\\text{Attention}(Q,K,V) = \\text{softmax}\\!\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$$" },
       { "name": "Self-Attention Complexity", "latex": "$$O(n^2 \\cdot d) \\text{ in sequence length } n$$" }
     ]
+  },
+  {
+    "module": "LoRA (Low-Rank Adaptation)",
+    "formulas": [
+      { "name": "LoRA Low-Rank Decomposition", "latex": "$$\\Delta W = B A, \\qquad A \\in \\mathbb{R}^{r \\times k}, \\quad B \\in \\mathbb{R}^{d \\times r}, \\quad r \\ll \\min(d, k)$$" },
+      { "name": "LoRA Scaled Forward Pass", "latex": "$$h = W_0 x + \\frac{\\alpha}{r} B A x$$" },
+      { "name": "LoRA Trainable Parameter Count", "latex": "$$N_{\\text{LoRA}} = r(d + k) \\quad \\text{vs.} \\quad N_{\\text{full}} = d \\cdot k$$" },
+      { "name": "LoRA Zero-Latency Weight Merging", "latex": "$$W_{\\text{merged}} = W_0 + \\frac{\\alpha}{r} B A \\quad (\\text{init: } A \\sim \\mathcal{N}(0, \\sigma^2),\\ B = 0)$$" }
+    ]
   }
 ]

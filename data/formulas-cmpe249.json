@@ -126,5 +126,22 @@
         "latex": "$$(u, v) = \\left(\\frac{y_1}{y_3}, \\ \\frac{y_2}{y_3}\\right) \\ \\text{for } \\mathbf{y} = [y_1, y_2, y_3]^T = [u z, v z, z]^T$$"
       }
     ]
+  },
+  {
+    "module": "Lecture 25: End-to-End Driving and UniAD",
+    "formulas": [
+      {
+        "name": "UniAD Joint Differentiable Loss",
+        "latex": "$$L = L_{\\text{track}} + L_{\\text{map}} + L_{\\text{motion}} + L_{\\text{occ}} + L_{\\text{plan}}$$"
+      },
+      {
+        "name": "UniAD Planning Loss (Imitation + Inflated-Box Collision)",
+        "latex": "$$L_{\\text{plan}} = \\lambda_{\\text{imi}} \\|\\hat{\\tau} - \\tau^*\\|_2 + \\lambda_{\\text{col}} \\sum_{(\\omega,\\delta)} \\omega \\cdot \\sum_{i,t} \\text{IoU}(\\text{ego}_\\delta(\\hat{\\tau}_t), b_{i,t}), \\quad \\lambda_{\\text{imi}}=1,\\ \\lambda_{\\text{col}}=2.5$$"
+      },
+      {
+        "name": "Frame Latency from Throughput",
+        "latex": "$$\\text{Latency (ms)} = \\frac{1000}{\\text{FPS}} \\quad (1.8\\text{ FPS} \\approx 555.6\\text{ ms/frame})$$"
+      }
+    ]
   }
 ]

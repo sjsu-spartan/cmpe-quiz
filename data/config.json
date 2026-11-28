@@ -8,23 +8,154 @@
       "id": "cmpe249",
       "code": "CMPE 249",
       "name": "Intelligent Autonomous Systems",
-      "description": "Weeks 1-10 · AV Architecture, R-CNN/YOLO, ViT/DETR, PointPillars, CenterPoint, LiDAR 3D Detection",
+      "description": "Weeks 1-13 · AV Architecture, R-CNN/YOLO, ViT/DETR, LiDAR, BEV, 3D Occupancy, Tesla Lanes, End-to-End Driving & UniAD",
       "questionFile": "data/cmpe249.json",
       "formulaFile": "data/formulas-cmpe249.json",
       "examFile": "data/exams-cmpe249.json",
       "enableShuffle": true,
-      "studyGuides": []
+      "studyGuides": [
+        {
+          "id": "all",
+          "file": "guides/cmpe249/overview.md",
+          "label": "Course Overview & Study Groups Map (Weeks 1 to 13)"
+        },
+        {
+          "id": "g1",
+          "file": "guides/cmpe249/g1-foundations-and-av-stacks.md",
+          "group": "Group 1: Foundations & AV System Architectures",
+          "subgroup": "1A-1C · Physical AI, SAE Levels, Modular Stacks, Safety & Data Engine (Parts 01-06, 17-22)",
+          "label": "Foundations, SAE Levels, Classical Stacks & Safety"
+        },
+        {
+          "id": "g2-l08",
+          "file": "guides/cmpe249/l08-two-stage-detectors.md",
+          "group": "Group 2: 2D Camera Perception & Object Detection",
+          "subgroup": "2A-2B · Backbones & Two-Stage Detectors (R-CNN to Faster R-CNN, Parts 23-33)",
+          "label": "Two-Stage Detectors: R-CNN, Fast R-CNN & Faster R-CNN"
+        },
+        {
+          "id": "g2-l09",
+          "file": "guides/cmpe249/l09-single-stage-yolo.md",
+          "group": "Group 2: 2D Camera Perception & Object Detection",
+          "subgroup": "2C · Single-Stage Detectors (YOLO v1 to YOLO11, Parts 34-38, 43-51)",
+          "label": "Single-Stage Detectors: YOLO Evolution"
+        },
+        {
+          "id": "g2-l10",
+          "file": "guides/cmpe249/l10-modern-detectors-losses-metrics.md",
+          "group": "Group 2: 2D Camera Perception & Object Detection",
+          "subgroup": "2D · Detector Losses, Metrics & KITTI Calibration (Parts 39-42)",
+          "label": "Modern Detector Anatomy, Losses, mAP & Calibration"
+        },
+        {
+          "id": "g2-e",
+          "file": "guides/cmpe249/g2e-vit-and-detr.md",
+          "group": "Group 2: 2D Camera Perception & Object Detection",
+          "subgroup": "2E · Vision Transformers, DETR, Deformable DETR & DINO (Parts 52-56)",
+          "label": "Vision Transformers (ViT) & DETR Family"
+        },
+        {
+          "id": "g3-a",
+          "file": "guides/cmpe249/g3a-lidar-3d-perception.md",
+          "group": "Group 3: 3D LiDAR & Camera BEV Perception (Post-Midterm)",
+          "subgroup": "3A-3B · PointPillars, CenterPoint, 3D Families & Metrics (Parts 57-63)",
+          "label": "3D LiDAR Perception & 3D Benchmark Metrics"
+        },
+        {
+          "id": "g3-b",
+          "file": "guides/cmpe249/g3b-depth-and-bev-transformers.md",
+          "group": "Group 3: 3D LiDAR & Camera BEV Perception (Post-Midterm)",
+          "subgroup": "4A-4C · DPT, LSS/BEVDepth, BEVFormer, DETR3D, PETR & Fusion (Parts 07, 09-11, 64-75, 77)",
+          "label": "Depth Foundation Models & BEV Transformers"
+        },
+        {
+          "id": "g4-a",
+          "file": "guides/cmpe249/g4a-3d-semantic-occupancy.md",
+          "group": "Group 4: 3D Occupancy, Lanes & End-to-End Driving (Post-Midterm)",
+          "subgroup": "5A-5C · Tesla Occupancy, MonoScene, TPVFormer, FlashOcc & RayIoU (Parts 08, 76, 78-84)",
+          "label": "3D Semantic Occupancy, Metrics & Output Maturity"
+        },
+        {
+          "id": "g4-b",
+          "file": "guides/cmpe249/g4b-lanes-e2e-and-vla.md",
+          "group": "Group 4: 3D Occupancy, Lanes & End-to-End Driving (Post-Midterm)",
+          "subgroup": "6A-6C · Tesla Lanes NN, E2E Paradigms, Early E2E, UniAD & VLA (Parts 12-16, 85-89)",
+          "label": "Tesla Lanes Network, End-to-End Driving, UniAD & VLA"
+        }
+      ]
     },
     {
       "id": "cmpe258",
       "code": "CMPE 258",
       "name": "Deep Learning",
-      "description": "Weeks 1-10 · Backprop, CNN/ResNet, RNN/LSTM/GRU, Transformers, BERT/GPT, SBERT, RAG",
+      "description": "Weeks 1-13 · Backprop, CNN/ResNet, RNN/LSTM, Transformers, BERT/GPT, RLHF/GRPO/DPO, OPD, Multi-Round RL, PRMs & LoRA",
       "questionFile": "data/cmpe258.json",
       "formulaFile": "data/formulas-cmpe258.json",
       "examFile": "data/exams-cmpe258.json",
       "enableShuffle": true,
-      "studyGuides": []
+      "studyGuides": [
+        {
+          "id": "all",
+          "file": "guides/cmpe258/overview.md",
+          "label": "Course Overview & Study Groups Map (Weeks 1 to 13)"
+        },
+        {
+          "id": "g1-a",
+          "file": "guides/cmpe258/g1a-foundations-loss-and-autograd.md",
+          "group": "Group 1: Foundations, Optimization & Regularization",
+          "subgroup": "1A-1C · Paradigms, MLE/MSE, SwiGLU, Backprop & PyTorch Autograd (Parts 01-13)",
+          "label": "Foundations, Loss Functions, Backprop & Autograd"
+        },
+        {
+          "id": "g1-b",
+          "file": "guides/cmpe258/g1b-optimizers-and-regularization.md",
+          "group": "Group 1: Foundations, Optimization & Regularization",
+          "subgroup": "2A-2B · SGD, Momentum, Adam, AdamW, Dropout & Label Smoothing (Parts 14-19)",
+          "label": "Optimizers (SGD to AdamW) & Regularization"
+        },
+        {
+          "id": "g2-a",
+          "file": "guides/cmpe258/g2a-cnns-normalization-and-distillation.md",
+          "group": "Group 2: Vision Backbones, Sequences & Transformers",
+          "subgroup": "3A-3C · Convolutions, ResNet, Norm Layers, Efficient CNNs & Distillation (Parts 20-30)",
+          "label": "CNNs, Normalization Layers & Knowledge Distillation"
+        },
+        {
+          "id": "g2-b",
+          "file": "guides/cmpe258/g2b-rnns-attention-and-transformers.md",
+          "group": "Group 2: Vision Backbones, Sequences & Transformers",
+          "subgroup": "4A-4B · RNN, BPTT, LSTM, GRU, Attention & Transformer (Parts 31-37)",
+          "label": "RNNs, LSTMs, GRUs, Attention & Transformers"
+        },
+        {
+          "id": "g3-a",
+          "file": "guides/cmpe258/g3a-encoders-embeddings-and-rag.md",
+          "group": "Group 3: Language Models, Retrieval & Decoder-Only LLMs (Post-Midterm)",
+          "subgroup": "5A · BERT, Tokenization, SBERT, Hard Negatives/MNRL & RAG (Parts 38-44)",
+          "label": "Encoders (BERT), Sentence Embeddings (SBERT) & RAG"
+        },
+        {
+          "id": "g3-b",
+          "file": "guides/cmpe258/g3b-seq2seq-decoder-only-and-eval.md",
+          "group": "Group 3: Language Models, Retrieval & Decoder-Only LLMs (Post-Midterm)",
+          "subgroup": "5B · BART/T5, GPT Causal LM, Why Decoder-Only Won, PPL & BPB (Parts 45-51)",
+          "label": "Seq2Seq, Decoder-Only LLMs (GPT), Perplexity & BPB"
+        },
+        {
+          "id": "g4-a",
+          "file": "guides/cmpe258/g4a-rlhf-ppo-grpo-and-dpo.md",
+          "group": "Group 4: LLM Post-Training, Agentic RL & PEFT (Post-Midterm)",
+          "subgroup": "6A-6B · RLHF, PPO, GRPO/DeepSeek-R1, Limits & DPO (Parts 52-61)",
+          "label": "RLHF, PPO, GRPO Reasoning RL & DPO"
+        },
+        {
+          "id": "g4-b",
+          "file": "guides/cmpe258/g4b-opd-multi-round-rl-prms-and-lora.md",
+          "group": "Group 4: LLM Post-Training, Agentic RL & PEFT (Post-Midterm)",
+          "subgroup": "6C-6D · OPD/MOPD, Multi-Round Agent RL, Credit Assignment, PRMs & LoRA (Parts 62-69)",
+          "label": "OPD/MOPD, Multi-Round Agent RL, PRMs & LoRA"
+        }
+      ]
     },
     {
       "id": "cmpe253",

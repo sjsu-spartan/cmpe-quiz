@@ -38113,5 +38113,1915 @@
     "tier": "Tier 1 — High Probability",
     "answerText": "Embedded LiDAR controller: PointPillars, which slide 38 lists as a high-maturity embedded baseline. Overhanging branch: occupancy with a height axis, because it expresses arbitrary shapes and free space where a flat BEV output does not. Cyclist forecast: tracking and forecasting with boxes and velocity over time, scored with AMOTA and minADE or FDE. The ratings and uses are the deck's judgments.",
     "lectureReference": "Part 84: Choosing a Perception Output: Detection, Segmentation, Panoptic, Occupancy, and Method Maturity"
+  },
+  {
+    "num": 2791,
+    "type": "tf",
+    "question": "In Tesla's Lanes Neural Network, the Vision Component processes multiple camera feeds through RegNet backbones, FPNs, a Transformer, and a Video Module.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The architecture diagram shows Main, Left Pillar, and Backup cameras passing through RegNet, FPN, Transformer, and Video Module stages.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2792,
+    "type": "tf",
+    "question": "The Lane Guidance Module in the Map Component directly outputs the final sparse Adjacency Matrix without using an autoregressive decoder.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The Lane Guidance Module fuses Video Module features with the Navigation Map to produce a Dense World Tensor; the Autoregressive Decoder in the Language Component produces the sparse Lanes Instances and Adjacency Matrix.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2793,
+    "type": "tf",
+    "question": "Point Predictor (Level 1) generates a coarse initial estimate of lane point positions, while Point Predictor (Level 2) refines that estimate into more precise lane points.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The network uses a two-level coarse-to-fine point prediction hierarchy.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2794,
+    "type": "tf",
+    "question": "Each Point Predictor outputs an index that serves as a pointer to a specific entry in a lookup table of lane points or features.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The lookup table stores candidate lane points or features, and the predicted index selects the corresponding entry.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2795,
+    "type": "tf",
+    "question": "In Tesla's Lanes Neural Network, the Spline Coefficient Predictor runs before the Topology Type Predictor to infer road connectivity from curve shapes.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The Topology Type Predictor first identifies the general lane structure, and the Spline Coefficient Predictor then generates the detailed spline curves conditioned on that structure.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2796,
+    "type": "tf",
+    "question": "During autoregressive decoding of a `\"Start\"` lane node, the Spline Coefficient Predictor outputs `<null>` because no prior segment connects into that node.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The `\"Start\"` step diagram shows `<null>` for Fork Point, Merge Point, and Spline Coefficient Predictors, while `\"Continue\"` steps emit spline coefficients (`Mx1, Mx2, ...`).",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2797,
+    "type": "tf",
+    "question": "The autoregressive lane decoder terminates generation when the Topology Type Predictor outputs `\"End of sentence\"`.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "In the final decoding step, the Topology Type Predictor emits `\"End of sentence\"` to finish generating the intersection graph.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2798,
+    "type": "tf",
+    "question": "Multi-Trip Reconstruction combines and matches camera video footage from different cars driving the same areas to build 3D lane labels.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Combining trips from multiple vehicles improves 3D vector-space reconstruction across varying viewpoints and occlusions.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2799,
+    "type": "tf",
+    "question": "Tesla's Auto-Labeling Machine required zero manual label corrections because multi-trip reconstruction eliminated all errors around parked vehicles and trucks.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The team manually corrected 13,900 video labels where auto-labeling struggled, including parked vehicles, trucks, curvy roads, and parking lots.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2800,
+    "type": "tf",
+    "question": "The Language Component outputs both Lanes Instances and an Adjacency Matrix to represent lane geometry and topological connectivity.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Both sparse outputs are emitted by the Autoregressive Decoder.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2801,
+    "type": "mcq",
+    "question": "Which sequence correctly orders the three high-level components of Tesla's Lanes Neural Network?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Vision Component, Map Component, Language Component",
+      "B": "Map Component, Planning Component, Control Component",
+      "C": "LiDAR Component, Voxel Component, Cost-Map Component",
+      "D": "Language Component, Vision Component, Localization Component"
+    },
+    "answer": "A",
+    "explanation": "Multi-camera features from the Vision Component combine with the Navigation Map in the Map Component to build a Dense World Tensor, which the Language Component decodes into sparse lanes.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2802,
+    "type": "mcq",
+    "question": "Which module fuses the Video Module output with the Navigation Map to produce the Dense World Tensor?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Point Predictor (Level 1)",
+      "B": "Lane Guidance Module",
+      "C": "Spline Coefficient Predictor",
+      "D": "Fork Point Predictor"
+    },
+    "answer": "B",
+    "explanation": "The Lane Guidance Module sits in the Map Component and merges navigation-map context with video features into the Dense World Tensor.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2803,
+    "type": "mcq",
+    "question": "Which per-camera backbone and multi-scale feature extractor appear inside the Vision Component diagram of Tesla's Lanes Network?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "ResNet followed by BiFPN",
+      "B": "ViT followed by PointNet++",
+      "C": "RegNet followed by FPN",
+      "D": "Swin followed by U-Net"
+    },
+    "answer": "C",
+    "explanation": "Each camera stream (Main, Left Pillar, Backup) passes through RegNet and FPN before feeding into the Transformer and Video Module.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2804,
+    "type": "mcq",
+    "question": "What two sparse outputs does the Autoregressive Decoder emit in the Language Component?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Dense 3D occupancy voxels and optical flow vectors",
+      "B": "Steering angle commands and longitudinal acceleration targets",
+      "C": "Raw 2D bounding boxes and depth probability histograms",
+      "D": "Lanes Instances and an Adjacency Matrix"
+    },
+    "answer": "D",
+    "explanation": "The Autoregressive Decoder converts the Dense World Tensor into sparse Lanes Instances and an Adjacency Matrix.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2805,
+    "type": "mcq",
+    "question": "What is the functional difference between Point Predictor (Level 1) and Point Predictor (Level 2)?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Level 1 generates a coarse lane point estimate, and Level 2 refines it into a more precise position",
+      "B": "Level 1 predicts static lane markings, and Level 2 predicts dynamic vehicle trajectories",
+      "C": "Level 1 predicts spline curvature, and Level 2 predicts intersection traffic light states",
+      "D": "Level 1 processes camera pixels, and Level 2 processes navigation map polylines"
+    },
+    "answer": "A",
+    "explanation": "Level 1 provides the coarse foundation estimate, and Level 2 refines it for detailed point accuracy.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2806,
+    "type": "mcq",
+    "question": "What does an \"index\" output by a Point Predictor represent in Tesla's Lanes Network?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "The frame timestamp inside the multi-camera video buffer",
+      "B": "A pointer to a specific entry in a lookup table storing lane points or features",
+      "C": "The total number of lanes crossing an upcoming intersection",
+      "D": "The confidence threshold used during non-maximum suppression"
+    },
+    "answer": "B",
+    "explanation": "The Point Predictor emits a discrete index pointing into a lookup table of candidate lane points or features.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2807,
+    "type": "mcq",
+    "question": "In the Language of Lanes decoder, how do the Topology Type Predictor and Spline Coefficient Predictor relate?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "They run in parallel on raw RGB pixels before any attention layers",
+      "B": "The Spline Coefficient Predictor runs first to fit curves, and topology is inferred by clustering those curves",
+      "C": "The Topology Type Predictor identifies general lane structure first, and the Spline Coefficient Predictor then generates smooth spline curves",
+      "D": "The Spline Coefficient Predictor replaces the Topology Type Predictor whenever an intersection is present"
+    },
+    "answer": "C",
+    "explanation": "Topology classification precedes spline coefficient generation in the stacked autoregressive decoder.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2808,
+    "type": "mcq",
+    "question": "Inside each sub-predictor stage of the autoregressive \"Language of Lanes\" decoder, which attention pair precedes the predictor head?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Channel Attention followed by Spatial Pooling",
+      "B": "Deformable Convolution followed by Global Average Pooling",
+      "C": "Linear Projection followed by Soft-NMS",
+      "D": "Cross Attention followed by Self Attention"
+    },
+    "answer": "D",
+    "explanation": "Each stage (Level 1, Level 2, Topology Type, and Fork/Merge/Spline) uses a Cross Attention layer followed by a Self Attention layer before its prediction head.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2809,
+    "type": "mcq",
+    "question": "In the rollout diagram for a `\"Start\"` token, what do the Fork Point, Merge Point, and Spline Coefficient predictors output?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "`<null>` for all three predictors",
+      "B": "Non-zero spline coefficients `Mx1, Mx2` and valid fork indices",
+      "C": "`\"End of sentence\"` to terminate the lane segment immediately",
+      "D": "Coarse lookup indices `index: 18` and `index: 31`"
+    },
+    "answer": "A",
+    "explanation": "At a `\"Start\"` node there is no incoming curve or branch yet, so Fork, Merge, and Spline predictors output `<null>`.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2810,
+    "type": "mcq",
+    "question": "How are the outputs of step $t$ fed back into the Language of Lanes decoder for step $t+1$?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "By rasterizing the predicted splines back into RGB camera images",
+      "B": "By mapping discrete outputs into embeddings (`Embed1` to `Embed5`) and feeding them into the top-level Self Attention sequence",
+      "C": "By overwriting the frozen RegNet backbone weights via gradient descent at inference time",
+      "D": "By sending the adjacency matrix back into the Navigation Map GPS input"
+    },
+    "answer": "B",
+    "explanation": "Discrete predictions from each head are converted into embeddings (`Embed1` through `Embed5`) and appended to the token sequence at the top Self Attention layer.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2811,
+    "type": "mcq",
+    "question": "Which predicted token signals the Autoregressive Decoder to stop emitting lane nodes?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "`\"Continue\"` from the Spline Coefficient Predictor",
+      "B": "`<null>` from the Point Predictor (Level 2)",
+      "C": "`\"End of sentence\"` from the Topology Type Predictor",
+      "D": "`index: 0` from the Merge Point Predictor"
+    },
+    "answer": "C",
+    "explanation": "Topology Type emits `\"End of sentence\"` to close the autoregressive lane sequence.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2812,
+    "type": "mcq",
+    "question": "Which two representations does Tesla's Auto-Labeling Machine combine with camera video footage to reconstruct 3D vector spaces?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Radar Doppler maps and 2D bounding boxes",
+      "B": "Ultrasonic range grids and GPS dead reckoning",
+      "C": "Semantic panoptic masks and HD LiDAR intensity scans",
+      "D": "The occupancy network and the Language of Lanes"
+    },
+    "answer": "D",
+    "explanation": "Camera video footage is combined with the occupancy network and the Language of Lanes representation to reconstruct 3D vector spaces.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2813,
+    "type": "mcq",
+    "question": "What is the purpose of Multi-Trip Reconstruction in the Lanes Network data engine?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Combining and matching video footage from different cars to build consistent 3D road reconstructions",
+      "B": "Running multiple random weight initializations on a single video clip during training",
+      "C": "Repeating the same forward pass across three GPUs to lower inference latency",
+      "D": "Replaying steering logs from a single vehicle in a physics simulator"
+    },
+    "answer": "A",
+    "explanation": "Multi-Trip Reconstruction aligns and merges camera clips collected by different vehicles traversing the same road segments.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2814,
+    "type": "mcq",
+    "question": "How many video labels did Tesla manually correct, and what scenarios caused trouble for automated labeling?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "1,200 labels, mainly highway straightaways in clear daylight",
+      "B": "13,900 labels, including parked vehicles, trucks, curvy roads, and parking lots",
+      "C": "300,000 labels, mainly nighttime rain reflections on windshields",
+      "D": "50,000 labels, mainly pedestrian crosswalks without traffic signals"
+    },
+    "answer": "B",
+    "explanation": "The team manually corrected 13,900 video labels covering parked vehicles, trucks, vehicles on curvy roads, and parking lots.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2815,
+    "type": "mcq",
+    "question": "Suppose a BEV region requires $160 \\times 160 = 25{,}600$ discrete grid positions, and a coarse-to-fine two-level index factors it into $100$ Level 1 coarse cells and $256$ Level 2 fine offsets per cell. How many total classification entries do the two levels predict together per node?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "25,600 entries",
+      "B": "12,800 entries",
+      "C": "356 entries",
+      "D": "64 entries"
+    },
+    "answer": "C",
+    "explanation": "Factoring a 25,600-entry grid into $100$ coarse cells and $256$ fine offsets requires $100 + 256 = 356$ classification outputs per node, illustrating why coarse-to-fine indexing scales cleanly.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2816,
+    "type": "mcq",
+    "question": "Why does the network include a Spline Coefficient Predictor alongside discrete lane point indices?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Splines eliminate the need for camera backbones in the Vision Component",
+      "B": "Splines remove the need for any adjacency matrix between lanes",
+      "C": "Splines replace self-attention inside the autoregressive decoder",
+      "D": "Splines mathematically model smooth continuous lane curve geometry needed for path planning and control"
+    },
+    "answer": "D",
+    "explanation": "Spline curves produce smooth, precise lane path geometry directly usable by downstream path planning and control systems.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2817,
+    "type": "sa",
+    "question": "Trace how Tesla's Lanes Neural Network transforms raw multi-camera video and a navigation map into a lane graph, naming the three major components and their intermediate/final representations.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "First, the Vision Component encodes multiple camera views (Main, Left Pillar, Backup) through RegNet backbones, FPNs, a Transformer, and a temporal Video Module. Second, the Map Component feeds the Video Module output together with the Navigation Map into a Lane Guidance Module, producing a Dense World Tensor. Third, the Language Component passes that Dense World Tensor into an Autoregressive Decoder, which outputs Sparse Lane Outputs consisting of Lanes Instances and an Adjacency Matrix capturing road connectivity.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2818,
+    "type": "sa",
+    "question": "Explain how the \"Language of Lanes\" autoregressive decoder generates a single lane node and chains nodes into a full intersection map.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Starting from Vector Space Encoding and top-level Self Attention, each step runs stacked Cross Attention and Self Attention blocks to sequentially predict a coarse lookup-table pointer (Point Predictor Level 1), a fine lookup-table pointer (Point Predictor Level 2), a Topology Type (`\"Start\"`, `\"Continue\"`, or `\"End of sentence\"`), Fork and Merge pointers, and Spline Coefficients (`Mx1, Mx2, ...`, or `<null>` on a `\"Start\"` node). Those discrete predictions are embedded (`Embed1` to `Embed5`) and fed back into the top Self Attention token sequence so subsequent steps attend to all previously generated nodes until `\"End of sentence\"` terminates generation.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2819,
+    "type": "sa",
+    "question": "Explain how Tesla's Auto-Labeling Machine scales lane ground-truth creation and why targeted manual labeling remained necessary.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "The Auto-Labeling Machine combines camera video footage, the occupancy network, and the Language of Lanes to reconstruct 3D vector spaces automatically, and applies Multi-Trip Reconstruction to combine and match clips from different cars driving the same locations. Because automated reconstruction still failed on hard scenarios such as parked vehicles, trucks, curvy roads, and parking lots, the team manually corrected 13,900 video labels to refine and optimize the overall data engine.",
+    "lectureReference": "Part 85: Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling"
+  },
+  {
+    "num": 2820,
+    "type": "tf",
+    "question": "In the two-transition diagram toward End-to-End driving, Transition 1 replaces the traditional planning module with a deep learning planner while keeping intermediate perception outputs (`Occupancy`, `Lanes`, `Objects`).",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Transition 1 moves from Traditional + Deep Learning to Full Deep Learning before Transition 2 merges perception and planning into one network.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2821,
+    "type": "tf",
+    "question": "Transition 2 combines perception and planning into a single end-to-end neural network that maps directly to steering and acceleration.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Transition 2 eliminates the separate intermediate module boundary between perception and planning.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2822,
+    "type": "tf",
+    "question": "Tesla's FSD after v12 (early 2024) moved to an end-to-end neural network and removed more than 300,000 lines of C++ code.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck cites 300k+ lines of C++ code removed with no traditional modules remaining.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2823,
+    "type": "tf",
+    "question": "Li Auto's OTA 6.4 (2024) completely deleted its traditional modular perception and planning pipeline in favor of a pure monolithic neural network.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Li Auto OTA 6.4 is a hybrid stack where the traditional modular perception + planning pipeline remains active alongside E2E models and a VLM.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2824,
+    "type": "tf",
+    "question": "In Li Auto OTA 6.4, E2E models were added specifically for demanding scenarios such as urban intersections and complex merges.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The hybrid stack layers E2E models on top of the modular pipeline for those complex urban maneuvers.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2825,
+    "type": "tf",
+    "question": "In Li Auto OTA 6.4, the VLM component helps the system understand road semantics and interact with voice and navigation commands.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "That is the role listed for the VLM in Li Auto's OTA 6.4 architecture.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2826,
+    "type": "tf",
+    "question": "The Xpeng P7 relies primarily on multi-beam LiDAR sensors rather than cameras for its driver assistance functions.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The deck states the new Xpeng P7 relies primarily on cameras for driver assistance functions.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2827,
+    "type": "tf",
+    "question": "Each Xpeng Turing AI SoC delivers 750 TOPS, and using three chips provides 2,250 TOPS total compute.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "$3 \\times 750\\text{ TOPS} = 2{,}250\\text{ TOPS}$.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2828,
+    "type": "tf",
+    "question": "The Part 4 End-to-End Driving roadmap describes planning heads evolving from regression to vocabulary, then diffusion, and then reinforcement learning.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The planning-heads card explicitly lists `Regression -> vocabulary -> diffusion -> RL`.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2829,
+    "type": "tf",
+    "question": "The Part 4 evaluation roadmap names NAVSIM and Bench2Drive alongside ego-status analysis and evaluation protocols.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Both benchmarks appear under the Evaluation card of Part 4.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2830,
+    "type": "mcq",
+    "question": "What changes during Transition 1 from `Traditional + Deep Learning` to `Full Deep Learning`?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Traditional hand-coded planning is replaced by a deep learning planner, while `Occupancy`, `Lanes`, and `Objects` still bridge perception and planning",
+      "B": "All cameras are replaced by high-density LiDAR sensors while keeping a C++ rule-based planner",
+      "C": "Perception and planning are merged into a single network with zero intermediate outputs",
+      "D": "Steering and acceleration outputs are replaced by natural-language voice commands"
+    },
+    "answer": "A",
+    "explanation": "Transition 1 upgrades the planner to deep learning while retaining explicit intermediate perception outputs.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2831,
+    "type": "mcq",
+    "question": "What distinguishes `End To End` after Transition 2 from `Full Deep Learning` after Transition 1?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "End-to-End uses separate neural networks for detection and tracking without shared weights",
+      "B": "End-to-End fuses perception and planning into one unified network outputting steering and acceleration directly",
+      "C": "End-to-End removes deep learning from perception and restores classical geometric trackers",
+      "D": "End-to-End requires an HD map for every road segment before generating trajectories"
+    },
+    "answer": "B",
+    "explanation": "Transition 2 eliminates the explicit perception-to-planning split by coupling both inside one network.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2832,
+    "type": "mcq",
+    "question": "Which three explicit outputs sit between Perception and Planning in both the `Traditional + Deep Learning` and `Full Deep Learning` diagrams?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Depth maps, optical flow, and wheel odometry",
+      "B": "LiDAR intensities, radar velocities, and GPS headings",
+      "C": "Occupancy, Lanes, and Objects",
+      "D": "Steering angles, brake pressures, and throttle ratios"
+    },
+    "answer": "C",
+    "explanation": "Both pre-E2E diagrams label the arrow from Perception to Planning with `Occupancy`, `Lanes`, and `Objects`.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2833,
+    "type": "mcq",
+    "question": "What engineering change characterizes Tesla's FSD after v12 (early 2024)?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Switching from camera-only vision to four solid-state LiDAR units",
+      "B": "Adding 300k+ lines of C++ heuristic rules for urban intersections",
+      "C": "Splitting occupancy and lanes into independent non-differentiable microservices",
+      "D": "Moving to an end-to-end neural network with no traditional modules and removing 300k+ lines of C++ code"
+    },
+    "answer": "D",
+    "explanation": "Tesla FSD v12 removed 300k+ lines of C++ code by replacing traditional modules with an end-to-end neural network.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2834,
+    "type": "mcq",
+    "question": "Which description best matches Li Auto's OTA 6.4 (2024) driving stack?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "A hybrid stack keeping the modular perception + planning pipeline active while adding E2E models and a VLM",
+      "B": "A pure rule-based C++ stack with no neural networks in planning",
+      "C": "A pure monolithic pixels-to-steering network with all modular safety components removed",
+      "D": "An offline auto-labeling pipeline used only in data centers and not deployed on vehicles"
+    },
+    "answer": "A",
+    "explanation": "Li Auto OTA 6.4 retains the modular pipeline and layers E2E and VLM modules on top.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2835,
+    "type": "mcq",
+    "question": "In Li Auto OTA 6.4, which driving scenarios are cited for layering E2E models on top of the modular pipeline?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Closed-course highway cruise control on empty straight roads",
+      "B": "Urban intersections and complex merges",
+      "C": "Automated parallel parking in empty garages",
+      "D": "Tire-pressure monitoring and cabin climate control"
+    },
+    "answer": "B",
+    "explanation": "E2E models target hard urban intersections and complex merges where hand-coded rules are brittle.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2836,
+    "type": "mcq",
+    "question": "What capability does the VLM component add in Li Auto's OTA 6.4 hybrid stack?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Replacing camera ISP hardware with learned raw Bayer demosaicing",
+      "B": "Running low-level PID actuator loops at 1,000 Hz",
+      "C": "Understanding road semantics and interacting with voice and navigation commands",
+      "D": "Performing multi-trip 3D point-cloud registration across fleet vehicles"
+    },
+    "answer": "C",
+    "explanation": "The VLM brings semantic road understanding and voice/navigation command interaction.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2837,
+    "type": "mcq",
+    "question": "Which two model families does the new Xpeng P7 support to reason and respond to driving scenarios?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Faster R-CNN and YOLOv3",
+      "B": "PointPillars and SECOND",
+      "C": "Kalman filters and A* search",
+      "D": "VLA (Vision-Language-Action) and VLM (Vision-Language Models)"
+    },
+    "answer": "D",
+    "explanation": "The Xpeng P7 supports both VLA and VLM for scenario understanding and driving response.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2838,
+    "type": "mcq",
+    "question": "If an Xpeng P7 uses three self-developed Turing AI chips rated at 750 TOPS each, what is its total onboard compute?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "2,250 TOPS",
+      "B": "1,500 TOPS",
+      "C": "750 TOPS",
+      "D": "3,000 TOPS"
+    },
+    "answer": "A",
+    "explanation": "Three Turing AI SoCs at 750 TOPS each yield $3 \\times 750 = 2{,}250\\text{ TOPS}$.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2839,
+    "type": "mcq",
+    "question": "Which primary sensor modality feeds the three Turing AI chips for driver assistance on the new Xpeng P7?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Mechanical spinning LiDAR arrays",
+      "B": "Cameras",
+      "C": "Long-range ultrasonic sonar rings",
+      "D": "Overhead V2X roadside beacons"
+    },
+    "answer": "B",
+    "explanation": "The new Xpeng P7 relies primarily on cameras for its driver assistance functions.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2840,
+    "type": "mcq",
+    "question": "Suppose a successor vehicle upgrades to 4 identical SoCs rated at 750 TOPS each (illustrative scenario). What total TOPS would it provide, and how much more than the 3-chip Xpeng P7 is that?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "2,500 TOPS total, an increase of 250 TOPS",
+      "B": "3,750 TOPS total, an increase of 1,500 TOPS",
+      "C": "3,000 TOPS total, an increase of 750 TOPS",
+      "D": "2,250 TOPS total, with zero increase"
+    },
+    "answer": "C",
+    "explanation": "$4 \\times 750 = 3{,}000\\text{ TOPS}$, which is $3{,}000 - 2{,}250 = 750\\text{ TOPS}$ higher than the 3-chip configuration.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2841,
+    "type": "mcq",
+    "question": "According to the Part 4 roadmap, what fundamental limitation of classical stacks motivates End-to-End driving?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Inability to run neural networks on modern GPUs",
+      "B": "Excessive accuracy of 2D object detectors on highway scenes",
+      "C": "Lack of public camera datasets for autonomous vehicles",
+      "D": "Information loss at hand-designed module interfaces"
+    },
+    "answer": "D",
+    "explanation": "Hand-designed interfaces discard information (such as uncertainty and rich context) between modules.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2842,
+    "type": "mcq",
+    "question": "Which sequence matches the planning-head evolution listed in the Part 4 roadmap?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Regression -> vocabulary -> diffusion -> RL",
+      "B": "RL -> diffusion -> rule-based -> regression",
+      "C": "Vocabulary -> lookup table -> Kalman filter -> PID",
+      "D": "Classification -> NMS -> occupancy -> bounding box"
+    },
+    "answer": "A",
+    "explanation": "Planning heads progressed from direct regression to trajectory vocabularies, diffusion models, and reinforcement learning.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2843,
+    "type": "mcq",
+    "question": "How does the Part 4 roadmap summarize `UniAD & co.`?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Purely non-differentiable classical pipelines",
+      "B": "Modular but differentiable",
+      "C": "Pure language models without any vision encoder",
+      "D": "Camera-free LiDAR-only occupancy trackers"
+    },
+    "answer": "B",
+    "explanation": "UniAD and related stacks retain modular structure while allowing gradients to flow end to end.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2844,
+    "type": "mcq",
+    "question": "Which two benchmarks are explicitly highlighted under Evaluation in the Part 4 roadmap?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "KITTI 2D and Pascal VOC",
+      "B": "ImageNet and COCO",
+      "C": "NAVSIM and Bench2Drive",
+      "D": "MNIST and CIFAR-10"
+    },
+    "answer": "C",
+    "explanation": "The Evaluation card highlights ego status, protocols, NAVSIM, and Bench2Drive.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2845,
+    "type": "sa",
+    "question": "Trace the two architectural transitions from `Traditional + Deep Learning` to `End To End` driving, clearly stating what changes at each step.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "In `Traditional + Deep Learning`, a neural perception module outputs explicit `Occupancy`, `Lanes`, and `Objects` to a hand-coded traditional planner that computes steering and acceleration. Transition 1 (`Full Deep Learning`) replaces the traditional planner with a learned neural planner while keeping the explicit intermediate perception outputs. Transition 2 (`End To End`) merges perception and planning into a single unified neural network that maps directly to steering and acceleration without intermediate hand-designed boundaries.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2846,
+    "type": "sa",
+    "question": "Contrast how Tesla FSD v12+, Li Auto OTA 6.4, and Xpeng P7 approach the transition toward end-to-end and VLM/VLA driving.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Tesla FSD v12+ (early 2024) moved fully to an end-to-end neural network with no traditional modules, removing 300k+ lines of C++ code. Li Auto OTA 6.4 (2024) adopted a hybrid stack that keeps its traditional modular perception and planning pipeline active while adding E2E models for urban intersections and complex merges plus a VLM for road semantics and voice/navigation interaction. The Xpeng P7 uses a camera-primary driver-assistance stack supporting both VLA and VLM models powered by three self-developed Turing AI chips (750 TOPS each, 2,250 TOPS total).",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2847,
+    "type": "sa",
+    "question": "An onboard driving computer combines 3 Turing AI SoCs rated at 750 TOPS each. Compute the total peak TOPS and explain why camera-primary VLA/VLM driving stacks require such high onboard compute budgets.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Total peak compute is $3 \\times 750 = 2{,}250\\text{ TOPS}$. Camera-primary VLA and VLM driving stacks must run high-resolution multi-camera visual encoding alongside large vision-language reasoning models and real-time action/trajectory generation within strict low-latency control budgets, requiring massive parallel tensor throughput onboard the vehicle.",
+    "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks"
+  },
+  {
+    "num": 2848,
+    "type": "tf",
+    "question": "In a classical modular driving stack, passing thresholded boxes and argmax tracks across module boundaries discards uncertainty at every interface.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Non-differentiable hand-designed interfaces drop score distributions and context between separately trained modules.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2849,
+    "type": "tf",
+    "question": "In a differentiable modular stack such as UniAD, VAD, or SparseDrive, modules pass continuous feature queries so that the planning loss trains all upstream modules jointly.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Modules keep auxiliary losses while exchanging differentiable feature queries rather than thresholded boxes.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2850,
+    "type": "tf",
+    "question": "In a monolithic E2E stack such as TransFuser or Tesla FSD v12, auxiliary heads are mandatory at inference time to feed discrete boxes into the planner.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "In monolithic E2E, one network maps pixels directly to a trajectory and optional auxiliary heads only regularize training.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2851,
+    "type": "tf",
+    "question": "VLA driving stacks combine cameras and navigation text inside a VLM for reasoning and use an action expert (tokens or flow/diffusion) to generate the trajectory.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Representative VLA systems listed are EMMA, Alpamayo, Qwen-Drive, and DriveVLM.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2852,
+    "type": "tf",
+    "question": "One benefit of E2E driving is optimizing every layer for driving directly rather than for intermediate perception metrics such as mAP.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "A single driving objective aligns feature extraction directly with trajectory quality.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2853,
+    "type": "tf",
+    "question": "Sharing features across perception and planning in an E2E stack increases duplicated computation compared to isolated modular networks.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Shared features reduce duplicated compute compared to separate perception, prediction, and planning backbones.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2854,
+    "type": "tf",
+    "question": "ChauffeurNet demonstrated that 30 million examples are still not enough for pure behavioral cloning, highlighting the data hunger of E2E driving.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Chen et al. (TPAMI 2024) cite ChauffeurNet's \"30 M examples are still not enough\" as evidence of E2E data hunger.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2855,
+    "type": "tf",
+    "question": "Causal confusion in E2E driving refers to the network exploiting shortcuts like ego status instead of true visual road cues.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Ego-status shortcuts are a central failure mode of open-loop E2E imitation learning.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2856,
+    "type": "tf",
+    "question": "Validation and safety cases are generally easier to construct for monolithic E2E networks than for classical modular stacks.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Interpretability, debuggability (\"why did it brake?\"), and formal safety validation are listed as harder costs of E2E stacks.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2857,
+    "type": "tf",
+    "question": "The practical compromise used by most systems keeps perception and prediction heads as auxiliary supervision and safety monitors, lets gradients flow end to end, and adds an external rule-based or learned safety layer.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This hybrid design captures E2E gradient benefits while retaining inspectability and runtime safety guardrails.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2858,
+    "type": "mcq",
+    "question": "Why do classical modular stacks suffer from information loss between detection, tracking, prediction, and planning?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Thresholded boxes, argmax tracks, and hard rules discard uncertainty at each non-differentiable interface",
+      "B": "Classical stacks prohibit using more than one camera sensor",
+      "C": "Gradients backpropagated from control destabilize detection backbones",
+      "D": "Rule-based planners cannot read 3D bounding-box coordinates"
+    },
+    "answer": "A",
+    "explanation": "Hard thresholding and argmax decisions strip away uncertainty and visual context before downstream modules see them.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2859,
+    "type": "mcq",
+    "question": "Which set of methods exemplifies the **Differentiable modular** paradigm?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Faster R-CNN, YOLOv5, and SORT",
+      "B": "UniAD, VAD, and SparseDrive",
+      "C": "EMMA, Alpamayo, and DriveVLM",
+      "D": "TransFuser and Tesla FSD v12"
+    },
+    "answer": "B",
+    "explanation": "UniAD, VAD, and SparseDrive retain modular sub-networks with auxiliary losses while passing continuous feature queries.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2860,
+    "type": "mcq",
+    "question": "What do modules exchange in a differentiable modular stack instead of thresholded boxes?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Compressed JPEG camera crops",
+      "B": "Hard-coded C++ finite-state machine flags",
+      "C": "Continuous feature queries trained jointly by the planning loss",
+      "D": "Natural-language JSON prompts"
+    },
+    "answer": "C",
+    "explanation": "Passing continuous feature queries allows gradients from the planning objective to train every upstream module.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2861,
+    "type": "mcq",
+    "question": "Which pair of systems is grouped under **Monolithic E2E**?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "UniAD and SparseDrive",
+      "B": "EMMA and Qwen-Drive",
+      "C": "PointPillars and CenterPoint",
+      "D": "TransFuser and Tesla FSD v12"
+    },
+    "answer": "D",
+    "explanation": "Both map sensor inputs through one primary network to a trajectory, with auxiliary heads acting only as regularizers.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2862,
+    "type": "mcq",
+    "question": "In a monolithic E2E architecture, what is the primary purpose of optional auxiliary heads?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "To regularize the shared network features during training",
+      "B": "To replace gradient descent with discrete rule-based search",
+      "C": "To convert trajectories back into raw camera pixels",
+      "D": "To block planning gradients from reaching the visual encoder"
+    },
+    "answer": "A",
+    "explanation": "Auxiliary heads provide extra training signal to regularize representations without breaking the single-network inference path.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2863,
+    "type": "mcq",
+    "question": "In a VLA driving stack, what two forms can the action head (action expert) take to emit the driving plan?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Kalman filter gains or A* graph heuristics",
+      "B": "Discrete action tokens or a flow/diffusion expert",
+      "C": "Non-maximum suppression boxes or pillar histograms",
+      "D": "Lookup-table spline indices or Sobel edge filters"
+    },
+    "answer": "B",
+    "explanation": "After the VLM reasons over cameras and navigation text, the action head outputs tokens or runs a flow/diffusion expert.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2864,
+    "type": "mcq",
+    "question": "Which group of systems is listed under the **VLA** paradigm?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "ChauffeurNet, Learning by Cheating, and ST-P3",
+      "B": "UniAD, VAD, and PARA-Drive",
+      "C": "EMMA, Alpamayo, Qwen-Drive, and DriveVLM",
+      "D": "BEVFormer, BEVDet, and FlashOcc"
+    },
+    "answer": "C",
+    "explanation": "All four pair a vision-language reasoning backbone with an action expert for trajectory generation.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2865,
+    "type": "mcq",
+    "question": "How does a unified E2E objective improve over optimizing modular perception for mAP?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "It guarantees 100% formal verification without any testing",
+      "B": "It removes the need for training data entirely",
+      "C": "It ensures every bounding box achieves zero localization error",
+      "D": "Every layer is optimized directly for driving rather than for an intermediate detection proxy metric"
+    },
+    "answer": "D",
+    "explanation": "Optimizing directly for driving avoids spending capacity on proxy detections irrelevant to safe trajectories while preserving safety-critical cues.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2866,
+    "type": "mcq",
+    "question": "According to the benefits-and-costs comparison, how does E2E scale relative to classical modular pipelines?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "It scales with data instead of with hand-written rules",
+      "B": "It scales by adding more non-differentiable hand-coded modules",
+      "C": "It scales with zero increase in dataset size",
+      "D": "It scales by replacing neural networks with lookup tables"
+    },
+    "answer": "A",
+    "explanation": "E2E improves by ingesting larger and more diverse driving datasets rather than manually engineering edge-case C++ rules.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2867,
+    "type": "mcq",
+    "question": "Which benchmark observation illustrates the data hunger cost of pure behavioral cloning in E2E driving?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "UniAD running at 1.8 FPS on an A100 GPU",
+      "B": "ChauffeurNet reporting that \"30 M examples are still not enough\" for pure cloning",
+      "C": "Tesla manually correcting 13,900 lane video clips",
+      "D": "Xpeng deploying 2,250 TOPS of onboard compute"
+    },
+    "answer": "B",
+    "explanation": "ChauffeurNet's finding highlights that raw imitation cloning fails to generalize without perturbations or richer supervision even at 30M examples.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2868,
+    "type": "mcq",
+    "question": "Which shortcut is explicitly linked to causal confusion in E2E driving?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "High-resolution multi-camera calibration",
+      "B": "Differentiable BEV feature queries",
+      "C": "Relying on ego status rather than true visual road causes",
+      "D": "Adding an external rule-based safety monitor"
+    },
+    "answer": "C",
+    "explanation": "A planner given ego speed/kinematics can copy current motion (ego-status shortcut) instead of learning why to brake or accelerate from visual context.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2869,
+    "type": "mcq",
+    "question": "Which diagnostic question is cited to summarize the interpretability and debuggability cost of E2E driving?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "\"How many layers are in the RegNet backbone?\"",
+      "B": "\"Which voxel size maximizes RayIoU?\"",
+      "C": "\"How many TOPS does each chip provide?\"",
+      "D": "\"Why did it brake?\""
+    },
+    "answer": "D",
+    "explanation": "Without explicit intermediate outputs, explaining unexpected maneuvers like sudden braking is difficult.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2870,
+    "type": "mcq",
+    "question": "Which architecture describes \"the compromise most systems use\"?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Keep perception/prediction heads as auxiliary supervision and safety monitors, let gradients flow end to end, and add an external rule-based or learned safety layer",
+      "B": "Freeze perception completely and train only a linear PID controller on raw steering logs",
+      "C": "Remove all perception heads and safety layers so only raw camera pixels map to brake pressure",
+      "D": "Use a VLM exclusively for lane detection while keeping planning non-differentiable"
+    },
+    "answer": "A",
+    "explanation": "Combining end-to-end gradient flow with auxiliary monitoring heads and an external safety layer balances performance and safety assurance.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2871,
+    "type": "mcq",
+    "question": "Which survey paper is cited as the source of the End-to-End vs modular benefits and costs breakdown?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Hu et al., \"Planning-Oriented Autonomous Driving\", CVPR 2023",
+      "B": "Chen et al., \"End-to-end Autonomous Driving: Challenges and Frontiers\", TPAMI 2024",
+      "C": "Tian et al., \"Occ3D: A Large-Scale 3D Occupancy Benchmark\", NeurIPS 2023",
+      "D": "Prakash et al., \"Multi-Modal Fusion Transformer\", CVPR 2021"
+    },
+    "answer": "B",
+    "explanation": "The slide credits Chen et al., TPAMI 2024.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2872,
+    "type": "mcq",
+    "question": "In the four-stack diagram, what do dashed arrows versus solid arrows signify?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Dashed arrows mean GPU compute and solid arrows mean CPU compute",
+      "B": "Dashed arrows mean camera streams and solid arrows mean LiDAR streams",
+      "C": "Dashed arrows mean non-differentiable interfaces (thresholded boxes, rules) and solid arrows mean gradients flow end to end",
+      "D": "Dashed arrows mean training-only paths and solid arrows mean offline auto-labeling paths"
+    },
+    "answer": "C",
+    "explanation": "The caption explicitly defines dashed arrows as non-differentiable interfaces and solid arrows as end-to-end gradient flow.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2873,
+    "type": "sa",
+    "question": "Compare the four ways to build an autonomous driving stack (Classical Modular, Differentiable Modular, Monolithic E2E, and VLA) in terms of their interfaces and gradient flow, naming at least one representative system for each learned paradigm.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Classical modular stacks connect detection/tracking, prediction, and rule-based planning across non-differentiable interfaces (thresholded boxes, argmax tracks), breaking gradient flow and discarding uncertainty. Differentiable modular stacks (UniAD, VAD, SparseDrive) retain explicit modules with auxiliary losses but pass continuous feature queries so planning gradients train all modules jointly. Monolithic E2E stacks (TransFuser, Tesla FSD v12) map pixels to trajectories in one network where auxiliary heads only regularize. VLA stacks (EMMA, Alpamayo, Qwen-Drive, DriveVLM) feed cameras and navigation text into a reasoning VLM followed by a token or flow/diffusion action expert.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2874,
+    "type": "sa",
+    "question": "Summarize the four benefits and four costs of End-to-End autonomous driving compared to modular stacks (Chen et al., TPAMI 2024).",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Benefits: (1) zero information loss at hand-designed interfaces so uncertainty and context survive; (2) a single driving objective optimizing every layer for driving rather than mAP; (3) scaling with data instead of hand-written rules; and (4) shared features reducing duplicated compute. Costs: (1) low interpretability and debuggability (\"why did it brake?\"); (2) data hunger (ChauffeurNet found 30M examples still insufficient for pure cloning); (3) causal confusion and shortcuts such as ego status; and (4) harder validation and safety cases.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2875,
+    "type": "sa",
+    "question": "Explain why most production autonomous driving systems adopt a compromise architecture rather than pure classical modularity or pure black-box E2E, and state its three core elements.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Pure classical stacks lose uncertainty across non-differentiable interfaces and fail to scale with data, whereas pure black-box E2E networks are hard to debug, vulnerable to shortcuts, and difficult to certify for safety. Most systems therefore (1) keep perception and prediction heads as auxiliary supervision and runtime safety monitors, (2) let gradients flow end to end through continuous features, and (3) place a rule-based or learned safety layer outside the neural network.",
+    "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs"
+  },
+  {
+    "num": 2876,
+    "type": "tf",
+    "question": "ChauffeurNet (RSS 2019, Waymo) takes rendered top-down perception as input rather than raw RGB camera pixels.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "ChauffeurNet uses mid-level rendered top-down perception fed into AgentRNN.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2877,
+    "type": "tf",
+    "question": "ChauffeurNet concluded that perturbation synthesis is essential alongside imitation, collision, on-road, and geometry losses.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Without synthetic perturbations, pure imitation fails to teach recovery from drift.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2878,
+    "type": "tf",
+    "question": "Learning by Cheating (CoRL 2019) distills a privileged ground-truth BEV teacher into a front-RGB camera student.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The student predicts waypoint heatmaps followed by a PID controller, trained with L1 plus teacher distillation.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2879,
+    "type": "tf",
+    "question": "TransFuser (CVPR 2021 / PAMI 2023) is a camera-only system that uses no LiDAR input.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "TransFuser fuses cameras and LiDAR BEV features.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2880,
+    "type": "tf",
+    "question": "TransFuser predicts 4 waypoints with a GRU followed by a PID controller and uses auxiliary depth, semantic, and detection losses.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Its reported headline result is Longest6 Driving Score 47.3.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2881,
+    "type": "tf",
+    "question": "ST-P3 (ECCV 2022) uses 6 cameras, samples trajectories with a bicycle model, scores them with a learned cost, and refines the trajectory with a GRU.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "ST-P3 trains with max-margin + L1 loss.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2882,
+    "type": "tf",
+    "question": "ST-P3's reported nuScenes collision rates decrease over longer horizons, dropping from 1.27% to 0.23%.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Reported nuScenes collision rates rise with horizon: 0.23% / 0.62% / 1.27%.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2883,
+    "type": "tf",
+    "question": "Early end-to-end systems (2018 to 2022) share a common pattern of monolithic networks with auxiliary heads where the planner is a regressor or heatmap decoder.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This summarizes the 2018 to 2022 generation prior to query-based differentiable modular stacks like UniAD.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2884,
+    "type": "tf",
+    "question": "The privileged teacher-to-student paradigm from Learning by Cheating was abandoned after 2020 and does not appear in 2025 to 2026 driving models.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The deck explicitly notes that privileged teacher-to-student distillation returns in 2025 to 2026 in Hydra-MDP, DriveZero, and OPTED.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2885,
+    "type": "tf",
+    "question": "Learning by Cheating improved NoCrash dense performance from 67 to 85, an absolute gain of 18 points.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "$85 - 67 = 18$ points on NoCrash dense.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2886,
+    "type": "mcq",
+    "question": "What input representation does ChauffeurNet (RSS 2019, Waymo) feed into its planning network?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Rendered top-down perception",
+      "B": "Raw 6-camera fisheye Bayer streams",
+      "C": "Sparse 4D imaging radar point clouds",
+      "D": "Natural-language navigation instructions"
+    },
+    "answer": "A",
+    "explanation": "ChauffeurNet operates on mid-level top-down rendered perception grids.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2887,
+    "type": "mcq",
+    "question": "Which planning head and loss combination characterize ChauffeurNet?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Diffusion trajectory decoder with KL divergence loss",
+      "B": "AgentRNN waypoint heatmaps with imitation plus collision, on-road, and geometry losses",
+      "C": "Discrete vocabulary classifier with cross-entropy loss only",
+      "D": "Vision-language token generator with PPO reward loss"
+    },
+    "answer": "B",
+    "explanation": "AgentRNN emits waypoint heatmaps supervised by imitation and explicit safety/geometry losses.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2888,
+    "type": "mcq",
+    "question": "What key experimental lesson is highlighted as ChauffeurNet's headline takeaway?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Removing all auxiliary losses maximizes closed-loop stability",
+      "B": "Replacing RNNs with PID eliminates covariate shift",
+      "C": "Perturbation synthesis is essential for learning recovery behaviors",
+      "D": "Front-only RGB outperforms top-down BEV rendering"
+    },
+    "answer": "C",
+    "explanation": "Synthetic trajectory perturbations are critical so the policy learns to recover from off-expert states.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2889,
+    "type": "mcq",
+    "question": "How does Learning by Cheating (CoRL 2019) train its deployed front-RGB student policy?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "By running pure reinforcement learning in real-world traffic",
+      "B": "By training directly on raw LiDAR scans without any teacher",
+      "C": "By optimizing only a collision loss without waypoint targets",
+      "D": "With L1 loss plus distillation from a privileged GT-BEV teacher"
+    },
+    "answer": "D",
+    "explanation": "A teacher with privileged ground-truth BEV access supervises the front-RGB student via distillation.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2890,
+    "type": "mcq",
+    "question": "How does the Learning by Cheating student convert visual inputs into vehicle control?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Waypoint heatmaps fed into a PID controller",
+      "B": "Direct end-to-end torque regression with no waypoints",
+      "C": "Newton occupancy refinement over 200x200 BEV grids",
+      "D": "Autoregressive lane spline tokens with adjacency matrices"
+    },
+    "answer": "A",
+    "explanation": "The student predicts waypoint heatmaps that are tracked by a PID controller.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2891,
+    "type": "mcq",
+    "question": "On NoCrash dense, Learning by Cheating reports `85 vs 67`. What is the absolute gain and approximate relative improvement?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "+12 points, ~18% relative improvement",
+      "B": "+18 points, ~26.9% relative improvement",
+      "C": "+25 points, ~37.3% relative improvement",
+      "D": "+8 points, ~11.9% relative improvement"
+    },
+    "answer": "B",
+    "explanation": "Absolute gain is $85 - 67 = 18$, and relative gain is $18 / 67 \\approx 26.9\\%$.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2892,
+    "type": "mcq",
+    "question": "Which sensor inputs does TransFuser (CVPR 2021 / PAMI 2023) combine?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Front RGB camera only",
+      "B": "6 cameras with no LiDAR",
+      "C": "Cameras and LiDAR BEV",
+      "D": "Rendered top-down maps with ultrasonic sonar"
+    },
+    "answer": "C",
+    "explanation": "TransFuser fuses camera images with LiDAR BEV features.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2893,
+    "type": "mcq",
+    "question": "Which planning head and auxiliary losses are used by TransFuser?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "AgentRNN heatmaps with on-road and geometry losses",
+      "B": "Bicycle-model trajectory sampling with max-margin loss",
+      "C": "Action-expert diffusion with language cross-entropy loss",
+      "D": "GRU predicting 4 waypoints -> PID, with L1 plus auxiliary depth, semantic, and detection losses"
+    },
+    "answer": "D",
+    "explanation": "TransFuser decodes 4 waypoints via a GRU tracked by PID and regularizes with depth, semantic, and detection heads.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2894,
+    "type": "mcq",
+    "question": "Which headline benchmark score is reported for TransFuser?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Longest6 DS 47.3",
+      "B": "NoCrash dense 85 vs 67",
+      "C": "nuScenes L2 0.48 m at 1 s",
+      "D": "nuScenes Col 0.23% at 1 s"
+    },
+    "answer": "A",
+    "explanation": "TransFuser reports Driving Score (DS) 47.3 on Longest6.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2895,
+    "type": "mcq",
+    "question": "How does ST-P3 (ECCV 2022) generate its final driving trajectory from 6 surround cameras?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Direct regression of raw steering and brake values without candidate sampling",
+      "B": "Sampling candidate trajectories with a bicycle model, scoring them with a learned cost, and refining with a GRU",
+      "C": "Predicting 2D bounding boxes and running A* on an HD map",
+      "D": "Distilling a 750 TOPS VLM into a single linear layer"
+    },
+    "answer": "B",
+    "explanation": "ST-P3 pairs bicycle-model candidate sampling and a learned cost volume with GRU refinement.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2896,
+    "type": "mcq",
+    "question": "Which loss function trains ST-P3's trajectory planner?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Pure cross-entropy over lookup-table indices",
+      "B": "PPO clipped policy objective with KL penalty",
+      "C": "Max-margin loss plus L1 loss",
+      "D": "Binary focal loss plus Dice loss"
+    },
+    "answer": "C",
+    "explanation": "ST-P3 uses max-margin (to separate the ground-truth trajectory's cost from colliding/bad candidates) plus L1 loss.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2897,
+    "type": "mcq",
+    "question": "Given ST-P3's reported nuScenes collision rates of `0.23% / 0.62% / 1.27%`, what is the mean collision rate across the three horizons?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "0.43%",
+      "B": "0.95%",
+      "C": "1.27%",
+      "D": "0.71%"
+    },
+    "answer": "D",
+    "explanation": "$(0.23 + 0.62 + 1.27) / 3 = 2.12 / 3 \\approx 0.71\\%$.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2898,
+    "type": "mcq",
+    "question": "Which statement accurately summarizes the architectural pattern across ChauffeurNet, LBC, TransFuser, and ST-P3?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Monolithic networks with auxiliary heads where the planner is a regressor or heatmap decoder",
+      "B": "Purely rule-based classical pipelines with zero learned planning components",
+      "C": "Multi-stage transformer query stacks exchanging TrackFormer and MapFormer queries",
+      "D": "Large vision-language models outputting natural-language chain-of-thought critiques"
+    },
+    "answer": "A",
+    "explanation": "Early E2E models relied on monolithic backbones with auxiliary heads and direct waypoint/heatmap/cost planners.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2899,
+    "type": "mcq",
+    "question": "Which group of 2025 to 2026 methods revives Learning by Cheating's privileged teacher-to-student paradigm?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "RegNet, FPN, and PointPillars",
+      "B": "Hydra-MDP, DriveZero, and OPTED",
+      "C": "VAD, SparseDrive, and PARA-Drive",
+      "D": "MonoScene, TPVFormer, and FlashOcc"
+    },
+    "answer": "B",
+    "explanation": "The Legacy callout specifically names Hydra-MDP, DriveZero, and OPTED as 2025 to 2026 successors of privileged teacher-to-student distillation.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2900,
+    "type": "mcq",
+    "question": "Among the four 2018 to 2022 methods, which one is specifically designed for 6 surround cameras without LiDAR or pre-rendered top-down perception?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "ChauffeurNet",
+      "B": "TransFuser",
+      "C": "ST-P3",
+      "D": "Learning by Cheating"
+    },
+    "answer": "C",
+    "explanation": "ST-P3 takes 6 surround cameras (whereas ChauffeurNet uses rendered top-down perception, LBC uses front RGB only, and TransFuser uses cameras + LiDAR BEV).",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2901,
+    "type": "sa",
+    "question": "Compare ChauffeurNet and Learning by Cheating in terms of input modality, training supervision, and the core problem each solved in early end-to-end driving.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "ChauffeurNet (RSS 2019) took rendered top-down perception into AgentRNN waypoint heatmaps supervised by imitation plus collision, on-road, and geometry losses; its key contribution was showing that synthetic trajectory perturbations are essential to overcome behavioral cloning drift. Learning by Cheating (CoRL 2019) solved the harder raw-sensor problem by first training a privileged GT-BEV teacher and distilling it (via L1 + distillation loss) into a front-RGB student predicting waypoint heatmaps for a PID controller, raising NoCrash dense from 67 to 85.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2902,
+    "type": "sa",
+    "question": "Contrast TransFuser (CVPR 2021 / PAMI 2023) and ST-P3 (ECCV 2022) across sensors, planning heads, losses, and reported benchmark results.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "TransFuser fuses cameras and LiDAR BEV and decodes 4 waypoints through a GRU tracked by a PID controller, using L1 plus auxiliary depth, semantic, and detection losses to reach Longest6 DS 47.3. ST-P3 relies solely on 6 surround cameras, samples candidate paths from a bicycle model, scores them with a learned cost, and refines the path via a GRU trained with max-margin + L1 loss, achieving 0.23% / 0.62% / 1.27% collision rates on nuScenes.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2903,
+    "type": "sa",
+    "question": "Compute the absolute and relative improvement of Learning by Cheating on NoCrash dense (`85 vs 67`), and explain why privileged teacher-to-student distillation re-emerged in 2025 to 2026 systems such as Hydra-MDP, DriveZero, and OPTED.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "The absolute gain is $85 - 67 = +18$ points, a relative improvement of $18 / 67 \\approx 26.9\\%$. Privileged teacher-to-student distillation re-emerged in 2025 to 2026 because decoupling planning mastery (with full ground-truth BEV or simulator state) from noisy partial sensor perception gives sensor-only students much richer supervision than sparse human trajectories alone.",
+    "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)"
+  },
+  {
+    "num": 2904,
+    "type": "tf",
+    "question": "UniAD (CVPR 2023 Best Paper) is the canonical \"modular but end-to-end differentiable\" autonomous driving stack where every module is a transformer decoder exchanging queries instead of boxes.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Modules pass continuous queries across TrackFormer, MapFormer, MotionFormer, OccFormer, and the Planner.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2905,
+    "type": "tf",
+    "question": "UniAD encodes 6 surround cameras into a `200 x 200` BEV grid using a BEVFormer encoder.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The architecture diagram shows `6 cameras -> BEVFormer encoder (BEV 200x200)`.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2906,
+    "type": "tf",
+    "question": "MotionFormer in UniAD performs agent-agent, agent-map, and agent-goal attention using track and map queries.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "MotionFormer integrates both TrackFormer and MapFormer queries through those three attention interactions.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2907,
+    "type": "tf",
+    "question": "UniAD's total training loss optimizes only the planning loss $L_{\\text{plan}}$ with no auxiliary supervision on tracking, mapping, motion, or occupancy.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The total loss sums all five differentiable module losses: $L = L_{\\text{track}} + L_{\\text{map}} + L_{\\text{motion}} + L_{\\text{occ}} + L_{\\text{plan}}$.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2908,
+    "type": "tf",
+    "question": "In UniAD's planning loss $L_{\\text{plan}}$, the imitation weight is $\\lambda_{\\text{imi}} = 1$ and the collision weight is $\\lambda_{\\text{col}} = 2.5$.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Collision avoidance is weighted 2.5x higher than the L2 imitation term.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2909,
+    "type": "tf",
+    "question": "UniAD trains all five modules from scratch in a single 20-epoch stage with no pre-training of tracking and mapping.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Stage 1 trains track + map for 6 epochs (from BEVFormer), and Stage 2 trains all five modules jointly for 20 epochs.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2910,
+    "type": "tf",
+    "question": "UniAD's Newton refinement runs at inference time only to push predicted waypoints out of predicted occupied cells.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Newton optimization is an inference-only post-refinement step using OccFormer's predicted occupancy.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2911,
+    "type": "tf",
+    "question": "On nuScenes under the UniAD protocol, UniAD achieves lower average collision rate (0.31%) than ST-P3 (0.71%).",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "UniAD's 0.05% / 0.17% / 0.71% averages to 0.31%, versus ST-P3's 0.23% / 0.62% / 1.27% (average 0.71%).",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2912,
+    "type": "tf",
+    "question": "UniAD runs at 18 FPS on an NVIDIA A100, making it fast enough for 20 Hz real-time deployment without further optimization.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "UniAD runs at **1.8 FPS** (~555.6 ms/frame) on an A100, motivating VAD, SparseDrive, and PARA-Drive.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2913,
+    "type": "tf",
+    "question": "UniAD's Planner module combines an ego query with BEV features alongside motion and occupancy outputs.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The Planner block is explicitly labeled `ego query + BEV` receiving inputs from MotionFormer and OccFormer.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2914,
+    "type": "mcq",
+    "question": "What makes UniAD \"modular but end-to-end differentiable\"?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Every module is a transformer decoder and modules exchange continuous queries rather than discrete boxes",
+      "B": "All perception modules are frozen after Stage 1 so planning gradients cannot alter BEV features",
+      "C": "The planner uses hand-written C++ rules on thresholded TrackFormer bounding boxes",
+      "D": "It removes tracking, mapping, and occupancy heads completely to regress steering directly"
+    },
+    "answer": "A",
+    "explanation": "Exchanging continuous queries lets gradients from the joint planning loss flow through all five modules.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2915,
+    "type": "mcq",
+    "question": "What sensor input and BEV encoder grid size does UniAD use?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Front RGB camera with a `50 x 50` perspective grid",
+      "B": "6 cameras feeding a BEVFormer encoder (`200 x 200` BEV)",
+      "C": "64-beam LiDAR feeding PointPillars (`400 x 400` pillars)",
+      "D": "Cameras + radar feeding a `100 x 100` polar grid"
+    },
+    "answer": "B",
+    "explanation": "Six cameras feed a BEVFormer encoder producing a `200 x 200` BEV representation.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2916,
+    "type": "mcq",
+    "question": "Which three attention interactions are performed inside UniAD's `MotionFormer`?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Pixel-pixel, channel-channel, and scale-scale attention",
+      "B": "Camera-LiDAR, radar-map, and voice-action attention",
+      "C": "Agent-agent, agent-map, and agent-goal attention",
+      "D": "Voxel-ray, ray-camera, and temporal-voxel attention"
+    },
+    "answer": "C",
+    "explanation": "MotionFormer models agent-agent, agent-map, and agent-goal interactions from TrackFormer and MapFormer queries.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2917,
+    "type": "mcq",
+    "question": "Which list correctly names all five downstream task modules in UniAD?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "RegNet, FPN, Video Module, Lane Guidance, Autoregressive Decoder",
+      "B": "PointNet, VoxelNet, CenterHead, DeepSORT, PID",
+      "C": "DepthNet, LSS, MonoScene, TPVFormer, FlashOcc",
+      "D": "TrackFormer, MapFormer, MotionFormer, OccFormer, and Planner"
+    },
+    "answer": "D",
+    "explanation": "Those five transformer decoder modules correspond to $L_{\\text{track}}, L_{\\text{map}}, L_{\\text{motion}}, L_{\\text{occ}}, L_{\\text{plan}}$.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2918,
+    "type": "mcq",
+    "question": "What are the imitation and collision weights $(\\lambda_{\\text{imi}}, \\lambda_{\\text{col}})$ in UniAD's planning loss $L_{\\text{plan}}$?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "$\\lambda_{\\text{imi}} = 1,\\; \\lambda_{\\text{col}} = 2.5$",
+      "B": "$\\lambda_{\\text{imi}} = 2.5,\\; \\lambda_{\\text{col}} = 1$",
+      "C": "$\\lambda_{\\text{imi}} = 0.5,\\; \\lambda_{\\text{col}} = 0.5$",
+      "D": "$\\lambda_{\\text{imi}} = 10,\\; \\lambda_{\\text{col}} = 0.1$"
+    },
+    "answer": "A",
+    "explanation": "UniAD sets $\\lambda_{\\text{imi}} = 1$ and $\\lambda_{\\text{col}} = 2.5$.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2919,
+    "type": "mcq",
+    "question": "Suppose a predicted trajectory has imitation error $\\lVert \\hat{\\tau} - \\tau^* \\rVert_2 = 0.80\\text{ m}$ and weighted inflated-box collision overlap sum $0.12$. Using UniAD's weights ($\\lambda_{\\text{imi}} = 1, \\lambda_{\\text{col}} = 2.5$), what is $L_{\\text{plan}}$?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "0.92",
+      "B": "1.10",
+      "C": "2.12",
+      "D": "2.30"
+    },
+    "answer": "B",
+    "explanation": "$L_{\\text{plan}} = 1 \\times 0.80 + 2.5 \\times 0.12 = 0.80 + 0.30 = 1.10$.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2920,
+    "type": "mcq",
+    "question": "How does UniAD's training-time collision term measure overlap between the ego vehicle and surrounding agents?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Binary cross-entropy on 2D camera pixel masks",
+      "B": "L1 distance between LiDAR point centroids",
+      "C": "Weighted sum of IoU between the ego box inflated by $\\delta$ at $\\hat{\\tau}_t$ and agent box $b_{i, t}$",
+      "D": "Cosine similarity between TrackFormer and MapFormer query vectors"
+    },
+    "answer": "C",
+    "explanation": "Inflating the ego box by margin $\\delta$ and computing IoU with agent boxes penalizes both collisions and unsafe near-misses.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2921,
+    "type": "mcq",
+    "question": "How is UniAD trained across its two stages?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Stage 1: planner only for 20 epochs; Stage 2: perception frozen for 6 epochs",
+      "B": "Stage 1: occupancy only for 12 epochs; Stage 2: tracking only for 12 epochs",
+      "C": "Stage 1: all five modules for 6 epochs; Stage 2: BEVFormer fine-tuned alone for 20 epochs",
+      "D": "Stage 1: track + map for 6 epochs (from BEVFormer); Stage 2: all five modules jointly for 20 epochs"
+    },
+    "answer": "D",
+    "explanation": "Pre-training track and map for 6 epochs stabilizes queries before 20 epochs of full 5-module joint training.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2922,
+    "type": "mcq",
+    "question": "What is the role and timing of Newton refinement in UniAD?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Inference-only optimization that pushes predicted waypoints out of predicted occupied cells",
+      "B": "A second-order optimizer used in place of AdamW during Stage 1 training",
+      "C": "A camera calibration routine run before BEVFormer encoding",
+      "D": "A data-augmentation step that perturbs ground-truth training trajectories"
+    },
+    "answer": "A",
+    "explanation": "Newton refinement runs strictly at inference time using OccFormer's predicted occupancy to nudge waypoints out of occupied cells.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2923,
+    "type": "mcq",
+    "question": "Given UniAD's reported nuScenes L2 errors of `0.48 / 0.96 / 1.65 m`, what is the 3-horizon mean L2 error?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "0.96 m",
+      "B": "1.03 m",
+      "C": "1.24 m",
+      "D": "1.65 m"
+    },
+    "answer": "B",
+    "explanation": "$(0.48 + 0.96 + 1.65) / 3 = 3.09 / 3 = 1.03\\text{ m}$.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2924,
+    "type": "mcq",
+    "question": "Which set of collision rates is reported for UniAD on nuScenes (1 s / 2 s / 3 s)?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "0.23 / 0.62 / 1.27 %",
+      "B": "0.48 / 0.96 / 1.65 %",
+      "C": "0.05 / 0.17 / 0.71 %",
+      "D": "1.80 / 2.50 / 6.00 %"
+    },
+    "answer": "C",
+    "explanation": "UniAD reports `0.05 / 0.17 / 0.71 %` collision rates (with `0.48 / 0.96 / 1.65 m` being L2 errors).",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2925,
+    "type": "mcq",
+    "question": "UniAD runs at `1.8 FPS` on an NVIDIA A100. Approximately how many milliseconds does one frame take?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "55.6 ms",
+      "B": "180.0 ms",
+      "C": "250.0 ms",
+      "D": "555.6 ms"
+    },
+    "answer": "D",
+    "explanation": "$1000\\text{ ms} / 1.8\\text{ FPS} \\approx 555.6\\text{ ms/frame}$.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2926,
+    "type": "mcq",
+    "question": "Which three systems were specifically motivated by UniAD's heavy `1.8 FPS` A100 runtime cost?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "VAD, SparseDrive, and PARA-Drive",
+      "B": "ChauffeurNet, Learning by Cheating, and ST-P3",
+      "C": "Faster R-CNN, YOLOv8, and RT-DETR",
+      "D": "EMMA, Alpamayo, and Qwen-Drive"
+    },
+    "answer": "A",
+    "explanation": "VAD (vectorized), SparseDrive (sparse query), and PARA-Drive (parallelized) address UniAD's dense-BEV and serial-module latency.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2927,
+    "type": "mcq",
+    "question": "What does `OccFormer` predict in the UniAD pipeline, and which module directly consumes its output?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Current 2D lane markings, consumed by MapFormer",
+      "B": "Future occupancy, consumed by the Planner and inference-only collision optimization",
+      "C": "Past vehicle track IDs, consumed by BEVFormer",
+      "D": "Global GPS routes, consumed by TrackFormer"
+    },
+    "answer": "B",
+    "explanation": "OccFormer predicts future occupancy used by the Planner and the inference-only Newton occupancy-avoidance step.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2928,
+    "type": "mcq",
+    "question": "In $L_{\\text{plan}}$ ($\\lambda_{\\text{imi}} = 1, \\lambda_{\\text{col}} = 2.5$), if an update reduces imitation L2 error by $0.20\\text{ m}$ but increases the weighted inflated-box collision IoU sum by $0.10$, how does $L_{\\text{plan}}$ change?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Decreases by 0.10",
+      "B": "Stays unchanged",
+      "C": "Increases by 0.05",
+      "D": "Decreases by 0.05"
+    },
+    "answer": "C",
+    "explanation": "$\\Delta L_{\\text{plan}} = (1)(-0.20) + (2.5)(+0.10) = -0.20 + 0.25 = +0.05$, so the loss penalizes trading collision clearance for a small L2 imitation gain.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2929,
+    "type": "sa",
+    "question": "Diagram or describe the end-to-end flow of UniAD from 6 cameras to final trajectory refinement, explaining why exchanging queries instead of boxes is central to its design.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Six cameras enter a BEVFormer encoder (`200 x 200` BEV grid), which feeds TrackFormer (`track queries`) and MapFormer (`map queries`). Both query sets pass into MotionFormer (`agent-agent`, `agent-map`, and `agent-goal` attention), which feeds OccFormer (`future occupancy`) and the Planner (`ego query + BEV`). Finally, inference-only Newton optimization refines waypoints out of predicted occupied cells. Exchanging continuous queries instead of thresholded boxes keeps uncertainty intact and allows gradients from $L = L_{\\text{track}} + L_{\\text{map}} + L_{\\text{motion}} + L_{\\text{occ}} + L_{\\text{plan}}$ to optimize every upstream module for planning.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2930,
+    "type": "sa",
+    "question": "Compute $L_{\\text{plan}}$ for a trajectory with $\\lVert \\hat{\\tau} - \\tau^* \\rVert_2 = 0.60\\text{ m}$ and weighted inflated-box collision sum $0.20$ using UniAD's weights ($\\lambda_{\\text{imi}} = 1, \\lambda_{\\text{col}} = 2.5$), and explain the difference between this training loss and UniAD's inference-only Newton refinement.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "$L_{\\text{plan}} = (1)(0.60) + (2.5)(0.20) = 0.60 + 0.50 = 1.10$. The training collision term is differentiable (inflated-box IoU against agent boxes) so it shapes network weights across all five modules during Stage 2 (20 epochs after 6 epochs of Stage 1 track + map). By contrast, Newton refinement runs only at inference time to directly nudge predicted waypoints outside OccFormer's predicted occupied cells without updating model weights.",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
+  },
+  {
+    "num": 2931,
+    "type": "sa",
+    "question": "Compute UniAD's per-frame inference latency on an A100 from its `1.8 FPS` throughput and explain how this bottleneck shaped subsequent end-to-end driving architectures.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "At `1.8 FPS`, each frame takes $1000 / 1.8 \\approx 555.6\\text{ ms}$ on an A100 GPU, far too slow for real-time closed-loop control (typically 10 to 20 Hz, or 50 to 100 ms/frame). Running dense `200 x 200` BEV features through five sequential transformer decoders drove the design of faster successors: VAD (vectorized scene representations), SparseDrive (eliminating dense BEV), and PARA-Drive (parallelizing task heads).",
+    "lectureReference": "Part 89: UniAD: Planning-Oriented Differentiable Autonomous Driving"
   }
 ]
