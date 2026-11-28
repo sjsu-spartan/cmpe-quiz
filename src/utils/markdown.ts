@@ -1,3 +1,10 @@
+function escapeMathHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -17,13 +24,14 @@ function formatInline(str: string): string {
 
 export function renderMarkdown(md: string): string {
   // 1. Preserve Math blocks: display math $$...$$ and inline math $...$
+  // Escape <, >, & so innerHTML never treats expressions like x_{<t} as HTML tags before MathJax runs.
   const mathBlocks: string[] = [];
   let text = md.replace(/\$\$([\s\S]*?)\$\$/g, (_, eq) => {
-    mathBlocks.push(`$$${eq}$$`);
+    mathBlocks.push(`$$${escapeMathHtml(eq)}$$`);
     return `%%MATH_${mathBlocks.length - 1}%%`;
   });
   text = text.replace(/\$([^\$\n]+?)\$/g, (_, eq) => {
-    mathBlocks.push(`$${eq}$`);
+    mathBlocks.push(`$${escapeMathHtml(eq)}$`);
     return `%%MATH_${mathBlocks.length - 1}%%`;
   });
 
@@ -113,11 +121,20 @@ export function renderMarkdown(md: string): string {
       return `<blockquote>${formatInline(quoteText)}</blockquote>`;
     }
 
-    // Unordered List
+    // Unordered List (supports nested indented sub-items)
     if (/^[-*] /.test(trimmed)) {
       const items = trimmed.split(/\n(?=[-*] )/).map((item) => {
-        const line = item.replace(/^[-*] /, '').trim();
-        return `<li>${formatInline(line)}</li>`;
+        const subLines = item.split('\n');
+        const mainLine = subLines[0].replace(/^[-*] /, '').trim();
+        const nested = subLines.slice(1).map((l) => l.trim()).filter(Boolean);
+        if (nested.length > 0 && nested.every((l) => /^[-*] /.test(l))) {
+          const subHtml = nested
+            .map((l) => `<li>${formatInline(l.replace(/^[-*] /, '').trim())}</li>`)
+            .join('');
+          return `<li>${formatInline(mainLine)}<ul>${subHtml}</ul></li>`;
+        }
+        const joined = [mainLine, ...nested].join(' ');
+        return `<li>${formatInline(joined)}</li>`;
       });
       return `<ul>${items.join('')}</ul>`;
     }
