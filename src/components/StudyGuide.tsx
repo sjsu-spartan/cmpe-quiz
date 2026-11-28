@@ -57,23 +57,62 @@ export const StudyGuide = memo(function StudyGuide({ guides, onClose }: StudyGui
           <button className="modal-close" onClick={onClose}>✕</button>
         </div>
 
-        {!content && !loading && !error && (
-          <div className="sg-module-list">
-            <p className="modal-subtitle">Select a module to review:</p>
-            {guides.map((g) => {
-              const isAll = g.id === 'all';
-              return (
+        {!content && !loading && !error && (() => {
+          const overviewGuides = guides.filter((g) => g.id === 'all');
+          const restGuides = guides.filter((g) => g.id !== 'all');
+          const hasGroups = restGuides.some((g) => !!g.group);
+          const grouped: { groupName: string; items: StudyGuideType[] }[] = [];
+          if (hasGroups) {
+            for (const g of restGuides) {
+              const name = g.group || 'Other';
+              let bucket = grouped.find((b) => b.groupName === name);
+              if (!bucket) {
+                bucket = { groupName: name, items: [] };
+                grouped.push(bucket);
+              }
+              bucket.items.push(g);
+            }
+          }
+          return (
+            <div className="sg-module-list">
+              <p className="modal-subtitle">Select a module to review:</p>
+              {overviewGuides.map((g) => (
                 <button
                   key={g.id}
-                  className={`sg-module-btn ${isAll ? 'sg-module-all' : ''}`}
+                  className="sg-module-btn sg-module-all"
                   onClick={() => loadModule(g.file)}
                 >
                   {g.label}
                 </button>
-              );
-            })}
-          </div>
-        )}
+              ))}
+              {hasGroups
+                ? grouped.map(({ groupName, items }) => (
+                    <div key={groupName} className="sg-group">
+                      <h3 className="sg-group-title">{groupName}</h3>
+                      {items.map((g) => (
+                        <button
+                          key={g.id}
+                          className="sg-module-btn"
+                          onClick={() => loadModule(g.file)}
+                        >
+                          <span className="sg-module-label">{g.label}</span>
+                          {g.subgroup && <span className="sg-subgroup-tag">{g.subgroup}</span>}
+                        </button>
+                      ))}
+                    </div>
+                  ))
+                : restGuides.map((g) => (
+                    <button
+                      key={g.id}
+                      className="sg-module-btn"
+                      onClick={() => loadModule(g.file)}
+                    >
+                      {g.label}
+                    </button>
+                  ))}
+            </div>
+          );
+        })()}
 
         {loading && <p className="sg-loading">Loading…</p>}
         {error && <p className="sg-error">⚠️ {error}</p>}

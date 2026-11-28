@@ -61,7 +61,8 @@ const CMPE249_PART_TOPIC_TIER: Record<number, TopicTier> = {
   63: 'high', 64: 'high', 65: 'medium', 66: 'medium', 67: 'medium', 68: 'low',
   69: 'high', 71: 'high', 72: 'high', 73: 'high', 74: 'high', 75: 'high',
   76: 'high', 77: 'high', 78: 'high', 79: 'medium', 80: 'medium', 81: 'high',
-  82: 'medium', 83: 'medium', 84: 'high',
+  82: 'medium', 83: 'medium', 84: 'high', 85: 'medium', 86: 'medium',
+  87: 'high', 88: 'medium', 89: 'high',
 };
 
 const CMPE258_PART_TOPIC_TIER: Record<number, TopicTier> = {
@@ -75,12 +76,64 @@ const CMPE258_PART_TOPIC_TIER: Record<number, TopicTier> = {
   44: 'medium', 45: 'medium', 46: 'medium', 47: 'high', 48: 'high', 49: 'high',
   50: 'high', 51: 'low', 52: 'high', 53: 'high', 54: 'high', 55: 'high',
   56: 'high', 57: 'high', 58: 'high', 59: 'high', 60: 'medium', 61: 'high',
-  62: 'high', 63: 'medium', 64: 'medium', 65: 'medium',
+  62: 'high', 63: 'medium', 64: 'medium', 65: 'medium', 66: 'high',
+  67: 'high', 68: 'high', 69: 'high',
 };
 
 const PART_TOPIC_TIER_BY_COURSE: Record<string, Record<number, TopicTier>> = {
   cmpe249: CMPE249_PART_TOPIC_TIER,
   cmpe258: CMPE258_PART_TOPIC_TIER,
+};
+
+interface PartGroupDef {
+  label: string;
+  parts: number[];
+}
+
+const CMPE249_PART_GROUPS: PartGroupDef[] = [
+  { label: '1A. Physical AI, SAE Levels & System Loop', parts: [1, 2, 3, 4, 5] },
+  { label: '1B. Classical Modular Stacks & Platforms', parts: [6, 21, 22] },
+  { label: '1C. Safety, Digital Twins, Data Engine & Agentic Workflows', parts: [17, 18, 19, 20] },
+  { label: '2A. Camera Hardware & CNN Backbones', parts: [23, 24, 25, 26, 27] },
+  { label: '2B. Two-Stage Detectors (R-CNN to Faster R-CNN)', parts: [28, 29, 30, 31, 32, 33] },
+  { label: '2C. Single-Stage Detectors (YOLO v3 to YOLO11)', parts: [34, 35, 36, 37, 38, 43, 44, 45, 46, 47, 48, 49, 50, 51] },
+  { label: '2D. 2D Metrics, Annotations & KITTI Calibration', parts: [39, 40, 41, 42] },
+  { label: '2E. Vision Transformers & DETR Family', parts: [52, 53, 54, 55, 56] },
+  { label: '3A. PointPillars (LiDAR 3D, Post-Midterm)', parts: [57, 58, 59, 60] },
+  { label: '3B. CenterPoint, 3D Families & 3D Metrics (Post-Midterm)', parts: [61, 62, 63] },
+  { label: '4A. Monocular Depth, DPT & Depth Foundation Models', parts: [64, 65, 66, 68] },
+  { label: '4B. Explicit BEV Design & Depth Lifting (LSS, BEVDepth)', parts: [7, 9, 10, 11, 67, 69] },
+  { label: '4C. Query-Based BEV Transformers & Fusion (BEVFormer, PETR)', parts: [71, 72, 73, 74, 75, 77] },
+  { label: '5A. 3D Semantic Occupancy Foundations & Tesla Occupancy', parts: [8, 76, 78] },
+  { label: '5B. Occupancy Architectures (MonoScene, TPVFormer, FlashOcc)', parts: [79, 80, 83] },
+  { label: '5C. Occupancy Metrics, Losses & Output Maturity', parts: [81, 82, 84] },
+  { label: '6A. End-to-End Paradigms, Tradeoffs & Early E2E (2018-2022)', parts: [12, 13, 87, 88] },
+  { label: '6B. Differentiable Modular Stacks & Tesla Lanes (UniAD)', parts: [85, 89] },
+  { label: '6C. Industry E2E Deployments & VLA/VLM Driving', parts: [14, 15, 16, 86] },
+];
+
+const CMPE258_PART_GROUPS: PartGroupDef[] = [
+  { label: '1A. Landscape, History & Learning Paradigms', parts: [1, 2, 3, 4] },
+  { label: '1B. Probabilistic Objectives, Activations & Backprop', parts: [5, 6, 7, 8] },
+  { label: '1C. PyTorch Autograd, Graphs & Loss Functions', parts: [9, 10, 11, 12, 13] },
+  { label: '2A. Optimizers (SGD, Momentum, Adagrad, Adam, AdamW)', parts: [14, 15, 16, 17] },
+  { label: '2B. Dropout & Regularization Variants', parts: [18, 19] },
+  { label: '3A. CNN Mechanics & Classic Architectures (LeNet to ResNet)', parts: [20, 21, 22, 23, 24] },
+  { label: '3B. Normalization Layers & Efficient CNNs', parts: [25, 26, 27, 28, 29] },
+  { label: '3C. Knowledge Distillation', parts: [30] },
+  { label: '4A. Recurrent Networks (RNN, BPTT, LSTM, GRU)', parts: [31, 32, 33, 34] },
+  { label: '4B. Attention & Transformer Architecture', parts: [35, 36, 37] },
+  { label: '5A. Encoders, Tokenization, SBERT & RAG (Post-Midterm)', parts: [38, 39, 40, 41, 42, 43, 44] },
+  { label: '5B. Seq2Seq, Decoder-Only GPT, PPL & BPB (Post-Midterm)', parts: [45, 46, 47, 48, 49, 50, 51] },
+  { label: '6A. RLHF, PPO & DPO Preference Alignment (Post-Midterm)', parts: [52, 53, 54, 55, 61] },
+  { label: '6B. Reasoning RL & GRPO (DeepSeek-R1, Post-Midterm)', parts: [56, 57, 58, 59, 60] },
+  { label: '6C. On-Policy Distillation & LLM Phases (OPD, MOPD)', parts: [62, 63, 64, 65] },
+  { label: '6D. Multi-Round Agent RL, Process Reward Models & LoRA', parts: [66, 67, 68, 69] },
+];
+
+const PART_GROUPS_BY_COURSE: Record<string, PartGroupDef[]> = {
+  cmpe249: CMPE249_PART_GROUPS,
+  cmpe258: CMPE258_PART_GROUPS,
 };
 
 const TOPIC_TIER_LABEL: Record<'high' | 'medium' | 'low', string> = {
@@ -275,11 +328,57 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, on
                 onChange={(e) => handlePartChange(e.target.value)}
               >
                 <option value="">Choose a part…</option>
-                {parts.map((part) => (
-                  <option key={part} value={part}>
-                    {partTierLabels.get(part)} — {stripPartPrefix(part)}
-                  </option>
-                ))}
+                {(() => {
+                  const groupDefs = PART_GROUPS_BY_COURSE[courseId];
+                  if (!groupDefs) {
+                    return parts.map((part) => (
+                      <option key={part} value={part}>
+                        {partTierLabels.get(part)} — {stripPartPrefix(part)}
+                      </option>
+                    ));
+                  }
+                  const partByNum = new Map<number, string>();
+                  for (const p of parts) {
+                    const m = p.match(/^Part (\d+):/);
+                    if (m) partByNum.set(parseInt(m[1], 10), p);
+                  }
+                  const used = new Set<number>();
+                  const groups = groupDefs
+                    .map((g) => {
+                      const items = g.parts
+                        .map((n) => partByNum.get(n))
+                        .filter((p): p is string => !!p);
+                      g.parts.forEach((n) => used.add(n));
+                      return { label: g.label, items };
+                    })
+                    .filter((g) => g.items.length > 0);
+                  const ungrouped = parts.filter((p) => {
+                    const m = p.match(/^Part (\d+):/);
+                    return !m || !used.has(parseInt(m[1], 10));
+                  });
+                  return (
+                    <>
+                      {groups.map((g) => (
+                        <optgroup key={g.label} label={g.label}>
+                          {g.items.map((part) => (
+                            <option key={part} value={part}>
+                              {partTierLabels.get(part)} — {stripPartPrefix(part)}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                      {ungrouped.length > 0 && (
+                        <optgroup label="Other Topics">
+                          {ungrouped.map((part) => (
+                            <option key={part} value={part}>
+                              {partTierLabels.get(part)} — {stripPartPrefix(part)}
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
+                    </>
+                  );
+                })()}
               </select>
               {selectedPart && (
                 partTiers.length > 1 ? (

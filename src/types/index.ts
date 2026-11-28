@@ -51,6 +51,8 @@ export interface StudyGuide {
   id: string;
   file: string;
   label: string;
+  group?: string;
+  subgroup?: string;
 }
 
 export interface Course {

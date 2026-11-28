@@ -213,7 +213,7 @@ export default function App() {
         elapsed={timer.elapsed}
         showTimer={screen === 'quiz'}
         showFormula={screen === 'quiz' && !!(course?.formulaFile && formulas[quiz.courseId || '']?.length)}
-        showStudyGuide={screen === 'quiz' && !!(course?.studyGuides?.length)}
+        showStudyGuide={(screen === 'mode' || screen === 'quiz') && !!(course?.studyGuides?.length)}
         onFormula={() => setShowFormula(true)}
         onStudyGuide={() => setShowStudyGuide(true)}
         onExit={handleExit}

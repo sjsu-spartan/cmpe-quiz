@@ -1,39 +1,20 @@
-## 📖 CMPE 249: Intelligent Autonomous Systems
-### Basic 2D Object Detection Master Study Guide (Lectures 8, 9, 10)
+## CMPE 249 Final Exam Study Guide Overview (Weeks 1 to 13)
 
-This master guide covers the essential theory, tensor architectures, loss functions, and evaluation metrics for the Thursday Quiz.
+This guide organizes all CMPE 249 Intelligent Autonomous Systems material into four major study groups spanning the cumulative final exam (True/False, Multiple Choice, and Short Answer).
 
----
+### Study Groups at a Glance
 
-### High-Yield Architecture Summary
+| Group | Sub-Groups Covered | Parts | Exam Focus |
+| :--- | :--- | :--- | :--- |
+| **1. Foundations & AV Stacks** | Physical AI loop, SAE L0-L5, classical modular stacks, digital twins, safety & data engine | 01 to 06, 17 to 22 | Pre-Midterm |
+| **2. 2D Camera Perception** | Backbones, Two-Stage R-CNN, YOLO v1 to v11, Metrics, KITTI Calibration, ViT & DETR | 23 to 56 | Pre-Midterm |
+| **3. 3D LiDAR & Camera BEV** | PointPillars, CenterPoint, 3D metrics, DPT/depth lifting (LSS/BEVDepth), BEVFormer, DETR3D, PETR | 07, 09 to 11, 57 to 75, 77 | Post-Midterm |
+| **4. 3D Occupancy, Lanes & E2E** | Tesla Occupancy, MonoScene/TPVFormer/SurroundOcc/FlashOcc, RayIoU, Tesla Lanes NN, UniAD & VLA | 08, 12 to 16, 76, 78 to 89 | Post-Midterm |
 
-| Model | Proposal Method | Shared Features? | Output Prediction | Key Innovation / Bottleneck |
-| :--- | :--- | :---: | :--- | :--- |
-| **R-CNN** | Selective Search (~2k) | ❌ No | 4,096-d feature $\to$ SVM + Ridge | ~47s/img; crops warped to $227\times 227$; decoupled training |
-| **SPP-Net** | Selective Search | ✅ Yes | Spatial Pyramid Bins ($21 \cdot C$) | Conv ran once on full image; fixed-bin spatial pooling |
-| **Fast R-CNN** | Selective Search | ✅ Yes | $7\times 7$ RoIPool $\to$ Sibling FC Heads | Multi-task loss (Log loss + Smooth $L_1$); end-to-end backprop |
-| **Faster R-CNN** | RPN ($k=9$ anchors) | ✅ Yes | RoIPool/RoIAlign $\to$ FC Heads | RPN shares conv backbone; ~17.1k anchors $\to 300$ RoIs |
-| **YOLOv1** | $S\times S$ dense grid | ✅ Yes | $7\times 7\times (2\cdot 5 + 20) = 30$ | Direct single-stage regression; struggles on grouped small objects |
-| **YOLOv2** | Anchor priors (k-means) | ✅ Yes | $13\times 13\times (5\cdot (5+20))$ | $d = 1 - \text{IoU}$; direct location prediction; passthrough layer |
-| **YOLOv3** | Darknet-53 + FPN Neck | ✅ Yes | 3 scales: P3/P4/P5 $\times 255$ | Multi-scale detection; independent BCE; 10,647 candidate boxes |
-| **YOLOv4** | CSPDarknet53 + PANet | ✅ Yes | Dense multi-scale head | Bag of Freebies (Mosaic, CIoU) + Bag of Specials (Mish, SPP) |
-| **YOLOv5** | CSP + AutoAnchor | ✅ Yes | Dense multi-scale head | Grid sensitivity fix $(-0.5, 1.5)$; bounded $(0, 4a)$ box scaling |
+### High-Yield Architectural Progression
 
----
-
-### Core Formula Quick Reference
-
-1. **Fast R-CNN Multi-Task Loss:**
-   $$L = L_{\text{cls}}(p, u) + \lambda [u \ge 1] \sum_{i \in \{x,y,w,h\}} \text{smooth}_{L_1}(t_i^u - v_i)$$
-
-2. **Smooth $L_1$ Loss:**
-   $$\text{smooth}_{L_1}(x) = \begin{cases} 0.5 x^2 & \text{if } |x| < 1 \\ |x| - 0.5 & \text{otherwise} \end{cases}$$
-
-3. **YOLOv5 Box Decoding:**
-   $$b_x = (2\sigma(t_x) - 0.5) + c_x, \quad b_w = p_w \cdot (2\sigma(t_w))^2$$
-
-4. **Complete IoU (CIoU) Loss:**
-   $$L_{\text{CIoU}} = 1 - \text{IoU} + \frac{\rho^2(b, b^{\text{gt}})}{c^2} + \alpha v$$
-
-5. **COCO Primary Metric:**
-   $$\text{mAP}_{50:95} = \frac{1}{10} \sum_{\tau=0.50}^{0.95} \text{mAP}_\tau$$
+1. **2D Detection (Weeks 4 to 8):** Two-stage R-CNN -> Faster R-CNN (RPN) vs Single-stage YOLO v3 to v11 (anchor-free, decoupled head, TAL, DFL) vs Set-prediction ViT/DETR/Deformable DETR/DINO (Hungarian matching, no NMS).
+2. **3D LiDAR (Weeks 9 to 10):** PointPillars (pillars -> PFN -> 2D BEV CNN -> anchors) -> CenterPoint (anchor-free BEV center heatmap + regression).
+3. **Camera 3D & BEV (Weeks 11 to 12):** Explicit depth lifting (`LSS`, `BEVDet`, `BEVDepth`, DPT) vs Implicit 3D query sampling (`BEVFormer`, `DETR3D`, `PETR`, `StreamPETR`).
+4. **3D Semantic Occupancy (Week 13 L24):** Dense/sparse voxel semantics and free space (`MonoScene`, `TPVFormer`, `SurroundOcc`, `OccNet`, `FlashOcc`), scored by `mIoU`, `geo-IoU`, and `RayIoU`.
+5. **Lanes, End-to-End & VLA (Week 13 L25):** Autoregressive Language of Lanes (`Tesla Lanes NN`), four driving stack paradigms by gradient flow, early E2E (`ChauffeurNet`, `LBC`, `TransFuser`, `ST-P3`), differentiable modular (`UniAD`), and `VLA/VLM` stacks.

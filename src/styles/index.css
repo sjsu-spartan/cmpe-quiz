@@ -1394,9 +1394,22 @@ body {
 .formula-latex { font-size: 0.88rem; color: var(--color-text); overflow-x: auto; }
 
 /* Study Guide */
-.sg-module-list { display: flex; flex-direction: column; gap: 8px; }
+.sg-module-list { display: flex; flex-direction: column; gap: 10px; }
+.sg-group { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.sg-group-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-2);
+  padding: 4px 2px 2px;
+  border-bottom: 1px solid var(--color-border);
+}
 .sg-module-btn {
-  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 18px;
   background: var(--color-surface-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -1406,6 +1419,8 @@ body {
   text-align: left;
   transition: all 0.2s;
 }
+.sg-module-label { font-weight: 600; }
+.sg-subgroup-tag { font-size: 0.76rem; color: var(--color-text-2); }
 .sg-module-btn:hover { border-color: var(--color-primary); background: var(--color-primary-glow); }
 .sg-module-all {
   background: var(--color-gradient) !important;

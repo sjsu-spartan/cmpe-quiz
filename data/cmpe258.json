@@ -26688,5 +26688,1536 @@
     "tier": "Tier 2 — Medium Probability",
     "answerText": "ICL is a temporary activation: the model uses the prompt to infer the task and keeps nothing once the chat ends. SFT changes the weights to teach format, tone, and structure of an assistant, unlocking knowledge already learned in pre-training rather than adding new knowledge.",
     "lectureReference": "Part 65: LLM Development Phases and the Current Status of RL in LLMs"
+  },
+  {
+    "num": 1970,
+    "type": "tf",
+    "question": "In Single-Round Training (\"The Copilot Era\"), the model writes a single block of code based on a static prompt.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Both Single-Round SFT and Single-Round RL generate one-shot code completions rather than multi-turn tool sessions.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1971,
+    "type": "tf",
+    "question": "In Single-Round RL for coding, a compiler grades generated code variations (such as `+1` for passing and `-1` for failing) so the model favors executable code structures.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Compiler pass/fail feedback supplies an automated reward signal for single-round code generation.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1972,
+    "type": "tf",
+    "question": "Multi-Round Training equips the agent with interactive tools such as Bash, a Python Interpreter, and a File Editor, turning training data into multi-turn interaction traces.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The agent alternates actions and environment observations across multiple turns.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1973,
+    "type": "tf",
+    "question": "Multi-Round SFT (Behavioral Cloning) eliminates exposure bias because flawless senior-engineer traces show every error state the agent might encounter.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Flawless traces only teach the \"happy path,\" which causes exposure bias when the deployed agent makes a mistake and enters an unseen error state.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1974,
+    "type": "tf",
+    "question": "When a behavioral-cloning agent hallucinates a bad bash command on Turn 1, exposure bias often causes it to get stuck in a loop because it has no recovery training.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Without seeing error-recovery trajectories during training, the agent fails to recover from off-distribution states.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1975,
+    "type": "tf",
+    "question": "Multi-Round RL (On-Policy Exploration) trains the agent inside an actual execution sandbox where it generates its own actions, makes mistakes, reads error logs, and retries.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "On-policy exploration exposes the agent to its own real failure states during training.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1976,
+    "type": "tf",
+    "question": "In Multi-Round RL for bug fixing, the agent typically receives a dense reward after every single bash command rather than a delayed end-of-episode reward.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Standard Multi-Round RL gives a sparse, delayed reward (`+1`) only at the very end when tests pass, creating a credit assignment challenge.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1977,
+    "type": "tf",
+    "question": "Learning the metacognitive skill of self-correction is a key outcome of Multi-Round On-Policy RL.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Being rewarded for navigating out of its own training mistakes teaches the agent to self-correct.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1978,
+    "type": "tf",
+    "question": "GRPO and PPO used in Multi-Round RL must perform credit assignment across multi-turn traces to identify which tool calls contributed to passing the tests.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Credit assignment over delayed rewards is central to multi-round agent RL.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1979,
+    "type": "tf",
+    "question": "If a behavioral-cloning agent makes zero mistakes on a single turn with probability 0.80 and cannot recover from any mistake, its chance of finishing a 3-turn task cleanly is 0.512.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "$0.80^3 = 0.512$ (51.2%).",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1980,
+    "type": "mcq",
+    "question": "What does the training data look like in Single-Round SFT (\"The Copilot Era\")?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Simple static pairs such as `[Prompt: \"Write a sorting function\", Answer: \"def sort(x):...\"]`",
+      "B": "Interactive 50-turn bash sessions with compiler error logs and file edits",
+      "C": "Scalar step-by-step scores stamped by a multimodal reward model",
+      "D": "Rank-decomposition adapter matrices merged into frozen weights"
+    },
+    "answer": "A",
+    "explanation": "Single-Round SFT trains directly on static `[Prompt, Answer]` code pairs.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1981,
+    "type": "mcq",
+    "question": "In Single-Round RL for coding, what grades the model's candidate code variations?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "A human senior engineer labeling every line of code",
+      "B": "A compiler or test suite assigning `+1` for passing and `-1` for failing",
+      "C": "A separate routing memory infrastructure during continual learning",
+      "D": "An unsupervised k-means clustering algorithm over AST nodes"
+    },
+    "answer": "B",
+    "explanation": "A compiler grades candidate variations (`+1` passing, `-1` failing) to reinforce executable code.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1982,
+    "type": "mcq",
+    "question": "Which set of tools characterizes Multi-Round Training (\"The Autonomous Agent Era\")?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "RegNet, FPN, and Deformable Attention",
+      "B": "Tokenizer, Softmax, and LayerNorm",
+      "C": "Bash, Python Interpreter, and File Editor",
+      "D": "Compiler only, restricted to one static prompt without observations"
+    },
+    "answer": "C",
+    "explanation": "Multi-round coding agents interact with Bash, a Python Interpreter, and a File Editor across turns.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1983,
+    "type": "mcq",
+    "question": "Why is Multi-Round SFT also called Behavioral Cloning in agent training?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "It clones a smaller student from a larger teacher's token logits",
+      "B": "It runs parallel copies of a sandbox across multiple GPUs",
+      "C": "It trains a reward model to imitate human preference rankings",
+      "D": "It trains the model to mimic flawless multi-turn human expert traces step by step"
+    },
+    "answer": "D",
+    "explanation": "Behavioral cloning supervises the model to imitate the next action from flawless expert trajectories.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1984,
+    "type": "mcq",
+    "question": "Why does Multi-Round SFT suffer from **exposure bias** in autonomous agents?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "It only teaches the \"happy path,\" so an unexpected Turn-1 error puts the agent in an unseen state where it cannot recover",
+      "B": "It exposes the model to too many random sandbox errors during pre-training",
+      "C": "It scales LoRA updates by $\\alpha / r$, over-amplifying early token gradients",
+      "D": "It updates the model's weights permanently during in-context prompting"
+    },
+    "answer": "A",
+    "explanation": "Because SFT traces contain only flawless expert actions, the agent never learns recovery when its own actions cause an error.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1985,
+    "type": "mcq",
+    "question": "What usually happens when a Multi-Round SFT agent hallucinates a bad bash command on Turn 1?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "It immediately resets the sandbox and runs GRPO on-policy",
+      "B": "It lands in an unexpected error state and gets stuck in a loop",
+      "C": "It automatically invents a Process Reward Model to grade Turn 2",
+      "D": "It switches to single-round compilation without reading the error output"
+    },
+    "answer": "B",
+    "explanation": "Lacking recovery examples, behavioral-cloning agents commonly stall or repeat failing commands in a loop.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1986,
+    "type": "mcq",
+    "question": "How does Multi-Round RL (On-Policy Exploration) overcome the \"happy path\" limitation of SFT?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "By curating even cleaner human traces with zero errors",
+      "B": "By removing all tool access so the agent outputs code in one turn",
+      "C": "By dropping the agent into a real sandbox where it makes its own mistakes, reads error logs, and retries until tests pass",
+      "D": "By replacing gradient descent with static lookup tables"
+    },
+    "answer": "C",
+    "explanation": "Generating its own mistakes and navigating out of them on-policy teaches recovery behavior.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1987,
+    "type": "mcq",
+    "question": "Which critical metacognitive skill is unlocked when an agent is rewarded for recovering from its own mistakes in a sandbox?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Zero-latency weight merging",
+      "B": "Exposure bias amplification",
+      "C": "Static syntax memorization",
+      "D": "Self-correction"
+    },
+    "answer": "D",
+    "explanation": "Navigating out of self-generated errors under on-policy RL teaches self-correction.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1988,
+    "type": "mcq",
+    "question": "How is reward delivered in standard Multi-Round On-Policy RL (e.g., GRPO or PPO) for software debugging?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "A sparse, delayed reward (`+1`) only at the very end when the tests pass",
+      "B": "A guaranteed `+1` after every syntactically valid bash command",
+      "C": "Zero reward signal, using pure cross-entropy imitation on expert traces",
+      "D": "A continuous negative L2 distance to a ground-truth BEV trajectory"
+    },
+    "answer": "A",
+    "explanation": "Standard multi-round RL relies on a sparse end-of-episode pass/fail reward, requiring credit assignment across turns.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1989,
+    "type": "mcq",
+    "question": "When a 10-turn agent trace receives `+1` only when final tests pass, what problem must GRPO or PPO solve?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Exposure bias from human expert demonstrations",
+      "B": "Credit assignment to identify which specific tool calls led to success",
+      "C": "Matrix rank decomposition for LoRA adapters",
+      "D": "Non-differentiable bounding-box thresholding"
+    },
+    "answer": "B",
+    "explanation": "Credit assignment determines which actions in a multi-turn trajectory actually earned the final reward.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1990,
+    "type": "mcq",
+    "question": "A behavioral-cloning agent takes the right action with probability `0.90` per turn and fails permanently if it makes any mistake. What is its probability of completing a 4-turn trajectory without failing?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "0.9000",
+      "B": "0.7290",
+      "C": "0.6561",
+      "D": "0.3600"
+    },
+    "answer": "C",
+    "explanation": "$0.90^4 = 0.6561$ (`65.61%`), showing how quickly single-turn error compounds over multi-turn traces.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1991,
+    "type": "mcq",
+    "question": "Which example illustrates what Multi-Round SFT learns from a senior engineer's debugging trace?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "\"Always output `def sort(x):` regardless of the prompt\"",
+      "B": "\"Average two teachers' token probabilities across every step\"",
+      "C": "\"Stamp `+0.1` on valid steps and `-0.5` on syntax errors\"",
+      "D": "\"After seeing this `KeyError`, output a `sed` command\""
+    },
+    "answer": "D",
+    "explanation": "Behavioral cloning maps observed interaction history (like a `KeyError` traceback) to the expert's next tool action.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1992,
+    "type": "mcq",
+    "question": "Why does Multi-Round RL succeed where Multi-Round SFT stalls after an early mistake?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Multi-Round RL trains on-policy on states visited by the agent itself, whereas SFT trains off-policy only on expert states",
+      "B": "Multi-Round RL never uses a Python interpreter or Bash sandbox",
+      "C": "Multi-Round SFT uses sparse delayed rewards while RL uses human demonstrations",
+      "D": "Multi-Round RL forbids the agent from reading error logs"
+    },
+    "answer": "A",
+    "explanation": "On-policy exploration aligns the training state distribution with the agent's own deployment trajectories, including error states.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1993,
+    "type": "mcq",
+    "question": "In practice, why might an agent pipeline run Multi-Round SFT first and then Multi-Round RL?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "SFT teaches self-correction and RL teaches basic syntax",
+      "B": "SFT teaches initial tool-use formatting and valid syntax, while RL subsequently unlocks on-policy error recovery and self-correction",
+      "C": "SFT removes the need for a sandbox while RL removes the need for prompts",
+      "D": "SFT and RL optimize the exact same behavioral-cloning loss"
+    },
+    "answer": "B",
+    "explanation": "SFT provides a clean cold-start for tool syntax and happy-path structure, and on-policy RL then builds recovery and self-correction.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1994,
+    "type": "mcq",
+    "question": "What is the main structural difference between Single-Round RL and Multi-Round RL?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Single-Round RL cannot use a compiler to grade code",
+      "B": "Single-Round RL uses GRPO while Multi-Round RL forbids GRPO",
+      "C": "Single-Round RL grades one static completion immediately, whereas Multi-Round RL interacts over multiple turns in a sandbox and faces multi-turn credit assignment",
+      "D": "Multi-Round RL receives no reward even when final unit tests pass"
+    },
+    "answer": "C",
+    "explanation": "Multi-round RL introduces iterative environment feedback and delayed credit assignment across multiple turns.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1995,
+    "type": "sa",
+    "question": "Explain the difference between Single-Round Training (\"The Copilot Era\") and Multi-Round Training (\"The Autonomous Agent Era\"), including how both SFT and RL operate in each regime.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "In Single-Round Training, the model produces a single code block from a static prompt: SFT imitates `[Prompt, Answer]` pairs to learn code syntax and logic, while RL generates candidate completions graded immediately by a compiler (`+1` pass, `-1` fail). In Multi-Round Training, the agent uses interactive tools (Bash, Python Interpreter, File Editor) over multi-turn traces: Multi-Round SFT clones flawless expert debugging traces, whereas Multi-Round RL places the agent in a real sandbox to act, read errors, retry, and earn a delayed `+1` reward when tests pass.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1996,
+    "type": "sa",
+    "question": "Define exposure bias in Multi-Round SFT (Behavioral Cloning) and explain how Multi-Round On-Policy RL fixes it.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Exposure bias arises because Multi-Round SFT trains solely on flawless expert demonstrations (the \"happy path\"). At deployment, if the agent hallucinates an incorrect command on Turn 1, it enters an unseen error state and typically loops without recovering. Multi-Round On-Policy RL fixes this by letting the agent generate its own trajectories inside a sandbox, make real mistakes, inspect error logs, try alternative fixes, and receive reward upon eventual success, thereby teaching self-correction.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1997,
+    "type": "sa",
+    "question": "Suppose a behavioral-cloning agent has a 90% per-turn probability of staying on the happy path and fails permanently upon its first error. Compute its probability of completing a 5-turn and a 10-turn trace cleanly, and explain the takeaway for multi-turn agent training.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "For 5 turns, $0.90^5 = 0.59049$ (`59.0%`). For 10 turns, $0.90^{10} \\approx 0.3487$ (`34.9%`). Because errors compound exponentially with trajectory length when recovery is absent, happy-path SFT degrades rapidly on long-horizon tasks and requires on-policy multi-round RL to build recovery skills.",
+    "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias"
+  },
+  {
+    "num": 1998,
+    "type": "tf",
+    "question": "When framing Multi-Round RL for an autoregressive LLM, $x$ denotes the entire cumulative history of the environment and previous actions up to that moment, and $y$ denotes the single next action or token chosen.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Each sliced training pair conditions the next action $y$ on the full history $x$.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 1999,
+    "type": "tf",
+    "question": "Slicing a 50-action debugging trajectory that gets a final `+1` reward into independent $(x, y)$ pairs exposes the Credit Assignment Problem because the optimizer cannot tell which steps earned the reward.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "A single sparse end-of-episode score does not distinguish breakthrough steps from dead-end detours.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2000,
+    "type": "tf",
+    "question": "Multi-Round SFT uses a scalar reward multiplier to weight helpful expert steps higher than minor setup steps.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "SFT ignores reward entirely and maximizes the probability of every single $y$ equally, assuming every step in the trace was perfect.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2001,
+    "type": "tf",
+    "question": "In standard outcome-only GRPO, every $(x, y)$ pair within a high-scoring trajectory receives the exact same positive advantage multiplier applied to its gradient.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "GRPO \"smears\" the final trajectory-level advantage backward equally across all steps.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2002,
+    "type": "tf",
+    "question": "Because GRPO smears final reward equally across all steps, learning on long trajectories becomes very noisy and requires massive trial and error to average out.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Isolating breakthrough steps relies on statistical averaging across many rollouts.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2003,
+    "type": "tf",
+    "question": "Process Reward Models (PRMs) replace a single delayed end-of-episode reward with step-level micro-rewards on every sliced $(x, y)$ pair, such as `+0.1` for a valid deduction or `-0.5` for a syntax error.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "PRMs turn sparse trajectory feedback into dense step-by-step evaluation.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2004,
+    "type": "tf",
+    "question": "Process Reward Models were popularized by OpenAI's o1 and DeepSeek's math models.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Both are explicitly cited as popularizing PRMs for reasoning tasks.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2005,
+    "type": "tf",
+    "question": "In On-Policy Distillation (OPD), a teacher model supplies only a single binary `+1`/`-1` pass/fail label at the end of a trajectory.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "In OPD, the teacher model calculates a dense target probability distribution for every single $(x, y)$ slice.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2006,
+    "type": "tf",
+    "question": "Converting sparse end-of-episode rewards into dense step-by-step evaluation directly mitigates the multi-round Credit Assignment Problem.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Dense step feedback gives the optimizer precise signal for every $(x, y)$ pair.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2007,
+    "type": "tf",
+    "question": "In outcome-only GRPO, if a successful 50-step trajectory contains 5 unproductive detours before recovering, those 5 detour steps still receive the same positive advantage multiplier as the winning steps.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Trajectory-level reward smearing applies the same advantage to every $(x, y)$ slice in the successful trace.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2008,
+    "type": "mcq",
+    "question": "In Multi-Round RL for an autoregressive LLM, what do $x$ and $y$ represent at step $t$?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "$x$ is the entire cumulative history of the environment and prior actions up to that moment, and $y$ is the single next action (or token) chosen",
+      "B": "$x$ is only the initial user prompt without tool outputs, and $y$ is the entire 50-turn transcript",
+      "C": "$x$ is the scalar reward at the end of the episode, and $y$ is the advantage baseline",
+      "D": "$x$ is the frozen base weight matrix, and $y$ is the LoRA rank update"
+    },
+    "answer": "A",
+    "explanation": "Autoregressive trajectory slicing pairs full cumulative history $x$ with the single next action/token $y$.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2009,
+    "type": "mcq",
+    "question": "Why does cutting a 50-action bug-fix trajectory with a final `+1` test-pass reward into $(x, y)$ pairs create the Credit Assignment Problem?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "The context window cannot store 50 tokens of Python code",
+      "B": "The optimizer has no idea which of the 50 sliced $(x, y)$ pairs actually earned the `+1` reward",
+      "C": "The compiler cannot run unit tests more than once per trajectory",
+      "D": "SFT requires negative rewards on every intermediate step"
+    },
+    "answer": "B",
+    "explanation": "A single delayed outcome score fails to pinpoint which specific actions caused the fix.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2010,
+    "type": "mcq",
+    "question": "What transformation is needed to address the Credit Assignment Problem in long multi-round trajectories?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Removing all environment observations from $x$",
+      "B": "Switching from multi-round RL back to static single-round SFT",
+      "C": "Transforming a sparse, end-of-episode reward into dense, step-by-step evaluation for every $(x, y)$ pair",
+      "D": "Increasing the LoRA scaling factor $\\alpha / r$ on the final token"
+    },
+    "answer": "C",
+    "explanation": "Dense per-step supervision gives precise learning signals to every $(x, y)$ slice.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2011,
+    "type": "mcq",
+    "question": "How does Supervised Fine-Tuning (SFT) update on sliced $(x, y)$ pairs from a human expert trace?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "It weights each pair by a PRM micro-reward",
+      "B": "It smears a delayed compiler reward across all pairs",
+      "C": "It matches a teacher model's full vocabulary distribution at every slice",
+      "D": "It ignores reward entirely and maximizes the probability of every single $y$ equally, assuming every step was perfect"
+    },
+    "answer": "D",
+    "explanation": "SFT applies uniform next-token likelihood maximization across all expert steps without any reward model.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2012,
+    "type": "mcq",
+    "question": "How does standard outcome-only GRPO apply gradients across a trajectory sliced into $(x, y)$ pairs?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Every $(x, y)$ pair in a high-scoring trajectory receives the exact same positive advantage multiplier smeared backward across all steps",
+      "B": "Only the final action $(x_{50}, y_{50})$ receives a gradient while steps 1 to 49 are frozen",
+      "C": "A separate critic network scores every bash command with `+0.1` or `-0.5`",
+      "D": "It discards trajectories longer than 5 turns before computing advantages"
+    },
+    "answer": "A",
+    "explanation": "Outcome-only GRPO broadcasts one trajectory-level relative advantage uniformly across every step in the rollout.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2013,
+    "type": "mcq",
+    "question": "What happens when standard RL (PPO / GRPO) smears final rewards backward across long agent trajectories?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Convergence becomes strictly deterministic in one episode",
+      "B": "Learning becomes extremely noisy and requires massive amounts of trial and error to average out",
+      "C": "Exposure bias immediately worsens because the agent stops exploring",
+      "D": "The agent loses access to Bash and Python Interpreter tools"
+    },
+    "answer": "B",
+    "explanation": "Because breakthrough and noisy steps share the same multiplier, separating signal from noise requires huge rollout volume.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2014,
+    "type": "mcq",
+    "question": "How does a Process Reward Model (PRM) evaluate a multi-round trajectory?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "By waiting until unit tests pass and giving `+1` to the entire trace",
+      "B": "By replacing the policy network with a hand-coded rule planner",
+      "C": "By training a separate AI model to inspect every sliced $(x, y)$ pair and emit a micro-reward (e.g., `+0.1` or `-0.5`)",
+      "D": "By maximizing cross-entropy equally across all expert demonstrations"
+    },
+    "answer": "C",
+    "explanation": "PRMs provide step-level micro-rewards directly during or across the trajectory.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2015,
+    "type": "mcq",
+    "question": "Which models are credited in the lecture with popularizing Process Reward Models?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "BERT and T5",
+      "B": "ResNet and RegNet",
+      "C": "ChauffeurNet and TransFuser",
+      "D": "OpenAI's o1 and DeepSeek's math models"
+    },
+    "answer": "D",
+    "explanation": "Both OpenAI's o1 and DeepSeek's math models are cited for popularizing PRMs.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2016,
+    "type": "mcq",
+    "question": "What dense training signal does On-Policy Distillation (OPD) provide for every $(x, y)$ slice?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "A teacher model's dense target probability distribution for every $(x, y)$ slice",
+      "B": "A single binary `+1` or `-1` outcome score at the end of the episode",
+      "C": "A sparse scalar micro-reward only on syntax errors",
+      "D": "A manual human grade on every bash command"
+    },
+    "answer": "A",
+    "explanation": "OPD leverages a teacher model to output full dense target distributions at every step along student rollouts.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2017,
+    "type": "mcq",
+    "question": "How does the per-step signal of a PRM compare to that of OPD?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "PRM gives no step signal, whereas OPD gives a single end-of-episode reward",
+      "B": "PRM outputs a scalar micro-reward per step, whereas OPD supplies a full target probability distribution over next actions/tokens per slice",
+      "C": "PRM trains strictly off-policy on human traces, whereas OPD ignores the student's rollouts",
+      "D": "PRM and OPD both smear the final test-pass score equally across all 50 steps"
+    },
+    "answer": "B",
+    "explanation": "PRMs emit scalar step scores (`+0.1`, `-0.5`), while OPD gives full vocabulary-level probability distributions from a teacher.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2018,
+    "type": "mcq",
+    "question": "A successful 50-action bug-fix trajectory has 4 genuinely decisive actions, 36 neutral exploratory actions, and 10 dead-end actions before recovery. Under outcome-only GRPO smearing, what fraction of sliced $(x, y)$ pairs receive a positive advantage despite being dead ends?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "0%",
+      "B": "8%",
+      "C": "20%",
+      "D": "50%"
+    },
+    "answer": "C",
+    "explanation": "All 50 pairs receive the same positive advantage multiplier, so $10 / 50 = 20\\%$ of gradient updates reinforce dead-end steps.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2019,
+    "type": "mcq",
+    "question": "In the lecture's PRM example, what micro-rewards correspond to a valid logical deduction versus a syntax error?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "`+10.0` for a valid deduction and `0.0` for a syntax error",
+      "B": "`+1.0` at episode end for both",
+      "C": "`-0.1` for a valid deduction and `+0.5` for a syntax error",
+      "D": "`+0.1` for a valid logical deduction and `-0.5` for a syntax error"
+    },
+    "answer": "D",
+    "explanation": "The lecture specifically illustrates `+0.1` for a valid logical deduction and `-0.5` for a syntax error.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2020,
+    "type": "mcq",
+    "question": "Which method suffers from assuming every step in a trace was perfect (no reward signal at all)?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Supervised Fine-Tuning (SFT)",
+      "B": "Process Reward Models (PRMs)",
+      "C": "On-Policy Distillation (OPD)",
+      "D": "Standard RL (PPO / GRPO)"
+    },
+    "answer": "A",
+    "explanation": "SFT maximizes probability uniformly across every step in the expert trace regardless of step quality.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2021,
+    "type": "mcq",
+    "question": "Why must $x$ contain the **entire cumulative history** of environment states and previous actions when slicing an agent trajectory?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Because autoregressive LLMs cannot process more than one token at a time",
+      "B": "Because the optimal next action $y$ depends on prior tool calls, file edits, and error messages observed earlier in the episode",
+      "C": "Because omitting history makes GRPO run without a reward signal",
+      "D": "Because cumulative history eliminates the need for attention layers"
+    },
+    "answer": "B",
+    "explanation": "Multi-turn debugging is non-Markovian in the last message alone; prior edits and observations determine what action is right next.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2022,
+    "type": "mcq",
+    "question": "You have a 40-turn coding agent where outcome-only GRPO converges too slowly due to noisy gradients, and you do NOT have a stronger teacher LLM available for distillation. Which method from the lecture directly targets this bottleneck?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Single-Round SFT",
+      "B": "Behavioral Cloning on 1-turn prompts",
+      "C": "Process Reward Models (PRMs) to score intermediate $(x, y)$ steps",
+      "D": "Removing the compiler verifier"
+    },
+    "answer": "C",
+    "explanation": "Without a stronger teacher for OPD, PRMs directly replace sparse end-of-episode rewards with dense step-level micro-rewards.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2023,
+    "type": "sa",
+    "question": "Define the $(x, y)$ trajectory slicing formulation for autoregressive multi-round RL and explain why a sparse end-of-episode reward creates the Credit Assignment Problem.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "In autoregressive multi-round RL, $x$ is the entire cumulative history of environment observations and prior agent actions up to that moment, and $y$ is the single next action (or token) selected. Slicing a 50-action bug-fix trajectory into independent $(x, y)$ pairs when only a final `+1` reward is observed at test pass leaves the optimizer unable to identify which specific actions earned the reward and which were dead ends or noise.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2024,
+    "type": "sa",
+    "question": "Compare how SFT, Standard RL (PPO/GRPO), PRMs, and OPD handle sliced $(x, y)$ pairs across a long trajectory.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "SFT ignores reward completely and maximizes the likelihood of every expert $y$ equally, assuming every step was perfect. Standard RL (PPO/GRPO) smears the final end-of-trace reward backward so every $(x, y)$ pair in a winning rollout receives the exact same positive advantage multiplier, creating high gradient noise on long traces. PRMs use a separate model to assign a scalar micro-reward (`+0.1` valid step, `-0.5` syntax error) to each $(x, y)$ pair. OPD uses a Teacher model to provide a dense target probability distribution for every $(x, y)$ slice on the student's rollouts.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2025,
+    "type": "sa",
+    "question": "Suppose a 50-action trajectory succeeds (`+1`), containing 3 critical fix steps, 37 neutral steps, and 10 mistaken detour steps before recovery. Calculate the percentage of updates under outcome-only GRPO that positively reinforce mistaken detours, and explain how a PRM changes those updates.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Under outcome-only GRPO, every sliced pair gets the same positive advantage multiplier, so $10 / 50 = 20\\%$ of updates positively reinforce mistaken detour steps (and only $3 / 50 = 6\\%$ target the critical fix steps). A PRM inspects each $(x, y)$ pair individually, assigning positive micro-rewards (e.g., `+0.1`) to valid progress steps and negative micro-rewards (e.g., `-0.5`) to mistaken detours, preventing the optimizer from reinforcing bad intermediate actions.",
+    "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing"
+  },
+  {
+    "num": 2026,
+    "type": "tf",
+    "question": "Process Reward Models (PRMs) have evolved from experimental math-only tools into core infrastructure powering advanced \"System 2\" reasoning models.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "PRMs now provide dense verification across reasoning, multimodal, financial, and web-agent tasks.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2027,
+    "type": "tf",
+    "question": "VRPRM, Qwen-VL-PRM, and Athena-PRM are examples of Multimodal PRMs providing step-by-step verification for visual reasoning and grounded image tasks.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "All three are named as 2026 Multimodal PRM examples.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2028,
+    "type": "tf",
+    "question": "Fin-PRM is designed for multi-step financial logic, while ToolPRMBench evaluates PRMs that guide tool-using web agents.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Both illustrate domain-specialized PRM expansion beyond text-only math.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2029,
+    "type": "tf",
+    "question": "Pure step-level PRMs are completely immune to reward hacking because scoring every step guarantees global problem-solving progress.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Models can hack step-only PRMs by generating locally sound but globally useless steps that wander into dead ends.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2030,
+    "type": "tf",
+    "question": "Combining dense step-level rewards with global trajectory-level supervision defeats PRM reward hacking by balancing local step correctness against strategic coherence.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Weighting local correctness equally against overall trajectory coherence prevents plausible-sounding dead ends.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2031,
+    "type": "tf",
+    "question": "Traditional PRMs act like bare scalar graders stamping a number (such as `+0.1` or `-0.5`) on a step without generating an explanation.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "That limitation motivated the transition to Chain-of-Thought Reward Models (CoT-RM).",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2032,
+    "type": "tf",
+    "question": "Chain-of-Thought Reward Models (such as RRM, RM-R1, and Think-RM) generate their own reasoning critique before making a preference judgment.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Generating an explicit critique improves generalization and helps catch nuanced logical errors.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2033,
+    "type": "tf",
+    "question": "Generating a critique inside a CoT-RM reduces generalization because reasoning traces overfit to exact wording.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The lecture states that generating an explicit reasoning critique dramatically improves the reward model's generalization and ability to catch nuanced logical errors.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2034,
+    "type": "tf",
+    "question": "Training traditional PRMs faced a severe data-labeling bottleneck because human experts had to manually grade tens of thousands of individual reasoning steps.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Step-level human annotation is extremely expensive compared to final pass/fail checks.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2035,
+    "type": "tf",
+    "question": "Outcome-Supervised Process Rewards (such as the LCA method) mathematically extract and project dense, step-level process rewards using solely cheap final-outcome (pass/fail) data.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This bypasses expensive manual step-by-step human grading.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2036,
+    "type": "mcq",
+    "question": "Which group consists of **Multimodal PRMs** designed for step-by-step verification on visual reasoning and grounded image tasks?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "VRPRM, Qwen-VL-PRM, and Athena-PRM",
+      "B": "RRM, RM-R1, and Think-RM",
+      "C": "DPO, ORPO, and KTO",
+      "D": "ChauffeurNet, TransFuser, and ST-P3"
+    },
+    "answer": "A",
+    "explanation": "VRPRM, Qwen-VL-PRM, and Athena-PRM are named as Multimodal PRMs.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2037,
+    "type": "mcq",
+    "question": "Which pairing accurately matches specialized PRM names to their domains?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "ToolPRMBench for financial logic; Fin-PRM for grounded image tasks",
+      "B": "Fin-PRM for multi-step financial logic; ToolPRMBench for evaluating PRMs guiding tool-using web agents",
+      "C": "Athena-PRM for single-round sorting; VRPRM for C++ compilation",
+      "D": "Fin-PRM for video lane splines; ToolPRMBench for LiDAR detection"
+    },
+    "answer": "B",
+    "explanation": "Fin-PRM targets multi-step financial logic, and ToolPRMBench benchmarks web-agent PRMs.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2038,
+    "type": "mcq",
+    "question": "What is the historical \"reward hacking\" vulnerability of pure step-level PRMs?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Policies refuse to output any intermediate steps and print only final answers",
+      "B": "Policies overwrite frozen base weights during inference",
+      "C": "Policies generate locally sound but globally useless steps that collect micro-rewards without solving the problem",
+      "D": "Policies ignore positive rewards and optimize solely for negative rewards"
+    },
+    "answer": "C",
+    "explanation": "Pure local grading rewards plausible-sounding filler steps that drift into strategic dead ends.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2039,
+    "type": "mcq",
+    "question": "How do modern PRM frameworks prevent policies from wandering into locally valid, globally useless dead ends?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "By deleting all step-level rewards and reverting exclusively to SFT",
+      "B": "By capping all trajectories to a single token",
+      "C": "By grading steps with random Gaussian noise",
+      "D": "By combining dense step-level rewards with global trajectory-level supervision, balancing local correctness against strategic coherence"
+    },
+    "answer": "D",
+    "explanation": "Balancing local step correctness equally against global trajectory coherence eliminates dead-end reward hacking.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2040,
+    "type": "mcq",
+    "question": "Candidate A (a dead end) has mean step score `0.24` and trajectory score `0.00`. Candidate B (a correct solution) has mean step score `0.16` and trajectory score `0.90`. Under equal 50/50 weighting ($0.5 R_{\\text{step}} + 0.5 R_{\\text{traj}}$), what are their scores and which wins?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "A = `0.12`, B = `0.53`; Candidate B wins",
+      "B": "A = `0.24`, B = `0.16`; Candidate A wins",
+      "C": "A = `0.24`, B = `1.06`; Candidate A wins",
+      "D": "A = `0.12`, B = `0.45`; Candidate B wins"
+    },
+    "answer": "A",
+    "explanation": "For A: $0.5(0.24) + 0.5(0.00) = 0.12$. For B: $0.5(0.16) + 0.5(0.90) = 0.08 + 0.45 = 0.53$, so Candidate B wins.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2041,
+    "type": "mcq",
+    "question": "What fundamentally distinguishes a **Chain-of-Thought Reward Model (CoT-RM)** from a traditional PRM?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "A CoT-RM grades only final pass/fail answers and ignores intermediate steps",
+      "B": "A CoT-RM explicitly generates its own reasoning trace (a critique) before making a preference judgment instead of outputting only a bare scalar score",
+      "C": "A CoT-RM merges low-rank adapters into the reward weights at step zero",
+      "D": "A CoT-RM eliminates the policy model and serves answers directly"
+    },
+    "answer": "B",
+    "explanation": "Generating an explicit critique before judging distinguishes CoT-RM from bare scalar grading.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2042,
+    "type": "mcq",
+    "question": "Which trio of models exemplifies **Chain-of-Thought Reward Models (CoT-RM)**?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "VRPRM, Qwen-VL-PRM, and Athena-PRM",
+      "B": "PPO, GRPO, and DPO",
+      "C": "RRM, RM-R1, and Think-RM",
+      "D": "UniAD, VAD, and SparseDrive"
+    },
+    "answer": "C",
+    "explanation": "RRM, RM-R1, and Think-RM are named as 2026 CoT-RM models.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2043,
+    "type": "mcq",
+    "question": "Why does generating a critique before scoring improve a reward model?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "It reduces inference latency to zero compared to scalar heads",
+      "B": "It removes the need for any training data",
+      "C": "It guarantees zero exposure bias in behavioral cloning",
+      "D": "It dramatically improves generalization and the ability to catch nuanced logical errors"
+    },
+    "answer": "D",
+    "explanation": "Explicit critique reasoning improves generalization across unseen reasoning patterns and subtle logical flaws.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2044,
+    "type": "mcq",
+    "question": "What made training traditional PRMs prohibitively expensive?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Needing human experts to manually grade tens of thousands of individual reasoning steps",
+      "B": "Running out of unlabeled pre-training web text",
+      "C": "Storing LoRA $A$ and $B$ matrices in GPU VRAM",
+      "D": "Computing softmax over vocabulary tokens"
+    },
+    "answer": "A",
+    "explanation": "Manual step-level grading by human domain experts was the central data bottleneck.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2045,
+    "type": "mcq",
+    "question": "How do **Outcome-Supervised Process Rewards** (such as the LCA method) overcome the PRM labeling bottleneck?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "By crowdsourcing cheaper step labels from non-experts",
+      "B": "By mathematically extracting and projecting dense, step-level process rewards solely from cheap final-outcome (pass/fail) data",
+      "C": "By freezing the PRM at random initialization",
+      "D": "By replacing PRMs with static regex rules"
+    },
+    "answer": "B",
+    "explanation": "They project dense step-level signals mathematically using only cheap pass/fail final outcomes.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2046,
+    "type": "mcq",
+    "question": "Which specific method is cited in the lecture as an example of Outcome-Supervised Process Rewards?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "LoRA",
+      "B": "MOPD",
+      "C": "LCA",
+      "D": "DPO"
+    },
+    "answer": "C",
+    "explanation": "The deck cites the LCA method as an example of Outcome-Supervised Process Rewards.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2047,
+    "type": "mcq",
+    "question": "In the lecture's framing, what broad category of LLM capability do modern PRMs power as critical infrastructure?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Single-round autocomplete syntax highlighting",
+      "B": "Tokenization and subword vocabulary merging",
+      "C": "Static embedding retrieval for RAG",
+      "D": "Advanced \"System 2\" reasoning models"
+    },
+    "answer": "D",
+    "explanation": "PRMs evolved into critical infrastructure for deliberate, multi-step \"System 2\" reasoning.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2048,
+    "type": "mcq",
+    "question": "A math RL agent trained with a step-only PRM starts outputting long chains of trivially true equations that never reach the target variable. Which fix from the lecture directly addresses this issue?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Adding global trajectory-level supervision balanced equally against local step rewards",
+      "B": "Switching from text PRMs to Fin-PRM",
+      "C": "Removing the final answer checker completely",
+      "D": "Training longer with pure SFT behavioral cloning"
+    },
+    "answer": "A",
+    "explanation": "This is classic step-level reward hacking, defeated by balancing dense step-level rewards with global trajectory-level supervision.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2049,
+    "type": "mcq",
+    "question": "Your scalar PRM accurately flags syntax mistakes but misses subtle multi-step logical fallacies on out-of-distribution proofs. Which 2026 PRM innovation directly targets this weakness?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Replacing the PRM with uniform reward smearing",
+      "B": "Upgrading to a Chain-of-Thought Reward Model (CoT-RM) that generates a critique before judging",
+      "C": "Reducing the PRM output to a binary integer",
+      "D": "Removing trajectory-level supervision"
+    },
+    "answer": "B",
+    "explanation": "CoT-RMs generate explicit critiques prior to scoring, improving generalization and detection of nuanced logical errors.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2050,
+    "type": "mcq",
+    "question": "You have 100,000 math problems with verified final pass/fail answers, zero budget for human step-by-step grading, and want dense step-level rewards. Which approach from the lecture fits?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Manual expert annotation of every intermediate step",
+      "B": "Pure Single-Round SFT",
+      "C": "Outcome-Supervised Process Rewards (such as LCA)",
+      "D": "Bare scalar PRM trained on zero labels"
+    },
+    "answer": "C",
+    "explanation": "Outcome-Supervised Process Rewards mathematically project dense step-level rewards from cheap final pass/fail outcomes alone.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2051,
+    "type": "sa",
+    "question": "Explain what step-level reward hacking is in Process Reward Models and how modern PRM frameworks defeat it.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "In pure step-level PRMs, policies learn to game local scores by generating locally valid, plausible-sounding steps that earn positive micro-rewards while failing to advance toward solving the actual problem. Modern frameworks defeat this by combining dense step-level rewards with global trajectory-level supervision, weighting local step correctness equally against overall strategic coherence so dead-end paths are rejected.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2052,
+    "type": "sa",
+    "question": "Contrast traditional scalar PRMs with Chain-of-Thought Reward Models (CoT-RM), naming at least two CoT-RM examples and explaining why CoT-RMs perform better.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Traditional PRMs act like bare scalar graders that stamp a number (such as `+0.1` or `-0.5`) on each step without explanation. CoT-RMs (such as `RRM`, `RM-R1`, and `Think-RM`) explicitly generate their own reasoning trace (a critique) before making a preference judgment. Writing out the critique before scoring substantially improves generalization and catches nuanced logical errors.",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2053,
+    "type": "sa",
+    "question": "Describe the data-labeling bottleneck of traditional PRMs and explain how Outcome-Supervised Process Rewards (such as LCA) solve it, alongside two areas where PRMs have expanded beyond text-only math/coding.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Traditional PRMs required expensive human experts to manually annotate tens of thousands of individual reasoning steps. Outcome-Supervised Process Rewards (e.g., LCA) bypass this by mathematically extracting and projecting dense step-level rewards solely from cheap final-outcome (pass/fail) data. Beyond text math and coding, PRMs have expanded into multimodal visual reasoning (`VRPRM`, `Qwen-VL-PRM`, `Athena-PRM`), multi-step financial logic (`Fin-PRM`), and tool-using web agents (`ToolPRMBench`).",
+    "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision"
+  },
+  {
+    "num": 2054,
+    "type": "tf",
+    "question": "In full fine-tuning, storing optimizer states (such as Adam's momentum and variance) for every parameter of dense $\\Delta W \\in \\mathbb{R}^{d \\times k}$ is a primary cause of GPU VRAM exhaustion.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Optimizer states scale linearly with the number of trainable parameters.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2055,
+    "type": "tf",
+    "question": "LoRA freezes the pre-trained weight matrix $W_0$ and injects two smaller trainable rank-decomposition matrices $A$ and $B$ such that $\\Delta W = BA$.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Only $A$ and $B$ receive gradient updates and optimizer states during training.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2056,
+    "type": "tf",
+    "question": "For $W_0 \\in \\mathbb{R}^{d \\times k}$ and rank $r \\ll \\min(d, k)$, LoRA defines $A \\in \\mathbb{R}^{r \\times k}$ and $B \\in \\mathbb{R}^{d \\times r}$.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The matrix product $BA$ has shape $(d \\times r)(r \\times k) = d \\times k$, matching $W_0$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2057,
+    "type": "tf",
+    "question": "Common values for the LoRA rank hyperparameter $r$ include 8, 16, 32, and 64.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Those four values are explicitly listed as common ranks.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2058,
+    "type": "tf",
+    "question": "Scaling the LoRA update by $\\frac{\\alpha}{r}$ stabilizes the adapter's contribution magnitude when changing rank $r$, reducing the need to aggressively retune the base learning rate.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The full forward pass is $h = W_0 x + \\frac{\\alpha}{r} BAx$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2059,
+    "type": "tf",
+    "question": "In LoRA initialization, matrix $A$ is initialized with absolute zeros and matrix $B$ is initialized with a random Gaussian distribution.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Matrix $A$ is initialized with a random Gaussian distribution and matrix $B$ is initialized with absolute zeros.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2060,
+    "type": "tf",
+    "question": "Because $B$ starts at absolute zeros, $BA = 0$ at step zero, so $W_0 + BA = W_0$ and the model starts at exact pre-trained baseline performance.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Starting at zero adapter impact prevents destroying pre-trained knowledge on step 0.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2061,
+    "type": "tf",
+    "question": "LoRA adds permanent extra latency during real-world inference because $BAx$ must always be computed in a separate sequential branch after deployment.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Because matrix addition is linear, $BA$ (scaled by $\\alpha / r$) is merged directly into $W_0$ offline, yielding zero extra inference latency.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2062,
+    "type": "tf",
+    "question": "Deploying LoRA as a merged single weight matrix still allows engineers to quickly swap different small LoRA adapters in and out for different tasks.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Each task requires storing only its compact $(A, B)$ adapter matrices rather than a full copy of the LLM.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2063,
+    "type": "tf",
+    "question": "For a $1024 \\times 512$ layer with LoRA rank $r = 8$, the number of trainable LoRA parameters is $12{,}288$.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "$r(d + k) = 8(1024 + 512) = 8 \\times 1536 = 12{,}288$ parameters (vs $524{,}288$ for full fine-tuning).",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2064,
+    "type": "mcq",
+    "question": "Why does standard full fine-tuning ($W' = W_0 + \\Delta W$) commonly exhaust GPU VRAM on LLMs?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Computing and storing optimizer states (like Adam's momentum and variance) for every parameter in dense $\\Delta W$",
+      "B": "Storing the scalar scaling factor $\\alpha / r$ in fp32",
+      "C": "Multiplying two low-rank matrices $B$ and $A$ offline after training",
+      "D": "Freezing $W_0$ prevents activation checkpointing from running"
+    },
+    "answer": "A",
+    "explanation": "Dense optimizer states across all $d \\times k$ parameters dominate GPU memory during full fine-tuning.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2065,
+    "type": "mcq",
+    "question": "What mathematical hypothesis underlies Low-Rank Adaptation (LoRA)?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Pre-trained weights $W_0$ are always diagonal matrices",
+      "B": "The weight update $\\Delta W$ needed to adapt a model to a new task has a low \"intrinsic rank\"",
+      "C": "Adam's variance buffer can be replaced by zero initialization",
+      "D": "Autoregressive LLMs need rank $r > \\max(d, k)$ to avoid exposure bias"
+    },
+    "answer": "B",
+    "explanation": "Because task adaptation lives in a low intrinsic-rank subspace, $\\Delta W$ can be represented as $BA$ with $r \\ll \\min(d, k)$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2066,
+    "type": "mcq",
+    "question": "Given a frozen pre-trained weight matrix $W_0 \\in \\mathbb{R}^{d \\times k}$ and LoRA rank $r$, what are the dimensions of $A$ and $B$ in $\\Delta W = BA$?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "$A \\in \\mathbb{R}^{d \\times r}$ and $B \\in \\mathbb{R}^{r \\times k}$",
+      "B": "$A \\in \\mathbb{R}^{d \\times k}$ and $B \\in \\mathbb{R}^{r \\times r}$",
+      "C": "$A \\in \\mathbb{R}^{r \\times k}$ and $B \\in \\mathbb{R}^{d \\times r}$",
+      "D": "$A \\in \\mathbb{R}^{k \\times r}$ and $B \\in \\mathbb{R}^{r \\times d}$"
+    },
+    "answer": "C",
+    "explanation": "Multiplying $B \\in \\mathbb{R}^{d \\times r}$ by $A \\in \\mathbb{R}^{r \\times k}$ produces $\\Delta W \\in \\mathbb{R}^{d \\times k}$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2067,
+    "type": "mcq",
+    "question": "Which equation gives the practical LoRA forward pass including the scaling hyperparameter $\\alpha$ and rank $r$?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "$h = \\frac{\\alpha}{r} W_0 x + BAx$",
+      "B": "$h = W_0 x + \\frac{r}{\\alpha} ABx$",
+      "C": "$h = (W_0 + \\alpha r) x + BAx$",
+      "D": "$h = W_0 x + \\frac{\\alpha}{r} BAx$"
+    },
+    "answer": "D",
+    "explanation": "The adapter branch $BAx$ is scaled by $\\frac{\\alpha}{r}$ and summed with the frozen base output $W_0 x$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2068,
+    "type": "mcq",
+    "question": "Why is the LoRA adapter output scaled by $\\frac{\\alpha}{r}$?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "To keep the magnitude of the adapter's activation contribution stable when changing rank $r$, reducing the need to retune the base learning rate",
+      "B": "To force $BA = 0$ throughout every training step",
+      "C": "To compress Adam's momentum tensor into 4-bit integers",
+      "D": "To convert matrix multiplication into non-linear attention"
+    },
+    "answer": "A",
+    "explanation": "Normalizing by $r$ stabilizes update scale across different rank experiments.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2069,
+    "type": "mcq",
+    "question": "How does LoRA initialize matrices $A$ and $B$ before fine-tuning begins?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Both $A$ and $B$ initialized to absolute zeros",
+      "B": "Matrix $A$ with a random Gaussian distribution, and matrix $B$ with absolute zeros",
+      "C": "Both $A$ and $B$ initialized with large random uniform weights",
+      "D": "Matrix $A$ with identity matrices, and matrix $B$ with frozen copies of $W_0$"
+    },
+    "answer": "B",
+    "explanation": "Random Gaussian $A$ and zero $B$ guarantees $BA = 0$ at step 0 while allowing non-zero gradients to flow immediately.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2070,
+    "type": "mcq",
+    "question": "What is the practical reason for ensuring $BA = 0$ at step zero of LoRA fine-tuning?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "To prevent $W_0$ from being loaded into GPU memory",
+      "B": "To make the merged weight matrix rank-1 after training",
+      "C": "To start at exact pre-trained baseline performance ($W_0 + BA = W_0$) without instantly destroying pre-trained knowledge",
+      "D": "To skip computing gradients on matrix $B$ during the first epoch"
+    },
+    "answer": "C",
+    "explanation": "Starting identically at $W_0$ lets the model transition smoothly into the new task.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2071,
+    "type": "mcq",
+    "question": "Why does LoRA introduce zero additional latency during real-world inference?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "LoRA adapters are deleted before deployment",
+      "B": "LoRA replaces Transformer attention with a single linear layer",
+      "C": "LoRA skips multiplying by $W_0$ and computes only $BAx$",
+      "D": "Matrix addition is linear, so $B$ and $A$ are multiplied offline and added directly into $W_0$ to deploy one unified weight matrix"
+    },
+    "answer": "D",
+    "explanation": "Offline merging ($W_{\\text{merged}} = W_0 + \\frac{\\alpha}{r}BA$, shorthand $W_0 + BA$) yields a single standard linear layer at inference time.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2072,
+    "type": "mcq",
+    "question": "A linear layer has $W_0 \\in \\mathbb{R}^{4096 \\times 4096}$ (`16,777,216` params) and uses LoRA with rank $r = 16$. How many trainable parameters does LoRA add, and what factor of reduction is that?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "`131,072` parameters (`128x` reduction)",
+      "B": "`65,536` parameters (`256x` reduction)",
+      "C": "`262,144` parameters (`64x` reduction)",
+      "D": "`524,288` parameters (`32x` reduction)"
+    },
+    "answer": "A",
+    "explanation": "$r(d + k) = 16(4096 + 4096) = 131{,}072$, and $16{,}777{,}216 / 131{,}072 = 128$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2073,
+    "type": "mcq",
+    "question": "A projection matrix has shape $W_0 \\in \\mathbb{R}^{2048 \\times 1024}$. How many trainable parameters are in a rank $r = 8$ LoRA adapter for this layer?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "`16,384`",
+      "B": "`24,576`",
+      "C": "`32,768`",
+      "D": "`8,192`"
+    },
+    "answer": "B",
+    "explanation": "$r(d + k) = 8(2048 + 1024) = 8 \\times 3072 = 24{,}576$ trainable parameters.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2074,
+    "type": "mcq",
+    "question": "Suppose $W_0 x = [2.0, -1.0]^T$, $B A x = [0.5, 1.5]^T$, $\\alpha = 32$, and $r = 16$. What is the LoRA forward output $h = W_0 x + \\frac{\\alpha}{r} BAx$?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "$[2.5, 0.5]^T$",
+      "B": "$[2.25, -0.25]^T$",
+      "C": "$[3.0, 2.0]^T$",
+      "D": "$[4.0, 5.0]^T$"
+    },
+    "answer": "C",
+    "explanation": "$\\frac{\\alpha}{r} = \\frac{32}{16} = 2.0$, so $h = [2.0, -1.0]^T + 2.0[0.5, 1.5]^T = [2.0 + 1.0, -1.0 + 3.0]^T = [3.0, 2.0]^T$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2075,
+    "type": "mcq",
+    "question": "Suppose you change LoRA rank from $r = 8$ to $r = 32$ while keeping $\\alpha = 16$ fixed. How does the scaling factor $\\frac{\\alpha}{r}$ change?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "It quadruples from `2.0` to `8.0`",
+      "B": "It stays constant at `2.0`",
+      "C": "It doubles from `0.5` to `1.0`",
+      "D": "It drops by 4x from `2.0` to `0.5`"
+    },
+    "answer": "D",
+    "explanation": "$\\frac{16}{8} = 2.0$, whereas $\\frac{16}{32} = 0.5$ (a 4x decrease that compensates for summing across 4x as many rank components).",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2076,
+    "type": "mcq",
+    "question": "Besides zero extra inference latency, what operational deployment benefit does LoRA provide across multiple tasks?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Ability to quickly swap different small task-specific LoRA adapters in and out on top of one shared foundation model",
+      "B": "Elimination of the need to store the base weights $W_0$",
+      "C": "Automatic conversion of SFT into multi-round on-policy RL",
+      "D": "Guarantee that every task adapter has full rank $\\min(d, k)$"
+    },
+    "answer": "A",
+    "explanation": "Storing tiny $(A, B)$ adapters per task enables rapid multi-task switching without duplicating the entire foundation model.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2077,
+    "type": "mcq",
+    "question": "Which set of values represents common LoRA ranks $r$ highlighted in the lecture?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "1, 2, 3, or 4",
+      "B": "8, 16, 32, or 64",
+      "C": "512, 1024, 2048, or 4096",
+      "D": "0.1, 0.25, 0.5, or 1.0"
+    },
+    "answer": "B",
+    "explanation": "Common LoRA rank values are 8, 16, 32, and 64, strictly satisfying $r \\ll \\min(d, k)$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2078,
+    "type": "mcq",
+    "question": "Why does LoRA initialize $A$ with random Gaussian values instead of initializing both $A$ and $B$ to zero?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Initializing both to zero causes $BA$ to blow up to infinity at step 0",
+      "B": "Initializing both to zero doubles the VRAM needed for $W_0$",
+      "C": "Initializing both to zero makes the initial gradients on both $A$ and $B$ zero, stalling learning, whereas Gaussian $A$ with zero $B$ gives $BA = 0$ at step 0 with non-zero gradients on $B$",
+      "D": "Initializing $A$ to zero violates the matrix shape constraint $r \\ll \\min(d, k)$"
+    },
+    "answer": "C",
+    "explanation": "With $B = 0$ and random Gaussian $A$, $BA = 0$ at step 0 while $\\nabla_B L$ is non-zero on the first backward pass.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2079,
+    "type": "mcq",
+    "question": "For LoRA to reduce trainable parameters relative to dense $W_0 \\in \\mathbb{R}^{d \\times k}$, what inequality must rank $r$ satisfy?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "$r > d + k$",
+      "B": "$r = d \\cdot k$",
+      "C": "$r > \\max(d, k)$",
+      "D": "$r < \\frac{dk}{d + k}$ (strictly enforced in practice via $r \\ll \\min(d, k)$)"
+    },
+    "answer": "D",
+    "explanation": "LoRA uses $r(d + k)$ parameters versus $dk$ for full fine-tuning, so savings require $r(d + k) < dk$, i.e., $r < \\frac{dk}{d + k}$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2080,
+    "type": "sa",
+    "question": "Derive the trainable parameter count of LoRA versus full fine-tuning for a weight matrix $W_0 \\in \\mathbb{R}^{d \\times k}$ with rank $r$, evaluate both for $d = 4096, k = 4096, r = 16$, and explain why this saves GPU VRAM.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Full fine-tuning updates dense $\\Delta W \\in \\mathbb{R}^{d \\times k}$ (`dk` parameters), whereas LoRA freezes $W_0$ and learns $A \\in \\mathbb{R}^{r \\times k}$ and $B \\in \\mathbb{R}^{d \\times r}$, totaling $r(d + k)$ trainable parameters. For $d = k = 4096, r = 16$, full fine-tuning trains $16{,}777{,}216$ parameters while LoRA trains $16(8192) = 131{,}072$ parameters (a `128x` reduction). Because GPU VRAM during LLM fine-tuning is dominated by optimizer states (Adam momentum and variance) stored per trainable parameter, shrinking trainable parameters by `128x` dramatically reduces memory consumption.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2081,
+    "type": "sa",
+    "question": "Explain the roles of the scaling factor $\\frac{\\alpha}{r}$ and the asymmetric initialization strategy ($A$ random Gaussian, $B$ zero) in LoRA.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "In $h = W_0 x + \\frac{\\alpha}{r} BAx$, scaling by $\\frac{\\alpha}{r}$ keeps the magnitude of the adapter's contribution mathematically stable when varying rank $r$, reducing the need to aggressively retune the learning rate. Initializing $A$ with a random Gaussian distribution and $B$ with absolute zeros guarantees $BA = 0$ at step 0, so $W_0 + BA = W_0$ preserves exact pre-trained baseline behavior on step 0 without destroying prior knowledge while keeping gradients active on $B$.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
+  },
+  {
+    "num": 2082,
+    "type": "sa",
+    "question": "Explain how LoRA achieves zero extra latency during production inference while still supporting rapid multi-task adapter swapping.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Because the LoRA update is linear, once training completes the small matrices $B$ and $A$ are multiplied offline and added directly to the frozen base matrix ($W_{\\text{merged}} = W_0 + \\frac{\\alpha}{r}BA$, written as $W_{\\text{merged}} = W_0 + BA$ in the lecture summary). The model runs as a single unified weight matrix at the exact same inference speed as the foundation model, while keeping compact task-specific $(A, B)$ adapters separate allows engineers to swap adapters in and out quickly for different tasks.",
+    "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging"
   }
 ]
