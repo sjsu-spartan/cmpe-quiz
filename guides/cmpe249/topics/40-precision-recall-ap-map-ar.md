@@ -1,5 +1,6 @@
 # Precision-Recall, AP, mAP, and AR
 
+
 ## Overview
 
 Average Precision (AP) is the area under the interpolated precision-recall (PR) curve at a fixed IoU threshold (commonly $0.50$). To compute AP for a single class: sort all detections of that class in descending order of confidence score; mark each detection as TP or FP using greedy one-to-one IoU matching; compute cumulative precision and recall after each detection; plot the resulting $(r, p)$ points; and integrate under the monotone precision envelope.
@@ -92,3 +93,5 @@ $$
 
 **Q5.** Given $5$ ground-truth objects and sorted detections with (conf, IoU) pairs $(0.90, 0.80)$, $(0.80, 0.60)$, $(0.70, 0.75)$, and $(0.60, 0.55)$ at $\tau_{\text{IoU}} = 0.70$, classify the third detection and compute cumulative precision and recall at that point.
 > **Answer:** The third detection ($\text{IoU} = 0.75 \ge 0.70$) is a TP. Cumulative counts through Box 3 are $\text{TP} = 2$ and $\text{FP} = 1$, giving $\text{Recall} = 2/5 = 0.40$ and $\text{Precision} = 2/3 \approx 0.667$.
+
+---

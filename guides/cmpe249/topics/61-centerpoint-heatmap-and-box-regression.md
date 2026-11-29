@@ -1,5 +1,6 @@
 # CenterPoint: Heatmap Detection and Box Regression
 
+
 ## Overview
 
 CenterPoint (Yin et al., CVPR 2021) replaces dense 3D anchor grids with an anchor-free, center-based detection framework. Given a BEV feature map from a pillar or sparse-voxel backbone, CenterPoint predicts one center heatmap per object class where local peaks indicate object centers. A lightweight regression head then extracts features directly at each detected peak to regress the 3D bounding box dimensions, elevation, yaw orientation, and velocity.
@@ -89,3 +90,5 @@ At the same predicted confidence $\hat{y} = 0.6$, a far miss costs $1 / (1 - 0.8
 **Q5.** In $L = L_{\text{heatmap}} + \lambda_{\text{box}} L_{\text{box}} + \lambda_{\text{vel}} L_{\text{vel}}$, what does each weight control, and what happens to velocity estimation if $\lambda_{\text{vel}} = 0$?
 
 > **Answer:** $\lambda_{\text{box}}$ scales the 3D box regression loss (local offset, height, dimensions, and yaw), and $\lambda_{\text{vel}}$ scales the BEV velocity regression loss $(v_x, v_y)$. If $\lambda_{\text{vel}} = 0$, the velocity head receives zero gradient during backpropagation and its weights never learn to predict motion, while center detection and static 3D box regression continue training normally.
+
+---

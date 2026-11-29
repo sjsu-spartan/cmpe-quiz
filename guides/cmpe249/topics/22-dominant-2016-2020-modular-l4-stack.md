@@ -1,5 +1,6 @@
 # The Dominant 2016-2020 Architecture: the Modular L4 Stack
 
+
 ## Overview
 
 From roughly 2016 through 2020, nearly every Level 4 (L4) robotaxi program converged on a single high-level software architecture: a **modular six-stage autonomy stack**. Data flows strictly through six sequential stages, each separated by a well-defined input/output contract:
@@ -86,3 +87,5 @@ This sequence shows how discarding uncertainty across strict module boundaries c
 **Q5.** Give three reasons why modular L4 architectures remain relevant even after the rise of BEV and end-to-end driving systems.
 
 > **Answer:** Industrial production stacks remain hybrid rather than purely end-to-end, individual modular components continue to operate as independent safety monitors over learned planners, and the modular stack provides a clean, well-understood baseline for research comparisons.
+
+---

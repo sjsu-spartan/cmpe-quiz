@@ -1,5 +1,6 @@
 # BEV Error Sources, Depth Supervision, and Camera-LiDAR Fusion
 
+
 ## Overview
 
 Building an accurate bird's-eye-view (BEV) perception stack requires more than choosing a backbone or attention block; it requires identifying which pipeline stage introduces errors and verifying whether upgrades such as depth supervision or sensor fusion genuinely add information. Errors in BEV perception arise across four distinct stages: **depth estimation**, **sensor calibration**, **spatial discretization**, and **learning dynamics**. Because a single aggregate benchmark score (such as mAP or NDS) rarely identifies which stage broke, engineers diagnose failures sequentially across **image space**, **ray space**, and **BEV space**.
@@ -74,3 +75,5 @@ Placing higher probability mass on the projected LiDAR depth bin directly lowers
 **Q5.** A BEVFusion-style pipeline concatenates a $64$-channel camera BEV grid with a $128$-channel LiDAR BEV grid before the decoder. State the fusion formula, the decoder input channel width, and the three experimental runs required to attribute fusion gains rigorously.
 
 > **Answer:** The middle-fusion step is $\mathbf{V}_{\text{fused}} = \operatorname{Decoder}([\mathbf{V}_{\text{camera}}; \mathbf{V}_{\text{LiDAR}}])$. Channel concatenation sums the widths, so the decoder receives $64 + 128 = 192$ channels per BEV cell. Rigorous attribution requires evaluating three matched runs: camera-only ($64$ channels), LiDAR-only ($128$ channels), and fused ($192$ channels) on the same evaluation split.
+
+---

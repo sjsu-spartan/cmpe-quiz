@@ -1,5 +1,6 @@
 # Physical AI and the Perceive/Predict/Plan/Act/Learn Loop
 
+
 ## Overview
 
 Physical AI systems are autonomous agents that perceive the physical world, reason under uncertainty, act in real time, and learn from feedback. This framing defines Physical AI by a closed functional capability loop rather than by hardware traits. Running on embedded hardware instead of cloud servers does not by itself make a system Physical AI, nor does equipping a machine with specific sensors such as cameras or LiDAR.
@@ -72,3 +73,5 @@ $$d = v \cdot T_{\text{online}} = 25\text{ m/s} \times 0.095\text{ s} = 2.375\te
 **Q5.** How does Intelligent Autonomous Systems relate to Autonomous Driving under this five-stage architecture?
 
 > **Answer:** Intelligent Autonomous Systems generalizes the same perceive-predict-plan-act-learn loop used in Autonomous Driving to a wider set of embodied domains beyond cars, such as manipulation robots and industrial automation. It retains vehicles as a core domain and preserves real-time actuation and feedback learning.
+
+---

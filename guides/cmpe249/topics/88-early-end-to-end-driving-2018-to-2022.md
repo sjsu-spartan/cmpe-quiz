@@ -1,5 +1,6 @@
 # Early End-to-End Driving (2018 to 2022)
 
+
 ## Overview
 
 This topic covers the foundational 2018 to 2022 era of end-to-end autonomous driving, spanning imitation learning with synthetic perturbations, privileged teacher-student distillation, multimodal camera-LiDAR fusion, and spatial-temporal cost-volume planning. Across four landmark papers (`ChauffeurNet`, `Learning by Cheating`, `TransFuser`, and `ST-P3`), the common pattern is a monolithic network regularized by auxiliary heads whose planner acts as a waypoint regressor, heatmap decoder, or sampled cost scorer.
@@ -77,3 +78,5 @@ Early end-to-end systems tried four clever tricks to help a single neural networ
 **Q5.** Given ST-P3's reported nuScenes collision rates of 0.23%, 0.62%, and 1.27%, compute the three-horizon average collision rate and explain why collision rates rise monotonically across horizons.
 
 > **Answer:** The three-horizon average is $(0.23 + 0.62 + 1.27) / 3 = 2.12 / 3 \approx 0.71\%$. Collision rates grow at longer prediction horizons because small heading errors compound spatially over time and surrounding agents' future motion becomes increasingly uncertain.
+
+---

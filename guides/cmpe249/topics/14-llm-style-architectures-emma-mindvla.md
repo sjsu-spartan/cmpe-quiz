@@ -1,5 +1,6 @@
 # LLM-Style Architectures in Autonomous Driving (Waymo EMMA, MindVLA)
 
+
 ## Overview
 
 LLM-style autonomous driving architectures adapt multimodal foundation models to map sensor observations and navigation context directly into driving outputs using a shared token representation. Waymo's EMMA (End-to-End Multimodal Model for Autonomous Driving) exemplifies this approach: it takes camera images together with navigation instructions and ego-state information, and outputs planner trajectories, object detections, and road-graph elements inside a unified text and token space. Rather than attaching separate, isolated task-specific heads to a visual backbone, EMMA co-trains perception and planning inside a single foundation model so world knowledge and reasoning structure transfer across tasks.
@@ -73,3 +74,5 @@ Because all three outputs live in the same token space, gradients from object de
 **Q5.** What is the central open research question for LLM-style autonomous driving architectures such as EMMA and MindVLA, and why is it hard?
 
 > **Answer:** The open question is how to combine language reasoning with metric 3D geometry without sacrificing reliability. It is hard because language models provide flexible semantic reasoning and world knowledge, whereas safe driving demands precise metric spatial accuracy and deterministic reliability under strict safety margins.
+
+---

@@ -1,5 +1,6 @@
 # Why End-to-End Driving Came Back
 
+
 ## Overview
 
 Autonomous driving architectures have evolved along a three-stage progression: modular training, planning-oriented training, and end-to-end policy. In modular training, perception, prediction, and planning are each optimized independently against separate proxy metrics such as object AP, map IoU, and tracking MOTA, hoping that stronger individual scores produce safer driving. Planning-oriented training reframes the objective: perception is useful only insofar as it improves safe, comfortable, goal-directed driving behavior. End-to-end policy removes intermediate task objectives altogether and maps raw sensor observations directly to control outputs.
@@ -70,3 +71,5 @@ Every 27.8 ms, the onboard system must run visual encoding, its auxiliary safety
 **Q5.** Describe the onboard hardware and processing rate of Tesla's FSD v12 to v14 stack, and compute the available time per processing cycle in milliseconds.
 
 > **Answer:** The stack runs locally on Tesla's AI4 (HW4) hardware with specialized Neural Processing Units and a redundant dual-SoC design, processing data 36 times per second. At 36 Hz, the per-cycle time budget is $1000\text{ ms} / 36 \approx 27.8\text{ ms}$.
+
+---

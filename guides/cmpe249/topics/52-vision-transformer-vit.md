@@ -1,5 +1,6 @@
 # Vision Transformer (ViT)
 
+
 ## Overview
 
 The Vision Transformer (ViT, Dosovitskiy et al., 2020) treats an image as a sequence of fixed-size patches so that a standard Transformer encoder originally designed for text can be applied to vision with minimal architectural changes.
@@ -63,3 +64,5 @@ Doubling $P$ divides $N$ by $4$ ($196 \to 49$) and multiplies flattened patch di
 
 **Q5.** Write the pre-norm encoder block equations for ViT and identify where LayerNorm and residual connections sit.
 > **Answer:** $\mathbf{z}'_\ell = \text{MSA}(\text{LN}(\mathbf{z}_{\ell-1})) + \mathbf{z}_{\ell-1}$ and $\mathbf{z}_\ell = \text{MLP}(\text{LN}(\mathbf{z}'_\ell)) + \mathbf{z}'_\ell$. LayerNorm is applied before each sublayer (MSA and MLP), and residual connections are added after each sublayer.
+
+---

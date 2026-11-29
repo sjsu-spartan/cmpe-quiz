@@ -1,5 +1,6 @@
 # Annotation Formats (PASCAL VOC, COCO, YOLO, KITTI)
 
+
 ## Overview
 
 Object detection benchmarks and toolchains store bounding boxes in incompatible numeric and file-layout conventions. Mixing conventions silently corrupts coordinates and IoU calculations because the same four numbers carry different geometric meanings across formats.
@@ -76,3 +77,5 @@ The resulting YOLO label line is `0 0.195 0.500 0.078 0.167`.
 
 **Q5.** What makes KITTI's annotation format structurally different from VOC, COCO, and YOLO?
 > **Answer:** Beyond a 2D pixel bounding box, each KITTI label line stores $15$ attributes including truncation and occlusion states, observation angle `alpha`, 3D box dimensions $(h, w, l)$ in meters, 3D location $(x, y, z)$ in camera coordinates, and yaw `rotation_y`, paired with a per-frame calibration file for 3D perception.
+
+---

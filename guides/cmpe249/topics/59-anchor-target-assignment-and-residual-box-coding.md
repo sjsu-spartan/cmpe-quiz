@@ -1,5 +1,6 @@
 # Anchor Target Assignment and Residual Box Coding
 
+
 ## Overview
 
 A dense 3D anchor head generates hundreds of thousands of candidate boxes per LiDAR frame, almost all of which correspond to background. Training requires two mechanisms: an assignment rule that determines which anchors supervise which ground-truth objects, and a residual parameterization that converts absolute 3D bounding boxes into scale-normalized regression targets. PointPillars combines two-threshold BEV IoU matching with normalized anchor-relative box coding and a separate direction classifier.
@@ -95,3 +96,5 @@ Decoding recovers $l = e^{0.1431} \times 3.9 = 1.1538 \times 3.9 = 4.5\text{ m}$
 **Q5.** Suppose a configuration mistakenly sets $\tau_{\text{pos}} = 0.45$ and $\tau_{\text{neg}} = 0.60$. What goes wrong during anchor assignment?
 
 > **Answer:** Because $\tau_{\text{neg}} > \tau_{\text{pos}}$, the positive condition ($\text{IoU} \ge 0.45$) and negative condition ($\text{IoU} \le 0.60$) overlap on the interval $[0.45, 0.60]$. No ignore band exists, and every anchor in $[0.45, 0.60]$ satisfies both rules simultaneously, making labels order-dependent and corrupting training targets. Valid three-way partitioning requires $\tau_{\text{neg}} \le \tau_{\text{pos}}$.
+
+---

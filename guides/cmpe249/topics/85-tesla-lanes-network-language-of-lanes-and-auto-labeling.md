@@ -1,5 +1,6 @@
 # Tesla's Lanes Neural Network, Language of Lanes, and Auto-Labeling
 
+
 ## Overview
 
 This topic covers Tesla's Lanes Neural Network, which reframes 3D lane topology prediction as an autoregressive sequence-generation problem called the "Language of Lanes." Instead of fitting independent pixel masks or post-processing noisy lane polylines with heuristics, the network encodes multi-camera video and navigation maps into a Dense World Tensor and decodes sparse lane instances and their connectivity graph token by token, trained at scale via an auto-labeling and multi-trip reconstruction data engine.
@@ -83,3 +84,5 @@ Suppose a 2D BEV intersection covers $80\text{ m} \times 80\text{ m}$ and is qua
 **Q5.** Describe how Tesla's Auto-Labeling Machine builds training labels for the Lanes Network and why human labelers were still needed.
 
 > **Answer:** The Auto-Labeling Machine combines vehicle camera video, the occupancy network, and the Language of Lanes to reconstruct 3D vector spaces, then uses Multi-Trip Reconstruction to align and merge video footage across multiple vehicles driving the same roads. Because automated reconstruction still struggled on edge cases such as parked vehicles, trucks, curvy roads, and parking lots, the team manually corrected 13,900 video labels to optimize the data engine.
+
+---

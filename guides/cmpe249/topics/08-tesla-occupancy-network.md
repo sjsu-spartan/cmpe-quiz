@@ -1,5 +1,6 @@
 # Tesla Occupancy Network
 
+
 ## Overview
 
 Tesla extended its HydraNet-based perception stack by adding a dedicated occupancy block, dividing the Perception module into two cooperating parts: HydraNet, which detects objects, signs, and lane lines, and the Occupancy Network, which predicts physical occupancy in 3D space. This split moves the world representation beyond class-based object detection toward a direct geometric map of which 3D regions around the vehicle are occupied.
@@ -77,3 +78,5 @@ A per-frame bounding-box detector drops the pedestrian during all $5$ occluded f
 **Q5.** What robotic platform beyond autonomous cars shares Tesla's occupancy network design, and what does that reuse demonstrate?
 
 > **Answer:** Tesla shares the occupancy network concept with Optimus, its humanoid robot. This reuse shows that 3D volumetric occupancy is not specific to highway driving; it serves as a general spatial perception layer across diverse embodied physical-AI systems.
+
+---

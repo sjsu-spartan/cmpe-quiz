@@ -1,5 +1,6 @@
 # R-CNN Pipeline (2014) and Its Bottleneck
 
+
 ## Overview
 
 R-CNN (Girshick et al., CVPR 2014) demonstrated that deep convolutional features dramatically outperform hand-crafted descriptors (such as HOG) for object detection. Its pipeline executes in four strictly sequential stages:
@@ -79,3 +80,5 @@ Multiplying $20\text{ ms}$ by $2{,}000$ proposals recovers the $40\text{ s}$ CNN
 **Q5.** Why does R-CNN warp every region proposal to a fixed size (such as $227 \times 227$) prior to CNN feature extraction?
 
 > **Answer:** Selective Search outputs proposals with arbitrary widths, heights, and aspect ratios, whereas AlexNet's fixed-size fully connected layers require a uniform spatial input dimension ($227 \times 227$) for every forward pass.
+
+---

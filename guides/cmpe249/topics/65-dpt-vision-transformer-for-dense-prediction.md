@@ -1,5 +1,6 @@
 # DPT: Vision Transformer for Dense Prediction
 
+
 ## Overview
 
 Dense prediction tasks, such as monocular depth estimation and semantic segmentation, require predicting an output value for every pixel in an image. A standard Vision Transformer (ViT) divides an image into patches and processes them as a flat 1D sequence of tokens with a global receptive field from the very first layer, avoiding the progressive spatial downsampling of CNNs. However, because a ViT outputs a flat token sequence rather than a multi-scale 2D feature pyramid, it cannot directly feed a standard convolutional dense prediction head.
@@ -74,3 +75,5 @@ $$12 \times 12 \xrightarrow{\text{Resample-}0.5} 24 \times 24 \xrightarrow{\text
 **Q5.** Trace the exact data flow inside one DPT Fusion block, naming its two inputs and the sequence of operations applied before outputting to the next stage.
 
 > **Answer:** A Fusion block receives two inputs: the upsampled feature map from the previous coarser Fusion block and the matching-scale feature map from the corresponding Reassemble block. The previous fusion output passes through a Residual Convolutional Unit (RCU) and is added element-wise to the Reassemble features. The sum passes through a second RCU, a $\text{Resample-}0.5$ layer (halving stride to double spatial resolution), and a channel projection layer for the next stage.
+
+---

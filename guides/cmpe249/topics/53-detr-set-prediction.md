@@ -1,5 +1,6 @@
 # DETR: Object Detection as Set Prediction
 
+
 ## Overview
 
 DETR (Carion et al., 2020) reframes object detection as direct set prediction rather than proposal-then-classify (Faster R-CNN) or dense grid regression (YOLO). Because an image contains an unknown number $M$ of objects, DETR always predicts a fixed set of $N$ candidate slots (typically $N = 100$) and uses Hungarian bipartite matching during training to establish a unique one-to-one pairing between predictions and ground-truth objects, removing hand-designed anchors and NMS post-processing.
@@ -77,3 +78,5 @@ Suppose an image contains $M = 5$ ground-truth objects and DETR predicts $N = 10
 
 **Q5.** Given $N = 100$ queries and $M = 5$ ground-truth objects, how are losses applied to the matched vs. unmatched queries?
 > **Answer:** The $5$ matched queries receive both classification loss and box regression loss ($\lambda_{\text{L1}}$ L1 + $\lambda_{\text{giou}}$ GIoU). The $95$ unmatched queries receive only classification loss targeting the $(C+1)$-th "no object" class, with no box loss.
+
+---

@@ -1,5 +1,6 @@
 # Detection Metrics Across KITTI, nuScenes, and Waymo
 
+
 ## Overview
 
 A 3D detector's reported accuracy depends heavily on how predictions are matched to ground truth and how localization, orientation, and velocity errors are weighted. The three standard autonomous-driving benchmarks (KITTI, nuScenes, and Waymo Open Dataset) evaluate fundamentally different criteria and use distinct LiDAR and camera sensor suites. Comparing numbers across benchmarks or checkpoints without verifying both the matching rule and the dataset split leads to invalid conclusions.
@@ -87,3 +88,5 @@ By contrast, a $64$-beam Waymo top LiDAR projects roughly $15,859$ returns into 
 **Q5.** An engineer runs an MMDetection3D `test` evaluation script on nuScenes ($6,019$ frames) and compares the resulting NDS against a published nuScenes test-leaderboard table. What methodological error may have occurred, and how should it be checked?
 
 > **Answer:** In MMDetection3D, the `test` evaluation script on nuScenes commonly runs on the local $6,019$-frame validation split (`val`), whereas published test-leaderboard scores are evaluated on the separate held-out online test server. The engineer must inspect the dataset config (`data.test.ann_file`) and frame count to verify that both numbers come from the exact same split before comparing them.
+
+---

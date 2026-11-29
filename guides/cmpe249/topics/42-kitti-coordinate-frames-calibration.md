@@ -1,5 +1,6 @@
 # KITTI Coordinate Frames and Calibration Chain
 
+
 ## Overview
 
 In KITTI, each sensor uses its own native 3D coordinate convention. Because camera and LiDAR axes point in different physical directions and the sensors sit at different mounting poses on the vehicle, a 3D LiDAR point cannot be treated as a camera coordinate directly; it must pass through a strict chain of rigid-body, rectification, and projection matrices.
@@ -80,3 +81,5 @@ The 3D LiDAR point projects onto pixel $(617, 73)$ in camera 2's image.
 
 **Q5.** Why does KITTI store three separate matrices ($T_{\text{velo}}^{\text{cam}}$, $R_{\text{rect}}^{(0)}$, $P_{\text{rect}}^{(2)}$) rather than one combined matrix?
 > **Answer:** Each matrix reflects a distinct physical calibration stage: extrinsic LiDAR-to-camera mounting ($T_{\text{velo}}^{\text{cam}}$), stereo-rig coplanar rectification ($R_{\text{rect}}^{(0)}$), and per-camera intrinsics plus stereo baseline ($P_{\text{rect}}^{(2)}$), allowing reuse of $T$ and $R$ across all four cameras on the rig.
+
+---

@@ -1,5 +1,6 @@
 # BEV as a Representation Layer (Design-Space Tradeoffs)
 
+
 ## Overview
 
 Building a bird's-eye-view (BEV) representation involves choosing among five distinct construction methods, each trading a specific strength against a specific engineering cost rather than one approach dominating all scenarios. The core design question for autonomous driving representation layers asks: what spatial representation supports perception, prediction, planning, uncertainty, and auditability without becoming too expensive?
@@ -73,3 +74,5 @@ Comparing three deployment environments illustrates how design tradeoffs govern 
 **Q5.** What four scene representation categories go "Beyond Boxes," and what does each add for downstream planning?
 
 > **Answer:** The four categories are object boxes (discrete localized agents), vector maps (lane and road topology), occupancy (occupied, free, or unknown 3D cells for arbitrary obstacles and blind spots), and flow/future occupancy (expected motion and future occupied space over time). Together they capture road structure, drivable free space, occlusions, and dynamics beyond predefined object classes.
+
+---

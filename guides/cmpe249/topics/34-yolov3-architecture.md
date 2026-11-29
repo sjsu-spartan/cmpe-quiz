@@ -1,5 +1,6 @@
 # YOLOv3 Architecture (Darknet-53, Multi-Scale Prediction)
 
+
 ## Overview
 
 YOLOv1 and YOLOv2 use a single-scale output (a $7 \times 7$ grid for PASCAL VOC in v1, or a $13 \times 13$ grid for $416 \times 416$ COCO-style input in v2). A single grid size cannot represent objects spanning vastly different scales within the same image: small pedestrians, medium cars, and large trucks require different spatial granularities. YOLOv3 (Redmon and Farhadi, 2018) addresses this by predicting at three scales simultaneously using Darknet-53 and a feature-pyramid-style neck.
@@ -89,3 +90,5 @@ The fine P3 branch alone generates nearly $700{,}000$ raw scalars before confide
 
 **Q6.** Why did YOLOv1 apply $\sqrt{w}$ and $\sqrt{h}$ instead of raw $(w, h)$ in its coordinate loss, and what common misconception should be avoided?
 > **Answer:** Because standard squared error treats a $5$-pixel error identically on a $15$-pixel box ($33\%$ error) and a $500$-pixel box ($1\%$ error). Differentiating $\sqrt{w}$ gives $\frac{1}{2\sqrt{w}}$, which magnifies gradients for small boxes relative to large boxes. A common incorrect claim is that the square root normalizes coordinates or enforces non-negativity.
+
+---

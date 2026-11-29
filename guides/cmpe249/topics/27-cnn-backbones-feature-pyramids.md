@@ -1,5 +1,6 @@
 # CNN Backbones: Feature Pyramids (FPN, PANet, BiFPN)
 
+
 ## Overview
 
 Object detection in driving scenes requires recognizing targets spanning drastic scale ranges, from distant traffic lights covering a few pixels to nearby trucks spanning half the frame. Standard CNN backbones progressively downsample feature maps via strided convolutions and pooling as depth increases. This creates a structural mismatch across backbone depth: early (low-level) layers preserve high spatial resolution ("where" objects sit) but carry weak semantic abstraction, whereas deep (high-level) layers encode strong semantic identity ("what" objects are) but suffer low spatial resolution that degrades small-object localization. Feature pyramid necks fuse features across scales so that every prediction level gains both sharp spatial detail and rich semantic context.
@@ -64,3 +65,5 @@ The node automatically allocates $60\%$ weight to the top-down semantic input an
 **Q5.** Why does BiFPN normalize its learned weights with $w_i / (\epsilon + \sum_j w_j)$ (with $w_i \ge 0$) instead of leaving weights unconstrained or using standard softmax?
 
 > **Answer:** Constraining $w_i \ge 0$ via ReLU and dividing by the sum keeps normalized weights bounded in $[0, 1]$ for training stability, while avoiding the extra GPU latency of exponential softmax computations.
+
+---

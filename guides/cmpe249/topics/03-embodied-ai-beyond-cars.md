@@ -1,5 +1,6 @@
 # Embodied AI / Beyond Cars (AV vs Humanoid Robotics vs Industrial Autonomy)
 
+
 ## Overview
 
 Autonomous driving is the leading edge of a broader paradigm shift toward Physical AI (embodied intelligence operating in the real world), rather than a standalone niche isolated from robotics and manufacturing automation. Under this framing, on-road vehicles are one prominent instance of a wider class of embodied agents that share a common operational loop.
@@ -66,3 +67,5 @@ Total stopping distance is $3.0 + 75.0 = 78.0\text{ m}$, making long-horizon mul
 **Q5.** What architectural shift supports generalizing Physical AI across driving, humanoid manipulation, and industrial automation?
 
 > **Answer:** The field is shifting away from hand-coded reactive rulesets toward learned world dynamics, enabling models to learn how physical environments evolve from data rather than relying on brittle, manually authored rules for each task.
+
+---

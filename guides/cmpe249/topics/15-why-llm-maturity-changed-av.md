@@ -1,5 +1,6 @@
 # Why LLM Maturity Changed Autonomous Driving (Scale, Reasoning, Interfaces, Data Engines, Agents)
 
+
 ## Overview
 
 Before large language models matured, autonomous driving research centered on optimizing individual task heads: separate, narrow neural networks trained on task-specific labeled datasets for detection, tracking, prediction, and planning. LLM maturity expanded the toolkit available to driving engineers. Rather than relying solely on isolated task heads, modern autonomous driving systems can draw on large pretrained representations, prompting, memory, and iterative reasoning loops.
@@ -78,3 +79,5 @@ At highway speed, a $600\text{ ms}$ reasoning delay moves the vehicle $18\text{ 
 **Q5.** What core caveat applies to language-model reasoning in autonomous driving, and what is identified as the next research frontier?
 
 > **Answer:** The core caveat is that language priors are not physical guarantees: statistical fluency in language does not ensure physically valid or safe trajectories. The next research frontier is grounding language, geometry, dynamics, and safety together.
+
+---

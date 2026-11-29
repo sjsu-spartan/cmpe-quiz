@@ -1,95 +1,109 @@
 # Faster R-CNN and the Region Proposal Network (RPN)
 
+
 ## Overview
 
-Faster R-CNN (Ren et al. 2016) removes the dependency on the external Selective Search algorithm by learning to generate proposals with a trained Region Proposal Network (RPN). This is the final piece needed to make a two-stage detector fully end-to-end: R-CNN was slow and non-differentiable, SPP-Net fixed redundant computation but not fine-tuning, Fast R-CNN made the classification and regression head end-to-end but still depended on external proposals, and Faster R-CNN makes proposal generation itself learned and differentiable.
+Faster R-CNN (Ren et al., NeurIPS 2015 / TPAMI 2016) removes Fast R-CNN's final external bottleneck (Selective Search on CPU) by introducing a learned, fully convolutional **Region Proposal Network (RPN)** that shares feature maps directly with the Fast R-CNN detection head. This completes the end-to-end two-stage pipeline: $\text{Image} \to \text{Shared CNN Backbone} \to \text{RPN (learned proposals)} \to \text{RoI Pooling (fixed-size features)} \to \text{R-CNN Head (multi-class classification + box refinement)}$. Because both proposal generation and detection run on GPU over one shared convolutional map, Faster R-CNN achieves near-real-time GPU inference (roughly $20\text{ ms}$ to $50\text{ ms}$ per image depending on backbone and hardware, versus $\approx 45\text{ s}$ for R-CNN).
 
-**RPN architecture.** A small 3x3 convolution is applied densely to the CNN feature map, with shared weights across all spatial locations. At each location, the RPN predicts:
-- 2k objectness scores (object vs. background) for k anchors at that location.
-- 4k bounding-box adjustments (regression targets) for the same k anchors.
+**RPN architecture:** A small $3 \times 3$ sliding convolutional layer runs densely across the shared backbone feature map (stride $16$ in standard ResNet/VGG configurations), followed by two sibling $1 \times 1$ convolutional branches predicting across $k$ reference **anchor boxes** at every spatial location:
+- **Objectness classification branch ($2k$ scores):** Binary foreground (object) versus background probabilities for each of the $k$ anchors.
+- **Box regression branch ($4k$ coordinates):** Four parameterized coordinate refinements $(t_x, t_y, t_w, t_h)$ for each of the $k$ anchors.
 
-**Anchor design.** Each anchor is defined by a scale and an aspect ratio.
-- Scales (three, covering small to large objects): s = 128 (area 128x128), s = 256 (area 256x256), s = 512 (area 512x512).
-- Aspect ratios (three, covering different object shapes): r = 1:1 (square), r = 1:2 (tall), r = 2:1 (wide).
-- Total anchors per spatial location: k = 3 scales x 3 ratios = 9.
-- Each anchor's width and height: w = s * sqrt(1/r), h = s * sqrt(r). Example (s=256, r=1:1): w=256, h=256. Example (s=256, r=1:2): w=181, h=256. Example (s=256, r=2:1): w=256, h=181.
+**Anchor design:** Every feature-map cell centers $k$ predefined anchors formed from the Cartesian product of multiple scales and aspect ratios. The canonical Faster R-CNN configuration uses $3$ scales ($s \in \{128, 256, 512\}\text{ px}$, corresponding to areas $128^2, 256^2, 512^2$) and $3$ aspect ratios ($r \in \{1:1, 1:2, 2:1\}$), giving $k = 3 \times 3 = 9$ anchors per spatial location (other task-specific setups vary scales such as $64, 128, 256\text{ px}$ while keeping the same $3 \times 3 = 9$ grid). For an anchor of scale $s$ and ratio $r$:
 
-**Computing total anchors for a given image.** The RPN runs on a feature map produced by the CNN backbone at a fixed stride (commonly 16 for ResNet-50 in Faster R-CNN). Feature map size: H_feat = floor(H / stride), W_feat = floor(W / stride). Total anchors = H_feat x W_feat x k.
+$$
+w_a = s \sqrt{1/r}, \qquad h_a = s \sqrt{r}
+$$
 
-**Anchor assignment during training** (critical for computation questions):
-- Positive: IoU >= 0.7 with any ground-truth box, OR the single anchor with the highest IoU for a given ground-truth box (even if that IoU is below 0.7, to guarantee every ground-truth object has at least one positive anchor).
-- Negative: IoU < 0.3 with all ground-truth boxes.
-- Neutral: IoU in [0.3, 0.7). These are ignored entirely in the loss.
+On an image of size $W \times H$ with backbone stride $S$, the feature map has spatial size $W_{\text{feat}} = \lfloor W / S \rfloor$ by $H_{\text{feat}} = \lfloor H / S \rfloor$, yielding $N_{\text{anchors}} = W_{\text{feat}} \times H_{\text{feat}} \times k$ total anchors. After scoring and regressing all anchors, Non-Maximum Suppression (NMS) filters the top candidates (typically $\approx 2{,}000$ during training and $300$ at test time) to feed RoI Pooling.
 
-**Bounding-box regression targets (log-space for width and height):**
-- t_x = (x - x_a) / w_a, t_y = (y - y_a) / h_a (linear, relative to anchor center and size).
-- t_w = ln(w / w_a), t_h = ln(h / h_a) (log-space).
-- Inversion at test time: x = t_x * w_a + x_a, y = t_y * h_a + y_a, w = exp(t_w) * w_a, h = exp(t_h) * h_a.
+**Anchor labeling and balanced mini-batch sampling:** During RPN training, every anchor is assigned one of three roles based on IoU with ground-truth boxes. Under the canonical Faster R-CNN rule:
+- **Positive (foreground):** $\text{IoU} \ge 0.7$ with any ground-truth box, **or** the single anchor achieving highest IoU for a ground-truth box (guaranteeing every object gets at least one positive anchor even if its best IoU falls below $0.7$).
+- **Negative (background):** $\text{IoU} < 0.3$ with all ground-truth boxes.
+- **Neutral (ignored):** $\text{IoU} \in [0.3, 0.7)$, excluded from the loss so ambiguous partial overlaps do not inject conflicting gradients.
 
-**RPN loss (multi-task):** L_RPN = sum_i L_cls(p_i, label_i) + lambda * sum_i p_i_star * L_reg(t_i, t_i_star), where L_cls is binary cross-entropy (object vs. background) and L_reg is smooth-L1 on the four box coordinates. Lambda is typically set around 10 (tuned for balance between the two loss terms).
+(Alternative training recipes sometimes tighten or loosen these cutoffs, such as foreground $> 0.5$ and background $< 0.1$, while keeping the exact same three-zone positive/neutral/negative structure.)
 
-**Training pipeline.** Historically trained in two stages: first train the RPN end-to-end using the anchor assignment rule, then use the trained RPN's proposals to train the Fast R-CNN detection head. Some implementations train both jointly with a shared backbone.
+Because background anchors vastly outnumber foreground anchors, the RPN randomly samples a **balanced mini-batch of $256$ anchors per image** (targeting up to $128$ positive and $128$ negative; padding with negatives if fewer than $128$ positives exist) so background loss does not overwhelm foreground learning.
 
-**Speed.** About 20ms per image on GPU (real-time), compared to roughly 45 seconds for R-CNN.
+**Box regression parameterization (log-space width/height):** Relative to anchor $(x_a, y_a, w_a, h_a)$, ground-truth box $(x, y, w, h)$ is encoded as:
+
+$$
+t_x = \frac{x - x_a}{w_a}, \quad t_y = \frac{y - y_a}{h_a}, \quad t_w = \ln\!\left(\frac{w}{w_a}\right), \quad t_h = \ln\!\left(\frac{h}{h_a}\right)
+$$
+
+At inference time, predictions are decoded via $x = t_x w_a + x_a$, $y = t_y h_a + y_a$, $w = w_a \exp(t_w)$, and $h = h_a \exp(t_h)$. Encoding width and height in log-space mathematically guarantees $w > 0$ and $h > 0$ for any real-valued network output.
+
+**RPN multi-task loss:**
+
+$$
+L_{\text{RPN}}(\{p_i\}, \{t_i\}) = \frac{1}{N_{\text{cls}}} \sum_i L_{\text{cls}}(p_i, p_i^*) + \lambda \frac{1}{N_{\text{reg}}} \sum_i p_i^* \, L_{\text{reg}}(t_i, t_i^*)
+$$
+
+where $L_{\text{cls}}$ is binary cross-entropy (foreground vs. background), $L_{\text{reg}}$ is Smooth L1 loss applied only to positive anchors ($p_i^* = 1$), and $\lambda$ balances the two terms (typically $\lambda \approx 10$).
 
 ## Key Concepts
 
-- Faster R-CNN's single biggest innovation is that proposals are now learned and differentiable, rather than hand-crafted by Selective Search; every component of the pipeline can now be trained end-to-end.
-- Why log-space for width and height but linear for x, y: log-space guarantees a positive result after exponentiating at inference time (w = exp(t_w) * w_a is always positive), whereas a naive linear adjustment could in principle produce a negative width or height, which is invalid.
-- RPN output tensor shape for an H_feat x W_feat feature map: objectness map is H_feat x W_feat x 2k, bbox regression map is H_feat x W_feat x 4k, often described combined as H_feat x W_feat x 6k (54 channels when k=9).
-- After the RPN generates roughly 16,650 anchors (for an 800x600 image at stride 16), these are filtered by non-maximum suppression down to about 2,000 proposals before being passed to the Fast R-CNN detection head. This intermediate NMS step is easy to forget.
-- During training, the RPN samples a balanced mini-batch of anchors (commonly 256 per image: 128 positive, 128 negative) rather than using all ~16,650, because the vast majority of anchors are negative (background), and training on all of them would bias the model toward always predicting background.
+- **End-to-end learned proposals:** The RPN replaces Selective Search, sharing backbone convolutional features with the Fast R-CNN head to cut latency and enable joint optimization.
+- **RPN output tensor shapes:** For a $W_{\text{feat}} \times H_{\text{feat}}$ feature map and $k$ anchors per location, the classification branch emits $W_{\text{feat}} \times H_{\text{feat}} \times 2k$ logits and the regression branch emits $W_{\text{feat}} \times H_{\text{feat}} \times 4k$ values (combined $6k = 54$ channels when $k = 9$).
+- **Total anchor count scaling:** $N_{\text{anchors}} = \lfloor W / S \rfloor \cdot \lfloor H / S \rfloor \cdot k$; doubling linear image resolution quadruples anchor count ($4\times$).
+- **Three-zone IoU assignment:** Canonical Faster R-CNN labels $\text{IoU} \ge 0.7$ (plus max-IoU fallback per ground-truth box) as positive, $\text{IoU} < 0.3$ as negative, and ignores neutral anchors in $[0.3, 0.7)$ to avoid conflicting gradients.
+- **Balanced $256$-anchor mini-batch:** Sampling up to $128$ positives and $128$ negatives per image prevents overwhelming background anchors from biasing the RPN toward predicting "no object."
+- **Log-space $t_w, t_h$ encoding:** Decoding $w = w_a \exp(t_w)$ and $h = h_a \exp(t_h)$ guarantees strictly positive box dimensions for all real outputs, whereas linear offsets could yield invalid negative dimensions.
+- **Smooth L1 + Binary Cross-Entropy:** Binary cross-entropy classifies objectness ($2k$ scores), while Smooth L1 regresses $(t_x, t_y, t_w, t_h)$ with gradients clamped to $\pm 1$ for large errors and quadratic behavior near zero.
+- **Intermediate RPN NMS:** Before RoI Pooling, NMS prunes tens of thousands of raw RPN anchors down to the top $\approx 2{,}000$ training proposals (or $\approx 300$ inference proposals).
 
-### ELI5: why anchor count matters for memory and speed
+### ELI5: Why anchor count governs memory and speed
 
-For 16,650 anchors, the RPN predicts 2 values (object or background scores) and 4 values (box adjustments) per anchor, for a total of 16,650 x 6 = 99,900 output values. During training, IoU must be computed between every anchor and every ground-truth box to assign positive, negative, or neutral labels, and the assignment must be stored for every anchor, though loss is only computed on the sampled subset (for example 256 anchors per image).
-
-If the anchor count doubles (from a larger feature map or more scales), memory and computation roughly quadruple, because feature map area scales with the square of 1/stride. This is the core design tension: too many anchors causes a memory and compute explosion, too few anchors fails to cover all the object scales and aspect ratios present in real images. Modern detectors resolve this with multi-scale pyramids (for example YOLOv3's P3, P4, P5 levels), spreading the anchor budget across resolutions tuned to different object sizes.
+With $16{,}650$ anchors on an $800 \times 600$ image, the RPN predicts $6$ numbers per anchor ($2$ objectness logits and $4$ box offsets), totaling $99{,}900$ outputs. During training, IoU must be computed between every anchor and every ground-truth box before sampling the $256$-anchor mini-batch. Doubling input width and height quadruples feature-map area and anchor count, creating a classic tradeoff: too many anchors inflate memory and compute, while too few anchors miss extreme object scales or aspect ratios.
 
 ## Worked Examples
 
-**Standard case: 800x600 image, stride 16, k=9.**
-- Feature map: floor(800/16) x floor(600/16) = 50 x 37 = 1,850 spatial locations.
-- Anchors per location: k = 9.
-- Total anchors: 1,850 x 9 = 16,650.
-- Objectness output: 1,850 x 9 x 1 = 16,650 values (or expressed as 50x37x18 for the 2k-channel objectness map).
-- Bbox regression output: 1,850 x 9 x 4 = 66,600 values (or 50x37x36 for the 4k-channel regression map).
-- Combined RPN output tensor: 50 x 37 x 54 (54 = 2k + 4k = 18 + 36).
+**Total anchors and RPN tensor dimensions ($800 \times 600$, stride $16$, $k = 9$).**
+- Feature map size: $\lfloor 800 / 16 \rfloor \times \lfloor 600 / 16 \rfloor = 50 \times 37 = 1{,}850$ spatial cells.
+- Total anchors: $1{,}850 \times 9 = 16{,}650$.
+- Objectness branch ($2k = 18$ channels): $50 \times 37 \times 18 = 33{,}300$ logits ($16{,}650$ foreground/background pairs).
+- Regression branch ($4k = 36$ channels): $50 \times 37 \times 36 = 66{,}600$ box coordinate offsets.
+- Combined RPN head channels: $2k + 4k = 6k = 54$ channels ($50 \times 37 \times 54 = 99{,}900$ values).
 
-**Smaller image: 640x480, stride 16, k=9.**
-- Feature map: floor(640/16) x floor(480/16) = 40 x 30 = 1,200 spatial locations.
-- Total anchors: 1,200 x 9 = 10,800.
+**Anchor count across image resolutions (stride $16$, $k = 9$).**
+- $640 \times 480$: $\lfloor 640/16 \rfloor \times \lfloor 480/16 \rfloor \times 9 = 40 \times 30 \times 9 = 10{,}800$ anchors.
+- $600 \times 400$: $\lfloor 600/16 \rfloor \times \lfloor 400/16 \rfloor \times 9 = 37 \times 25 \times 9 = 8{,}325$ anchors.
+- Doubling $800 \times 600 \to 1600 \times 1200$: $100 \times 75 \times 9 = 67{,}500$ anchors, a factor of $67{,}500 / 16{,}650 \approx 4.05\times$ (quadratic growth with linear scale).
 
-**Smaller image: 600x400, stride 16, k=9.**
-- Feature map: floor(600/16) x floor(400/16) = 37 x 25 = 925 spatial locations.
-- Total anchors: 925 x 9 = 8,325.
+**Anchor dimensions for $s = 256$ across aspect ratios.**
+- $r = 1:1$: $w_a = 256\text{ px}$, $h_a = 256\text{ px}$.
+- $r = 1:2$ (tall): $w_a = 256 / \sqrt{2} \approx 181\text{ px}$, $h_a = 256\sqrt{2} \approx 362\text{ px}$ (preserving area $w_a h_a = 256^2$).
+- $r = 2:1$ (wide): $w_a \approx 362\text{ px}$, $h_a \approx 181\text{ px}$.
 
-**Doubling the image size: 800x600 versus 1600x1200, same stride 16.**
-- Original: 50 x 37 x 9 = 16,650.
-- Doubled: 100 x 75 x 9 = 67,500.
-- Ratio: 67,500 / 16,650 is approximately 4.05, roughly 4x. This confirms anchor count grows quadratically with linear image size, since both height and width feature-map dimensions double.
+**Log-space target and Smooth L1 gradient stability.** Consider an anchor $(x_a, y_a, w_a, h_a) = (100, 100, 50, 50)$ matched to ground truth $(10, 10, 200, 200)$:
 
-**Gradient explosion example for a very mismatched anchor and ground truth** (illustrates why log-space and smooth-L1 both matter): an anchor at (100,100) with width 50, height 50, matched to a ground truth at (10,10) with width 200, height 200. Residuals: delta-x = 10 - 100 = -90, delta-w = ln(200/50) = ln(4) is about 1.4. Under L2 loss, (delta-x)^2 = 8,100, giving a gradient proportional to 2 x 8,100 = 16,200, far too large. Under smooth-L1, since |delta-x| = 90 > 1, loss = 90 - 0.5 = 89.5 with gradient clamped to plus-or-minus 1; since |delta-w| = 1.4 > 1, loss = 1.4 - 0.5 = 0.9 with gradient also clamped to plus-or-minus 1. The maximum gradient from this very bad match is capped at 1.0, preventing training instability even when a poorly-matched anchor produces a huge raw coordinate residual.
+$$
+t_x^* = \frac{10 - 100}{50} = -1.8, \qquad t_w^* = \ln\!\left(\frac{200}{50}\right) = \ln(4) \approx 1.386
+$$
+
+If predicted $t_x = 0$, the error is $e_x = -1.8$ ($\lvert e_x \rvert \ge 1$). Plain L2 produces gradient magnitude $2 \times 1.8 = 3.6$ (and would explode to $180$ on raw pixel residuals like $-90$), whereas Smooth L1 caps the gradient magnitude strictly at $1.0$, stabilizing RPN optimization.
 
 ## Practice Questions
 
-**Q1.** For an input image of 600x400 pixels with stride 16 and k=9 anchors per location, how many total anchors are there?
-> **Answer:** Feature map: floor(600/16) x floor(400/16) = 37 x 25 = 925 spatial locations. Total anchors: 925 x 9 = 8,325.
+**Q1.** For a $600 \times 400$ input image with backbone stride $16$ and $k = 9$ anchors per location, how many total anchors does the RPN generate?
 
-**Q2.** What are the three scales and three aspect ratios used in Faster R-CNN's standard anchor design, and how many total anchors per location does this produce?
-> **Answer:** Scales: 128, 256, and 512 pixels, covering small, medium, and large objects. Aspect ratios: 1:1 (square), 1:2 (tall), and 2:1 (wide). Total: k = 3 x 3 = 9 anchors per spatial location.
+> **Answer:** The feature map has dimensions $\lfloor 600 / 16 \rfloor \times \lfloor 400 / 16 \rfloor = 37 \times 25 = 925$ spatial locations. Multiplying by $k = 9$ yields $925 \times 9 = 8{,}325$ total anchors.
 
-**Q3.** If the RPN produces a 50x37 feature map with 9 anchors per location, what are the shapes of the two RPN output maps?
-> **Answer:** Objectness scores: 50 x 37 x 9 (one score per anchor at each location, or equivalently 50x37x18 if counting both object and background logits separately), giving 16,650 anchor-level scores. Bbox regression: 50 x 37 x 36 (4 coordinates x 9 anchors per location), giving 66,600 values. Combined, the RPN output tensor is 50 x 37 x 54.
+**Q2.** On a $50 \times 37$ feature map with $k = 9$ anchors per cell, what are the shapes of the RPN's objectness and bounding-box regression output tensors?
 
-**Q4.** If you double the input image size from 800x600 to 1600x1200 while keeping stride 16 fixed, how does the anchor count change, and by what factor?
-> **Answer:** Original: (800/16) x (600/16) x 9 = 50 x 37 x 9 = 16,650. New: (1600/16) x (1200/16) x 9 = 100 x 75 x 9 = 67,500. The factor is 67,500 / 16,650, approximately 4.05, roughly 4x. Anchor count grows quadratically with linear image size because feature-map area scales with the square of the linear scale factor.
+> **Answer:** The objectness branch outputs $50 \times 37 \times 18$ ($2k = 18$ channels for foreground/background logits per anchor), and the regression branch outputs $50 \times 37 \times 36$ ($4k = 36$ channels for $t_x, t_y, t_w, t_h$ per anchor), for $54$ combined channels.
 
-**Q5.** In Faster R-CNN training, the RPN samples 256 anchors per image (128 positive, 128 negative) out of roughly 16,650 total. Why is this sampling necessary?
-> **Answer:** There is severe class imbalance: the vast majority of anchors are negative (background), with only a small fraction positive (sufficient overlap with a ground-truth object). Training on all 16,650 anchors would heavily weight the background class, causing the model to become overconfident in predicting "no object" and to miss real objects. Sampling an equal number of positive and negative anchors (128 each) balances the training signal so gradients from both classes contribute equally, preventing the model from collapsing toward always predicting background.
+**Q3.** If input image resolution doubles from $800 \times 600$ to $1600 \times 1200$ at fixed stride $16$ and $k = 9$, how does total anchor count change?
 
-**Q6.** Explain the RPN anchor assignment rule (positive, negative, neutral). Why use three categories instead of a simple positive/negative split?
-> **Answer:** Positive: IoU >= 0.7 with any ground truth, meaning the anchor is well-explained by that object. Negative: IoU < 0.3 with all ground truths, meaning the anchor is far from any object and should be trained as background. Neutral: IoU in [0.3, 0.7), an ambiguous zone excluded from the loss entirely. Three categories prevent anchors with ambiguous overlap (for example IoU = 0.5) from sending conflicting gradient signals, since such an anchor could plausibly be argued as either a weak positive or a weak negative.
+> **Answer:** It grows from $50 \times 37 \times 9 = 16{,}650$ to $100 \times 75 \times 9 = 67{,}500$, an increase of roughly $4\times$ ($4.05\times$), because feature-map area scales quadratically with linear image scale.
 
-**Q7.** Why are the bounding-box regression targets t_w and t_h expressed in log-space rather than linearly?
-> **Answer:** Log-space guarantees positive dimensions after inversion. If width and height adjustments were predicted linearly and simply added to the anchor's width and height, a large negative adjustment could produce an invalid negative width or height. Using w = exp(t_w) * w_a guarantees w > 0 for any real-valued t_w, since the exponential function is always positive. This is both numerically more stable and structurally prevents invalid box predictions. Note that x and y targets remain linear since center coordinates do not have this positivity constraint.
+**Q4.** Why does RPN training label anchors into three zones (positive, negative, neutral) and sample a balanced mini-batch of $256$ anchors?
+
+> **Answer:** Ignoring neutral anchors in the intermediate IoU band ($[0.3, 0.7)$ in canonical Faster R-CNN) prevents ambiguous partial overlaps from sending contradictory positive/negative gradients. Sampling a balanced mini-batch of $256$ anchors (up to $128$ positive, $128$ negative) prevents the overwhelming majority of background anchors from biasing the RPN toward predicting "no object" everywhere.
+
+**Q5.** Why are RPN width and height regression targets ($t_w, t_h$) parameterized in log-space while center targets ($t_x, t_y$) remain linear?
+
+> **Answer:** Decoding $w = w_a \exp(t_w)$ and $h = h_a \exp(t_h)$ guarantees strictly positive widths and heights for any real-valued network prediction, preventing invalid negative box sizes. Center coordinates $(x, y)$ have no positivity constraint relative to the anchor center, so linear normalized offsets $(x - x_a)/w_a$ suffice.
+
+---

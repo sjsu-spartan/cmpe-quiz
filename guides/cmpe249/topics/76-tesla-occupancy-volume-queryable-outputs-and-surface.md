@@ -1,5 +1,6 @@
 # Tesla Occupancy Network: Volume Output, Queryable Outputs, and Surface Output
 
+
 ## Overview
 
 A 2D bird's-eye-view (BEV) representation flattens vertical geometry onto the ground plane, which makes overhanging structures, sloped terrain, and arbitrary 3D obstacles difficult to represent accurately. Tesla's occupancy network addresses this limitation by lifting surround-camera images directly into a 3D spatiotemporal representation that supports fast planner queries, smooth road-surface geometry, and a $360^\circ$ free-space distance field.
@@ -95,3 +96,5 @@ $$1{,}000 \times 15\text{ ms} = 15{,}000\text{ ms} = 15\text{ s}$$
 **Q5.** What capabilities do the road surface output and the $360^\circ$ distance field add beyond the 3D voxel volume?
 
 > **Answer:** The road surface output supplies a smooth, dense ground height map $z(x, y)$ and road surface semantics (asphalt, curb, grass, lane markings), avoiding the blocky ground geometry of plain voxels over hills, dips, speed bumps, and banked turns. The $360^\circ$ distance field is derived from the Occupancy block of the volume outputs and provides a compact safety layer summarizing free-space clearance around the car.
+
+---

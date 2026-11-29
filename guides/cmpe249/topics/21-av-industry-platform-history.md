@@ -1,5 +1,6 @@
 # AV Industry Platform History: Waymo, Apollo, Cruise, Ford/Argo, Uber, Aptiv, Aurora, Zoox
 
+
 ## Overview
 
 Over roughly fifteen years of autonomous vehicle (AV) development, major industry programs followed a clear pattern: heavily funded initiatives either survived by iterating hardware and adapting their business model, or scaled back and shut down when capital burn, regulatory scrutiny, and safety operations proved unsustainable.
@@ -93,3 +94,5 @@ Consolidating hardware lowers bill-of-materials cost, simplifies extrinsic calib
 **Q5.** What overarching platform lesson emerges from comparing surviving AV programs with exits like Cruise, Argo AI, and Uber ATG?
 
 > **Answer:** By 2020, sustainable AV deployment depended less on any single superior algorithm and more on integrating the full operational autonomy stack (sensors, data, maps, simulation, labeling, and safety operations). Even heavily funded, technically strong programs exited when the combined capital, regulatory, and operational safety burden became unsustainable.
+
+---

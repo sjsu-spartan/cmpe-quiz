@@ -1,5 +1,6 @@
 # Why Everyone Moved to BEV (Representation Shift)
 
+
 ## Overview
 
 Front-view camera images alone are poorly suited for autonomous driving planning because reasoning directly in the 2D image plane suffers from three geometric limitations:
@@ -60,3 +61,5 @@ Now compare its size in the image plane against its footprint on a BEV grid with
 **Q5.** A $2.0\text{ m}$ wide vehicle is observed at $10\text{ m}$ and $50\text{ m}$ by a camera with $f = 1000\text{ px}$. Compare its image-plane pixel width against its cell width in a $0.5\text{ m/cell}$ BEV grid.
 
 > **Answer:** In the image plane, its width drops from $1000 \times 2.0 / 10 = 200\text{ px}$ at $10\text{ m}$ to $1000 \times 2.0 / 50 = 40\text{ px}$ at $50\text{ m}$, a $5\times$ scale drop. In the $0.5\text{ m/cell}$ BEV grid, it occupies $2.0 / 0.5 = 4\text{ cells}$ at both distances, illustrating why BEV removes distance-dependent scale distortion.
+
+---

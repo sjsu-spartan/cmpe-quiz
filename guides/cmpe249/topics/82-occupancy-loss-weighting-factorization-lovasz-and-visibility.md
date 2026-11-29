@@ -1,5 +1,6 @@
 # Occupancy Loss: Weighted Cross-Entropy, Factorization, Lovasz, and Visibility Masking
 
+
 ## Overview
 
 Training a dense 3D occupancy grid differs fundamentally from training a 2D image classifier. More than $90\%$ of voxels in a typical driving volume are empty air, and onboard sensors cannot observe space hidden behind solid surfaces. A standard unweighted cross-entropy loss collapses toward predicting free space everywhere. Effective occupancy training combines four complementary components:
@@ -124,3 +125,5 @@ Lovasz-Softmax provides a smooth, differentiable surrogate approximating $1 - \t
 **Q5.** Explain how visibility masking assigns voxel weights and what it requires from ground-truth occupancy labels.
 
 > **Answer:** Visibility masking sets $w_v = 0$ for unknown (occluded or unobserved) voxels and $w_v = w_{\text{free}}$ for ray-verified free voxels, so training uses only visible surfaces and verified free space. It requires the label generation pipeline to mark unobserved voxels explicitly as unknown; if they are labeled free, the mask cannot exclude them.
+
+---

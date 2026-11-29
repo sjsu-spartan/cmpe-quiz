@@ -1,5 +1,6 @@
 # Deformable DETR
 
+
 ## Overview
 
 Deformable DETR (Zhu et al., 2021) directly solves the two main engineering bottlenecks of original DETR (slow $500$-epoch convergence and weak small-object detection) while keeping set prediction and Hungarian bipartite matching intact. Both bottlenecks stem from the cost of running dense global self-attention over high-resolution feature maps.
@@ -67,3 +68,5 @@ For that stride-$8$ level, deformable attention performs $1{,}000\times$ fewer a
 
 **Q5.** Why are Deformable DETR's sampling offsets described as content-adaptive?
 > **Answer:** Rather than using fixed hand-crafted grid offsets, a linear layer predicts $\Delta p_{lqhk}$ and attention weights directly from each query's feature vector, allowing each query to focus dynamically on salient object regions.
+
+---

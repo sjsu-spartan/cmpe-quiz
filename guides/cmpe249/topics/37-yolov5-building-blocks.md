@@ -1,5 +1,6 @@
 # YOLOv5 Building Blocks (Focus, C3, SPP/SPPF, PAN Head)
 
+
 ## Overview
 
 YOLOv5 preserves the anchor-based, multi-scale P3/P4/P5 detection structure of YOLOv3 and YOLOv4 while streamlining PyTorch engineering and deployment (Focus/Conv stem, C3 CSP bottlenecks, SPPF pooling, PAN neck) and fixing two numerical flaws in anchor box decoding: grid sensitivity and dimension instability.
@@ -82,3 +83,5 @@ Adding grid cell index $c_x$ yields $b_x \in (c_x - 0.5, c_x + 1.5)$, extending 
 
 **Q5.** Why does YOLOv5 apply objectness loss weights of $4.0$ (P3), $1.0$ (P4), and $0.4$ (P5)?
 > **Answer:** Objectness BCE loss is averaged over all cells in each feature map. Because P3 ($80 \times 80$) has $16 \times$ more cells than P5 ($20 \times 20$), most P3 cells are easy background negatives, diluting the mean gradient contributed by positive small objects. Up-weighting P3 ($4.0\times$) and down-weighting P5 ($0.4\times$) balances objectness supervision across object scales.
+
+---

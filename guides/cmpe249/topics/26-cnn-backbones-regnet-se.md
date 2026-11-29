@@ -1,5 +1,6 @@
 # CNN Backbones: RegNet, Grouped Convolution, and Squeeze-and-Excitation
 
+
 ## Overview
 
 RegNet ("Designing Network Design Spaces", Radosavovic et al., CVPR 2020) shifts backbone engineering away from hand-crafting a single fixed CNN toward searching a low-dimensional family of regular networks. Rather than tuning one irregular architecture, RegNet parameterizes stage widths, depths, group widths, bottleneck ratios, and stage structure to produce a predictable, smoothly scalable model family across compute regimes. This design-space methodology aligns tightly with autonomous driving deployment, where real-time embedded hardware rewards high accuracy per FLOP, regular memory locality, and predictable latency scaling as compute budgets vary across vehicle platforms.
@@ -85,3 +86,5 @@ Even including the global average pool ($56 \times 56 \times 256 = 802{,}816$ ad
 **Q5.** Why is an SE block far cheaper than dense spatial self-attention, and which production-relevant backbones incorporate SE?
 
 > **Answer:** SE computes weights over a $C$-dimensional vector of pooled channel statistics rather than pairwise interactions over all $H \times W$ spatial locations, keeping FLOPs negligible. SE blocks are used in RegNetY, EfficientNet, and Tesla's visual perception backbone.
+
+---

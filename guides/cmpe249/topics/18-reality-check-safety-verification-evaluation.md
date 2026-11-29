@@ -1,5 +1,6 @@
 # Reality Check, Safety, Verification, and Evaluation
 
+
 ## Overview
 
 End-to-end (E2E) and foundation-model-based driving architectures increase driving capability and generalization, but they reduce internal transparency compared to traditional modular pipelines. Because internal reasoning is distributed across opaque neural weights rather than explicit intermediate interfaces, safety cannot be established from open-loop prediction metrics alone. Safe deployment requires **closed-loop evaluation**, where the autonomous vehicle's own actions alter future states and surrounding road users react dynamically.
@@ -77,3 +78,5 @@ Suppose a foundation-model planner encounters an unmarked flooded work zone at n
 **Q5.** State the central open research problem in certifying modern autonomous driving models and explain why traditional certification methods fall short.
 
 > **Answer:** The open research problem is how to certify a model that reasons, adapts, generates data, and controls physical actions. Traditional certification frameworks were built for static, narrowly scoped, deterministic software whose full state space can be specified and bounded in advance, whereas adaptive, generative, reasoning models exhibit dynamic behaviors that resist formal pre-deployment guarantees.
+
+---

@@ -1,5 +1,6 @@
 # Classical/Modular AV Stack (Sensors -> Perception -> Prediction -> Planning -> Control)
 
+
 ## Overview
 
 The classical autonomous driving stack is structured as a strict, forward-flowing pipeline of five discrete stages: Sensors, Perception, Prediction, Planning, and Control. Each stage consumes the explicit output of the preceding stage and produces a well-defined intermediate representation for the next:
@@ -77,3 +78,5 @@ No improvement in Control ($p_4 \to 1.00$) can overcome an upstream Perception m
 **Q5.** Why is "Which interfaces should remain explicit, and which should be learned?" the central open architectural question emerging from the classical modular stack?
 
 > **Answer:** Explicit hand-designed interfaces enable unit testing, human-readable constraints, and structured safety cases, but they also cause information loss, brittle handoffs, and error accumulation. Deciding which boundaries to keep explicit for safety verification and which to learn end-to-end defines the core tradeoff of modern AV stack design.
+
+---

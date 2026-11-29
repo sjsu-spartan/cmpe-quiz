@@ -1,5 +1,6 @@
 # Occupancy Metrics: Voxel mIoU, Geo-IoU, RayIoU, and Tail-IoU
 
+
 ## Overview
 
 Evaluating a 3D semantic occupancy network requires multiple metrics because each metric probes a different property of the predicted 3D grid.
@@ -114,3 +115,5 @@ $$
 **Q5.** When should Tail-IoU be reported alongside voxel mIoU, and what is its main statistical drawback?
 
 > **Answer:** Report Tail-IoU when recovering rare, thin, or small safety-critical classes (such as traffic cones, debris, and bicycles) matters, since macro-averaging over the tail prevents roads and buildings from hiding failures. Its main drawback is high variance due to low voxel and instance counts, as well as dependence on which classes are placed in the tail set.
+
+---

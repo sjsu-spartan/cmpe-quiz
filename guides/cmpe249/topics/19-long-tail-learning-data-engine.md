@@ -1,5 +1,6 @@
 # Long-Tail Learning, the Data Engine (Six Stages)
 
+
 ## Overview
 
 Routine driving accounts for the vast majority of miles driven by an autonomous fleet, but safety risk is concentrated in the **long tail** of rare, high-consequence events. A **data engine** is the end-to-end, closed-loop pipeline that converts raw operational experience and synthetic stress tests into continually improving, release-ready autonomous driving capability.
@@ -86,3 +87,5 @@ This $12.5\times$ increase in safety-relevant gradient signal accelerates long-t
 **Q5.** What six dimensions does the Evaluation stage track, and how does Evaluation feed into Release governance?
 
 > **Answer:** Evaluation tracks open-loop metrics, closed-loop behavior, safety interventions, calibration, long-tail performance, and regressions. Release governance specifies the exact evidentiary thresholds across those evaluation dimensions that a candidate model must clear before reaching public roads or real robots.
+
+---

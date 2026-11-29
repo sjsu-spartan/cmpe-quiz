@@ -1,5 +1,6 @@
 # Driving Stack: Depth to Occupancy, Tesla Public Stack, and Research Strategy
 
+
 ## Overview
 
 A monocular depth map describes only the visible surface along each camera pixel, whereas an autonomous vehicle motion planner needs to know which 3D regions around the car are drivable free space, which are occupied by obstacles, and which lie hidden behind occluders (unknown). Consequently, modern driving stacks treat monocular depth not as the final perception product, but as a geometric teacher or intermediate supervision signal for 3D occupancy networks.
@@ -87,3 +88,5 @@ Because the vehicle's pose changes at every frame, auto-labeling requires accura
 **Q5.** A research proposal argues that a depth teacher improves a camera-only driving stack solely because the teacher lowers monocular AbsRel. What is missing from this claim, and what experiment closes the gap?
 
 > **Answer:** Depth error is only an intermediate diagnostic, not proof of better driving perception. Closing the gap requires running the full teacher $\to$ temporally filtered ray labels $\to$ camera-only student (such as BEVDet or FlashOcc) pipeline under fixed controls (same backbone, head, data budget, and schedule) and demonstrating measurable gains on downstream autonomy benchmarks such as 3D occupancy, object detection, map estimation, or motion forecasting.
+
+---
