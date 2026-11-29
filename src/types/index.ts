@@ -15,6 +15,7 @@ export interface Question {
   tier: string;
   optionContext?: Record<string, string>;
   lectureReference?: string;
+  studyGuideFile?: string;
   keyConcept?: string;
   /** Point value for this question within a specific mock-exam paper. Only set on
    * questions loaded from an exams-<course>.json paper; absent for the regular

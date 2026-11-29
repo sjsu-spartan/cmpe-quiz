@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Answer, QuizMode } from '../types';
+import type { Answer, Question, QuizMode } from '../types';
 import { formatTime } from '../utils/formatTime';
 import { ModuleBreakdown } from './ModuleBreakdown';
 import { ReviewList } from './ReviewList';
@@ -21,6 +21,7 @@ interface SummaryScreenProps {
   /** Count of exam-mode short-answer questions not yet self-graded. */
   pendingSACount?: number;
   onGradeExamSA?: (qIndex: number, isCorrect: boolean) => void;
+  onOpenStudyGuide?: (question: Question) => void;
 }
 
 export function SummaryScreen({
@@ -37,6 +38,7 @@ export function SummaryScreen({
   pointsTotal,
   pendingSACount = 0,
   onGradeExamSA,
+  onOpenStudyGuide,
 }: SummaryScreenProps) {
   const isExam = mode === 'exam' && !!pointsTotal;
   const pct = isExam
@@ -93,7 +95,7 @@ export function SummaryScreen({
 
       <ModuleBreakdown answers={answers} />
 
-      <ReviewList answers={answers} onGradeExamSA={onGradeExamSA} />
+      <ReviewList answers={answers} onGradeExamSA={onGradeExamSA} onOpenStudyGuide={onOpenStudyGuide} />
 
       <div className="summary-actions">
         <button className="action-btn action-restart" onClick={onRestart}>🔄 Restart Quiz</button>

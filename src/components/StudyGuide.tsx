@@ -3,9 +3,20 @@ import type { StudyGuide as StudyGuideType } from '../types';
 import { renderMarkdown } from '../utils/markdown';
 import { typesetMath } from '../utils/mathjax';
 
+export interface DirectGuideTarget {
+  file: string;
+  label: string;
+}
+
 interface StudyGuideProps {
   guides: StudyGuideType[];
+  directGuide?: DirectGuideTarget | null;
+  onClearDirectGuide?: () => void;
   onClose: () => void;
+}
+
+function stripGithubNav(text: string): string {
+  return text.replace(/^<!--\s*sg-nav\s*-->.*$/gm, '').trim();
 }
 
 const MathMarkdownViewer = memo(function MathMarkdownViewer({ html }: { html: string }) {
@@ -21,25 +32,31 @@ const MathMarkdownViewer = memo(function MathMarkdownViewer({ html }: { html: st
   return <div ref={containerRef} className="sg-module-content" />;
 });
 
-export const StudyGuide = memo(function StudyGuide({ guides, onClose }: StudyGuideProps) {
+export const StudyGuide = memo(function StudyGuide({
+  guides,
+  directGuide = null,
+  onClearDirectGuide,
+  onClose,
+}: StudyGuideProps) {
   const [content, setContent] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [directLabel, setDirectLabel] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  const loadModule = useCallback(async (idx: number) => {
-    const g = guides[idx];
-    if (!g) return;
+  const loadFile = useCallback(async (file: string, idx: number | null, label: string | null) => {
     setActiveIndex(idx);
+    setDirectLabel(label);
     setLoading(true);
     setError(null);
     setContent(null);
     try {
-      const resp = await fetch(g.file, { cache: 'no-cache' });
-      if (!resp.ok) throw new Error(`Failed to load guide`);
-      const text = await resp.text();
-      const html = g.file.endsWith('.md') ? renderMarkdown(text) : text;
+      const resp = await fetch(file, { cache: 'no-cache' });
+      if (!resp.ok) throw new Error('Failed to load guide');
+      const raw = await resp.text();
+      const cleaned = file.endsWith('.md') ? stripGithubNav(raw) : raw;
+      const html = file.endsWith('.md') ? renderMarkdown(cleaned) : cleaned;
       setContent(html);
       modalRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
@@ -47,14 +64,33 @@ export const StudyGuide = memo(function StudyGuide({ guides, onClose }: StudyGui
     } finally {
       setLoading(false);
     }
-  }, [guides]);
+  }, []);
+
+  const loadModule = useCallback(async (idx: number) => {
+    const g = guides[idx];
+    if (!g) return;
+    onClearDirectGuide?.();
+    await loadFile(g.file, idx, null);
+  }, [guides, loadFile, onClearDirectGuide]);
+
+  useEffect(() => {
+    if (!directGuide) return;
+    const matchIdx = guides.findIndex((g) => g.file === directGuide.file);
+    if (matchIdx >= 0) {
+      void loadFile(guides[matchIdx].file, matchIdx, null);
+    } else {
+      void loadFile(directGuide.file, null, directGuide.label);
+    }
+  }, [directGuide, guides, loadFile]);
 
   const showModules = useCallback(() => {
+    onClearDirectGuide?.();
     setContent(null);
     setActiveIndex(null);
+    setDirectLabel(null);
     setError(null);
     setLoading(false);
-  }, []);
+  }, [onClearDirectGuide]);
 
   const prevGuide = activeIndex !== null && activeIndex > 0 ? guides[activeIndex - 1] : null;
   const nextGuide = activeIndex !== null && activeIndex < guides.length - 1 ? guides[activeIndex + 1] : null;
@@ -62,6 +98,7 @@ export const StudyGuide = memo(function StudyGuide({ guides, onClose }: StudyGui
   const renderNavBar = () => (
     <div className="sg-nav-bar">
       <button className="sg-back" onClick={showModules}>← All modules</button>
+      {directLabel && <span className="sg-direct-label">{directLabel}</span>}
       <div className="sg-prev-next">
         {prevGuide && activeIndex !== null && (
           <button

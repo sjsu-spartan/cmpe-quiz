@@ -15,6 +15,7 @@ interface QuestionCardProps {
    * showResult for practice mode, where "answered" and "show the answer" are the
    * same moment. */
   locked?: boolean;
+  onOpenStudyGuide?: () => void;
 }
 
 export function QuestionCard({
@@ -26,6 +27,7 @@ export function QuestionCard({
   onSelect,
   showResult,
   locked,
+  onOpenStudyGuide,
 }: QuestionCardProps) {
   const isLocked = locked ?? showResult;
   const tierLabel = question.tier?.replace(/^Tier \d+ — /, '') || '';
@@ -37,6 +39,16 @@ export function QuestionCard({
         <span className="q-number">Q{question.num}</span>
         {question.type === 'tf' && <span className="q-type-badge">True / False</span>}
         {tierLabel && <span className="q-tier">{tierLabel}</span>}
+        {onOpenStudyGuide && (
+          <button
+            type="button"
+            className="q-guide-btn"
+            onClick={onOpenStudyGuide}
+            title={question.lectureReference || 'Open topic study guide'}
+          >
+            Study Guide
+          </button>
+        )}
       </div>
       <p className="q-text">{question.question}</p>
       <div className="q-options">

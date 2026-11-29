@@ -9,9 +9,10 @@ interface SACardProps {
   gotIt: boolean | null;
   onReveal: () => void;
   onGrade: (gotIt: boolean) => void;
+  onOpenStudyGuide?: () => void;
 }
 
-export function SACard({ question, revealed, gotIt, onReveal, onGrade }: SACardProps) {
+export function SACard({ question, revealed, gotIt, onReveal, onGrade, onOpenStudyGuide }: SACardProps) {
   const tierLabel = question.tier?.replace(/^Tier \d+ — /, '') || '';
   const answerRef = useRef<HTMLDivElement>(null);
 
@@ -28,6 +29,16 @@ export function SACard({ question, revealed, gotIt, onReveal, onGrade }: SACardP
         <span className="q-number">Q{question.num}</span>
         <span className="q-type-badge">Short Answer</span>
         {tierLabel && <span className="q-tier">{tierLabel}</span>}
+        {onOpenStudyGuide && (
+          <button
+            type="button"
+            className="q-guide-btn"
+            onClick={onOpenStudyGuide}
+            title={question.lectureReference || 'Open topic study guide'}
+          >
+            Study Guide
+          </button>
+        )}
       </div>
       <div
         className="q-text sa-question-text"

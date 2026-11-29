@@ -22,6 +22,7 @@ interface QuizScreenProps {
   onNext: () => void;
   onPrev: () => void;
   onExit: () => void;
+  onOpenStudyGuide?: (question: Question) => void;
 }
 
 import { typesetMath } from '../utils/mathjax';
@@ -40,6 +41,7 @@ export function QuizScreen({
   onNext,
   onPrev,
   onExit,
+  onOpenStudyGuide,
 }: QuizScreenProps) {
   const total = questions.length;
   const q = questions[currentIndex];
@@ -142,6 +144,7 @@ export function QuizScreen({
           gotIt={prevAnswer ? prevAnswer.isCorrect : null}
           onReveal={handleSaReveal}
           onGrade={handleSaGrade}
+          onOpenStudyGuide={!isExamMode && q.studyGuideFile && onOpenStudyGuide ? () => onOpenStudyGuide(q) : undefined}
         />
       ) : (
         <QuestionCard
@@ -153,6 +156,7 @@ export function QuizScreen({
           onSelect={handleSelect}
           showResult={!isExamMode && hasAnswered}
           locked={hasAnswered}
+          onOpenStudyGuide={!isExamMode && q.studyGuideFile && onOpenStudyGuide ? () => onOpenStudyGuide(q) : undefined}
         />
       )}
 
@@ -187,12 +191,23 @@ export function QuizScreen({
               </div>
             </div>
           )}
-          {(q.lectureReference || q.keyConcept) && (
+          {(q.lectureReference || q.keyConcept || q.studyGuideFile) && (
             <div className="feedback-context-card">
-              {q.lectureReference && (
+              {(q.lectureReference || q.studyGuideFile) && (
                 <div className="context-item">
                   <span className="context-item-label">📌 Reference:</span>
-                  <span className="context-item-val">{q.lectureReference}</span>
+                  <span className="context-item-val">
+                    {q.lectureReference}
+                    {q.studyGuideFile && onOpenStudyGuide && (
+                      <button
+                        type="button"
+                        className="context-guide-btn"
+                        onClick={() => onOpenStudyGuide(q)}
+                      >
+                        Open Study Guide
+                      </button>
+                    )}
+                  </span>
                 </div>
               )}
               {q.keyConcept && (

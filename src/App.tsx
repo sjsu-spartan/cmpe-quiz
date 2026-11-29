@@ -11,8 +11,8 @@ import { ModeSelection } from './components/ModeSelection';
 import { QuizScreen } from './components/QuizScreen';
 import { SummaryScreen } from './components/SummaryScreen';
 import { FormulaSheet } from './components/FormulaSheet';
-import { StudyGuide } from './components/StudyGuide';
-import type { ExamPaper, Screen } from './types';
+import { StudyGuide, type DirectGuideTarget } from './components/StudyGuide';
+import type { ExamPaper, Question, Screen } from './types';
 
 export default function App() {
   const { config, loading: configLoading, error: configError } = useConfig();
@@ -24,6 +24,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('course');
   const [showFormula, setShowFormula] = useState(false);
   const [showStudyGuide, setShowStudyGuide] = useState(false);
+  const [directStudyGuide, setDirectStudyGuide] = useState<DirectGuideTarget | null>(null);
 
   const course = config?.courses.find((c) => c.id === quiz.courseId);
   const courseTitle = course ? `${course.code} — ${course.name}` : '';
@@ -159,6 +160,23 @@ export default function App() {
 
   const handleCloseStudyGuide = useCallback(() => {
     setShowStudyGuide(false);
+    setDirectStudyGuide(null);
+  }, []);
+
+  const handleOpenQuestionStudyGuide = useCallback((q: Question) => {
+    if (q.studyGuideFile) {
+      setDirectStudyGuide({
+        file: q.studyGuideFile,
+        label: q.lectureReference || 'Topic Study Guide',
+      });
+    } else {
+      setDirectStudyGuide(null);
+    }
+    setShowStudyGuide(true);
+  }, []);
+
+  const handleClearDirectStudyGuide = useCallback(() => {
+    setDirectStudyGuide(null);
   }, []);
 
   // Escape key to close modals
@@ -215,7 +233,10 @@ export default function App() {
         showFormula={screen === 'quiz' && !!(course?.formulaFile && formulas[quiz.courseId || '']?.length)}
         showStudyGuide={(screen === 'mode' || screen === 'quiz') && !!(course?.studyGuides?.length)}
         onFormula={() => setShowFormula(true)}
-        onStudyGuide={() => setShowStudyGuide(true)}
+        onStudyGuide={() => {
+          setDirectStudyGuide(null);
+          setShowStudyGuide(true);
+        }}
         onExit={handleExit}
         showExit={screen === 'quiz'}
       />
@@ -256,6 +277,7 @@ export default function App() {
           onNext={handleNext}
           onPrev={handlePrev}
           onExit={handleExit}
+          onOpenStudyGuide={handleOpenQuestionStudyGuide}
         />
       )}
 
@@ -274,6 +296,7 @@ export default function App() {
           pointsTotal={quiz.pointsTotal}
           pendingSACount={quiz.pendingSACount}
           onGradeExamSA={handleGradeExamSA}
+          onOpenStudyGuide={handleOpenQuestionStudyGuide}
         />
       )}
 
@@ -287,6 +310,8 @@ export default function App() {
       {showStudyGuide && course?.studyGuides && (
         <StudyGuide
           guides={course.studyGuides}
+          directGuide={directStudyGuide}
+          onClearDirectGuide={handleClearDirectStudyGuide}
           onClose={handleCloseStudyGuide}
         />
       )}

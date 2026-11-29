@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import type { Answer } from '../types';
+import type { Answer, Question } from '../types';
 import { formatTime } from '../utils/formatTime';
 import { typesetMath } from '../utils/mathjax';
 import { renderMarkdown } from '../utils/markdown';
@@ -10,11 +10,12 @@ interface ReviewListProps {
    * entry (qIndex, isCorrect) after the student compares their typed response
    * against the revealed model answer. */
   onGradeExamSA?: (qIndex: number, isCorrect: boolean) => void;
+  onOpenStudyGuide?: (question: Question) => void;
 }
 
 type Filter = 'all' | 'correct' | 'wrong';
 
-export function ReviewList({ answers, onGradeExamSA }: ReviewListProps) {
+export function ReviewList({ answers, onGradeExamSA, onOpenStudyGuide }: ReviewListProps) {
   const [filter, setFilter] = useState<Filter>('all');
   const [searchTier, setSearchTier] = useState<string>('all');
   const listRef = useRef<HTMLDivElement>(null);
@@ -78,6 +79,16 @@ export function ReviewList({ answers, onGradeExamSA }: ReviewListProps) {
               <span className="review-tier-tag">
                 {a.question.tier?.replace(/^Tier \d+ — /, '') || 'General'}
               </span>
+              {a.question.studyGuideFile && onOpenStudyGuide && (
+                <button
+                  type="button"
+                  className="q-guide-btn"
+                  onClick={() => onOpenStudyGuide(a.question)}
+                  title={a.question.lectureReference || 'Open topic study guide'}
+                >
+                  Study Guide
+                </button>
+              )}
             </div>
             {a.question.type === 'sa' ? (
               <div
@@ -158,12 +169,23 @@ export function ReviewList({ answers, onGradeExamSA }: ReviewListProps) {
                 </div>
               </div>
             )}
-            {(a.question.lectureReference || a.question.keyConcept) && (
+            {(a.question.lectureReference || a.question.keyConcept || a.question.studyGuideFile) && (
               <div className="review-context-card">
-                {a.question.lectureReference && (
+                {(a.question.lectureReference || a.question.studyGuideFile) && (
                   <div className="context-item">
                     <span className="context-item-label">📌 Reference:</span>
-                    <span className="context-item-val">{a.question.lectureReference}</span>
+                    <span className="context-item-val">
+                      {a.question.lectureReference}
+                      {a.question.studyGuideFile && onOpenStudyGuide && (
+                        <button
+                          type="button"
+                          className="context-guide-btn"
+                          onClick={() => onOpenStudyGuide(a.question)}
+                        >
+                          Open Study Guide
+                        </button>
+                      )}
+                    </span>
                   </div>
                 )}
                 {a.question.keyConcept && (
