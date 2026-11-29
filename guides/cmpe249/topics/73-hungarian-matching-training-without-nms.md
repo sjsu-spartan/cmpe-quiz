@@ -51,10 +51,8 @@ Because each ground-truth object must map to a distinct prediction, there are $3
 The optimal assignment is $\sigma^*(g_1) = p_1$ and $\sigma^*(g_2) = p_3$ with total cost $0.3$. Prediction $p_2$ is unmatched and supervised as "no-object." The Hungarian algorithm finds this exact minimum without enumerating all permutations.
 
 **Example 2: Evaluating the 3D pairwise matching cost.** Suppose $\lambda_{\text{cls}} = 2.0$, $\lambda_{L_1} = 0.25$, and $\lambda_{\text{iou}} = 1.0$. Two queries compete for the same ground-truth car:
-- **Query A:** $\operatorname{CE} = 0.30$, $\lVert \hat{b}_A - b \rVert_1 = 1.20$, $\operatorname{IoU}_{\text{3D}} = 0.70$:
-  $$C_A = 2.0(0.30) + 0.25(1.20) + 1.0(1 - 0.70) = 0.60 + 0.30 + 0.30 = 1.20$$
-- **Query B:** $\operatorname{CE} = 0.30$, $\lVert \hat{b}_B - b \rVert_1 = 2.00$, $\operatorname{IoU}_{\text{3D}} = 0.40$:
-  $$C_B = 2.0(0.30) + 0.25(2.00) + 1.0(1 - 0.40) = 0.60 + 0.50 + 0.60 = 1.70$$
+- **Query A:** $\operatorname{CE} = 0.30$, $\lVert \hat{b}_A - b \rVert_1 = 1.20$, $\operatorname{IoU}_{\text{3D}} = 0.70$, giving $C_A = 2.0(0.30) + 0.25(1.20) + 1.0(1 - 0.70) = 0.60 + 0.30 + 0.30 = 1.20$.
+- **Query B:** $\operatorname{CE} = 0.30$, $\lVert \hat{b}_B - b \rVert_1 = 2.00$, $\operatorname{IoU}_{\text{3D}} = 0.40$, giving $C_B = 2.0(0.30) + 0.25(2.00) + 1.0(1 - 0.40) = 0.60 + 0.50 + 0.60 = 1.70$.
 
 Even with identical classification confidence, Query A has a lower matching cost ($1.20 < 1.70$), claims the positive match, and forces Query B to be supervised as background.
 

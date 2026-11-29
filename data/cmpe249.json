@@ -35327,10 +35327,10 @@
     "question": "How does a DETR3D decoder layer update query $\\mathbf{q}_i^{(t)}$ to $\\mathbf{q}_i^{(t+1)}$?",
     "tier": "Tier 1 — High Probability",
     "options": {
-      "A": "By multiplying $\\mathbf{q}_i^{(t)}$ by a fixed camera extrinsic matrix",
-      "B": "By suppressing overlapping queries through 3D NMS filtering",
-      "C": "By matching $\\mathbf{q}_i^{(t)}$ to the nearest foreground image pixel",
-      "D": "By feeding $\\mathbf{q}_i^{(t)}$ and sampled features $\\operatorname{Sample}(\\mathbf{F}^{\\text{cam}}, \\pi(\\mathbf{q}_i^{(t)}))$ to the decoder"
+      "A": "By multiplying $\\mathbf{q}_i^{(t)}$ with the camera extrinsic transform matrix",
+      "B": "By suppressing overlapping queries through greedy 3D NMS filtering",
+      "C": "By matching $\\mathbf{q}_i^{(t)}$ directly to the nearest foreground RGB pixel",
+      "D": "By applying the decoder to $\\mathbf{q}_i^{(t)}$ and features sampled at $\\pi(\\mathbf{q}_i^{(t)})$"
     },
     "answer": "D",
     "explanation": "Each layer refines $\\mathbf{q}_i^{(t+1)} = \\operatorname{Decoder}(\\mathbf{q}_i^{(t)}, \\operatorname{Sample}(\\mathbf{F}^{\\text{cam}}, \\pi(\\mathbf{q}_i^{(t)})))$ before updating the reference point.",
@@ -35565,14 +35565,14 @@
   {
     "num": 2424,
     "type": "tf",
-    "question": "Standard geometric 3D matching boxes typically use $(x, y, z, w, h, l, \\sin\\theta, \\cos\\theta)$ and omit velocity $(v_x, v_y)$ from the bipartite matching cost.",
+    "question": "The geometric 3D box matching cost always includes planar velocity $(v_x, v_y)$ alongside $(x, y, z, w, h, l, \\sin\\theta, \\cos\\theta)$ when solving the bipartite assignment.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
     },
-    "answer": "A",
-    "explanation": "Matching pairs boxes by class, 3D center, dimensions, and heading; velocity regression is applied in the detection loss after matching is fixed.",
+    "answer": "B",
+    "explanation": "Standard 3D geometric matching pairs boxes using center, dimensions, and orientation $(x, y, z, w, h, l, \\sin\\theta, \\cos\\theta)$, while velocity $(v_x, v_y)$ is supervised in the detection head loss after matching.",
     "lectureReference": "Part 73: Hungarian Matching: Training Without NMS",
     "studyGuideFile": "guides/cmpe249/topics/73-hungarian-matching-training-without-nms.md"
   },
@@ -36766,7 +36766,7 @@
       "D": "By propagating discrete semantic class labels without aligning 3D feature tensors"
     },
     "answer": "A",
-    "explanation": "Ego-motion compensation transforms past 3D feature volumes into the current ego frame to build a aligned 4D volume $[C, T, X, Y, Z]$.",
+    "explanation": "Ego-motion compensation transforms past 3D feature volumes into the current ego frame to build an aligned 4D volume $[C, T, X, Y, Z]$.",
     "lectureReference": "Part 75: BEV Representation: Explicit Lifting vs Query Sampling",
     "studyGuideFile": "guides/cmpe249/topics/75-bev-representation-explicit-lifting-vs-query-sampling.md"
   },
