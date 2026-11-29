@@ -4396,46 +4396,46 @@
           {
             "num": 1,
             "type": "tf",
-            "question": "The core design question behind Tesla's 2022 BEV architecture is how to minimize the number of onboard cameras.",
-            "tier": "Tier 2 — Medium Probability",
-            "options": {
-              "A": "True",
-              "B": "False"
-            },
-            "answer": "B",
-            "explanation": "The core question is how to lift sensor evidence into a common metric world, framing BEV as a 3D representation problem.",
-            "lectureReference": "Part 9: BEV Design Space (Tesla AI Day 2022, Xpeng XNGP, Xiaomi SU7)",
-            "studyGuideFile": "guides/cmpe249/topics/09-bev-design-space.md",
-            "points": 2
-          },
-          {
-            "num": 2,
-            "type": "tf",
-            "question": "The standard YOLO-style training loss combines only a classification loss, with no separate box or objectness terms.",
+            "question": "GIoU addresses the non-overlapping-boxes problem by subtracting a term based on the area of the smallest enclosing box not covered by the union.",
             "tier": "Tier 1 — High Probability",
             "options": {
               "A": "True",
               "B": "False"
             },
-            "answer": "B",
-            "explanation": "The loss decomposes into box (localization) loss, objectness loss, and classification loss.",
-            "lectureReference": "Part 34: YOLOv3 Architecture (Darknet-53, Multi-Scale Prediction)",
-            "studyGuideFile": "guides/cmpe249/topics/34-yolov3-architecture.md",
+            "answer": "A",
+            "explanation": "This produces a value in [-1, 1] that still provides gradient signal when boxes do not overlap.",
+            "lectureReference": "Part 35: YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)",
+            "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md",
             "points": 2
           },
           {
-            "num": 3,
+            "num": 2,
             "type": "tf",
-            "question": "Tesla's FSD v12 through v14 removes every intermediate spatial representation, leaving no occupancy or lane-structure signals anywhere in the stack.",
+            "question": "R-CNN's primary computational bottleneck comes from the SVM classifier requiring excessive memory.",
             "tier": "Tier 3 — Low Probability",
             "options": {
               "A": "True",
               "B": "False"
             },
             "answer": "B",
-            "explanation": "FSD v12 through v14 maintains a separate occupancy network and vector lane networks underneath the primary end-to-end neural engine for safety guardrails.",
-            "lectureReference": "Part 12: Why End-to-End Driving Came Back",
-            "studyGuideFile": "guides/cmpe249/topics/12-why-end-to-end-driving-came-back.md",
+            "explanation": "The bottleneck is that R-CNN runs a full CNN forward pass separately per region proposal, making training and inference slow.",
+            "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
+            "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md",
+            "points": 2
+          },
+          {
+            "num": 3,
+            "type": "tf",
+            "question": "Waymo EMMA is a hand-coded rule-based planner that uses no learned multimodal representations.",
+            "tier": "Tier 3 — Low Probability",
+            "options": {
+              "A": "True",
+              "B": "False"
+            },
+            "answer": "B",
+            "explanation": "EMMA is a learned multimodal large language model foundation rather than a rule-based planning module.",
+            "lectureReference": "Part 14: LLM-Style Architectures in Autonomous Driving (Waymo EMMA, MindVLA)",
+            "studyGuideFile": "guides/cmpe249/topics/14-llm-style-architectures-emma-mindvla.md",
             "points": 2
           },
           {
@@ -4456,16 +4456,16 @@
           {
             "num": 5,
             "type": "tf",
-            "question": "Occupancy and vectorized scene representations add no information beyond what standard 3D bounding-box object detection already provides.",
-            "tier": "Tier 1 — High Probability",
+            "question": "The core design question behind Tesla's 2022 BEV architecture is how to minimize the number of onboard cameras.",
+            "tier": "Tier 2 — Medium Probability",
             "options": {
               "A": "True",
               "B": "False"
             },
             "answer": "B",
-            "explanation": "Going beyond boxes adds vector maps, dense occupied/free/unknown 3D cells, and flow/future occupancy for irregular obstacles, road topology, and scene dynamics.",
-            "lectureReference": "Part 11: BEV as a Representation Layer (Design-Space Tradeoffs)",
-            "studyGuideFile": "guides/cmpe249/topics/11-bev-as-representation-layer.md",
+            "explanation": "The core question is how to lift sensor evidence into a common metric world, framing BEV as a 3D representation problem.",
+            "lectureReference": "Part 9: BEV Design Space (Tesla AI Day 2022, Xpeng XNGP, Xiaomi SU7)",
+            "studyGuideFile": "guides/cmpe249/topics/09-bev-design-space.md",
             "points": 2
           },
           {
@@ -4486,16 +4486,16 @@
           {
             "num": 7,
             "type": "tf",
-            "question": "R-CNN's primary computational bottleneck comes from the SVM classifier requiring excessive memory.",
+            "question": "Tesla's FSD v12 through v14 removes every intermediate spatial representation, leaving no occupancy or lane-structure signals anywhere in the stack.",
             "tier": "Tier 3 — Low Probability",
             "options": {
               "A": "True",
               "B": "False"
             },
             "answer": "B",
-            "explanation": "The bottleneck is that R-CNN runs a full CNN forward pass separately per region proposal, making training and inference slow.",
-            "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
-            "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md",
+            "explanation": "FSD v12 through v14 maintains a separate occupancy network and vector lane networks underneath the primary end-to-end neural engine for safety guardrails.",
+            "lectureReference": "Part 12: Why End-to-End Driving Came Back",
+            "studyGuideFile": "guides/cmpe249/topics/12-why-end-to-end-driving-came-back.md",
             "points": 2
           },
           {
@@ -4516,29 +4516,29 @@
           {
             "num": 9,
             "type": "tf",
-            "question": "Waymo EMMA is a hand-coded rule-based planner that uses no learned multimodal representations.",
-            "tier": "Tier 3 — Low Probability",
+            "question": "Occupancy and vectorized scene representations add no information beyond what standard 3D bounding-box object detection already provides.",
+            "tier": "Tier 1 — High Probability",
             "options": {
               "A": "True",
               "B": "False"
             },
             "answer": "B",
-            "explanation": "EMMA is a learned multimodal large language model foundation rather than a rule-based planning module.",
-            "lectureReference": "Part 14: LLM-Style Architectures in Autonomous Driving (Waymo EMMA, MindVLA)",
-            "studyGuideFile": "guides/cmpe249/topics/14-llm-style-architectures-emma-mindvla.md",
+            "explanation": "Going beyond boxes adds vector maps, dense occupied/free/unknown 3D cells, and flow/future occupancy for irregular obstacles, road topology, and scene dynamics.",
+            "lectureReference": "Part 11: BEV as a Representation Layer (Design-Space Tradeoffs)",
+            "studyGuideFile": "guides/cmpe249/topics/11-bev-as-representation-layer.md",
             "points": 2
           },
           {
             "num": 10,
             "type": "tf",
-            "question": "Standard geometric 3D matching boxes typically use $(x, y, z, w, h, l, \\sin\\theta, \\cos\\theta)$ and omit velocity $(v_x, v_y)$ from the bipartite matching cost.",
+            "question": "The geometric 3D box matching cost always includes planar velocity $(v_x, v_y)$ alongside $(x, y, z, w, h, l, \\sin\\theta, \\cos\\theta)$ when solving the bipartite assignment.",
             "tier": "Tier 2 — Medium Probability",
             "options": {
               "A": "True",
               "B": "False"
             },
-            "answer": "A",
-            "explanation": "Matching pairs boxes by class, 3D center, dimensions, and heading; velocity regression is applied in the detection loss after matching is fixed.",
+            "answer": "B",
+            "explanation": "Standard 3D geometric matching pairs boxes using center, dimensions, and orientation $(x, y, z, w, h, l, \\sin\\theta, \\cos\\theta)$, while velocity $(v_x, v_y)$ is supervised in the detection head loss after matching.",
             "lectureReference": "Part 73: Hungarian Matching: Training Without NMS",
             "studyGuideFile": "guides/cmpe249/topics/73-hungarian-matching-training-without-nms.md",
             "points": 2
@@ -4838,11 +4838,11 @@
           {
             "num": 28,
             "type": "sa",
-            "question": "Describe how CSPNet's partitioning strategy works and why it is described as achieving a richer gradient combination with less computation.",
+            "question": "Describe the role of the PAN head in YOLOv5 and what its three outputs represent.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "CSPNet partitions the base layer's feature map into two parts: one part flows through a stack of layers (such as the dense/residual blocks) and the other is passed through more directly, and the two paths are merged through a cross-stage hierarchy. By splitting the computation this way, CSPNet avoids redundant gradient information flowing through the entire network while still allowing diverse gradient paths, which reduces computation relative to processing the full feature map through every layer while the richer gradient combination improves training.",
-            "lectureReference": "Part 35: YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)",
-            "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md",
+            "answerText": "The PAN head performs both top-down and bottom-up feature fusion across the backbone's multi-scale feature maps. It ultimately produces three outputs, P3, P4, and P5, which correspond to detections for small, medium, and large objects respectively. This multi-scale output design allows a single network to detect objects across a wide range of sizes.",
+            "lectureReference": "Part 37: YOLOv5 Building Blocks (Focus, C3, SPP/SPPF, PAN Head)",
+            "studyGuideFile": "guides/cmpe249/topics/37-yolov5-building-blocks.md",
             "points": 5
           },
           {
