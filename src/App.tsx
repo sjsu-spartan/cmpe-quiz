@@ -146,13 +146,28 @@ export default function App() {
   }, [quiz, allQuestions, timer]);
 
   const handleBackToCourses = useCallback(() => {
+    timer.stop();
     timer.reset();
+    setShowFormula(false);
+    setShowStudyGuide(false);
+    setDirectStudyGuide(null);
     setScreen('course');
   }, [timer]);
 
+  const handleGoHome = useCallback(() => {
+    if (screen === 'quiz' && quiz.answered > 0) {
+      if (!confirm(`Return to Home? You've answered ${quiz.answered} of ${quiz.questions.length} questions.`)) {
+        return;
+      }
+    }
+    handleBackToCourses();
+  }, [screen, quiz.answered, quiz.questions.length, handleBackToCourses]);
+
   const handleBackToMode = useCallback(() => {
+    timer.stop();
+    timer.reset();
     setScreen('mode');
-  }, []);
+  }, [timer]);
 
   const handleCloseFormula = useCallback(() => {
     setShowFormula(false);
@@ -231,12 +246,14 @@ export default function App() {
         elapsed={timer.elapsed}
         showTimer={screen === 'quiz'}
         showFormula={screen === 'quiz' && !!(course?.formulaFile && formulas[quiz.courseId || '']?.length)}
-        showStudyGuide={(screen === 'mode' || screen === 'quiz') && !!(course?.studyGuides?.length)}
+        showStudyGuide={(screen === 'mode' || screen === 'quiz' || screen === 'summary') && !!(course?.studyGuides?.length)}
         onFormula={() => setShowFormula(true)}
         onStudyGuide={() => {
           setDirectStudyGuide(null);
           setShowStudyGuide(true);
         }}
+        onHome={handleGoHome}
+        showHome={screen !== 'course'}
         onExit={handleExit}
         showExit={screen === 'quiz'}
       />
@@ -290,6 +307,7 @@ export default function App() {
           elapsed={quiz.totalElapsed}
           answers={quiz.answers}
           onRestart={handleRestart}
+          onBackToMode={handleBackToMode}
           onBackToCourses={handleBackToCourses}
           courseTitle={courseTitle}
           pointsEarned={quiz.pointsEarned}

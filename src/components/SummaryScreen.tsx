@@ -12,6 +12,7 @@ interface SummaryScreenProps {
   elapsed: number;
   answers: Answer[];
   onRestart: () => void;
+  onBackToMode?: () => void;
   onBackToCourses: () => void;
   courseTitle: string;
   /** Only meaningful when mode === 'exam'; shows a point-weighted score
@@ -32,6 +33,7 @@ export function SummaryScreen({
   elapsed,
   answers,
   onRestart,
+  onBackToMode,
   onBackToCourses,
   courseTitle,
   pointsEarned,
@@ -98,8 +100,11 @@ export function SummaryScreen({
       <ReviewList answers={answers} onGradeExamSA={onGradeExamSA} onOpenStudyGuide={onOpenStudyGuide} />
 
       <div className="summary-actions">
-        <button className="action-btn action-restart" onClick={onRestart}>🔄 Restart Quiz</button>
-        <button className="action-btn action-switch" onClick={onBackToCourses}>📚 Switch Course</button>
+        <button className="action-btn action-restart" onClick={onRestart}>Restart Quiz</button>
+        {onBackToMode && (
+          <button className="action-btn action-switch" onClick={onBackToMode}>Course Menu</button>
+        )}
+        <button className="action-btn action-switch" onClick={onBackToCourses}>Home</button>
       </div>
     </div>
   );

@@ -13,6 +13,8 @@ interface HeaderProps {
   onStudyGuide?: () => void;
   onExit?: () => void;
   showExit?: boolean;
+  onHome?: () => void;
+  showHome?: boolean;
   minimal?: boolean;
   gradient?: string;
 }
@@ -30,6 +32,8 @@ export function Header({
   onStudyGuide,
   onExit,
   showExit,
+  onHome,
+  showHome,
   minimal,
   gradient,
 }: HeaderProps) {
@@ -47,6 +51,9 @@ export function Header({
         </div>
       )}
       <div className="header-actions">
+        {showHome && onHome && (
+          <button className="header-btn header-btn-home" onClick={onHome} title="Back to Home">Home</button>
+        )}
         {showExit && onExit && (
           <button className="header-btn header-btn-exit" onClick={onExit} title="Exit quiz">✕</button>
         )}
