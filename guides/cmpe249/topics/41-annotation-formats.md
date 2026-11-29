@@ -2,44 +2,77 @@
 
 ## Overview
 
-Different detection datasets and toolchains represent bounding boxes in different numeric formats, and mixing them up silently produces wrong results, since the same four numbers mean different things depending on the format.
+Object detection benchmarks and toolchains store bounding boxes in incompatible numeric and file-layout conventions. Mixing conventions silently corrupts coordinates and IoU calculations because the same four numbers carry different geometric meanings across formats.
 
-| Format | Representation | Value type |
-|---|---|---|
-| PASCAL VOC | [x_min, y_min, x_max, y_max] | Absolute pixels |
-| COCO | [x_min, y_min, width, height] | Absolute pixels |
-| YOLO | [class, x_center/W, y_center/H, w/W, h/H] | Normalized to [0, 1] |
-| KITTI | 15 attributes: type, truncated, occluded, alpha, 2D bbox (4 values), 3D dimensions (height, width, length), 3D location (x, y, z), rotation_y | Mixed (categorical, continuous, and geometric fields together) |
+| Format | File layout | Bounding-box representation | Units |
+| :--- | :--- | :--- | :--- |
+| PASCAL VOC | One XML file per image | $[x_{\min}, y_{\min}, x_{\max}, y_{\max}]$ | Absolute pixels |
+| COCO | One JSON file per split (images, annotations, categories) | $[x_{\min}, y_{\min}, w, h]$ | Absolute pixels |
+| YOLO | One TXT file per image | $[\text{class\_id}, x_c / W, y_c / H, w / W, h / H]$ | Normalized to $[0, 1]$ |
+| KITTI | One TXT label file plus one calibration file per image | 15 fields: `type`, `truncated`, `occluded`, `alpha`, 2D bbox ($4$ values), 3D `dimensions` $(h, w, l)$, 3D `location` $(x, y, z)$, `rotation_y` | Mixed (pixels for 2D, meters for 3D, radians for angles) |
 
-**Critical trap: YOLO's normalization.** YOLO format normalizes box coordinates by the image's width W and height H, producing fractional values in [0, 1] rather than pixel values. Computing IoU directly from raw YOLO-format values treats the coordinates as if they were already fractions of a shared, consistent scale, which is only valid if comparing two YOLO-format boxes from images of the exact same dimensions. In general, before computing a pixel-space IoU (or before converting to another format), YOLO values must first be un-normalized: multiply x_center by W, y_center by H, w by W, and h by H, to recover actual pixel-space coordinates.
+**Critical trap: YOLO normalization.** YOLO divides center coordinates and box extents by the image width $W$ and height $H$, producing fractional values in $[0, 1]$. Computing pixel-space IoU or converting to VOC/COCO requires multiplying $x_c$ and $w$ by $W$, and $y_c$ and $h$ by $H$, to recover pixel coordinates. Comparing raw YOLO boxes directly is only valid when both boxes belong to images of identical pixel dimensions.
 
-**Format conversion examples.** Converting COCO's [x_min, y_min, width, height] to VOC's [x_min, y_min, x_max, y_max] requires computing x_max = x_min + width and y_max = y_min + height. Converting a VOC box to YOLO format on an image of known width W and height H requires first computing the box's center and dimensions in pixels, then dividing each by the corresponding image dimension.
+**Conversion formulas.** Converting COCO $[x_{\min}, y_{\min}, w, h]$ to VOC $[x_{\min}, y_{\min}, x_{\max}, y_{\max}]$ computes $x_{\max} = x_{\min} + w$ and $y_{\max} = y_{\min} + h$. Converting VOC to YOLO on an image of size $W \times H$ computes:
+
+$$
+w = x_{\max} - x_{\min}, \qquad h = y_{\max} - y_{\min}, \qquad x_c = x_{\min} + \frac{w}{2}, \qquad y_c = y_{\min} + \frac{h}{2}
+$$
+
+followed by normalizing $(x_c / W, y_c / H, w / W, h / H)$.
 
 ## Key Concepts
 
-- VOC and COCO are both absolute-pixel formats but differ in whether the second pair of numbers represents the bottom-right corner (VOC) or the width and height (COCO); this is a common source of off-by-one or sign errors when converting between them.
-- YOLO is the only one of these four formats that is normalized rather than absolute, which makes it convenient for training (since it is resolution-independent) but also means YOLO-format boxes cannot be directly compared, combined, or IoU-computed against boxes from a different image's dimensions without first un-normalizing.
-- KITTI's format is unusually rich compared to the other three: it is not purely a 2D bounding-box format at all, but a full per-object annotation line that also encodes occlusion and truncation flags, the observation angle (alpha), and complete 3D dimensions, 3D location, and 3D rotation around the vertical axis (rotation_y), reflecting KITTI's origin as an autonomous-driving dataset where 3D object understanding, not just 2D detection, is the primary goal.
+- **Corner vs. size conventions (VOC vs. COCO):** Both VOC and COCO use absolute pixels, but VOC's last two values specify the bottom-right corner $(x_{\max}, y_{\max})$ while COCO's specify box size $(w, h)$. Confusing these pairs or mixing inclusive ($1$-indexed or $+1$-pixel) and exclusive ($0$-indexed) pixel conventions shifts boxes and degrades IoU, especially on small objects.
+- **Resolution independence in YOLO:** Normalized $[0, 1]$ labels remain valid if an image is uniformly resized, which is convenient for multi-scale training, but requires exact image dimensions $(W, H)$ whenever converting back to pixels.
+- **Visual verification after conversion:** Format conversion bugs (swapped $W$ and $H$, wrong normalization denominator, or top-left vs. center confusion) show up immediately as visibly shifted or mis-scaled boxes when rendering roughly $100$ random converted samples, well before they can be diagnosed from aggregate mAP drops.
+- **KITTI multi-modal richness:** KITTI combines stereo cameras, Velodyne LiDAR, and GPS/IMU to support 2D detection, 3D detection, tracking, stereo, optical flow, and odometry. Each label line encodes visibility (`truncated`, `occluded`), observation angle (`alpha`), a 2D pixel box, 3D box dimensions $(h, w, l)$ in meters, 3D center `location` $(x, y, z)$ in camera coordinates, and yaw `rotation_y` around the camera vertical axis.
 
 ## Worked Examples
 
-**COCO to VOC conversion.** COCO box [100, 200, 50, 80] (x_min=100, y_min=200, width=50, height=80) converts to VOC format as [100, 200, 150, 280], where x_max = 100 + 50 = 150 and y_max = 200 + 80 = 280.
+**COCO to PASCAL VOC conversion:**
 
-**VOC to YOLO conversion.** VOC box [100, 200, 150, 280] on a 640x480 image converts to YOLO format as [0, 0.195, 0.500, 0.078, 0.167] (assuming class index 0). The computation: box width in pixels = 150 - 100 = 50, box height in pixels = 280 - 200 = 80, box center x in pixels = 100 + 50/2 = 125, box center y in pixels = 200 + 80/2 = 240. Normalizing: x_center/W = 125/640 which is about 0.195; y_center/H = 240/480 = 0.500; w/W = 50/640 which is about 0.078; h/H = 80/480 which is about 0.167.
+Given COCO box $[x_{\min}, y_{\min}, w, h] = [100, 200, 50, 80]$:
+
+$$
+x_{\max} = 100 + 50 = 150, \qquad y_{\max} = 200 + 80 = 280
+$$
+
+The equivalent PASCAL VOC box is $[100, 200, 150, 280]$.
+
+**PASCAL VOC to YOLO conversion ($W = 640$, $H = 480$, class index $0$):**
+
+Given VOC box $[100, 200, 150, 280]$:
+
+$$
+w = 150 - 100 = 50, \qquad h = 280 - 200 = 80
+$$
+
+$$
+x_c = 100 + \frac{50}{2} = 125, \qquad y_c = 200 + \frac{80}{2} = 240
+$$
+
+Normalizing by $W = 640$ and $H = 480$:
+
+$$
+\frac{x_c}{W} = \frac{125}{640} \approx 0.195, \qquad \frac{y_c}{H} = \frac{240}{480} = 0.500, \qquad \frac{w}{W} = \frac{50}{640} \approx 0.078, \qquad \frac{h}{H} = \frac{80}{480} \approx 0.167
+$$
+
+The resulting YOLO label line is `0 0.195 0.500 0.078 0.167`.
 
 ## Practice Questions
 
-**Q1.** What are the four values in PASCAL VOC's bounding-box format, and how do they differ from COCO's four values for the same geometric box?
-> **Answer:** VOC represents a box as [x_min, y_min, x_max, y_max], the top-left and bottom-right corner coordinates in absolute pixels. COCO instead represents the same box as [x_min, y_min, width, height], using the top-left corner plus the box's width and height in absolute pixels. Both are absolute-pixel formats, but the second pair of numbers means something different (a second corner versus a size), which is the main source of conversion errors between them.
+**Q1.** What four values define a PASCAL VOC box, and how do they differ from a COCO box?
+> **Answer:** VOC stores $[x_{\min}, y_{\min}, x_{\max}, y_{\max}]$ (top-left and bottom-right corners in absolute pixels), whereas COCO stores $[x_{\min}, y_{\min}, w, h]$ (top-left corner plus width and height in absolute pixels).
 
-**Q2.** Why is it incorrect to compute IoU directly from two raw YOLO-format boxes without any further processing, in the general case?
-> **Answer:** YOLO format stores coordinates normalized by each image's own width and height, as fractions in [0, 1], rather than as absolute pixel values. If the two boxes come from images with different pixel dimensions, their normalized coordinates are on different implicit scales and cannot be compared or combined directly. Before computing a meaningful IoU, each YOLO box must be un-normalized, by multiplying its x_center and width by that image's width W, and its y_center and height by that image's height H, to recover actual pixel-space coordinates.
+**Q2.** Why is computing pixel-space IoU directly from raw YOLO boxes invalid in general?
+> **Answer:** YOLO coordinates are normalized by each image's own width $W$ and height $H$ into $[0, 1]$. Unless two boxes come from images of identical pixel dimensions, their normalized values sit on different scales and must first be multiplied by $W$ and $H$ to recover pixel coordinates.
 
-**Q3.** Convert the COCO box [100, 200, 50, 80] into PASCAL VOC format, showing the calculation.
-> **Answer:** VOC format is [x_min, y_min, x_max, y_max]. x_min and y_min carry over directly as 100 and 200. x_max = x_min + width = 100 + 50 = 150. y_max = y_min + height = 200 + 80 = 280. The VOC box is [100, 200, 150, 280].
+**Q3.** Convert the COCO box $[100, 200, 50, 80]$ into PASCAL VOC format.
+> **Answer:** Keeping $x_{\min} = 100$ and $y_{\min} = 200$, compute $x_{\max} = 100 + 50 = 150$ and $y_{\max} = 200 + 80 = 280$, giving $[100, 200, 150, 280]$.
 
-**Q4.** Convert the VOC box [100, 200, 150, 280] into YOLO format for an image of size 640x480, showing each intermediate step.
-> **Answer:** Box width in pixels: 150 - 100 = 50. Box height in pixels: 280 - 200 = 80. Box center x in pixels: 100 + 50/2 = 125. Box center y in pixels: 200 + 80/2 = 240. Normalize by image dimensions: x_center/W = 125/640, approximately 0.195. y_center/H = 240/480 = 0.500. w/W = 50/640, approximately 0.078. h/H = 80/480, approximately 0.167. The resulting YOLO-format box (with an illustrative class index of 0) is [0, 0.195, 0.500, 0.078, 0.167].
+**Q4.** Convert the VOC box $[100, 200, 150, 280]$ into YOLO format for a $640 \times 480$ image (class $0$).
+> **Answer:** $w = 50$, $h = 80$, $x_c = 125$, $y_c = 240$. Dividing by $W = 640$ and $H = 480$ yields `0 0.195 0.500 0.078 0.167`.
 
-**Q5.** What makes KITTI's annotation format fundamentally different from VOC, COCO, and YOLO, beyond just using different numbers for the same 2D box?
-> **Answer:** KITTI's format is not solely a 2D bounding-box representation. Each annotated object includes 15 attributes covering object type, truncation and occlusion flags, the observation angle (alpha), a conventional 2D bounding box (4 values), full 3D object dimensions (height, width, length), the object's 3D location in the scene, and its rotation around the vertical axis (rotation_y). This reflects KITTI's purpose as an autonomous-driving benchmark, where full 3D scene understanding, not just flat 2D detection, is the actual task being evaluated.
+**Q5.** What makes KITTI's annotation format structurally different from VOC, COCO, and YOLO?
+> **Answer:** Beyond a 2D pixel bounding box, each KITTI label line stores $15$ attributes including truncation and occlusion states, observation angle `alpha`, 3D box dimensions $(h, w, l)$ in meters, 3D location $(x, y, z)$ in camera coordinates, and yaw `rotation_y`, paired with a per-frame calibration file for 3D perception.

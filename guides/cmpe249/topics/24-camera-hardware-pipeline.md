@@ -2,44 +2,74 @@
 
 ## Overview
 
-Before any neural network ever sees a camera frame, that frame passes through a long chain of physical and electronic processing stages. The deck lays out this pipeline in a strict order: Lens -> CMOS -> Exposure -> ISP -> Compression -> Timestamp -> Model. Light first passes through the lens optics, then strikes the CMOS image sensor, where exposure control determines how much light is captured. The raw sensor output then passes through an Image Signal Processor (ISP), which performs operations such as demosaicing, color correction, and noise reduction. The processed image is then compressed, timestamped, and only at that final point handed to the neural network as "model input."
+Before a neural network processes a camera frame, the incoming light passes through a sequence of optical, electronic, and digital stages:
 
-The deck's central point about this pipeline is captured in a single statement: the neural network never sees the physical world directly. What the model actually receives is a processed pixel stream that has already been shaped by lens optics, sensor characteristics, exposure settings, ISP algorithms, compression artifacts, and timestamping. This matters because any distortion, delay, or artifact introduced at an earlier stage is invisible to the model as a distinct error source. It just becomes part of the input the network learns to interpret, for better or worse.
+$$
+\text{Lens} \to \text{CMOS} \to \text{Exposure} \to \text{ISP} \to \text{Compression} \to \text{Timestamp} \to \text{Model}
+$$
 
-Several concrete design tradeoffs exist along this pipeline. Field of view (FOV) is one of them: a wide FOV captures near-field pedestrians and nearby context well, but makes far-away vehicles appear tiny in the frame, which hurts long-range detection. A narrow FOV does the opposite, helping with long-range perception of distant objects but sacrificing the broader scene context near the vehicle. Neither choice is strictly better; it is a tradeoff that system designers must make based on the camera's role in the overall sensor suite.
+Light first travels through the lens optics and strikes the CMOS image sensor, where exposure control governs how long light integrates on the photodiodes. The raw sensor readout then enters an Image Signal Processor (ISP), which performs operations such as demosaicing, white balance, tone mapping, and noise reduction. Finally, the processed image is compressed for transport or storage, assigned a capture timestamp, and delivered to the neural network as model input.
 
-A second, safety-relevant tradeoff involves motion blur and rolling shutter effects, both of which are artifacts of how the CMOS sensor captures a moving scene over a non-instantaneous exposure window. The deck states plainly that these effects can systematically shift bounding boxes and corrupt tracking velocity estimates. In other words, an object's apparent position and estimated speed, as derived from the camera pipeline, can be measurably wrong, not due to any flaw in the detection model, but due to artifacts introduced earlier in the hardware pipeline, well before the model ever processes the frame.
+The central implication of this chain is that a perception model never observes the physical world directly. It consumes a processed pixel stream already shaped by optical distortion, sensor noise, exposure clipping, ISP nonlinearities, lossy compression artifacts, and timestamping latency. Because these transformations occur upstream of the network, hardware-induced errors blend seamlessly into the input pixels rather than appearing as separate flags.
+
+Camera selection also imposes a fundamental field-of-view (FOV) tradeoff. A wide-FOV lens captures broad near-field context, such as pedestrians stepping off curbs or vehicles cutting into adjacent lanes, but spreads a fixed sensor resolution over a large angular span so distant vehicles occupy very few pixels. A narrow-FOV (telephoto) lens concentrates pixels on the far road for long-range detection, at the expense of losing peripheral context near the vehicle. Production AV suites resolve this tension by combining multiple cameras with distinct fields of view.
+
+A further safety-critical issue arises from sensor capture timing: motion blur and rolling shutter distortion. Because CMOS sensors integrate light over a nonzero exposure duration and often read out rows sequentially rather than instantaneously, fast ego motion or high-speed cross traffic skews object geometry and smears edges. These upstream artifacts systematically shift 2D bounding boxes and corrupt frame-to-frame velocity estimates used by downstream trackers, even when the neural detector itself is accurate.
 
 ## Key Concepts
 
-- **Pipeline order (exact, per the deck):** Lens -> CMOS -> Exposure -> ISP -> Compression -> Timestamp -> Model.
-- **Core framing statement:** "The neural network never sees the physical world directly, it sees a processed pixel stream," referring to the full lens-to-model chain.
-- **Field of view (FOV) tradeoff:** wide FOV captures near-field pedestrians but makes far vehicles tiny; narrow FOV helps long-range perception but loses surrounding context.
-- **Motion blur and rolling shutter as a safety issue:** these effects can systematically shift bounding boxes and corrupt velocity estimates used for tracking, independent of model accuracy.
-- The ISP (Image Signal Processor) and compression stages sit between the raw sensor output and the final model input, meaning the model's "ground truth" input is already a processed, lossy representation of the scene.
+- **Ordered hardware pipeline:** $\text{Lens} \to \text{CMOS} \to \text{Exposure} \to \text{ISP} \to \text{Compression} \to \text{Timestamp} \to \text{Model}$.
+- **Processed pixel stream:** The neural network never sees raw physical light; every pixel value reflects optical, electronic, ISP, compression, and timing transformations applied upstream.
+- **ISP and compression effects:** Demosaicing, tone mapping, sharpening, and lossy compression sit between the raw CMOS readout and the model, altering edge contrast, dynamic range, and fine texture.
+- **Field-of-view (FOV) tradeoff:** Wide FOV captures near-field pedestrians and peripheral context but shrinks distant vehicles to tiny pixel footprints; narrow FOV improves long-range pixel resolution but sacrifices surrounding context.
+- **Motion blur:** Nonzero exposure duration smears fast-moving objects along their image-plane velocity vector, softening edges and biasing bounding-box boundaries.
+- **Rolling shutter distortion:** Sequential row-by-row CMOS readout captures the top and bottom of a frame at slightly different instants, skewing vertical structures and shifting apparent object positions under ego rotation or cross-traffic motion.
+- **Safety impact on tracking:** Motion blur and rolling shutter can systematically shift bounding boxes and corrupt velocity estimates derived from consecutive frames, independent of detector weight quality.
 
 ## Worked Examples
 
-No numerical worked example for this topic; it is primarily conceptual. (The deck specifies the pipeline stages and their ordering, but no numeric parameters such as frame rate, resolution, or latency figures are given for this topic.)
+**FOV angular resolution tradeoff.** Compare two cameras sharing a $1920\text{ px}$ horizontal CMOS sensor: a wide camera with horizontal $\text{FOV}_w = 120^\circ$ and a narrow camera with horizontal $\text{FOV}_n = 30^\circ$.
+
+Their average horizontal angular resolutions are:
+
+$$
+\rho_w = \frac{1920}{120^\circ} = 16\text{ px/deg}, \qquad \rho_n = \frac{1920}{30^\circ} = 64\text{ px/deg}
+$$
+
+A $1.8\text{ m}$ wide vehicle at $Z = 100\text{ m}$ subtends an angle $\theta \approx \frac{1.8}{100} \times \frac{180^\circ}{\pi} \approx 1.03^\circ$. Its approximate pixel width is:
+
+$$
+w_w \approx 1.03^\circ \times 16\text{ px/deg} \approx 16.5\text{ px}, \qquad w_n \approx 1.03^\circ \times 64\text{ px/deg} \approx 66.0\text{ px}
+$$
+
+The narrow-FOV camera gives $4\times$ more horizontal pixels across the distant vehicle, improving long-range detection, while covering only one-quarter of the horizontal scene angle near the ego vehicle.
+
+**Rolling shutter timing skew.** Suppose a rolling-shutter CMOS sensor requires $t_{\text{read}} = 20\text{ ms}$ to read out from top row to bottom row, and a crossing vehicle moves laterally at $v = 15\text{ m/s}$. Between the top and bottom of the frame, the vehicle translates by:
+
+$$
+\Delta x = v \cdot t_{\text{read}} = 15\text{ m/s} \times 0.020\text{ s} = 0.30\text{ m}
+$$
+
+If an object spans half the frame height ($10\text{ ms}$ of readout skew), its lower edge is captured $0.15\text{ m}$ further along its path than its upper edge. Combined with timestamp misalignment, such systematic shifts bias bounding-box centers and corrupt tracker velocity estimates.
 
 ## Practice Questions
 
-**Q1.** List the camera hardware pipeline stages in order, from physical light to neural network input.
+**Q1.** List the seven stages of the camera hardware pipeline in exact order from physical light to neural network input.
 
-> **Answer:** Lens, CMOS, Exposure, ISP, Compression, Timestamp, Model. Light enters through the lens, is captured by the CMOS sensor under a given exposure setting, is processed by the ISP, then compressed and timestamped before reaching the model as its input.
+> **Answer:** Lens, CMOS, Exposure, ISP, Compression, Timestamp, Model. Optical light enters the lens, is converted by the CMOS sensor over an exposure window, is processed by the ISP, compressed, timestamped, and finally fed to the perception model.
 
-**Q2.** Why does the deck claim the neural network "never sees the physical world directly"?
+**Q2.** Why does a perception neural network never observe the physical world directly?
 
-> **Answer:** Because every frame the model receives has already passed through lens optics, the CMOS sensor, exposure control, the ISP, compression, and timestamping. What the model actually processes is a processed pixel stream shaped by all of these stages, not raw physical light.
+> **Answer:** Every frame passes through lens optics, CMOS sensing, exposure control, ISP transformations (demosaicing, tone mapping, noise reduction), compression, and timestamping before reaching the network. The model therefore operates on a processed, lossy pixel stream rather than raw physical light.
 
-**Q3.** An AV team wants a camera that excels at both long-range highway detection and near-field pedestrian awareness. Why can't a single FOV choice fully satisfy both goals?
+**Q3.** Why can a single camera field of view not simultaneously optimize near-field pedestrian awareness and long-range highway vehicle detection?
 
-> **Answer:** The deck describes an explicit FOV tradeoff: wide FOV captures near-field pedestrians well but makes far vehicles appear tiny, hurting long-range detection, while narrow FOV improves long-range perception but loses the broader scene context. A single camera's FOV cannot optimize both simultaneously, which is why AV sensor suites typically use multiple cameras with different FOVs.
+> **Answer:** For a fixed sensor pixel count, a wide FOV captures broad near-field context and curbside pedestrians but allocates very few pixels to distant vehicles. A narrow FOV concentrates pixels on distant vehicles for long-range detection but sacrifices peripheral context near the vehicle.
 
-**Q4.** How can motion blur or rolling shutter cause a tracking algorithm to report an incorrect velocity for a detected vehicle, even if the detector itself is accurate?
+**Q4.** How do motion blur and rolling shutter corrupt tracking velocity estimates even when the 2D detector itself is well trained?
 
-> **Answer:** The deck states that motion blur and rolling shutter effects can systematically shift bounding box positions and corrupt tracking velocity estimates. Because these artifacts occur during sensor capture, before the frame ever reaches the detection model, they distort the apparent position of objects across frames, which in turn corrupts velocity estimates derived from frame-to-frame tracking, independent of how accurate the detector itself is.
+> **Answer:** Motion blur smears moving edges over the exposure interval and rolling shutter reads out image rows at different instants. Both occur upstream of the detector and systematically shift apparent bounding-box positions across frames, which directly biases velocity estimates computed from frame-to-frame box displacement.
 
-**Q5.** At what stage in the pipeline does the frame first become a processed, compressed digital representation rather than a raw sensor reading, per the deck's ordering?
+**Q5.** Where do the ISP and Compression stages sit in the camera pipeline, and why do they matter to perception engineers?
 
-> **Answer:** The ISP stage is where the raw CMOS sensor output is processed, and the following Compression stage is where it becomes a compressed digital representation, both occurring before the Timestamp and Model stages in the pipeline Lens -> CMOS -> Exposure -> ISP -> Compression -> Timestamp -> Model.
+> **Answer:** ISP follows Exposure and immediately precedes Compression, both occurring before Timestamp and Model input. Because ISP algorithms alter dynamic range and texture and compression discards high-frequency detail, misconfigured ISP or aggressive compression can degrade small-object detection without any bug in the neural network architecture.

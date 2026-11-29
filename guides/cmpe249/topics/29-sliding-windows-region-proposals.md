@@ -2,46 +2,67 @@
 
 ## Overview
 
-Before region proposals existed, the naive way to detect objects in an image was the sliding-window approach: classify every possible crop of the image, at every location and every scale, to decide whether an object is present. The deck frames the central weakness of this approach directly: it requires classifying millions of windows, which produces unacceptably high latency. The "main missing idea" that sliding-window detection failed to exploit, and which region proposals later addressed, was simply avoiding the need to classify every possible crop in the first place. Instead of exhaustively scanning the entire image at every scale and position, region proposal methods narrow the search down to a much smaller set, hundreds or thousands of candidate regions, that are likely to contain an object, before any expensive classification happens.
+Before region-proposal methods emerged, the straightforward way to apply an image classifier to object detection was exhaustive **sliding-window search**: crop the image at every spatial location, scale, and aspect ratio, and run a classifier on every window to test whether an object is present. The fundamental weakness of sliding windows is computational explosion: evaluating millions of candidate crops per frame incurs prohibitive latency, especially when each window requires a deep neural network forward pass.
 
-Two specific region proposal methods are described in the deck as ways of generating this smaller candidate set. Selective Search works through hierarchical segmentation: it starts from superpixels (small, visually coherent groups of pixels) and progressively merges them using color, texture, size, and shape cues, building up a hierarchy of region candidates at increasing scales. EdgeBoxes takes a different, edge-based approach: it scores candidate bounding boxes based on the number of contour edges that are fully contained within the box, minus the edges that cross the box's boundary, under the intuition that a well-fitted box around an object will have most of the object's edges inside it and relatively few edges crossing in or out.
+The key missing insight was simple search-space pruning: avoid classifying every possible crop in the image. **Region-proposal algorithms** pre-filter the image using fast, low-level visual structure to propose only hundreds or a few thousand class-agnostic candidate boxes likely to contain objects, before running an expensive learned classifier.
 
-This shift, from exhaustively classifying every crop to pre-filtering with a much smaller set of promising candidate regions, is the conceptual breakthrough that made region-proposal-based detection practical. It reduces the detection problem from "classify everything" to "classify only the likely candidates," which is a search-space reduction, not a classification accuracy improvement; Selective Search and EdgeBoxes are not learned, trainable models in the deck's framing, but algorithmic procedures that use low-level visual cues (color, texture, size, shape for Selective Search; edge density for EdgeBoxes) to propose regions.
+Two classic non-learned region-proposal algorithms established this paradigm:
+- **Selective Search** (Uijlings et al., 2013) builds a **hierarchical segmentation**: it starts from fine superpixels (small, visually coherent pixel clusters) and greedily merges neighboring regions using four complementary similarity cues (**color, texture, size, and shape/fill**), recording bounding boxes around merged regions across all scales of the hierarchy.
+- **EdgeBoxes** (Zitnick and Dollar, 2014) operates on image contours: it scores candidate bounding boxes by the **number of edges wholly enclosed inside the box minus edges that cross the box boundary**. The intuition is that a tight object box encloses most of the object's contours while minimizing contours straddling its perimeter.
 
-R-CNN was the architecture that put this region-proposal idea into a full detection pipeline, using Selective Search to generate roughly 2,000 proposed regions, warping and running each through a CNN to extract features, and then applying an SVM classifier and bounding-box regressor to each region's features. The deck's assessment of R-CNN is a balanced pros-and-cons framing: R-CNN is accurate and modular, since it decomposes the detection problem into clean, separable stages. However, it still requires many CNN forward passes (because each of the roughly 2,000 proposals must be processed independently), leading to slow training, slow inference, and the use of ad hoc, separately-trained objectives for classification and box regression rather than a single unified loss. This specific set of weaknesses, called out explicitly by the deck as "ad hoc objectives" alongside the speed problems, is what directly motivated the development of Fast R-CNN and Faster R-CNN as successors.
+Crucially, both Selective Search and EdgeBoxes are algorithmic pre-filters driven by low-level visual cues rather than trainable neural classifiers. Their role is purely search-space reduction (from millions of windows down to roughly $10^2$ to $2 \times 10^3$ candidates), leaving semantic recognition to a downstream learned model.
+
+**R-CNN** (Girshick et al., CVPR 2014) connected region proposals to deep convolutional features in a four-stage pipeline: take an input image, generate roughly $2{,}000$ proposals via Selective Search, warp each proposal to a fixed input size and pass it through a CNN to extract features, and apply per-class SVMs and linear bounding-box regressors. While R-CNN proved accurate and cleanly modular, running $\approx 2{,}000$ separate CNN forward passes per image caused slow training and inference, and its separately trained components ("ad hoc objectives") prevented unified end-to-end optimization. Those exact weaknesses directly motivated Fast R-CNN and Faster R-CNN.
 
 ## Key Concepts
 
-- **Sliding-window problem:** classifying every possible crop at every location and scale requires evaluating millions of windows, producing high latency.
-- **Main missing idea addressed by region proposals:** avoid classifying every possible crop; narrow the search from millions of windows down to hundreds or thousands of candidate regions.
-- **Selective Search:** performs hierarchical segmentation, merging superpixels using color, texture, size, and shape cues to build up region candidates.
-- **EdgeBoxes:** scores candidate boxes based on internal edges minus boundary-crossing edges, favoring boxes that tightly enclose an object's contours.
-- **Region proposal methods are not learned classifiers:** both Selective Search and EdgeBoxes are algorithmic procedures using low-level visual cues, not trained neural networks, distinguishing the proposal stage from the later learned classification stage.
-- **R-CNN's stated pros:** accurate and modular.
-- **R-CNN's stated cons:** many CNN forward passes, slow training, slow inference, and ad hoc (separately trained) objectives, which the deck states directly motivates Fast R-CNN and Faster R-CNN.
+- **Sliding-window bottleneck:** Exhaustively classifying crops across all spatial positions, scales, and aspect ratios evaluates millions of windows per image, causing prohibitive latency.
+- **Core region-proposal insight:** Avoid classifying every possible crop by filtering the image down to hundreds or a few thousand likely object candidates before expensive classification.
+- **Selective Search:** Performs hierarchical segmentation by starting from superpixels and iteratively merging them using **color, texture, size, and shape** similarity cues.
+- **EdgeBoxes:** Scores candidate boxes by **internal contour edges minus boundary-crossing edges**, rewarding boxes that tightly enclose coherent objects.
+- **Non-learned algorithmic pre-filters:** Both Selective Search and EdgeBoxes rely on low-level image cues rather than trained neural weights; they shrink the search space for the downstream classifier.
+- **R-CNN four-stage pipeline:** $\text{Image} \to \text{Proposals} (\approx 2{,}000) \to \text{Warp + CNN per region} \to \text{SVM classification + Bounding-Box Regression}$.
+- **R-CNN pros and cons:** Pros are high accuracy (relative to pre-CNN detectors) and modularity; cons are redundant per-region CNN forward passes, slow training, slow inference, and disjointly trained (ad hoc) objectives.
+- **Historical bridge:** R-CNN's redundant CNN passes and disjoint training stages directly motivated shared feature extraction (Fast R-CNN) and learned in-network proposals (Faster R-CNN).
 
 ## Worked Examples
 
-**Search-space reduction from sliding windows to region proposals (as framed in the deck):** sliding-window detection requires evaluating on the order of millions of windows across all locations and scales in an image. Region proposal methods such as Selective Search reduce this to hundreds or thousands of candidate regions. This order-of-magnitude reduction in the number of candidates to classify, not any improvement in per-candidate classification accuracy, is the specific motivation the deck attributes to the shift toward region proposals.
+**Search-space reduction: sliding windows vs. Selective Search.** Consider an $800 \times 600$ image scanned exhaustively by a sliding window at stride $4\text{ px}$ across $10$ object scales and $5$ aspect ratios:
+
+$$
+N_{\text{locations}} = \frac{800}{4} \times \frac{600}{4} = 200 \times 150 = 30{,}000
+$$
+
+$$
+N_{\text{windows}} = 30{,}000 \times 10 \times 5 = 1{,}500{,}000\text{ windows}
+$$
+
+Using Selective Search to propose $N_{\text{proposals}} = 2{,}000$ class-agnostic regions cuts the number of classifier evaluations by a factor of:
+
+$$
+\frac{1{,}500{,}000}{2{,}000} = 750\times
+$$
+
+Even at $20\text{ ms}$ per CNN forward pass, evaluating $1.5 \times 10^6$ sliding windows would take $30{,}000\text{ s}$ ($\approx 8.3\text{ hours}$) per frame, whereas $2{,}000$ proposals drop that to $40\text{ s}$ per frame, making CNN detection feasible for the first time while still exposing the redundancy that Fast R-CNN later removes.
 
 ## Practice Questions
 
-**Q1.** What specific inefficiency in sliding-window detection motivated the development of region proposal methods?
+**Q1.** What core computational limitation of sliding-window detection motivated region-proposal methods?
 
-> **Answer:** Sliding-window detection requires classifying every possible crop of an image, at every location and scale, which amounts to millions of windows and produces unacceptably high latency. Region proposals address this by narrowing the candidate set down to only hundreds or thousands of likely regions before classification happens.
+> **Answer:** Sliding-window detection classifies crops across every location, scale, and aspect ratio, requiring millions of evaluations per image and causing extreme latency. Region proposals address the missing idea of avoiding exhaustive crop classification by narrowing the search to hundreds or a few thousand promising candidates.
 
-**Q2.** Describe how Selective Search generates its region proposals.
+**Q2.** How does Selective Search generate candidate object regions, and which four similarity cues guide it?
 
-> **Answer:** Selective Search performs hierarchical segmentation, starting from superpixels and merging them progressively using color, texture, size, and shape cues, building a hierarchy of candidate regions at increasing scales rather than scanning the image exhaustively.
+> **Answer:** Selective Search performs hierarchical segmentation: it begins with fine superpixels and iteratively merges neighboring regions across scales using four cues: color, texture, size, and shape.
 
-**Q3.** How does EdgeBoxes decide whether a candidate box is a good proposal?
+**Q3.** How does EdgeBoxes score candidate bounding boxes, and what geometric intuition underlies that formula?
 
-> **Answer:** EdgeBoxes scores a candidate box by counting the contour edges fully contained inside the box and subtracting the edges that cross the box's boundary. A high score indicates the box likely tightly encloses an object's edges, with few edges straddling the boundary.
+> **Answer:** EdgeBoxes scores each box by the number of contour edges wholly contained inside the box minus the edges crossing its boundary. A well-fitted object box encloses most of the object's contours while minimizing edges straddling the box perimeter.
 
-**Q4.** Are Selective Search and EdgeBoxes trained, learned models, according to the deck's framing? Why does this distinction matter?
+**Q4.** Are Selective Search and EdgeBoxes trained neural models? Why does this distinction matter in a two-stage pipeline?
 
-> **Answer:** No; both are algorithmic procedures based on low-level visual cues (color, texture, size, shape for Selective Search; edge density for EdgeBoxes), not trained classifiers. This distinction matters because the proposal stage is about reducing the search space using generic visual structure, while the later classification stage (handled by a trained model such as an SVM in R-CNN) is where learned object recognition actually happens.
+> **Answer:** No; both are fixed, non-differentiable algorithmic procedures based on low-level image cues (superpixel similarity or contour density). They serve solely to prune the candidate search space quickly, while semantic object recognition is performed downstream by a learned classifier.
 
-**Q5.** What specific weaknesses of R-CNN, beyond raw speed, does the deck cite as motivating Fast R-CNN and Faster R-CNN?
+**Q5.** Beyond slow inference from running $\approx 2{,}000$ CNN forward passes, what training-objective weakness of R-CNN motivated Fast R-CNN and Faster R-CNN?
 
-> **Answer:** Beyond the speed problems from many CNN forward passes and slow training/inference, the deck cites "ad hoc objectives," meaning the classification (SVM) and bounding-box regression components were trained separately rather than jointly with a single unified loss. This separation, alongside the per-region redundant computation, is what the deck says motivated the move to Fast R-CNN and Faster R-CNN.
+> **Answer:** R-CNN relies on disjoint, separately trained ("ad hoc") objectives: CNN features are extracted and frozen offline, then per-class binary SVMs and linear bounding-box regressors are trained separately rather than optimizing the full network jointly under one unified differentiable loss.

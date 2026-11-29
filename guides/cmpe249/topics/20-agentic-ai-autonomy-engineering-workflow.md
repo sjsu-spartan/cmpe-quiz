@@ -2,44 +2,70 @@
 
 ## Overview
 
-The deck's core insight about agentic AI in the autonomy engineering context is that it is not just a chat interface. Rather, it functions as a controller for data, tools, memory, simulation, and evaluation, actively orchestrating pieces of the engineering workflow rather than passively answering questions in a conversational window. This reframing positions agentic AI as an operational component embedded within the autonomy engineering pipeline, not an add-on assistant separate from it.
+In autonomy engineering, agentic AI is **not just a chat interface**. Its core engineering role is acting as an active **controller for data, tools, memory, simulation, and evaluation**. Rather than passively answering conversational prompts outside the development stack, an agentic controller orchestrates multi-step engineering workflows across fleet logs, annotation pipelines, simulators, and verification records.
 
-Several concrete use cases illustrate what this controller role looks like in practice. Failure mining is the task of finding rare events in millions of miles of logs, a search problem well suited to an agent that can autonomously sift through enormous volumes of data in search of specific patterns. Auto-labeling QA involves cross-checking labels with sensors, VLMs, maps, and rules, an application of agentic AI to quality assurance rather than to the initial labeling itself, catching errors by checking label consistency against multiple independent sources of ground truth.
+Three concrete workflows demonstrate how this controller role operates in practice:
 
-Safety case support involves tracing requirement to test to evidence to model change, a traceability task connecting four distinct artifacts in the safety assurance process. This kind of structured, multi-hop tracing is exactly the sort of workflow task that benefits from an agent capable of navigating across a chain of related documents and artifacts rather than requiring a human to assemble each link in the chain manually.
+- **Failure mining:** Systematically searching millions of miles of recorded fleet logs to surface rare failure modes, anomalies, and edge cases that manual log review cannot locate at scale.
+- **Auto-labeling QA:** Auditing existing labels by cross-checking them against four independent consistency sources: **sensors**, **VLMs**, **maps**, and **rules**. This is a quality-assurance verification step distinct from generating the initial labels.
+- **Safety case support:** Maintaining structured multi-hop traceability across four linked safety-assurance artifacts in sequence: **requirement -> test -> evidence -> model change**.
 
-Taken together, these use cases (failure mining, auto-labeling QA, and safety case support, among the five listed in the deck) reinforce the central framing: agentic AI's value in autonomy engineering comes from its ability to act as an active controller across the engineering workflow's data, tools, memory, simulation, and evaluation components, not from its ability to hold a conversation.
+Across all of these applications, agentic AI accelerates offline development, verification, and data operations while operating within engineering tooling rather than acting as an unchecked real-time vehicle controller.
 
 ## Key Concepts
 
-- **Core insight**: agentic AI is not just a chat interface. It is a controller for data, tools, memory, simulation, and evaluation.
-- **Failure mining**: finding rare events in millions of miles of logs, an agentic-AI use case focused on large-scale log search.
-- **Auto-labeling QA**: cross-checking labels with sensors, VLMs, maps, and rules, an agentic-AI use case focused on label quality assurance rather than initial labeling.
-- **Safety case support**: tracing requirement to test to evidence to model change, an agentic-AI use case focused on multi-artifact traceability within the safety assurance process.
-- **Five listed agentic-AI use cases in the autonomy stack** (per the deck): failure mining and auto-labeling QA and safety case support are three of these five; the deck frames them collectively as examples of the controller role rather than isolated, unrelated features.
+- **Core Principle (Controller vs. Chatbot):**
+  - Agentic AI is not just a chat interface.
+  - It operates as a **controller for data, tools, memory, simulation, and evaluation**, invoking external pipelines and preserving state across multi-step engineering investigations.
+- **Failure Mining:**
+  - Finding rare events, edge cases, and failure modes across **millions of miles of logs**.
+  - Automates large-scale search and clustering over multi-modal telemetry that would be infeasible for manual reviewers.
+- **Auto-Labeling QA:**
+  - Cross-checking existing labels against **sensors, VLMs, maps, and rules**.
+  - Distinct from initial label generation: QA detects inconsistencies (for example, a predicted bounding box floating outside drivable map geometry or contradicting LiDAR returns) before bad labels enter model training.
+- **Safety Case Support:**
+  - Tracing the four-link assurance chain in order: **requirement -> test -> evidence -> model change**.
+  - Links safety specifications to verification tests, test outputs, and concrete software or model updates so release audits remain traceable.
+- **Operational Boundary:**
+  - Agentic workflows orchestrate offline engineering infrastructure (data mining, QA, simulation sweeps, regression evaluation, and safety traceability); they do not replace deterministic onboard safety controls or act as unchecked decision-makers in live driving loops.
 
 ## Worked Examples
 
-No numerical worked example for this topic; it is primarily conceptual, describing a role (controller for data, tools, memory, simulation, and evaluation) and a short list of qualitative use cases (failure mining, auto-labeling QA, safety case support) rather than a quantitative procedure.
+### Example 1: End-to-End Agentic Investigation of a Merge-Zone Regression
+
+Suppose fleet monitoring flags a sudden uptick in uncomfortable hard-braking events near highway merge ramps after a perception model update. An agentic engineering controller coordinates four steps across data, tools, memory, simulation, and evaluation:
+
+1. **Failure mining (data + tools):** The agent queries millions of miles of fleet logs for hard-braking triggers ($a_{\text{long}} < -4.0\text{ m/s}^2$) co-occurring with merge-lane map attributes, clustering 42 matching incidents.
+2. **Auto-labeling QA (sensors + VLMs + maps + rules):** Before blaming the planner, the agent cross-checks the auto-labels on those 42 clips against LiDAR point returns, VLM scene descriptions, HD map gore-zone boundaries, and physical continuity rules. It identifies 14 clips where overhead sign reflections created false-positive ghost vehicle labels.
+3. **Simulation and evaluation (simulation + evaluation + memory):** After quarantining bad labels and retraining, the agent dispatches targeted closed-loop merge-ramp stress tests in simulation, compares braking comfort and collision metrics against prior runs stored in memory, and confirms zero regressions on nominal highway benchmarks.
+4. **Safety case support (traceability):** The agent updates the assurance chain linking the braking-safety **requirement** -> the new merge-ramp **test** suite -> the passing closed-loop **evidence** -> the candidate **model change** for human release review.
+
+### Example 2: Distinguishing Initial Auto-Labeling from Auto-Labeling QA
+
+| Aspect | Initial Auto-Labeling | Auto-Labeling QA |
+| :--- | :--- | :--- |
+| **Primary Goal** | Generate training labels from raw multi-sensor recordings | Audit existing labels to catch and quarantine errors |
+| **Core Mechanism** | Sensor fusion, foundation models, VLM checks, and human audit | Cross-checking labels against **sensors, VLMs, maps, and rules** |
+| **Example Catch** | Producing 3D boxes and tracks for vehicles in a newly uploaded log | Flagging an existing 3D car label that contradicts radar velocity and sits inside a solid building footprint on the map |
 
 ## Practice Questions
 
-**Q1.** What is the "core insight" the deck offers about what agentic AI represents in the autonomy engineering context, and why does this framing matter?
+**Q1.** What is the core engineering distinction between treating agentic AI as a chatbot versus its actual role in an autonomy engineering workflow?
 
-> **Answer:** The core insight is that agentic AI is not just a chat interface, but a controller for data, tools, memory, simulation, and evaluation. This framing matters because it positions agentic AI as an active, operational part of the engineering workflow, orchestrating tasks across the pipeline, rather than as a passive assistant that only answers typed questions.
+> **Answer:** Agentic AI is not just a chat interface; it is a controller for data, tools, memory, simulation, and evaluation. That framing positions it as active workflow infrastructure that executes queries, runs simulators, checks label quality, and tracks evaluation results across multi-step engineering loops rather than passively answering text prompts.
 
-**Q2.** Describe what "failure mining" means as an agentic-AI use case, and why an agent is well suited to this task.
+**Q2.** Define failure mining and explain why an agentic controller is well suited to perform it.
 
-> **Answer:** Failure mining means finding rare events in millions of miles of logs. An agent is well suited to this because it can autonomously search through enormous volumes of log data in a sustained, systematic way to surface the rare patterns a human reviewer would be unlikely to find manually at that scale.
+> **Answer:** Failure mining is the task of finding rare events and failure modes in millions of miles of fleet logs. An agentic controller is well suited to this task because it can systematically query, filter, and cluster massive multi-modal log archives using search tools and memory at a scale human reviewers cannot inspect manually.
 
-**Q3.** How does "Auto-labeling QA" differ from auto-labeling itself, based on the deck's description?
+**Q3.** How does auto-labeling QA differ from initial auto-labeling, and what four independent sources does it cross-check?
 
-> **Answer:** Auto-labeling QA is specifically about cross-checking labels with sensors, VLMs, maps, and rules, a quality assurance step applied after labels already exist. This is distinct from the act of generating the labels in the first place; QA focuses on verifying label correctness through cross-referencing multiple independent sources.
+> **Answer:** Initial auto-labeling generates training labels from raw sensor recordings, whereas auto-labeling QA audits already-generated labels to catch errors before they corrupt training. Auto-labeling QA cross-checks labels against four sources: sensors, VLMs, maps, and rules.
 
-**Q4.** What four artifacts does "Safety case support" trace, according to the deck, and why is this a good fit for an agentic system?
+**Q4.** List the four artifacts in the safety case support chain in order and explain the purpose of tracing them.
 
-> **Answer:** Safety case support traces requirement to test to evidence to model change. This chain-of-custody style traceability across four related artifacts suits an agentic system because the task involves navigating and connecting multiple linked documents and data sources, a structured multi-hop task an agent can perform more systematically than ad hoc manual tracking.
+> **Answer:** The chain traces **requirement -> test -> evidence -> model change**. Maintaining this four-link chain ensures that every model update is backed by verified test evidence tied directly to explicit safety requirements during release audits.
 
-**Q5.** Why does the deck caution against treating agentic AI purely as a conversational tool in the autonomy engineering workflow?
+**Q5.** Why must agentic AI remain bounded to engineering workflow control rather than acting as an unchecked vehicle driver?
 
-> **Answer:** The deck's core insight explicitly states that agentic AI is not just a chat interface but a controller for data, tools, memory, simulation, and evaluation. Treating it purely as a conversational tool would understate its actual role, which is to actively orchestrate and act across these engineering workflow components, as shown by concrete use cases like failure mining, auto-labeling QA, and safety case support.
+> **Answer:** Agentic AI adds high value as an offline controller over data, tools, memory, simulation, and evaluation (supporting failure mining, auto-labeling QA, and safety case traceability), where human engineers review outcomes. Placing an unchecked agent directly inside safety-critical driving control loops would bypass deterministic safety bounds and verifiable release governance.

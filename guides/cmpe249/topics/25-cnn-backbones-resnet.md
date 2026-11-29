@@ -2,52 +2,78 @@
 
 ## Overview
 
-ResNet's core contribution, as described in the deck, is residual learning, a technique that made very deep convolutional neural networks trainable by improving gradient flow. The deck's stated "key intuition" is that instead of forcing each layer or block to learn an entire new mapping from scratch, the network only needs to learn a residual correction F(x), the difference between the desired output and the input. A residual, or skip, path carries the original input x forward and adds it back to F(x), so the final output of the block is F(x) + x. This skip connection gives gradients a direct path backward through the network during training, which is what prevents the vanishing-gradient problems that made very deep plain CNNs difficult to train before ResNet.
+ResNet (He et al., 2015) solved the optimization degradation problem that previously prevented very deep convolutional networks from training effectively. Instead of forcing a stack of convolutional layers to approximate an entire target mapping $H(x)$ from scratch, residual learning reformulates each block to learn a residual correction $F(x) = H(x) - x$. A skip (identity) connection carries the input $x$ directly around the convolutional branch and adds it back, producing:
 
-In object detection pipelines, ResNet is rarely used in its original, full form. The deck notes that ResNet is usually truncated before its final classification layers when used as a detection backbone. Instead, intermediate stages of the network, labeled C3, C4, and C5, are extracted and used as multi-scale feature maps that feed into the detection neck (such as an FPN). Each of these stages corresponds to a different level of spatial downsampling and semantic abstraction, which is exactly what a detection neck needs to handle objects of varying sizes.
+$$
+y = F(x) + x
+$$
 
-The specific mechanism that makes ResNet efficient enough for deep stacking is the bottleneck block, a three-step structure: a 1x1 convolution, followed by a 3x3 convolution, followed by another 1x1 convolution. The deck explains the purpose plainly: the 1x1 convolutions make the expensive 3x3 convolution cheaper. The first 1x1 convolution reduces the number of channels from C down to C/4, so that the costly 3x3 spatial convolution only has to operate on a quarter of the channels. The second 1x1 convolution then expands the channel count back from C/4 to C. Finally, the block's output is the residual sum, y = F(x) + x, followed by a ReLU activation.
+followed by a ReLU activation. During backpropagation, the identity shortcut provides an unimpeded additive path for gradients to flow backward across dozens or hundreds of layers, preventing vanishing gradients and making deep backbones reliably trainable.
 
-This bottleneck design is directly connected to a broader design tension the deck highlights: detection backbones must balance semantic depth with spatial resolution. Deeper stages, having been downsampled more, carry stronger semantic content (they "know more" about what an object is), but aggressive downsampling comes at a cost: it hurts the detector's ability to find small objects, whose spatial detail gets lost as resolution drops. This tradeoff is a direct consequence of the efficiency gains the bottleneck design provides, and it motivates later feature-pyramid techniques that try to recover a balance between semantics and resolution.
+When ResNet serves as an object detection backbone, its final global average pooling and fully connected classification layers are truncated. Detection requires spatial location cues across multiple object scales rather than a single image-level class vector. Intermediate stages, commonly denoted $C_3$, $C_4$, and $C_5$ (at spatial strides $8$, $16$, and $32$), are extracted as multi-scale feature maps and passed into a detection neck such as an FPN.
+
+To keep deep variants such as ResNet-50, ResNet-101, and ResNet-152 computationally tractable, ResNet replaces pairs of full-width $3 \times 3$ convolutions with a three-layer bottleneck block: a $1 \times 1$ convolution that reduces channels from $C$ to $C/4$, a $3 \times 3$ spatial convolution operating at width $C/4$, and a second $1 \times 1$ convolution that expands channels back from $C/4$ to $C$. Surrounding the expensive $3 \times 3$ spatial filter with lightweight $1 \times 1$ projections lowers both parameter count and FLOPs dramatically while preserving channel capacity at the residual interface.
+
+Even with residual learning and bottlenecks, detection backbones face an inherent tension between semantic depth and spatial resolution. Deeper stages like $C_5$ undergo heavy downsampling and encode rich semantic identity, but lose fine spatial detail needed to localize small or distant road objects. Earlier stages like $C_3$ preserve fine spatial grids at the cost of weaker semantics. Balancing semantic depth against spatial resolution is therefore a central design constraint in detection backbones.
 
 ## Key Concepts
 
-- **Residual learning's key intuition:** the network learns a residual correction F(x) rather than the full mapping; the skip (residual) path improves gradient flow through very deep networks, which is what makes them trainable.
-- **ResNet in detection pipelines:** typically truncated before the classification head; intermediate stages C3, C4, C5 are extracted as multi-scale features for the detection neck.
-- **Bottleneck block structure:** 1x1 conv (reduce channels C -> C/4), 3x3 conv (spatial processing at C/4 -> C/4), 1x1 conv (expand channels C/4 -> C), then Add + ReLU producing the residual output y = F(x) + x.
-- **Purpose of the bottleneck's 1x1 convolutions:** to make the expensive 3x3 convolution cheaper, by reducing the channel width it operates on before expanding back.
-- **Semantic depth vs. spatial resolution tradeoff:** deeper/more downsampled features carry stronger semantics but aggressive downsampling hurts small-object detection, forcing detection backbones to balance the two.
+- **Residual learning intuition:** Each block learns a residual correction $F(x)$ added to an identity shortcut $x$, yielding $y = F(x) + x$, which is easier to optimize than learning the full mapping directly.
+- **Gradient flow:** During backpropagation, $\frac{\partial y}{\partial x} = \frac{\partial F(x)}{\partial x} + I$, ensuring an unobstructed gradient path even when layer weights are small.
+- **Truncation for detection:** Classification heads collapse spatial geometry into a single vector, so detection pipelines truncate ResNet before global pooling and extract intermediate stages $C_3$, $C_4$, and $C_5$ for the neck.
+- **Bottleneck block structure:** $1 \times 1$ convolution ($C \to C/4$), $3 \times 3$ convolution ($C/4 \to C/4$), $1 \times 1$ convolution ($C/4 \to C$), followed by residual addition $y = F(x) + x$ and ReLU.
+- **Purpose of $1 \times 1$ convolutions:** Reducing channel width by $4\times$ before the spatial $3 \times 3$ convolution and restoring it afterward slashes compute and parameter count relative to running $3 \times 3$ filters at full width $C$.
+- **Semantic depth vs. spatial resolution tradeoff:** Deeper downsampled stages capture stronger semantic meaning ("what"), whereas aggressive downsampling erases fine spatial detail and degrades small-object detection ("where").
 
 ## Worked Examples
 
-**Bottleneck block channel flow (as described in the deck):**
+**Bottleneck block channel flow and parameter savings.** Consider a residual block operating at channel width $C = 256$ (ignoring biases):
 
-1. Input has C channels.
-2. First 1x1 convolution: reduce channels, C -> C/4.
-3. 3x3 convolution: spatial processing performed at the reduced width, C/4 -> C/4.
-4. Second 1x1 convolution: expand channels back, C/4 -> C.
-5. Add + ReLU: residual output computed as y = F(x) + x.
+1. First $1 \times 1$ convolution reduces channels $256 \to 64$: $1 \times 1 \times 256 \times 64 = 16{,}384$ weights.
+2. Spatial $3 \times 3$ convolution processes at width $64 \to 64$: $3 \times 3 \times 64 \times 64 = 36{,}864$ weights.
+3. Second $1 \times 1$ convolution expands channels $64 \to 256$: $1 \times 1 \times 64 \times 256 = 16{,}384$ weights.
+4. Residual addition and activation compute $\text{ReLU}(F(x) + x)$.
 
-This channel-reduction-then-expansion pattern (C -> C/4 -> C/4 -> C) is the specific structural mechanism the deck cites for why the bottleneck block makes the costly 3x3 convolution cheaper than it would be if run directly on C channels.
+Total weights in the bottleneck block:
+
+$$
+P_{\text{bottleneck}} = 16{,}384 + 36{,}864 + 16{,}384 = 69{,}632
+$$
+
+By comparison, even a single $3 \times 3$ convolution at full width $256 \to 256$ requires:
+
+$$
+P_{3 \times 3} = 3 \times 3 \times 256 \times 256 = 589{,}824
+$$
+
+and a basic two-layer $3 \times 3$ residual block requires $2 \times 589{,}824 = 1{,}179{,}648$ weights. The bottleneck design cuts parameters and spatial FLOPs by roughly $17\times$ relative to two full-width $3 \times 3$ layers at $C = 256$, enabling deep 50-to-152-layer backbones.
+
+**Multi-scale stage dimensions.** For an input image of size $640 \times 640$, the standard truncated ResNet feature stages have strides $8$, $16$, and $32$:
+
+$$
+C_3: 80 \times 80, \qquad C_4: 40 \times 40, \qquad C_5: 20 \times 20
+$$
+
+A distant pedestrian measuring $16 \times 32\text{ px}$ in the input image spans $2 \times 4$ cells in $C_3$, but collapses to $0.5 \times 1$ cell in $C_5$, demonstrating why relying on $C_5$ alone hurts small-object detection.
 
 ## Practice Questions
 
-**Q1.** What problem does ResNet's residual (skip) connection solve, and how does the "key intuition" reframe what each block needs to learn?
+**Q1.** What optimization problem does ResNet's skip connection solve, and how does residual learning reframe each block's objective?
 
-> **Answer:** Residual connections improve gradient flow through very deep networks, which is what makes them trainable. Rather than requiring each block to learn the entire desired mapping from scratch, the key intuition is that the block only needs to learn the residual correction F(x), the difference between the desired output and the input, while the skip path carries the original input forward unchanged.
+> **Answer:** Skip connections solve gradient degradation in very deep CNNs by providing a direct identity path for backward gradients. Rather than learning the entire desired transformation from scratch, each block learns only the residual correction $F(x)$ added to the input $x$, producing $y = F(x) + x$.
 
-**Q2.** Why is ResNet typically truncated before its classification layers when used in an object detection pipeline, and what replaces those layers functionally?
+**Q2.** Why is a ResNet backbone truncated before its classification head in object detection pipelines, and which stages are exported instead?
 
-> **Answer:** The classification layers at the end of ResNet are not needed for detection; instead, the intermediate stages C3, C4, and C5 are extracted and passed into the detection neck as multi-scale feature maps, since detection requires features at multiple resolutions rather than a single final classification vector.
+> **Answer:** The global pooling and linear classification layers collapse spatial layout into one image-level vector, destroying object coordinates. Detection pipelines truncate those layers and extract intermediate spatial stages $C_3$, $C_4$, and $C_5$ to supply multi-scale feature maps to the detection neck.
 
-**Q3.** Walk through the channel dimensions in a bottleneck block, starting and ending with C channels, and explain why this structure reduces compute.
+**Q3.** Trace the channel flow through a ResNet bottleneck block starting at width $C$ and explain why it reduces compute.
 
-> **Answer:** The block goes C -> C/4 (first 1x1 conv reduces channels) -> C/4 (3x3 conv processes spatially at the reduced width) -> C (second 1x1 conv expands channels back), then adds the residual input and applies ReLU. This reduces compute because the expensive 3x3 convolution only operates on C/4 channels instead of the full C channels, which the deck states is the specific purpose of the 1x1 convolutions.
+> **Answer:** The block maps $C \to C/4$ via a $1 \times 1$ convolution, processes spatially at $C/4 \to C/4$ via a $3 \times 3$ convolution, expands $C/4 \to C$ via a second $1 \times 1$ convolution, and computes $\text{ReLU}(F(x) + x)$. Running the costly $3 \times 3$ spatial filter on $C/4$ channels instead of $C$ reduces its parameters and MACs by $16\times$.
 
-**Q4.** Why does the deck argue that simply using the deepest, most downsampled ResNet stage (e.g., C5) for all detection tasks is problematic?
+**Q4.** Why is relying exclusively on the deepest ResNet stage ($C_5$) problematic for automotive object detection?
 
-> **Answer:** Deeper stages like C5 carry stronger semantic content because of greater downsampling, but that same aggressive downsampling hurts small-object detection by discarding spatial detail. This is why the deck states detection backbones must balance semantic depth with spatial resolution rather than relying on the deepest stage alone.
+> **Answer:** Stage $C_5$ has undergone $32\times$ spatial downsampling, giving it strong semantic abstraction at the cost of coarse spatial resolution. Small or distant road objects such as pedestrians and traffic signs occupy less than one cell at stride $32$, causing severe localization loss and missed detections.
 
-**Q5.** What is the final operation in a ResNet bottleneck block, and what does it compute?
+**Q5.** What is the final step inside a standard ResNet bottleneck block, and what does it compute?
 
-> **Answer:** The final operation is "Add + ReLU," which computes the residual output y = F(x) + x, where F(x) is the output of the three-convolution path (1x1, 3x3, 1x1) and x is the original block input carried forward by the skip connection, followed by a ReLU nonlinearity.
+> **Answer:** The final step is elementwise addition of the convolutional residual branch $F(x)$ with the skip-connection input $x$, yielding $y = F(x) + x$, followed by a ReLU nonlinearity.

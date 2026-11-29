@@ -2,44 +2,87 @@
 
 ## Overview
 
-From roughly 2016 through 2020, nearly every robotaxi program converged on the same high-level architecture: a modular, six-stage Level 4 (L4) autonomy stack. The deck lists the stages in a fixed order: Sensors, then Perception, then Localization and Map, then Prediction, then Planning, then Control. Each stage is a distinct software module with a defined input and output contract, and data flows through the pipeline in that sequence, from raw sensor streams at the front to actuator commands at the back.
+From roughly 2016 through 2020, nearly every Level 4 (L4) robotaxi program converged on a single high-level software architecture: a **modular six-stage autonomy stack**. Data flows strictly through six sequential stages, each separated by a well-defined input/output contract:
 
-This architecture was not chosen by accident. The deck frames the choice as a deliberate engineering tradeoff: a modular pipeline is debuggable, meaning that when the vehicle makes a mistake, engineers can isolate which module produced the bad output. It also makes the safety case and verification process easier, because each module can be validated and tested somewhat independently rather than certifying one monolithic black box. And it allows companies to mix classical, hand-engineered robotics techniques (such as Kalman filters for localization or graph search for planning) with deep learning components (such as CNN-based perception), rather than being forced to commit entirely to one paradigm.
+1. **Sensors**
+2. **Perception**
+3. **Localization & Map**
+4. **Prediction**
+5. **Planning**
+6. **Control**
 
-That said, the modular design is not free of problems, and the deck is explicit about its weaknesses. Because each stage only sees the output of the previous stage, errors in one module propagate and compound downstream, for example a perception miss becomes a prediction error becomes a planning error. The reliance on detailed prior maps and localization infrastructure drives up both mapping and day-to-day operations cost. And because the pipeline is validated stage by stage, rare edge cases that fall between the cracks of any single module's test suite end up dominating the overall validation burden.
+Engineers chose this modular architecture for deliberate systems-engineering reasons. Breaking autonomy into explicit stages produces **debuggable failure modes**, allowing engineers to isolate which subsystem introduced an error. Explicit module contracts also yield an **easier safety case and verification process**, because individual stages can be unit-tested and validated semi-independently rather than certifying one monolithic black box. Finally, modularity lets teams **mix classical robotics with deep learning**, combining tools like Kalman filters, SLAM, and optimization-based planners with neural perception models inside one stack.
 
-Despite these weaknesses, the deck argues the modular stack still matters today, even as newer end-to-end and BEV-based architectures have emerged. Industrial systems in production remain hybrid rather than fully end-to-end. Individual modules, especially perception and prediction, continue to be used as independent safety monitors layered on top of newer architectures. And for research and class projects, the modular stack remains a practical, well-understood baseline against which newer approaches can be compared.
+Despite those advantages, the modular stack exhibited three structural weaknesses that motivated later architectural shifts:
+
+- **Error propagation between modules:** Because each stage consumes only the compressed output of the previous stage, upstream misses or estimation errors cascade and compound downstream rather than being jointly corrected.
+- **High map and operations cost:** Maintaining centimeter-accurate prior HD maps and supporting localization infrastructure across expanding cities drives heavy mapping and operational expense.
+- **Rare edge cases dominating validation:** Because verification focuses on individual modules and hand-crafted interfaces, rare corner cases that slip across module boundaries consume a disproportionate share of testing effort.
+
+Even as bird's-eye-view (BEV) and end-to-end (E2E) architectures have gained prominence after 2020, the modular L4 stack remains relevant in three ways: production industrial systems remain **hybrid** rather than purely end-to-end, individual modules (especially perception and prediction) serve as independent **safety monitors** alongside learned planners, and the modular stack remains a well-understood **research baseline** for benchmarking newer approaches.
 
 ## Key Concepts
 
-- **Six-stage ordering (exact, per the deck):** Sensors -> Perception -> Localization & Map -> Prediction -> Planning -> Control. This is the canonical pipeline order; data flows strictly in this direction.
-- **Reasons the modular architecture was chosen:** debuggable failure modes, an easier safety case and verification process, and the ability to mix classical robotics with deep learning within the same system.
-- **Stated weaknesses ("Why it struggled"):** error propagation between modules, high map and operations cost, and rare edge cases dominating the validation effort.
-- **Stated continuing relevance ("Why it still matters"):** industrial systems remain hybrid (not purely end-to-end), modules are still used as safety monitors, and the modular stack is a good baseline for research projects.
-- This architecture represents the dominant design pattern specifically for the 2016-2020 period, implying it is a historical/contextual anchor point against which later architectural shifts (BEV, end-to-end) should be compared.
+- **Canonical Six-Stage Ordering:**
+  - `Sensors -> Perception -> Localization & Map -> Prediction -> Planning -> Control`
+  - Raw sensor streams enter at the front and actuator commands exit at the back through explicit stage interfaces.
+- **Why the Modular Architecture Was Chosen (2016-2020):**
+  - **Debuggable failure modes:** Faults can be attributed to a specific stage (e.g., missed detection vs. poor trajectory optimization).
+  - **Easier safety case and verification:** Defined module contracts allow component-level validation and clearer safety arguments.
+  - **Mixing classical robotics and deep learning:** Combines learned perception (e.g., CNNs) with classical state estimation and control (e.g., Kalman filters, graph search, MPC).
+- **Structural Weaknesses of the Modular Stack:**
+  - **Error propagation between modules:** Upstream errors pass forward without raw sensor context and amplify downstream.
+  - **High map and operations cost:** Heavy reliance on detailed HD maps and localization upkeep slows geographic scaling.
+  - **Rare edge cases dominating validation:** Cross-module edge cases fall between unit test suites and drive validation cost.
+- **Why the Modular Stack Still Matters After 2020:**
+  - **Industrial systems remain hybrid:** Deployed production stacks combine learned components with structured modular subsystems.
+  - **Independent safety monitors:** Classical or modular perception and prediction checks guard end-to-end or neural planners.
+  - **Practical research baseline:** Provides an interpretable benchmark against which BEV and end-to-end systems are evaluated.
 
 ## Worked Examples
 
-No numerical worked example for this topic; it is primarily conceptual.
+### Example 1: Tracing Error Propagation Through All Six Stages
+
+Consider a robotaxi approaching an urban intersection where a cyclist is partially occluded by a parked SUV:
+
+1. **Sensors:** Multi-camera and LiDAR streams capture only the front wheel and handlebars of the cyclist.
+2. **Perception:** Because of partial occlusion, the object detector outputs a low-confidence bounding box with a $25^\circ$ heading error and discards the raw point-cloud uncertainty at the module interface.
+3. **Localization & Map:** The ego vehicle localizes accurately against the HD map, placing the misoriented cyclist box near the bike-lane boundary.
+4. **Prediction:** Consuming only the deterministic box and skewed heading, the predictor forecasts the cyclist continuing straight along the curb instead of turning into the travel lane.
+5. **Planning:** Trusting the predicted non-intersecting path, the planner maintains full cruise speed through the intersection.
+6. **Control:** The low-level controller faithfully tracks the planned velocity until a late re-detection forces an abrupt emergency brake.
+
+This sequence shows how discarding uncertainty across strict module boundaries causes an early Perception error to cascade through Prediction, Planning, and Control.
+
+### Example 2: Mixing Classical Robotics and Deep Learning Across Stages
+
+| Stage | Typical Algorithmic Paradigm | Representative Techniques |
+| :--- | :--- | :--- |
+| **1. Sensors** | Hardware acquisition & synchronization | Camera, LiDAR, radar, IMU, GNSS time-sync and calibration |
+| **2. Perception** | Deep learning + geometric fusion | 2D/3D CNN or Transformer detectors, multi-object tracking |
+| **3. Localization & Map** | Classical robotics | Kalman filters, NDT/ICP scan matching, factor-graph SLAM against HD maps |
+| **4. Prediction** | Deep learning + kinematic priors | Agent motion forecasting networks, constant-velocity/lane-graph priors |
+| **5. Planning** | Classical optimization / hybrid | Graph search, lattice planners, Model Predictive Control (MPC) |
+| **6. Control** | Classical feedback control | PID, LQR, Stanley/Pure-Pursuit steering, longitudinal tracking |
 
 ## Practice Questions
 
-**Q1.** List the six stages of the modular L4 stack in their correct order as described in the deck.
+**Q1.** List the six stages of the dominant 2016-2020 modular L4 autonomy stack in exact sequential order.
 
-> **Answer:** Sensors, Perception, Localization & Map, Prediction, Planning, Control. Data flows strictly through the pipeline in this order, from raw sensor input to the final control/actuation output.
+> **Answer:** The six stages in order are **Sensors -> Perception -> Localization & Map -> Prediction -> Planning -> Control**. Data progresses from raw sensor streams through intermediate representations to actuator commands.
 
-**Q2.** A company argues that a modular stack makes it easier to pass a regulatory safety audit than a monolithic end-to-end model. Which stated benefit of the modular architecture supports this argument?
+**Q2.** Why did a modular stack make safety cases and regulatory audits easier than a monolithic end-to-end neural network?
 
-> **Answer:** The deck lists "easier safety case and verification process" as a reason the modular architecture was chosen. Because each module has a defined contract, it can be validated and certified somewhat independently, rather than requiring certification of one opaque end-to-end system.
+> **Answer:** Each module exposes an explicit input/output contract, allowing engineers to unit-test, verify, and bound failure modes for Perception, Localization, Prediction, Planning, and Control semi-independently rather than attempting to certify a single opaque end-to-end black box.
 
-**Q3.** Explain the "error propagation" weakness of the modular stack using the pipeline order.
+**Q3.** Explain how error propagation arises across the six-stage modular pipeline.
 
-> **Answer:** Because each stage only consumes the output of the stage before it, a mistake introduced early (for example, a missed detection in Perception) is passed forward unchanged or amplified through Localization & Map, Prediction, Planning, and finally Control, rather than being corrected downstream. The deck lists this as one of the reasons the modular stack "struggled."
+> **Answer:** Because each stage consumes only the summarized output of the preceding stage, an upstream error (such as a missed detection or wrong heading in Perception) passes forward without raw sensor context and compounds through Localization & Map, Prediction, Planning, and Control rather than being corrected jointly.
 
-**Q4.** If modular stacks have known weaknesses, why does the deck say they still matter in systems built after 2020?
+**Q4.** Beyond error propagation, what other two operational weaknesses hindered the 2016-2020 modular L4 stack?
 
-> **Answer:** The deck states industrial systems remain hybrid rather than fully end-to-end, that individual modules are still deployed as safety monitors alongside newer architectures, and that the modular design remains a good baseline for research projects, even as the field has moved toward BEV and end-to-end approaches.
+> **Answer:** The modular stack suffered from high HD map and operations cost (building and updating detailed prior maps across cities) and rare edge cases dominating the validation burden (corner cases falling across module interfaces).
 
-**Q5.** Which stage comes immediately before Prediction, and which comes immediately after, in the deck's six-stage ordering?
+**Q5.** Give three reasons why modular L4 architectures remain relevant even after the rise of BEV and end-to-end driving systems.
 
-> **Answer:** Localization & Map comes immediately before Prediction, and Planning comes immediately after Prediction, following the exact order: Sensors -> Perception -> Localization & Map -> Prediction -> Planning -> Control.
+> **Answer:** Industrial production stacks remain hybrid rather than purely end-to-end, individual modular components continue to operate as independent safety monitors over learned planners, and the modular stack provides a clean, well-understood baseline for research comparisons.

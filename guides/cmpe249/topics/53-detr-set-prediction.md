@@ -2,51 +2,78 @@
 
 ## Overview
 
-DETR (Carion et al. 2020) introduces a fundamentally different framing for detection: rather than treating it as spatial regression (as YOLO does, cell by cell) or as proposal-then-classify (as the R-CNN family does), DETR frames detection as a set prediction problem. The core insight: a detector's true output is a set of object predictions, and the number of actual objects (the set's cardinality) is unknown and variable per image, but a detector can instead always predict a fixed-size set of N candidate slots, letting a matching algorithm (specifically the Hungarian algorithm) determine which predicted slots correspond to which real ground-truth objects, if any.
+DETR (Carion et al., 2020) reframes object detection as direct set prediction rather than proposal-then-classify (Faster R-CNN) or dense grid regression (YOLO). Because an image contains an unknown number $M$ of objects, DETR always predicts a fixed set of $N$ candidate slots (typically $N = 100$) and uses Hungarian bipartite matching during training to establish a unique one-to-one pairing between predictions and ground-truth objects, removing hand-designed anchors and NMS post-processing.
 
-**DETR pipeline, end to end:**
-1. **Feature extraction.** A CNN backbone, typically ResNet, processes the image into a feature map (for example with 2048 channels at stride 32).
-2. **Positional encoding.** 2D sinusoidal (or learned) positional encodings are added to the feature map, since the transformer's self-attention otherwise has no sense of spatial location.
-3. **Transformer encoder.** Self-attention is applied over the flattened spatial features, producing a context-aware feature representation, where every spatial location can in principle attend to every other location.
-4. **Learned object queries.** N learned embeddings (typically N=100), representing abstract "object slots." These query embeddings are shared across the entire batch and are not tied to any particular spatial position.
-5. **Transformer decoder.** The N queries cross-attend to the encoder's output; each query refines its own representation based on what it attends to in the image. The result is N refined query embeddings.
-6. **Prediction heads.** Two feedforward network (FFN) heads are applied independently to each of the N refined query embeddings: a classification head producing (C+1)-dimensional logits (C real classes plus one "no object" class), and a bounding-box head producing normalized (x, y, w, h) coordinates.
+**End-to-end DETR pipeline:**
 
-**Why DETR needs no NMS.** Traditional detectors (YOLO, Faster R-CNN) rely on non-maximum suppression as a post-processing step to remove duplicate, overlapping predictions of the same object. DETR avoids this entirely through bipartite matching. The Hungarian algorithm finds the minimum-cost assignment between the N predictions and the M ground-truth objects present in an image (with M <= N), using a matching cost: L_match = lambda_cls * L_cls(pred, GT) + lambda_bbox * L_bbox(pred, GT) + lambda_giou * L_GIoU(pred, GT), with typical weights lambda_cls=1, lambda_bbox=5, lambda_giou=2. Formally, the Hungarian algorithm solves sigma_hat = argmin over sigma in the set of all permutations of sum over i of C_{i, sigma(i)}, where C_{ij} is the matching cost between prediction i and ground-truth object j. Each ground-truth object is assigned to exactly one prediction, and every prediction not matched to any ground-truth object (there will be N-M such unmatched predictions) is trained to predict "no object." This one-to-one matching guarantees, by construction, that there are no duplicate predictions for the same object, which is exactly the problem NMS exists to solve in other detectors, making NMS simply unnecessary in DETR's design.
+1. **CNN backbone:** Extracts a compact spatial feature map (e.g., ResNet-50 output with $2{,}048$ channels at stride $32$), followed by a $1 \times 1$ convolution reducing channels to $d = 256$.
+2. **Flattening and 2D positional encoding:** The spatial map of shape $(d, H', W')$ is flattened into $H' W'$ image tokens, and 2D sinusoidal or learned positional encodings are added so the Transformer retains spatial layout.
+3. **Transformer encoder:** Multi-head self-attention across all $H' W'$ image tokens lets every spatial region exchange global scene context.
+4. **Learned object queries:** $N$ learned embeddings (typically $N = 100$) act as abstract object slots, initialized independently of any fixed spatial grid cell.
+5. **Transformer decoder:** Object queries interact via decoder self-attention (preventing duplicate slots from targeting the same object) and cross-attend to the encoder memory ($Q$ from object queries; $K, V$ from encoder memory).
+6. **FFN prediction heads:** Applied independently to each of the $N$ refined query embeddings: a classification linear head outputting $C + 1$ logits ($C$ object classes plus one "no object" class $\varnothing$) and a box MLP outputting normalized $(c_x, c_y, w, h) \in [0, 1]^4$.
 
-**Paradigm comparison.** R-CNN and Faster R-CNN: propose many spatial candidates first, then refine and classify each one (proposal-centric). YOLO: divide the image into a fixed grid of cells, with each cell predicting objects whose center falls within it (cell-centric). DETR: predict a fixed set of N abstract objects directly and resolve correspondence to ground truth via a global matching algorithm (set-centric), with no inherent spatial grid or proposal mechanism at all.
+**Bipartite matching and Hungarian loss.** Given $N$ predictions and $M \le N$ ground-truth objects padded with $N - M$ $\varnothing$ entries, the Hungarian algorithm finds the optimal one-to-one permutation $\hat{\sigma} \in \mathfrak{S}_N$ minimizing total pairwise matching cost:
 
-**Known weaknesses of the original DETR** (which motivated Deformable DETR, covered separately): slow convergence, requiring around 500 training epochs to reach strong accuracy, compared to roughly 100 epochs typical for YOLO or Faster R-CNN; and relatively poor small-object detection, stemming from DETR's reliance on a single-scale feature map combined with dense self-attention computed at just that one resolution.
+$$
+\hat{\sigma} = \arg\min_{\sigma \in \mathfrak{S}_N} \sum_{i=1}^{N} \mathcal{L}_{\text{match}}(y_i, \hat{y}_{\sigma(i)})
+$$
+
+The Hungarian training loss over the optimal assignment combines negative log-likelihood classification loss and a matched-box regression loss:
+
+$$
+\mathcal{L}_{\text{Hungarian}}(y, \hat{y}) = \sum_{i=1}^{N} \left[ -\log \hat{p}_{\hat{\sigma}(i)}(c_i) + \mathbb{1}_{\{c_i \neq \varnothing\}} \, \mathcal{L}_{\text{box}}(b_i, \hat{b}_{\hat{\sigma}(i)}) \right]
+$$
+
+where the box loss combines L1 coordinate distance and Generalized IoU (with typical weights $\lambda_{\text{L1}} = 5$, $\lambda_{\text{giou}} = 2$):
+
+$$
+\mathcal{L}_{\text{box}}(b, \hat{b}) = \lambda_{\text{L1}} \lVert b - \hat{b} \rVert_1 + \lambda_{\text{giou}} \left(1 - \text{GIoU}(b, \hat{b})\right)
+$$
+
+Because every ground-truth object is assigned to exactly one query and the remaining $N - M$ queries are supervised to predict $\varnothing$, duplicate detections are penalized directly during training, eliminating NMS at inference.
+
+**Paradigm comparison:**
+
+- **Faster R-CNN (proposal-centric):** Proposes dense spatial candidates via RPN, pools RoI features, refines and classifies each proposal, and suppresses duplicates with NMS.
+- **YOLO (grid-centric):** Predicts boxes densely across P3/P4/P5 grid cells and removes duplicates with NMS (until NMS-free dual-assignment designs).
+- **DETR (set-centric):** Predicts $N$ global object slots in parallel and enforces uniqueness through one-to-one bipartite matching.
 
 ## Key Concepts
 
-- The Hungarian algorithm's one-to-one matching is the mechanistic reason DETR needs no NMS: since each ground-truth object can be matched to at most one prediction, and each prediction to at most one ground-truth object, duplicate detections of the same object cannot arise from the matching process itself.
-- DETR's N=100 queries are reused identically for every image in the batch; if an image contains fewer than 100 real objects (which is the overwhelmingly common case), the unmatched queries are simply trained to predict "no object," contributing to the loss but producing no actual detection at inference time. The queries are not pooled or shared in some other sense across images; each image independently uses the same initial N learned query embeddings as its starting point, then the decoder's cross-attention customizes each query's representation per image.
-- The Hungarian algorithm's matching cost combines three distinct terms (classification, raw bounding-box L1 distance, and GIoU), with bounding-box and GIoU weighted more heavily (5 and 2 respectively) than classification (1), reflecting that spatial accuracy of the match matters significantly for a good assignment, not just getting the class right.
+- **Why DETR needs no NMS:** One-to-one Hungarian matching combined with decoder self-attention trains the $N$ queries to coordinate and emit at most one detection per ground-truth object, training away the duplicate boxes that NMS removes in dense detectors.
+- **Role of the "no object" ($\varnothing$) class:** Because $N$ is fixed (e.g., $100$) while most images contain far fewer objects, the extra $(C+1)$-th class gives unmatched queries an explicit negative target during training and lets them be discarded at inference.
+- **Why both L1 and GIoU appear in $\mathcal{L}_{\text{box}}$:** L1 loss measures raw coordinate discrepancy but varies with box scale, whereas scale-invariant GIoU aligns box overlap and shape; combining both stabilizes box regression across object sizes.
+- **Known practical limitations of vanilla DETR:** Slow training convergence (roughly $300$ to $500$ epochs on COCO) from unstructured initial queries and unstable early matching, plus weak small-object localization caused by single-scale stride-$32$ features and quadratic encoder self-attention cost.
 
-### ELI5: how Hungarian matching prevents duplicates without NMS
+### Intuition: How Hungarian Matching Prevents Duplicates Without NMS
 
-In YOLO and Faster R-CNN, the detector generates many candidate predictions (thousands of anchors or grid cells), many of which overlap heavily, and NMS then removes the redundant overlapping ones, keeping only the highest-confidence box per cluster. DETR does something structurally different: instead of generating thousands of candidates and then filtering duplicates after the fact, it generates exactly N=100 predictions from the start and uses a matching algorithm to decide which of those 100 slots, if any, correspond to each real object.
-
-Concretely, if an image has 3 real objects, the Hungarian algorithm selects exactly 3 of the 100 predictions to match to those 3 objects, choosing whichever assignment minimizes the total matching cost summed across all 3 matches. The other 97 predictions are simply left unmatched and trained to predict "no object." The result is zero duplicates by construction, with no NMS step required at all. The cost of this elegant guarantee is that the Hungarian algorithm itself is computationally nontrivial (cubic in the number of predictions in its classic formulation), which Deformable DETR later addresses by restricting attention computation to sparse reference points rather than the full feature map.
+In anchor-based or dense grid detectors, dozens of adjacent cells or anchors match the same object (many-to-one assignment), so NMS must clean up overlapping duplicates after inference. DETR instead outputs exactly $N = 100$ slots and pairs them one-to-one against the $M$ true objects. If an image holds $3$ cars, Hungarian matching assigns the $3$ lowest-cost slots to those $3$ cars and forces the other $97$ slots to predict "no object." Any duplicate prediction incurs a classification penalty on the unmatched slot, teaching the decoder via self-attention to suppress duplicates directly.
 
 ## Worked Examples
 
-**Matching 100 predictions to 5 ground-truth objects.** If DETR produces 100 predictions and an image contains 5 ground-truth objects, the Hungarian algorithm computes a 100x5 cost matrix, where each entry is the matching cost of assigning a given prediction to a given ground-truth object. It finds the one-to-one assignment (at most one prediction per ground truth, and vice versa) that minimizes the total summed cost across all matches. The result: 5 of the 100 predictions are matched to the 5 ground-truth objects (the best possible assignment under the computed cost matrix), and the remaining 95 unmatched predictions are all trained to predict "no object" (class C+1, where C is the number of real object classes). These 95 "no object" predictions still contribute to the training loss, but they do not produce any actual detections at test time.
+**Matching $N = 100$ queries to $M = 5$ ground-truth objects:**
+
+Suppose an image contains $M = 5$ ground-truth objects and DETR predicts $N = 100$ slots.
+
+1. Compute the $100 \times 5$ pairwise matching cost matrix $C_{ij}$ combining classification probability, L1 box distance, and GIoU cost.
+2. Run the Hungarian algorithm to select $5$ distinct query indices minimizing $\sum_{j=1}^{5} C_{\hat{\sigma}(j), j}$.
+3. Compute both classification loss and $\mathcal{L}_{\text{box}}$ (L1 + GIoU) for those $5$ matched queries.
+4. Supervise the remaining $100 - 5 = 95$ unmatched queries strictly with the classification loss toward the $\varnothing$ ("no object") class, with zero box loss ($\mathbb{1}_{\{c_i \neq \varnothing\}} = 0$).
 
 ## Practice Questions
 
-**Q1.** Why is the Hungarian algorithm used in DETR, and what quantity does it actually compute?
-> **Answer:** The Hungarian algorithm solves the bipartite matching problem: finding the assignment of N predictions to M ground-truth objects that minimizes total assignment cost. DETR needs this because it frames detection as set prediction: there is no inherent spatial order or grid structure linking predictions to ground truth, so an explicit matching step is required to determine correspondence. The matching cost combines classification loss, bounding-box L1 loss, and GIoU loss between each candidate prediction-ground-truth pair.
+**Q1.** Why does DETR use the Hungarian algorithm during training, and what quantities enter its matching cost?
+> **Answer:** Because DETR predicts an unordered set of $N$ object slots with no fixed grid correspondence, the Hungarian algorithm finds the minimum-cost one-to-one assignment between the $N$ predictions and $M$ ground-truth objects. The pairwise cost combines classification probability, L1 box distance, and GIoU cost.
 
-**Q2.** Why does DETR not require NMS post-processing, unlike YOLO or Faster R-CNN?
-> **Answer:** DETR's Hungarian-algorithm-based one-to-one matching guarantees, by construction, that each ground-truth object is assigned to exactly one prediction and each prediction to at most one ground-truth object. This structurally prevents duplicate predictions of the same object from arising in the first place, which is precisely the problem NMS is designed to solve in detectors that generate many overlapping dense candidates. Since DETR's matching already eliminates duplicates, NMS becomes unnecessary.
+**Q2.** Why does DETR not require NMS post-processing at inference?
+> **Answer:** One-to-one bipartite matching assigns each ground truth to exactly one query and trains all other queries to predict "no object," while decoder self-attention lets queries coordinate to avoid claiming the same object. Duplicates are suppressed during training rather than via heuristic post-processing.
 
-**Q3.** How many learned object queries does DETR typically use, and what do these queries conceptually represent?
-> **Answer:** DETR typically uses N=100 learned queries (a tunable hyperparameter, with 100 being the common default). They represent abstract "object slots": fixed starting embeddings, shared across the entire batch, that the transformer decoder's cross-attention customizes per image to potentially represent a detected object. If an image contains fewer than N real objects, which is the typical case, the unused queries are trained to predict "no object."
+**Q3.** How does DETR convert a $2{,}048$-channel ResNet-50 feature map into a Transformer encoder input?
+> **Answer:** A $1 \times 1$ convolution projects channels from $2{,}048$ to $d = 256$, spatial dimensions $(H', W')$ are flattened into a token sequence of length $H' W'$, and 2D positional encodings are added to preserve spatial coordinates.
 
-**Q4.** Given 100 DETR predictions and an image containing 5 ground-truth objects, explain what the Hungarian algorithm computes and what happens to the unmatched predictions.
-> **Answer:** The Hungarian algorithm computes a 100x5 cost matrix (the cost of matching each of the 100 predictions to each of the 5 ground-truth objects) and finds the one-to-one assignment minimizing the total summed cost. This results in 5 of the 100 predictions being matched to the 5 ground-truth objects. The remaining 95 unmatched predictions are all trained to predict "no object" (class C+1). These 95 contribute to the training loss but produce no detections at inference time.
+**Q4.** In DETR's decoder cross-attention, where do $Q$, $K$, and $V$ originate?
+> **Answer:** Queries $Q$ come from the decoder object queries (with learned query positional embeddings), while keys $K$ and values $V$ come from the Transformer encoder's image memory (with 2D spatial positional encodings added to $K$).
 
-**Q5.** Compare how YOLO and DETR each handle the problem of multiple objects whose spatial regions overlap or are very close together.
-> **Answer:** YOLO divides the image into a fixed grid (for example 7x7 cells in v1); each cell is responsible for predicting objects whose center falls within it, with only a limited number of boxes per cell (such as B=2 in YOLOv1). If more objects than available box slots have centers falling in the same cell, some objects cannot be predicted at all, a fundamental one-object-per-cell-style bottleneck. Decoded boxes are then filtered by NMS to remove overlapping duplicates. DETR instead generates 100 fixed predictions (queries) that are not spatially tied to any grid cell at all; several objects with closely spaced or overlapping centers can, in principle, all be matched to different queries by the Hungarian matcher regardless of their spatial proximity, with no NMS step needed afterward. This gives DETR a structural advantage in crowded scenes where YOLO's spatial grid assignment can fail.
+**Q5.** Given $N = 100$ queries and $M = 5$ ground-truth objects, how are losses applied to the matched vs. unmatched queries?
+> **Answer:** The $5$ matched queries receive both classification loss and box regression loss ($\lambda_{\text{L1}}$ L1 + $\lambda_{\text{giou}}$ GIoU). The $95$ unmatched queries receive only classification loss targeting the $(C+1)$-th "no object" class, with no box loss.

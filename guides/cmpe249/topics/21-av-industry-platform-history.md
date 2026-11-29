@@ -2,59 +2,94 @@
 
 ## Overview
 
-The deck traces the history of several major autonomous vehicle (AV) programs across roughly a decade and a half, showing a recurring pattern: ambitious, heavily funded programs that either survived by evolving their business model, or were scaled back and shut down when the combined capital, regulatory, and safety burden proved unsustainable. Waymo, though a continuation of Google's self-driving project, was officially established as a separate Alphabet company in 2016, and has continued to iterate on its hardware, moving from a 5th-generation platform built on the Jaguar I-PACE to a 6th-generation platform with a notably different sensor configuration and a purpose-built vehicle called the Ojai. Baidu took a different path, officially launching its Apollo open-source autonomous driving platform in April 2017 and later developing the Apollo RT6 as its next-generation autonomous vehicle.
+Over roughly fifteen years of autonomous vehicle (AV) development, major industry programs followed a clear pattern: heavily funded initiatives either survived by iterating hardware and adapting their business model, or scaled back and shut down when capital burn, regulatory scrutiny, and safety operations proved unsustainable.
 
-Other programs did not survive intact. GM abruptly pulled funding for Cruise's autonomous ride-hailing business in December 2024, after burning through roughly $9 billion and facing intense regulatory scrutiny following a severe pedestrian incident in late 2023; GM also canceled the purpose-built Cruise Origin vehicle. Rather than discarding the underlying technology entirely, GM absorbed Cruise LLC's software and technical teams into its internal engineering division, redirecting that expertise toward Ultra Cruise, a hands-free driving system using radar, camera, and LiDAR. Ford and Volkswagen followed a similar arc with Argo AI: VW invested $2.6 billion in the startup in 2020 as part of a Ford alliance, but in late 2022 the two companies abruptly shut Argo AI down entirely, judging that profitable, mass-market robotaxis were still years away. Ford redirected Argo's technology toward a new entity, Latitude AI, whose sole mission is to build "hands-free, eyes-off" Level 3 automated driving systems for everyday, personally owned Ford vehicles, rather than pursuing a commercial robotaxi service.
+**Waymo**, a continuation of Google's self-driving project, was officially established as a separate Alphabet company in 2016. Its hardware evolved from a 5th-generation platform built on the Jaguar I-PACE (29 cameras, 5 LiDAR units, 6 radar units) to a 6th-generation platform with 13 higher-resolution cameras, 4 LiDAR units, and 6 radar units, paired with a purpose-built all-electric robotaxi called the **Ojai**. **Baidu** took an open-ecosystem route, officially launching its **Apollo** open-source autonomous driving platform in April 2017 and later introducing the **Apollo RT6** as its next-generation robotaxi vehicle.
 
-Uber's self-driving history followed a comparable trajectory of retreat and later re-entry under a different model. After a 2018 fatal pedestrian crash in Tempe, Arizona, and years of heavy spending on its Advanced Technologies Group (ATG), Uber sold ATG to Aurora Innovation in late 2020. By 2026, the deck describes Uber making a comeback into autonomous driving, but with a fundamentally different business model: rather than building the hardware itself, Uber formed Uber Autonomous Solutions and signed multi-billion-dollar deals, including with NVIDIA and Rivian, to buy and deploy fleets of robotaxis built by others, in addition to an existing partnership with Waymo.
+Several high-profile robotaxi efforts did not survive in their original form:
 
-Three further companies round out the picture. Aptiv, the latest incarnation of Delphi (GM's former automotive parts division), has operated a self-driving ride-hailing fleet in Las Vegas since 2018 in partnership with Lyft, and its nuTonomy subsidiary gathered the real-world driving data underlying the nuScenes dataset, covering both Boston and Singapore and therefore both left- and right-hand-drive traffic. Aurora focuses on autonomous long-haul trucking, and by 2026 is described as the only such company legally operating on public US highways without human safety drivers, after logging over 250,000 fully driverless miles in 2025. Zoox distinguishes itself through its sensor design, with each corner pod housing two separate LiDAR units, one for surround view and one angled downward to cover blind spots near the wheels, alongside long-wave infrared cameras for detecting people and animals in low light, fog, or steam. Across all of these case studies, the deck's cross-company synthesis draws a single lesson: by 2020, success depended less on a single algorithm and more on the full autonomy "machine," sensors, data, maps, simulation, labeling, and safety operations together, and even well-funded programs like Cruise, Argo AI, and Uber ATG scaled back or shut down when that combined burden proved unsustainable.
+- **GM Cruise:** In December 2024, GM abruptly pulled funding for Cruise's autonomous ride-hailing business after spending roughly 9 billion USD and facing intense regulatory scrutiny following a severe late-2023 pedestrian incident, while also canceling the purpose-built **Cruise Origin** vehicle. GM absorbed Cruise LLC's software and technical teams into its internal engineering division to work on **Ultra Cruise**, a hands-free driving system using radar, camera, and LiDAR.
+- **Ford / Argo AI / Latitude AI:** Volkswagen invested 2.6 billion USD in Argo AI in 2020 as part of an alliance with Ford, yet Ford and VW shut Argo AI down entirely in late 2022 after judging that profitable mass-market robotaxis were still years away. Ford redirected Argo's technology into **Latitude AI**, whose sole objective is building "hands-free, eyes-off" Level 3 automated driving systems for personally owned Ford vehicles rather than operating a commercial robotaxi service.
+- **Uber (ATG and 2026 platform re-entry):** Following a 2018 fatal pedestrian crash in Tempe, Arizona, and heavy spending on its Advanced Technologies Group (ATG), Uber sold ATG to **Aurora Innovation** in late 2020. By 2026, Uber re-entered autonomous mobility through **Uber Autonomous Solutions** with an asset-light partnership model: signing multi-billion-dollar deals (including with NVIDIA and Rivian, alongside an existing Waymo partnership) to buy and deploy robotaxi fleets built by others rather than developing vehicle hardware in-house.
+
+Three additional platforms highlight diverse engineering and commercial strategies:
+
+- **Aptiv:** The latest incarnation of Delphi (GM's former automotive parts division), operating a self-driving ride-hailing fleet in Las Vegas since 2018 with Lyft. Its **nuTonomy** subsidiary collected the real-world driving data for the **nuScenes** dataset in Boston and Singapore, spanning both left-hand-drive and right-hand-drive traffic.
+- **Aurora:** Focused on autonomous long-haul trucking rather than passenger robotaxis. After logging over 250,000 fully driverless miles in 2025, Aurora by 2026 is the only autonomous trucking company legally operating on public US highways without human safety drivers as it transitions from R&D to commercialization.
+- **Zoox:** Distinguished by its corner-pod sensor architecture, where each corner pod contains **two separate LiDAR units** (one for surround view and one angled downward to cover blind spots near the wheels), supplemented by **long-wave infrared (LWIR) cameras** for detecting people and animals in low light, fog, or steam.
+
+Across all eight programs, the overarching industry lesson is clear: by 2020, success depended less on any single superior algorithm and more on the full autonomy operational stack (sensors, data, maps, simulation, labeling, and safety operations). Even heavily funded programs such as Cruise, Argo AI, and Uber ATG scaled back or shut down when the combined capital, regulatory, and safety burden exceeded viable commercial timelines.
 
 ## Key Concepts
 
-| Company / Platform | Key facts from the deck |
-|---|---|
-| **Waymo** | A continuation of Google's self-driving project, officially established as a separate Alphabet company in 2016. Its 6th-generation hardware reduced camera count from 29 (5th generation, Jaguar I-PACE) to 13 (upgraded to 17-megapixel imagers) and reduced LiDAR units from 5 to 4, while radar units stayed at 6. Its flagship 6th-generation vehicle is the Ojai, a custom-built, all-electric robotaxi manufactured as a "glider" by Zeekr, featuring a rider-first design with sliding doors, a flat floor, no B-pillar, low step-in height, and no steering wheel. |
-| **Baidu Apollo** | Officially launched as an open-source autonomous driving platform in April 2017. Apollo RT6 is described as Baidu's next-generation autonomous vehicle, associated with Apollo self-driving taxis. |
-| **GM Cruise** | In December 2024, GM abruptly pulled funding for Cruise's autonomous ride-hailing business, after burning through roughly $9 billion and facing intense regulatory scrutiny following a severe pedestrian incident in late 2023; GM also officially canceled the Cruise Origin. GM absorbed Cruise LLC's software and technical teams into its internal engineering division, directing them toward Ultra Cruise, a hands-free driving system using radar, camera, and LiDAR. |
-| **Ford / Argo AI / Latitude AI** | VW invested $2.6 billion in Argo AI in 2020 as part of a Ford alliance. Ford and VW abruptly shut Argo AI down entirely in late 2022, judging that profitable, mass-market robotaxis were still years away. Ford's successor effort, Latitude AI, has the sole mission of building "hands-free, eyes-off" Level 3 automated driving systems for everyday, personally owned Ford vehicles, abandoning the commercial robotaxi goal. |
-| **Uber (ATG and the 2026 comeback)** | After a 2018 fatal pedestrian crash in Tempe, Arizona, and years of heavy spending, Uber sold its Advanced Technologies Group (ATG) to Aurora Innovation in late 2020. By 2026, Uber re-entered the space via Uber Autonomous Solutions, signing multi-billion-dollar deals with NVIDIA and Rivian (alongside an existing Waymo partnership) to buy and deploy fleets of robotaxis built by others, rather than building its own hardware. |
-| **Aptiv** | The latest incarnation of Delphi, GM's former automotive parts division. Has operated a self-driving ride-hailing fleet in Las Vegas since 2018 in partnership with Lyft. Its nuTonomy subsidiary gathered the real-world driving data behind the nuScenes dataset, collected in both Boston and Singapore, covering both left- and right-hand-drive traffic. |
-| **Aurora** | Focuses on autonomous long-haul trucking. By 2026, described as the only such company legally operating on public US highways without human safety drivers, after logging over 250,000 fully driverless miles in 2025, as it transitions from R&D to full-scale commercialization. |
-| **Zoox** | Distinguished by its sensor design: each corner pod houses two separate LiDAR units, one providing a surround view and one angled downward to cover blind spots near the wheels. Also uses long-wave infrared cameras specifically to detect people and animals in low light, fog, or steam. |
+| Company / Platform | Key Engineering and Business Facts |
+| :--- | :--- |
+| **Waymo** | Continuation of Google's self-driving project; established as a separate Alphabet company in 2016. 6th-gen hardware reduced cameras from 29 (5th-gen Jaguar I-PACE) to 13 (17-megapixel imagers) and LiDAR units from 5 to 4, keeping radar at 6. Flagship 6th-gen vehicle is the **Ojai**, an all-electric glider built by **Zeekr** with sliding doors, flat floor, no B-pillar, low step-in height, and no steering wheel. |
+| **Baidu Apollo** | Officially launched as an open-source autonomous driving platform in April 2017. **Apollo RT6** is Baidu's next-generation autonomous vehicle for self-driving taxi operations. |
+| **GM Cruise** | GM pulled funding for Cruise's robotaxi business in December 2024 after spending roughly 9 billion USD and facing intense regulatory scrutiny after a severe late-2023 pedestrian incident; canceled the **Cruise Origin**. Absorbed Cruise LLC's software and technical teams into GM internal engineering for **Ultra Cruise** (radar, camera, LiDAR). |
+| **Ford / Argo AI / Latitude AI** | VW invested 2.6 billion USD in Argo AI in 2020 within a Ford alliance; Ford and VW shut Argo AI down entirely in late 2022 because profitable mass-market robotaxis remained years away. Ford pivoted the technology to **Latitude AI**, focused solely on "hands-free, eyes-off" Level 3 driving for personally owned Ford cars. |
+| **Uber (ATG and 2026 comeback)** | Sold its Advanced Technologies Group (ATG) to **Aurora Innovation** in late 2020 following a 2018 fatal pedestrian crash in Tempe, Arizona, and heavy spending. Returned by 2026 via **Uber Autonomous Solutions**, signing multi-billion-dollar deals (including with NVIDIA and Rivian, plus a Waymo partnership) to buy and deploy third-party robotaxi fleets rather than building hardware itself. |
+| **Aptiv** | Latest incarnation of **Delphi** (GM's former automotive parts division). Operated a Las Vegas self-driving ride-hailing fleet since 2018 with **Lyft**. Its **nuTonomy** subsidiary collected the **nuScenes** dataset in Boston and Singapore (both left- and right-hand-drive traffic). |
+| **Aurora** | Focuses on autonomous long-haul trucking. Logged over 250,000 fully driverless miles in 2025; by 2026, the only autonomous trucking company legally operating on public US highways without human safety drivers. |
+| **Zoox** | Corner-pod sensor layout houses **two separate LiDAR units per corner pod** (one surround-view, one angled downward for near-wheel blind spots) plus **long-wave infrared (LWIR) cameras** to detect pedestrians and animals in low light, fog, or steam. |
 
-- **Cross-company synthesis / platform-race lesson**: by 2020, success in the AV industry depended less on a single algorithm and more on the full autonomy machine, sensors, data, maps, simulation, labeling, and safety operations together. Even well-funded programs (Cruise, Argo AI, Uber ATG) scaled back or shut down when the combined capital, regulatory, and safety burden proved unsustainable.
+- **Cross-Company Platform Lesson:**
+  - By 2020, viable AV deployment depended less on one standout algorithm and more on the full operational autonomy stack: sensors, data pipelines, maps, simulation, labeling, and safety operations.
+  - Well-funded programs (Cruise, Argo AI, Uber ATG) exited robotaxi development when capital burn, regulatory friction, and safety operations outpaced commercial returns.
 
 ## Worked Examples
 
-The deck contains several concrete, specific figures worth retaining precisely:
+### Example 1: Quantitative Sensor Consolidation in Waymo Gen 5 vs. Gen 6
 
-- **Waymo hardware generations**: 5th generation (Jaguar I-PACE) had 29 cameras and 5 LiDAR units; 6th generation reduced this to 13 cameras (17-megapixel imagers) and 4 LiDAR units, while radar stayed at 6 units.
-- **Apollo timeline**: officially launched April 2017.
-- **Cruise shutdown economics**: GM pulled funding in December 2024, after burning roughly $9 billion, following a severe pedestrian incident in late 2023.
-- **Argo AI timeline**: VW invested $2.6 billion in 2020; Ford and VW shut Argo AI down in late 2022.
-- **Uber ATG timeline**: fatal pedestrian crash in Tempe, Arizona in 2018; ATG sold to Aurora Innovation in late 2020; Uber's comeback via Uber Autonomous Solutions described as occurring by 2026.
-- **Aptiv / nuScenes**: self-driving ride-hailing fleet in Las Vegas since 2018; nuScenes data gathered in Boston and Singapore.
-- **Aurora**: over 250,000 fully driverless miles logged in 2025, described as the only long-haul trucking company legally operating on public US highways without human safety drivers by 2026.
+Comparing Waymo's 5th-generation (Jaguar I-PACE) and 6th-generation (Ojai) sensor suites illustrates how higher-resolution imagers reduce sensor count and system cost without reducing coverage:
+
+| Sensor Modality | Gen 5 Count | Gen 6 Count | Relative Change |
+| :--- | :--- | :--- | :--- |
+| Cameras | $29$ | $13$ (17 MP imagers) | $-55.2\%$ |
+| LiDAR | $5$ | $4$ | $-20.0\%$ |
+| Radar | $6$ | $6$ | $0.0\%$ |
+| **Total Listed Units** | **$40$** | **$23$** | **$-42.5\%$** |
+
+Specifically, the camera reduction fraction is:
+
+$$
+\frac{29 - 13}{29} = \frac{16}{29} \approx 55.2\%
+$$
+
+and the total reduction across cameras, LiDAR, and radar is:
+
+$$
+\frac{40 - 23}{40} = \frac{17}{40} = 42.5\%
+$$
+
+Consolidating hardware lowers bill-of-materials cost, simplifies extrinsic calibration, and reduces onboard sensor-ingestion bandwidth while preserving multi-modal redundancy across camera, LiDAR, and radar.
+
+### Example 2: Strategic Pivots After Robotaxi Exits
+
+| Program | Original Goal | Exit Trigger and Timing | Post-Exit Strategy |
+| :--- | :--- | :--- | :--- |
+| **GM Cruise** | Owned L4 commercial robotaxi fleet + Cruise Origin | ~9 billion USD burn + regulatory scrutiny after late-2023 pedestrian incident (Dec 2024) | Teams absorbed internally by GM for **Ultra Cruise** (consumer hands-free radar/camera/LiDAR system) |
+| **Argo AI** | Commercial robotaxi stack backed by Ford + VW (2.6 billion USD VW investment in 2020) | Profitable mass-market robotaxis judged still years away (late 2022) | Technology redirected to **Latitude AI** for consumer **Level 3** ("hands-free, eyes-off") Ford vehicles |
+| **Uber ATG** | In-house self-driving hardware + software stack | 2018 fatal pedestrian crash in Tempe, AZ + heavy R&D burn (sold to Aurora, late 2020) | Re-entered by 2026 via **Uber Autonomous Solutions**, partnering (NVIDIA, Rivian, Waymo) to deploy third-party fleets |
 
 ## Practice Questions
 
-**Q1.** Compare the fates of GM Cruise and Ford's Argo AI. What do these two cases have in common in terms of timing and underlying cause, according to the deck?
+**Q1.** Compare the shutdowns of GM Cruise and Ford/VW's Argo AI in terms of timing, capital scale, and underlying commercial cause.
 
-> **Answer:** Both were large, heavily funded robotaxi efforts that were abruptly shut down within roughly two years of each other, Argo AI in late 2022 and Cruise in December 2024 (with Cruise's issues beginning after a late 2023 pedestrian incident). In both cases, the deck attributes the shutdown to the companies and their backers judging that profitable, mass-market robotaxi commercialization was not achievable within an acceptable cost and timeline, after burning through billions of dollars (roughly $9 billion for Cruise, $2.6 billion in VW's 2020 investment for Argo AI).
+> **Answer:** Argo AI was shut down in late 2022 (after VW invested 2.6 billion USD in 2020) and GM pulled Cruise's robotaxi funding in December 2024 (after roughly 9 billion USD in spending and regulatory scrutiny following a severe late-2023 pedestrian incident). In both cases, backers concluded that profitable, mass-market commercial robotaxi deployment was not viable within an acceptable capital and regulatory timeline.
 
-**Q2.** What happened to the technology and personnel from Cruise and Argo AI after each was shut down, and how do the successor efforts (Ultra Cruise and Latitude AI) differ in stated mission from the original robotaxi goals?
+**Q2.** How did GM and Ford repurpose personnel and technology from Cruise and Argo AI, and how do Ultra Cruise and Latitude AI differ from the original robotaxi objectives?
 
-> **Answer:** GM absorbed Cruise LLC's software and technical teams into its internal engineering division, redirecting them toward Ultra Cruise, a hands-free driving system using radar, camera, and LiDAR. Ford redirected Argo AI's technology toward Latitude AI, whose sole mission is building "hands-free, eyes-off" Level 3 automated driving for personally owned vehicles. Both successor efforts abandon the original goal of a commercial robotaxi service in favor of driver-assistance-style systems for consumer-owned cars.
+> **Answer:** GM absorbed Cruise LLC's software and technical teams into its internal engineering division to build Ultra Cruise, a hands-free system using radar, camera, and LiDAR. Ford redirected Argo AI's technology into Latitude AI to build "hands-free, eyes-off" Level 3 automated driving systems for personally owned Ford cars. Both pivoted away from commercial robotaxi fleets toward consumer-owned vehicle automation.
 
-**Q3.** How did Uber's business model for autonomous driving change between its original ATG era and its 2026 comeback?
+**Q3.** Contrast Uber's original ATG autonomy strategy with its 2026 comeback through Uber Autonomous Solutions.
 
-> **Answer:** During the ATG era, Uber built and operated its own self-driving hardware and software in-house, an effort that ended after the 2018 Tempe, Arizona fatal pedestrian crash and the eventual sale of ATG to Aurora Innovation in late 2020. By 2026, Uber's comeback through Uber Autonomous Solutions instead relies on multi-billion-dollar deals with partners like NVIDIA and Rivian (plus an existing Waymo partnership) to buy and deploy third-party-built robotaxi fleets on its network, rather than building the hardware itself.
+> **Answer:** Under ATG, Uber developed its own autonomous vehicle hardware and software stack in-house before selling ATG to Aurora Innovation in late 2020 following the 2018 Tempe, Arizona fatal pedestrian crash and heavy spending. By 2026, Uber Autonomous Solutions shifted to a fleet-partner model, signing multi-billion-dollar deals (including with NVIDIA and Rivian, alongside a Waymo partnership) to buy and deploy robotaxis built by third parties rather than developing hardware itself.
 
-**Q4.** What distinguishes Aurora's commercial focus from the robotaxi-centered efforts of Waymo, Cruise, and Uber, and what specific 2025-2026 milestone does the deck cite for Aurora?
+**Q4.** How do Zoox's sensor suite and Aurora's commercial domain each stand out among major AV platforms?
 
-> **Answer:** Aurora focuses on autonomous long-haul trucking rather than passenger robotaxi service. The deck cites that by 2026, Aurora is described as the only autonomous long-haul trucking company legally operating on public US highways without human safety drivers, after logging over 250,000 fully driverless miles in 2025, marking its transition from R&D to full-scale commercialization.
+> **Answer:** Zoox mounts two separate LiDAR units in each corner pod (one for surround view and one angled downward for near-wheel blind spots) along with long-wave infrared cameras for detecting pedestrians and animals in low light, fog, or steam. Aurora differentiates commercially by targeting autonomous long-haul trucking rather than passenger robotaxis, logging over 250,000 fully driverless miles in 2025 and legally operating driverless trucks on public US highways by 2026.
 
-**Q5.** What is the deck's cross-company "platform race" lesson, and which specific companies does it use as illustrative evidence?
+**Q5.** What overarching platform lesson emerges from comparing surviving AV programs with exits like Cruise, Argo AI, and Uber ATG?
 
-> **Answer:** The lesson is that by 2020, success in the AV industry depended less on a single superior algorithm and more on the full autonomy machine, sensors, data, maps, simulation, labeling, and safety operations combined. The deck illustrates this with Cruise's shutdown, Argo AI's shutdown, and Uber ATG's sale to Aurora, each showing that even well-funded, technically capable programs scaled back or shut down when the combined capital, regulatory, and safety burden became unsustainable.
+> **Answer:** By 2020, sustainable AV deployment depended less on any single superior algorithm and more on integrating the full operational autonomy stack (sensors, data, maps, simulation, labeling, and safety operations). Even heavily funded, technically strong programs exited when the combined capital, regulatory, and operational safety burden became unsustainable.
