@@ -1,5 +1,6 @@
 # Camera 3D Detection Timeline: FCOS3D and PGD
 
+
 ## Overview
 
 Camera-only 3D object detection asks how a perception model can predict metric 3D bounding boxes in meters from RGB images alone, without LiDAR range measurements. Across the autonomous driving literature, camera-only approaches fall into five families: monocular per-camera detectors, lift-splat explicit depth methods, 3D query methods, sparse or streaming temporal query methods, and production multi-camera systems.
@@ -76,3 +77,5 @@ The spread of probabilities across bins also yields a depth uncertainty score, w
 **Q5.** How would you design a controlled experiment to verify whether temporal reasoning actually drives the accuracy gains between single-frame and multi-frame camera 3D detectors?
 
 > **Answer:** Fix the image backbone, input resolution, training schedule, data augmentation, and dataset split, and vary only the temporal fusion module (comparing a single-frame baseline against a multi-frame model using ego-motion-aligned past frames). Train both configurations across multiple random seeds and report mean and standard deviation for mAP, NDS, and velocity error (mAVE). Holding the backbone and training recipe constant isolates the effect of temporal cues from backbone capacity or hyperparameter differences.
+
+---

@@ -1,5 +1,6 @@
 # DETR3D: Sparse 3D Object Queries
 
+
 ## Overview
 
 Camera-only 3D object detection architectures fall into three primary families: depth-lifted BEV grids (such as BEVDet and BEVDepth), dense BEV query transformers (such as BEVFormer), and sparse object-centric query detectors (such as DETR3D, PETR, StreamPETR, and Sparse4D). DETR3D carries the end-to-end set-prediction paradigm of 2D DETR directly into 3D multi-camera space.
@@ -86,3 +87,5 @@ This count isolates geometric projection operations only; total runtime and accu
 **Q5.** Compare the number of query-to-camera projections per layer for DETR3D ($900$ queries, $6$ cameras) versus a dense $200 \times 200$ BEV grid ($6$ cameras), and state two important factors this projection count omits.
 
 > **Answer:** DETR3D performs $900 \times 6 = 5{,}400$ projections per layer, while a $200 \times 200$ dense BEV grid performs $40{,}000 \times 6 = 240{,}000$ projections (about $44.4\times$ more). However, counting projections alone omits (1) the cost of multi-scale bilinear sampling, query self-attention ($O(N_q^2)$), and backbone feature extraction, and (2) downstream detection accuracy and recall (for example, dense BEV grids can also serve dense tasks like BEV segmentation directly).
+
+---

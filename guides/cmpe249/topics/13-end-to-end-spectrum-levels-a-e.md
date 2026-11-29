@@ -1,5 +1,6 @@
 # End-to-End as a Spectrum (Levels A-E)
 
+
 ## Overview
 
 End-to-end autonomous driving is not a binary switch between hand-coded rules and a single black-box neural network. Instead, driving stacks occupy a five-level architectural spectrum running from Level A to Level E, each representing a different balance between learned representations and classical engineering structure. Level A sits at the most modular extreme, pairing learned perception with a classic rule-based or optimization-based planner. Moving toward greater end-to-end learning, Level B uses a shared BEV state with learned prediction, Level C uses a planning-oriented multi-task network, and Level D generates tokenized trajectory outputs from a multimodal large language model (MLLM). Level E sits at the most learned extreme: a world model paired with a policy trained via closed-loop learning.
@@ -70,3 +71,5 @@ Suppose an autonomous vehicle team deploys a Level D tokenized MLLM policy to ha
 **Q5.** How does the Level A to E spectrum connect to the broader tradeoff between end-to-end driving being attractive and dangerous?
 
 > **Answer:** Moving from Level A toward Level E captures the attractive side of end-to-end driving by expanding learning capacity and directly optimizing driving behavior. At the same time, it amplifies the dangerous side by hiding internal interfaces and reducing verifiability, turning a binary debate into a continuous design tradeoff.
+
+---

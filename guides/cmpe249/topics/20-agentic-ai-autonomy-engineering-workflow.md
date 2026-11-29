@@ -1,5 +1,6 @@
 # Agentic AI in the Autonomy Engineering Workflow
 
+
 ## Overview
 
 In autonomy engineering, agentic AI is **not just a chat interface**. Its core engineering role is acting as an active **controller for data, tools, memory, simulation, and evaluation**. Rather than passively answering conversational prompts outside the development stack, an agentic controller orchestrates multi-step engineering workflows across fleet logs, annotation pipelines, simulators, and verification records.
@@ -69,3 +70,5 @@ Suppose fleet monitoring flags a sudden uptick in uncomfortable hard-braking eve
 **Q5.** Why must agentic AI remain bounded to engineering workflow control rather than acting as an unchecked vehicle driver?
 
 > **Answer:** Agentic AI adds high value as an offline controller over data, tools, memory, simulation, and evaluation (supporting failure mining, auto-labeling QA, and safety case traceability), where human engineers review outcomes. Placing an unchecked agent directly inside safety-critical driving control loops would bypass deterministic safety bounds and verifiable release governance.
+
+---

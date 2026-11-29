@@ -1,5 +1,6 @@
 # Vision-Language-Action (VLA) Intro-Level Definition
 
+
 ## Overview
 
 A Vision-Language-Action (VLA) model unifies three modalities, vision, language, and action, inside a single foundation model. Concretely, a VLA model ingests visual observations (such as camera images of a scene) alongside natural language instructions and outputs low-level tokenized actions directly in one forward pass. This design contrasts with traditional modular pipelines, which chain isolated software components such as a perception detector, a language parser, a separate motion planner, and a low-level controller.
@@ -67,3 +68,5 @@ $$N_{\text{tokens}} = m \times H = 7 \times 8 = 56\text{ tokens}$$
 **Q5.** What capability is lost if (a) the Language input is removed from a VLA, or (b) the output is restricted to natural-language text instead of tokenized actions?
 
 > **Answer:** (a) Removing Language reduces the system to a Vision-Action policy that cannot be steered dynamically by natural-language task instructions. (b) Restricting output to text descriptions removes the Action modality, leaving a Vision-Language Model that can describe scenes but cannot directly drive physical actuators.
+
+---

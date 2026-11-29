@@ -1,5 +1,6 @@
 # PointPillars: Pillarization and the Pillar Feature Net
 
+
 ## Overview
 
 PointPillars (Lang et al., CVPR 2019) detects oriented 3D bounding boxes from LiDAR point clouds by removing the vertical spatial dimension early in the pipeline. The horizontal $x$-$y$ plane is divided into a regular 2D grid where each cell spans the full vertical range as a column called a pillar. Each non-empty pillar is encoded into a fixed-length feature vector by a lightweight PointNet-style module, then scattered back onto the 2D grid to form a dense bird's-eye-view (BEV) pseudo-image.
@@ -83,3 +84,5 @@ $$
 **Q5.** A tall pedestrian stands next to an overhang inside the same BEV pillar cell, while a nearby parked car occupies cells with points concentrated near one height band. Which object suffers more from pillar compression, and why?
 
 > **Answer:** The tall pedestrian under the overhang suffers more. Because a pillar collapses all vertical levels into a single feature vector via channel-wise max pooling, returns from the overhang and the pedestrian's head and torso are mixed into one descriptor. The parked car's returns occupy a narrower, isolated height band without competing vertical structures, so collapsing the vertical axis causes less ambiguity.
+
+---

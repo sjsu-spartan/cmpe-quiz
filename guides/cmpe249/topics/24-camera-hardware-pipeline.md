@@ -1,5 +1,6 @@
 # Camera Hardware Pipeline (Lens to Model Input)
 
+
 ## Overview
 
 Before a neural network processes a camera frame, the incoming light passes through a sequence of optical, electronic, and digital stages:
@@ -73,3 +74,5 @@ If an object spans half the frame height ($10\text{ ms}$ of readout skew), its l
 **Q5.** Where do the ISP and Compression stages sit in the camera pipeline, and why do they matter to perception engineers?
 
 > **Answer:** ISP follows Exposure and immediately precedes Compression, both occurring before Timestamp and Model input. Because ISP algorithms alter dynamic range and texture and compression discards high-frequency detail, misconfigured ISP or aggressive compression can degrade small-object detection without any bug in the neural network architecture.
+
+---

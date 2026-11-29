@@ -1,5 +1,6 @@
 # Before and Beyond Sliding Windows: Region Proposals and R-CNN
 
+
 ## Overview
 
 Before region-proposal methods emerged, the straightforward way to apply an image classifier to object detection was exhaustive **sliding-window search**: crop the image at every spatial location, scale, and aspect ratio, and run a classifier on every window to test whether an object is present. The fundamental weakness of sliding windows is computational explosion: evaluating millions of candidate crops per frame incurs prohibitive latency, especially when each window requires a deep neural network forward pass.
@@ -66,3 +67,5 @@ Even at $20\text{ ms}$ per CNN forward pass, evaluating $1.5 \times 10^6$ slidin
 **Q5.** Beyond slow inference from running $\approx 2{,}000$ CNN forward passes, what training-objective weakness of R-CNN motivated Fast R-CNN and Faster R-CNN?
 
 > **Answer:** R-CNN relies on disjoint, separately trained ("ad hoc") objectives: CNN features are extracted and frozen offline, then per-class binary SVMs and linear bounding-box regressors are trained separately rather than optimizing the full network jointly under one unified differentiable loss.
+
+---

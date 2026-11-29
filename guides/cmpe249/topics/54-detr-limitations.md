@@ -1,5 +1,6 @@
 # DETR Limitations
 
+
 ## Overview
 
 Despite introducing a clean, NMS-free set-prediction paradigm, the original DETR (Carion et al., 2020) exhibits three interrelated engineering bottlenecks that directly motivated Deformable DETR, DAB-DETR, DN-DETR, and DINO: slow training convergence, weak small-object detection, and quadratic encoder attention cost.
@@ -51,3 +52,5 @@ Increasing spatial resolution by $4 \times$ along each axis increases token coun
 
 **Q5.** Is weak small-object accuracy an inherent limitation of bipartite-matching set prediction?
 > **Answer:** No. Successors such as Deformable DETR keep set prediction and Hungarian matching intact while adding sparse multi-scale attention, achieving strong small-object AP and roughly $10\times$ faster convergence.
+
+---

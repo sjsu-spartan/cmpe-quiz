@@ -1,5 +1,6 @@
 # BEV Representation: Explicit Lifting vs Query Sampling
 
+
 ## Overview
 
 Multi-camera bird's-eye-view (BEV) perception builds a top-down metric representation of the scene through two contrasting geometric paradigms. **Explicit lifting** (such as Lift-Splat-Shoot, BEVDet, and BEVDepth) works **bottom-up**: every 2D image pixel predicts a discrete depth probability distribution and pushes its features out along camera rays into 3D frustum points before splatting into BEV cells. **Query sampling** (exemplified by **BEVFormer**) works **top-down**: a predefined metric grid of learnable BEV queries projects vertical 3D pillar reference points into the surround cameras and pulls visual evidence via sparse deformable cross-attention.
@@ -76,3 +77,5 @@ Because $64\text{ GB}$ far exceeds on-chip embedded VRAM budgets, occupancy netw
 **Q5.** Calculate the fp16 memory footprint of a $1000 \times 1000 \times 1000$ dense 3D occupancy grid with $1$ channel versus $32$ channels, and explain the architectural strategy volumetric occupancy networks use to fit on embedded vehicle hardware.
 
 > **Answer:** A $1000^3 = 10^9$ voxel grid in fp16 ($2$ bytes/value) takes $2\text{ GB}$ for $1$ channel and $64\text{ GB}$ for $32$ channels. Because multi-channel full-resolution 3D volumes exceed embedded automotive memory and latency budgets, occupancy networks perform 3D spatial query attention and temporal ego-motion fusion on a compact coarse 4D feature volume $[C, T, X, Y, Z]$ and upsample only at the output stage (or evaluate continuous 3D coordinates on demand).
+
+---

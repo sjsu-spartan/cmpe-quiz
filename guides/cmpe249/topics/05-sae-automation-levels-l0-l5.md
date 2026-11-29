@@ -1,5 +1,6 @@
 # SAE Automation Levels L0-L5
 
+
 ## Overview
 
 The SAE International framework defines six levels of driving automation, L0 through L5, distinguished by how control, monitoring, fallback duty, and legal accountability are divided between the human driver and the automated driving system:
@@ -78,3 +79,5 @@ $$d_{40} = v_{40} \cdot t_{\text{takeover}} \approx 178.8\text{ m}, \qquad d_{60
 **Q5.** Compare Waymo's and Tesla's deployment philosophies and explain why Waymo's L4 is not simply a more advanced version of Tesla's L2.
 
 > **Answer:** Waymo pursues geofenced L4 robotaxi service using a mapped ODD, redundant multi-modal sensors, and centralized fleet operations where the system owns liability with no human fallback. Tesla pursues camera-first fleet learning with consumer-supervised L2, an end-to-end policy push, and an Austin robotaxi pilot. Calling Waymo simply a more advanced L2 misses a fundamental difference in liability architecture and fallback design rather than just capability maturity.
+
+---

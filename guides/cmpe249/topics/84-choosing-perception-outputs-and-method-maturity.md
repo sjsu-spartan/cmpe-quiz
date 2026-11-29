@@ -1,5 +1,6 @@
 # Choosing a Perception Output: Detection, Segmentation, Panoptic, Occupancy, and Method Maturity
 
+
 ## Overview
 
 Autonomous driving stacks rarely rely on a single perception representation. Different downstream modules (tracking, behavior forecasting, static mapping, and trajectory planning) require different scene abstractions:
@@ -94,3 +95,5 @@ $$
 **Q5.** Compute $\text{PQ}$ when $\text{SQ} = 0.80$ and $\text{RQ} = 0.75$, and explain what each factor measures.
 
 > **Answer:** $\text{PQ} = \text{SQ} \times \text{RQ} = 0.80 \times 0.75 = 0.60$. Segmentation quality ($\text{SQ}$) is the mean IoU over matched segments, measuring boundary overlap quality. Recognition quality ($\text{RQ}$) is an $F_1$-style score over matched segments, measuring how accurately segments are detected and matched.
+
+---

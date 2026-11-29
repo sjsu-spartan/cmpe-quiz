@@ -1,5 +1,6 @@
 # BEV Transformer: Encoder, Decoder, and Cross-Attention
 
+
 ## Overview
 
 Camera-to-BEV view transformation follows two main paradigms: explicit bottom-up depth lifting (such as Lift-Splat-Shoot, which projects every pixel into 3D via a predicted depth distribution) and learned attention via a Transformer decoder. A BEV Transformer maps multi-camera 2D image features into a bird's-eye-view (BEV) feature grid without explicit per-pixel depth bins.
@@ -78,3 +79,5 @@ $$s_{\text{bev}} \times s_c = 40{,}000 \times 16{,}896 = 675{,}840{,}000\text{ e
 **Q5.** State one core advantage and one core cost of Transformer cross-attention compared with explicit depth lifting (LSS) for camera-to-BEV view transformation.
 
 > **Answer:** The core advantage of cross-attention is that it avoids predicting an explicit dense per-pixel depth probability distribution and lifting every pixel into 3D frustum points, reducing sensitivity to discrete depth-bin errors. The core cost is dense attention scaling: attending globally from $s_{\text{bev}}$ BEV queries to $s_c$ camera tokens requires $O(s_{\text{bev}} s_c)$ memory and compute per head (over $1.35\text{ GB}$ per head in fp16 for a $200 \times 200$ grid with $16{,}896$ camera tokens), forcing practical architectures to introduce sparse or deformable sampling.
+
+---

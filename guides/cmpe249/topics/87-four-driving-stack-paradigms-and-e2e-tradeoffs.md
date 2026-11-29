@@ -1,5 +1,6 @@
 # Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs
 
+
 ## Overview
 
 This topic covers the four architectural paradigms for building an autonomous driving stack ("where the gradients flow decides what the system can learn") and the systematic benefit-cost analysis of end-to-end (E2E) versus modular pipelines from Chen et al. (TPAMI 2024). Understanding gradient flow across module interfaces explains why most deployed systems adopt a hybrid compromise rather than a purely classical or purely black-box stack.
@@ -73,3 +74,5 @@ Suppose a classical detector outputs probability $p(\text{pedestrian}) = 0.48$ f
 **Q5.** Describe the practical architectural compromise that most real-world autonomous driving systems adopt.
 
 > **Answer:** Most systems keep perception and prediction heads as auxiliary supervision and runtime safety monitors, allow gradients to flow end to end through continuous features, and place a rule-based or learned safety layer outside the neural network.
+
+---

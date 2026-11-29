@@ -1,5 +1,6 @@
 # Semantic Occupancy: Definition and Label Generation
 
+
 ## Overview
 
 In 3D driving perception, bounding boxes describe discrete actors, whereas semantic occupancy describes the entire scene: free space, continuous surfaces, and irregular geometry. Rather than detecting only predefined object categories, 3D semantic occupancy assigns a geometric and semantic state to every voxel in a 3D volume around the vehicle.
@@ -101,3 +102,5 @@ Suppose a $1{,}000$-voxel region contains $80$ occupied voxels, $300$ ray-verifi
 **Q5.** Compare labeling all voxels outside a reconstructed surface mesh as `free` against applying a visibility mask that marks unobserved voxels as `unknown`. Why does this difference matter?
 
 > **Answer:** Labeling all mesh-exterior voxels as `free` is straightforward after Poisson reconstruction, but exterior space includes occluded regions behind walls or large vehicles that no ray ever checked. Applying a visibility mask marks those unchecked voxels as `unknown` and excludes them from training loss, preventing false free-space supervision and avoiding misleading safety assumptions.
+
+---

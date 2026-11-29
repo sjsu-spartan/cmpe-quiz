@@ -1,5 +1,6 @@
 # Depth Foundation Models: Losses, Data, and Metric Depth
 
+
 ## Overview
 
 A depth foundation model learns general-purpose scene geometry across diverse cameras, environments, and supervision sources, and is then reused or adapted for downstream perception tasks. Modern depth foundation recipes (from MiDaS through Depth Anything V2 and metric depth models) rest on three core pillars:
@@ -99,3 +100,5 @@ Lowering the teacher temperature sharpens the target distribution closer to one-
 **Q5.** A depth evaluation reports only dataset-wide AbsRel and $\delta_1$ without specifying depth ranges, LiDAR split handling, or scale source. What critical reporting practices are missing?
 
 > **Answer:** The report omits per-range-bin error tables (which expose long-range degradation), both raw metric and aligned scores, the number and held-out split of LiDAR evaluation points, and whether metric scale came from intrinsics conditioning or LiDAR fitting. Without these details, scale error cannot be separated from relative shape quality.
+
+---

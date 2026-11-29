@@ -1,5 +1,6 @@
 # PETR and StreamPETR: Position Embedding and Temporal Memory
 
+
 ## Overview
 
 Sparse 3D query detectors such as DETR3D avoid dense BEV grids by projecting predicted 3D reference points into 2D camera feature maps, but that point-sampling design is fragile whenever a predicted reference point misses the true object. **PETR** (Position Embedding Transformation for 3D Object Detection) removes explicit 3D-to-2D feature sampling by encoding 3D frustum coordinates directly into every 2D image feature token, turning multi-view image maps into 3D position-aware features that object queries can attend to globally.
@@ -71,3 +72,5 @@ Because point count scales linearly with $D$, finer depth discretization directl
 **Q5.** List the three task-specific query sets unified in PETRv2, along with each query set's initialization space and training loss, and identify one trade-off of sharing a single backbone and Transformer across all three tasks.
 
 > **Answer:** PETRv2 unifies (1) **detection queries**, trained with one-to-one Hungarian matching (classification + 3D box regression); (2) **BEV segmentation queries**, initialized in BEV space and trained with focal or cross-entropy loss on the BEV map; and (3) **lane queries**, initialized in 3D space and trained with focal loss plus $L_1$ coordinate offsets. Sharing one backbone and Transformer avoids running three separate perception pipelines, but multi-task sharing introduces gradient interference and capacity competition across tasks if task loss weights are not balanced carefully.
+
+---

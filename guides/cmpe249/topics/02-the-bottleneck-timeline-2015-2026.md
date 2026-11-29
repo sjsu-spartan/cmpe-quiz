@@ -1,5 +1,6 @@
 # The Bottleneck Timeline (2015 -> 2026)
 
+
 ## Overview
 
 Between 2015 and 2026, the dominant technical bottleneck in autonomous systems shifted repeatedly as earlier engineering constraints became tractable. Rather than converging on a single static problem, autonomy has progressed through four distinct bottleneck eras:
@@ -55,3 +56,5 @@ $$E_{\text{total}} = e_p + e_f + e_\pi + e_w$$
 **Q5.** What role do world models and agentic data engines play in addressing the 2025-2026 frontier bottleneck?
 
 > **Answer:** World models learn internal dynamics of how physical scenes evolve over time under candidate actions, supporting safer planning and simulation. Agentic data engines automate discovering, labeling, simulating, and evaluating rare long-tail scenarios that limit real-world generalization.
+
+---

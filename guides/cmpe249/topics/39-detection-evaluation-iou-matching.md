@@ -1,5 +1,6 @@
 # Detection Evaluation (IoU, TP/FP/FN Matching)
 
+
 ## Overview
 
 Object detection evaluation differs fundamentally from image classification evaluation. A classifier only predicts a class label, whereas a detector must predict both the class and a sufficiently accurate bounding box. Before precision and recall can be computed, predicted boxes must be matched to ground-truth objects using Intersection over Union (IoU).
@@ -94,3 +95,5 @@ Under Hard NMS with threshold $0.50$, $b_i$ would be deleted outright. Under Sof
 
 **Q5.** How does DIoU-NMS improve upon Hard NMS in crowded scenes?
 > **Answer:** DIoU-NMS replaces plain IoU with $\text{DIoU} = \text{IoU} - \rho^2 / c^2$, subtracting the normalized squared center distance between the two boxes. Two adjacent objects with overlapping boxes but separated centers have a smaller DIoU than plain IoU, reducing false suppression of distinct nearby targets.
+
+---

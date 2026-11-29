@@ -1,5 +1,6 @@
 # Hungarian Matching: Training Without NMS
 
+
 ## Overview
 
 Query-based 3D object detectors such as DETR3D, PETR, and PETRv2 output an unordered set of $N$ predicted boxes rather than a spatial grid of anchor or heatmap predictions. Computing a supervised training loss requires deciding which predicted box corresponds to each ground-truth object in the scene.
@@ -81,3 +82,5 @@ Even with identical classification confidence, Query A has a lower matching cost
 **Q5.** Why is it necessary to specify both the BEV encoder and the detection head when stating whether a 3D perception model uses Hungarian matching or NMS?
 
 > **Answer:** The view-transformation backbone (such as a BEV Transformer encoder or lift-splat encoder) produces a spatial BEV feature map, which is agnostic to how final boxes are decoded. A DETR-style object-query head placed on top of BEV features uses one-to-one Hungarian matching without NMS, whereas a dense CenterPoint-style heatmap head placed on the same BEV features uses per-cell heatmap supervision and requires NMS. Target assignment and NMS requirements are properties of the detection head and loss formulation.
+
+---

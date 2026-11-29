@@ -1,5 +1,6 @@
 # Tesla HydraNet (Shared Backbone + Task-Specific Heads)
 
+
 ## Overview
 
 Tesla's HydraNet applies multi-task learning to automotive vision by sharing a single large visual backbone across many perception tasks and attaching lightweight, specialized heads for each task. Rather than training and running a separate neural network for each perception output or each camera, HydraNet extracts multi-scale image features once through a shared trunk and branches into five named task-specific heads: object detection, lanes, semantics, depth, and traffic lights.
@@ -65,3 +66,5 @@ As an illustrative numerical check, suppose $B = 20\text{ GFLOPs}$ and $H = 2\te
 **Q5.** Despite HydraNet's multi-task inference efficiency, what key system-level limitation remained?
 
 > **Answer:** HydraNet still left planning and control as partly separate downstream systems. Even with a shared multi-task visual backbone, perception was not yet a unified world representation coupled tightly to decision-making.
+
+---

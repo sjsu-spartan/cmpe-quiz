@@ -1,5 +1,6 @@
 # PointPillars Loss, Training Loop, and NMS Inference
 
+
 ## Overview
 
 Training PointPillars combines a focal classification loss, a SmoothL1 3D box regression loss, and a cross-entropy direction loss over assigned anchors. At inference time, the detector converts dense predictions from hundreds of thousands of anchors into a compact set of 3D bounding boxes via sigmoid scoring, residual decoding, score thresholding, and non-maximum suppression (NMS).
@@ -91,3 +92,5 @@ Under an NMS IoU threshold of $0.50$, the lower-scoring box is suppressed becaus
 **Q5.** Why is a logging dictionary (`tb_dict`) kept separate from the scalar training loss (`rpn_loss`), and what happens if NMS is omitted at inference?
 
 > **Answer:** `tb_dict` stores detached scalar metrics (`cls`, `loc`, `dir`, `total`) for monitoring and cannot be differentiated by autograd; `rpn_loss` is the live differentiable scalar tensor used for backpropagation. If NMS is omitted at inference, a dense anchor head outputs clusters of dozens of overlapping high-scoring boxes around every object, severely degrading precision and downstream tracking.
+
+---

@@ -1,5 +1,6 @@
 # SurroundOcc (3D Spatial Cross-Attention) and OccNet (Occupancy Descriptor and Planning)
 
+
 ## Overview
 
 While tri-perspective plane factorization reduces 3D memory cost, SurroundOcc and OccNet demonstrate that full 3D volumetric attention is practical for multi-camera perception when combined with sparse deformable sampling and coarse-to-fine decoding. Together they form two core architectures for camera-only 3D occupancy: SurroundOcc focuses on lifting multi-view images into a dense 3D semantic volume, and OccNet elevates that temporally fused occupancy volume into a shared scene descriptor for perception and motion planning.
@@ -116,3 +117,5 @@ $$p_t = p_{t-1} + \Delta p_t = (10.0 + 1.0,\; 2.0 - 0.5)\text{ m} = (11.0, 1.5)\
 **Q5.** What does the GRU refinement stage add after candidate selection in OccNet, and why does it incorporate front-view features $F_{\text{front}}$?
 
 > **Answer:** The $\arg\min$ step selects a coarse, rigid trajectory from a discrete candidate set. The GRU refines the path autoregressively via $p_t = p_{t-1} + \Delta p_t$, using its hidden state to preserve motion continuity and adapt smoothly to surrounding traffic. Front-view features $F_{\text{front}}$ supply vertical and fine visual cues, such as a changing traffic light or a partially occluded pedestrian, that top-down BEV compression may miss.
+
+---

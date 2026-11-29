@@ -1,5 +1,6 @@
 # Camera Depth Bins and Lifting to BEV
 
+
 ## Overview
 
 Unlike LiDAR, which directly measures 3D range, a single camera pixel specifies a viewing direction (ray) without telling how far away the observed surface lies. To construct a bird's-eye-view (BEV) grid from surround cameras, a camera perception pipeline must lift 2D image features into 3D space.
@@ -68,3 +69,5 @@ $$\mathbb{E}[d] = \sum_{k=1}^{3} p_k d_k = 0.2312(2) + 0.6285(4) + 0.1402(6) = 0
 **Q5.** In the DenseTransformer view-transformation module, what does the flattened 1D convolution (`fc`) map, and why does it act like a dense layer?
 
 > **Answer:** After cropping the image feature map to a fixed height and flattening the channel and height dimensions, the 1D convolution (`fc`, with kernel width $1$) maps perspective $UV$ column features to depth-indexed $UZ$ features before calibration-based BEV resampling. Applying a $1 \times 1$ convolution over flattened channel-by-height vectors acts as a fully connected (dense) linear projection independently at every horizontal image column.
+
+---

@@ -1,5 +1,6 @@
 # Industry Shift to End-to-End Driving and VLA/VLM Stacks
 
+
 ## Overview
 
 This topic covers the architectural transition from traditional modular autonomous driving pipelines to full deep learning, end-to-end (E2E) neural networks, and Vision-Language-Action (VLA) / Vision-Language Model (VLM) systems. It traces the two-step evolution from hand-coded planning to unified perception-planning networks and compares three real-world production deployments: Tesla FSD v12+, Li Auto OTA 6.4, and Xpeng P7.
@@ -76,3 +77,5 @@ If a single VLM + VLA inference pass runs at 10 Hz (100 ms budget, illustrative 
 **Q5.** What progression of planning heads and which evaluation benchmarks define the modern end-to-end driving landscape?
 
 > **Answer:** Planning heads progressed along `Regression -> vocabulary -> diffusion -> RL`, while evaluation centers on ego-status shortcuts, evaluation protocols, and the `NAVSIM` and `Bench2Drive` benchmarks.
+
+---

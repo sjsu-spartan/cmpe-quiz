@@ -1,5 +1,6 @@
 # Driving as Vision-Language-Action (VLA), and VLA + Robotics
 
+
 ## Overview
 
 Framing autonomous driving as a Vision-Language-Action (VLA) problem does not mean a conversational chatbot literally drives the car by issuing spoken instructions. Instead, VLA means that perception, semantics, goals, and physical actions are trained inside a unified representation. In driving, this architecture follows a four-stage closed-loop pipeline: **Vision** (cameras, LiDAR, radar), **Language** (goals, rules, explanations), **Action** (trajectory, control), and **Feedback** (closed-loop outcomes).
@@ -74,3 +75,5 @@ Suppose an autonomous vehicle approaches a double-parked delivery van blocking t
 **Q5.** What five factors make autonomous driving a "special robot," and what four themes form the shared research frontier with robotics VLA?
 
 > **Answer:** Driving combines high speed, high mass, social interaction, partial observability, and strict safety requirements. The shared research frontier consists of reusable representations, action tokens, world models, and simulation-to-real transfer, converging toward generalist embodied intelligence.
+
+---

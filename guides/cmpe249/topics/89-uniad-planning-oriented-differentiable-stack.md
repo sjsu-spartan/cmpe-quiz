@@ -1,5 +1,6 @@
 # UniAD: Planning-Oriented Differentiable Autonomous Driving
 
+
 ## Overview
 
 This topic covers **UniAD** (CVPR 2023 Best Paper), the canonical "modular but end-to-end differentiable" autonomous driving stack. UniAD preserves interpretable perception and prediction modules (`TrackFormer`, `MapFormer`, `MotionFormer`, `OccFormer`, and `Planner`) as transformer decoders connected via continuous queries rather than thresholded boxes, allowing every module to be trained jointly toward planning while exposing its compute bottleneck (`1.8 FPS` on an A100) that motivated faster successors (`VAD`, `SparseDrive`, `PARA-Drive`).
@@ -87,3 +88,5 @@ $$\text{Latency} = \frac{1000\text{ ms}}{1.8\text{ FPS}} \approx 555.6\text{ ms/
 **Q5.** What is UniAD's runtime speed on an A100 GPU, what per-frame latency does that correspond to, and which three follow-up systems were motivated by this cost?
 
 > **Answer:** UniAD runs at 1.8 FPS on an A100 GPU, which corresponds to $1000 / 1.8 \approx 555.6\text{ ms}$ per frame. This heavy compute cost directly motivated VAD, SparseDrive, and PARA-Drive.
+
+---

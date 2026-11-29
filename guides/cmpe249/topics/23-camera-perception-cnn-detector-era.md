@@ -1,5 +1,6 @@
 # Camera Perception: the CNN Detector Era (Two-Stage, One-Stage, Segmentation)
 
+
 ## Overview
 
 By 2016, real-time object detection and semantic segmentation had matured enough to deploy inside autonomous vehicle (AV) perception stacks. During this CNN detector era, camera perception bifurcated into two primary architectural families: two-stage detectors and one-stage detectors, alongside dense pixel-wise segmentation models.
@@ -59,3 +60,5 @@ Both vehicles produce identical $50\text{ px}$ 2D bounding-box heights despite d
 **Q5.** Why does camera perception during the CNN detector era pair semantic segmentation alongside 2D bounding-box detectors?
 
 > **Answer:** Bounding boxes suit discrete countable agents (vehicles, pedestrians, signs), whereas amorphous scene elements such as drivable road surfaces, sidewalks, curbs, and lane regions cannot be captured tightly by axis-aligned rectangles and require dense pixel-level segmentation.
+
+---

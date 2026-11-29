@@ -1,5 +1,6 @@
 # YOLOv8 Architecture: Decoupled Head, Task-Aligned Learning, and Distribution Focal Loss
 
+
 ## Overview
 
 Starting with YOLOX and YOLOv6, modern YOLO detectors moved away from pre-defined anchor boxes. Earlier versions (v2 through v5) regress offsets $(t_x, t_y, t_w, t_h)$ relative to fixed anchor priors, requiring $k$-means clustering on training boxes and dataset-specific anchor hyperparameters (scales, aspect ratios, counts).
@@ -117,3 +118,5 @@ Because both boxes share the exact same $2:1$ aspect ratio, $\arctan(120/60) - \
 
 **Q5.** How does YOLOv8's `C2f` block differ structurally from YOLOv5's `C3` block?
 > **Answer:** `C3` runs `cv1` through a bottleneck stack and `cv2` along one skip branch, then concatenates the two tensors into `cv3`. `C2f` uses two main convolutions (`cv1`, `cv2`), splits `cv1(x)` into two chunks, and appends every intermediate Bottleneck output before concatenating all branches together for richer gradient flow.
+
+---

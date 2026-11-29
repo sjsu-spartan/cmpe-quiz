@@ -1,5 +1,6 @@
 # Classification vs. Detection, and the Detector Design Space
 
+
 ## Overview
 
 Image classification and object detection frequently share the exact same CNN backbone, yet they diverge sharply in how they consume that backbone's outputs. In the classification pathway, the deepest backbone stage $C_5$ passes through global adaptive average pooling ($\text{AdaptiveAvgPool2d}(1, 1)$), which collapses the entire 2D spatial grid down to a single scalar per channel. The resulting tensor is flattened and passed through a fully connected linear layer to emit one vector of class logits per image. By design, global pooling removes spatial position information because whole-image classification asks only "what is in this image" rather than "where are all the objects."
@@ -63,3 +64,5 @@ $$
 **Q5.** For a $640 \times 640$ input image with FPN strides $8$, $16$, and $32$ ($P_3, P_4, P_5$), how many total spatial grid cells feed an anchor-free single-point head across all three pyramid levels?
 
 > **Answer:** The grids have sizes $80 \times 80 = 6{,}400$, $40 \times 40 = 1{,}600$, and $20 \times 20 = 400$, giving $6{,}400 + 1{,}600 + 400 = 8{,}400$ spatial prediction locations per image.
+
+---

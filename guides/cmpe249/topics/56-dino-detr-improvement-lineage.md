@@ -1,5 +1,6 @@
 # DINO and the DETR Improvement Lineage
 
+
 ## Overview
 
 DINO (Zhang et al., 2022) stands for **DETR with Improved deNoising anchOr boxes**, an end-to-end object detector that consolidates key improvements across the DETR lineage into a single architecture. In object detection, DINO (Zhang et al., 2022) must be kept distinct from the unrelated self-supervised representation-learning method also named DINO (Caron et al., 2021), which pretrains ViT backbones without detection heads or bounding-box supervision.
@@ -52,3 +53,5 @@ If a decoder runs $N = 900$ normal object queries alongside $N_{\text{dn}} = 200
 
 **Q5.** What COCO accuracy and training-epoch milestone does DINO achieve with ResNet-50 compared to vanilla DETR?
 > **Answer:** DINO achieves $49.0\text{ AP}$ in $12$ epochs with ResNet-50, roughly $40\times$ fewer epochs than vanilla DETR's $500$-epoch schedule while substantially raising AP.
+
+---

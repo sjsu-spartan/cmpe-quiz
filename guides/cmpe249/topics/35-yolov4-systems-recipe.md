@@ -1,5 +1,6 @@
 # YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)
 
+
 ## Overview
 
 YOLOv4 is best understood not as one isolated architectural invention, but as a systematically validated systems recipe combining a backbone, a neck, a detection head, training-time optimizations (Bag of Freebies), and low-overhead inference-time modules (Bag of Specials).
@@ -58,3 +59,5 @@ Unlike ReLU, which outputs exact zero with zero gradient for all $x < 0$, Mish i
 
 **Q5.** Why is DropBlock more effective than standard Dropout on convolutional feature maps, and how does it differ from Cutout?
 > **Answer:** Feature map activations are spatially correlated, so convolutions can interpolate around single dropped units from standard Dropout. DropBlock masks contiguous spatial blocks, forcing the model to learn distributed features. Unlike Cutout, which masks only raw input pixels, DropBlock can be applied across internal feature maps at multiple layers.
+
+---

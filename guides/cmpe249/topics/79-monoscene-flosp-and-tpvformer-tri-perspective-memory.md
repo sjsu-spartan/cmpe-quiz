@@ -1,5 +1,6 @@
 # MonoScene (FLoSP) and TPVFormer (Tri-Perspective View)
 
+
 ## Overview
 
 Camera-based 3D semantic occupancy evolved in two clear steps: first proving that dense 3D semantic scenes can be inferred from 2D images without LiDAR priors, and then compressing the 3D representation to overcome the cubic memory bottleneck of dense voxel grids.
@@ -105,3 +106,5 @@ This comparison shows that the commonly cited $\approx 67\times$ reduction corre
 **Q5.** Why does MonoScene combine Semantic SCAL and Geometric SCAL inside a five-term composite loss instead of training with voxel-wise cross-entropy alone?
 
 > **Answer:** 3D occupancy scenes suffer from severe class imbalance and ray ambiguity after FLoSP. Semantic SCAL directly optimizes class-wise precision, recall, and specificity across semantic categories, while Geometric SCAL decouples binary occupancy (where physical structure exists) from semantic classification (what object class it is). Combining these complementary objectives produces sharper geometry and stronger rare-class completion than cross-entropy alone.
+
+---

@@ -1,5 +1,6 @@
 # CNN Backbones: ResNet (Residual Learning and the Bottleneck Block)
 
+
 ## Overview
 
 ResNet (He et al., 2015) solved the optimization degradation problem that previously prevented very deep convolutional networks from training effectively. Instead of forcing a stack of convolutional layers to approximate an entire target mapping $H(x)$ from scratch, residual learning reformulates each block to learn a residual correction $F(x) = H(x) - x$. A skip (identity) connection carries the input $x$ directly around the convolutional branch and adds it back, producing:
@@ -77,3 +78,5 @@ A distant pedestrian measuring $16 \times 32\text{ px}$ in the input image spans
 **Q5.** What is the final step inside a standard ResNet bottleneck block, and what does it compute?
 
 > **Answer:** The final step is elementwise addition of the convolutional residual branch $F(x)$ with the skip-connection input $x$, yielding $y = F(x) + x$, followed by a ReLU nonlinearity.
+
+---

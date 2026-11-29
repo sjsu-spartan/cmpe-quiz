@@ -1,5 +1,6 @@
 # Physical AI and the Digital-Twin Framework (R/W/P)
 
+
 ## Overview
 
 Physical AI extends artificial intelligence beyond disembodied software into machines that perceive, reason, and act inside the physical world. Because training and testing physical agents directly on real hardware is slow, expensive, and potentially hazardous, Physical AI engineering relies on two distinct digital twins (as framed in NVIDIA Cosmos): a digital twin of the agent itself and a digital twin of the operating world.
@@ -70,3 +71,5 @@ Comparing an urban autonomous vehicle with a warehouse mobile robot shows how th
 **Q5.** Explain why both R and W are required to develop and validate P before deploying a Physical AI system.
 
 > **Answer:** Without R (the robot twin), a simulated policy would ignore real actuator delays, kinematic limits, and sensor placement, causing control failures on physical hardware. Without W (the world twin), the policy would never experience realistic maps, interactive agents, or environmental physics. Both twins are necessary so P learns perception-to-action behavior that transfers reliably from simulation to the physical world.
+
+---

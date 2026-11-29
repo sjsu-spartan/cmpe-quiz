@@ -1,5 +1,6 @@
 # PointPillars BEV Backbone and Anchor Head
 
+
 ## Overview
 
 After scatter, PointPillars holds a dense BEV pseudo-image of shape $[1, 64, 496, 432]$. A 2D convolutional BEV backbone converts this pseudo-image into a multi-scale feature map by downsampling across three stride levels and upsampling them back to a common resolution. A lightweight anchor head made of three parallel $1 \times 1$ convolutions then predicts, at every BEV output cell and for every anchor, class scores, 3D box residuals, and orientation direction bins.
@@ -81,3 +82,5 @@ This is twice the $0.16\text{ m}$ pillar width.
 **Q5.** Suppose a detector keeps the same $248 \times 216$ BEV output grid and $384$-channel backbone, adds a fourth class (with one size prior per class), and keeps $2$ rotations. Compute the new anchor counts per location and per frame, plus the output channels of `conv_cls`, `conv_box`, and `conv_dir_cls`.
 
 > **Answer:** Anchors per location increase to $4 \times 2 = 8$, giving $248 \times 216 \times 8 = 428,544$ anchors per frame. The head output channels become: `conv_cls` $= 8 \times 4 = 32$ channels (both anchors and class logits increase), `conv_box` $= 8 \times 7 = 56$ channels, and `conv_dir_cls` $= 8 \times 2 = 16$ channels.
+
+---

@@ -1,5 +1,6 @@
 # 3D Data Representations and LiDAR Detector Families
 
+
 ## Overview
 
 In 3D autonomous-driving perception, the choice of input representation shapes an architecture even more deeply than the loss function. The representation dictates what operators (2D CNNs, 3D sparse convolutions, set MLPs, or transformers) can run on the data, how memory scales with range and resolution, and what geometric or semantic cues are discarded before the first learned layer. Comparing the six primary 3D representations and five LiDAR detector families clarifies where PointPillars and CenterPoint sit in the broader design space.
@@ -72,3 +73,5 @@ Waymo's top LiDAR provides over three times as many returns per frame before add
 **Q5.** A student claims that 3D voxel detectors are unusable on modern GPUs because dense 3D grids exhaust memory. Correct this statement.
 
 > **Answer:** Dense 3D convolutions indeed exhibit cubic memory growth, which makes high-resolution dense 3D CNNs impractical. However, modern voxel detectors (such as SECOND, VoxelNeXt, and voxel-backbone CenterPoint) exploit the fact that over $90\%$ of 3D space is empty by using 3D sparse convolutions that compute only on occupied voxels, trading memory pressure for sparse kernel engineering complexity.
+
+---

@@ -1,5 +1,6 @@
 # LSS, BEVDet, and BEVDepth: Explicit Depth Lifting
 
+
 ## Overview
 
 Explicit depth lifting transforms multi-camera 2D image features into a unified bird's-eye-view (BEV) feature map by predicting a discrete depth distribution for every pixel. Three architectures define this lineage. **Lift-Splat-Shoot (LSS)** introduces the view transform itself: lifting per-pixel context features along camera rays via an outer product with predicted depth probabilities, then splatting frustum points into a BEV grid. **BEVDet** packages the LSS view transform into a practical 3D object detector by adding a BEV encoder, a CenterPoint-style detection head, and optimized BEV pooling. **BEVDepth** addresses the primary bottleneck of implicit depth learning by adding explicit depth supervision from projected LiDAR points during training and a camera-aware DepthNet conditioned on camera intrinsics and extrinsics.
@@ -100,3 +101,5 @@ If $\mathcal{L}_{\text{depth}}$ drops to $0.25$ while $\mathcal{L}_{\text{det}}$
 **Q5.** Comparing published nuScenes test results, BEVDepth (ConvNeXt-B: $52.0$ mAP / $60.9$ NDS) beats BEVDet4D (Swin-B with TTA: $45.1$ mAP / $56.9$ NDS) by $6.9$ mAP points. Explain why attributing all $6.9$ points to explicit depth supervision is invalid.
 
 > **Answer:** The two configurations differ in image backbone (ConvNeXt-B vs. Swin-B), test-time augmentation, and potentially training schedule and temporal fusion settings. Without controlling for backbone capacity, training recipe, and multi-seed variance, the $6.9$-point difference conflates architectural and training differences with the depth-supervision contribution.
+
+---

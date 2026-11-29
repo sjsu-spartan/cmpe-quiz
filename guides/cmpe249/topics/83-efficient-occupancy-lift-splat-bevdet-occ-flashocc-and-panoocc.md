@@ -1,5 +1,6 @@
 # Efficient Occupancy: Lift-Splat Occupancy, BEVDet-Occ, FlashOcc, and PanoOcc
 
+
 ## Overview
 
 Camera-based 3D occupancy models face a sharp memory and compute trade-off because dense 3D convolutions scale cubically with spatial resolution. Four representative architectures span this efficiency spectrum:
@@ -107,3 +108,5 @@ Because $d_1 < d_2$, the parameter-free assignment block assigns the voxel to in
 **Q5.** Why is it invalid to initialize a "3D-label-free" occupancy method with public Occ3D-pretrained checkpoints?
 
 > **Answer:** Public Occ3D-pretrained checkpoints were trained with dense 3D occupancy supervision. Using them as an expensive-label upper bound is valid, but initializing a proposed label-free arm from those weights leaks 3D supervision into the model and invalidates the label-free claim.
+
+---
