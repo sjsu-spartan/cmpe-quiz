@@ -2,49 +2,64 @@
 
 ## Overview
 
-Image classification and object detection can be built on the exact same CNN backbone, but they diverge sharply in how they use that backbone's output. The deck describes the classification pathway as: C5 (the final backbone stage) feeds into an adaptive average pooling layer that collapses spatial dimensions down to 1x1, which is then flattened and passed through a fully connected layer to produce class logits. The key architectural feature here is that classification collapses all spatial information into a single vector per image; the network outputs one classification for the image as a whole, with no notion of where in the image anything is located.
+Image classification and object detection frequently share the exact same CNN backbone, yet they diverge sharply in how they consume that backbone's outputs. In the classification pathway, the deepest backbone stage $C_5$ passes through global adaptive average pooling ($\text{AdaptiveAvgPool2d}(1, 1)$), which collapses the entire 2D spatial grid down to a single scalar per channel. The resulting tensor is flattened and passed through a fully connected linear layer to emit one vector of class logits per image. By design, global pooling removes spatial position information because whole-image classification asks only "what is in this image" rather than "where are all the objects."
 
-Detection takes a fundamentally different path through the same kind of backbone. Rather than relying only on the final stage C5, detection routes multiple backbone stages, specifically C3, C4, and C5, through a neck such as FPN, PAN, or BiFPN, which fuses these multi-scale features together. The fused features then feed into dense anchors or queries, which ultimately produce many boxes per image rather than a single vector. This reflects the fundamentally different task: detection must localize and classify potentially many objects at different scales and positions within a single image, not just assign one label to the whole image.
+The object detection pathway preserves and aggregates spatial geometry across multiple scales. Instead of taking only $C_5$, a detector extracts intermediate stages $C_3$, $C_4$, and $C_5$ and feeds them through a multi-scale neck such as FPN, PANet, or BiFPN. The fused pyramid maps feed into dense anchor heads, anchor-free point/center heads, or sparse Transformer object queries, outputting many localized bounding boxes and class scores per image rather than a single global vector.
 
-Beyond the classification-versus-detection split, the deck also introduces a broader taxonomy describing the "detector design space," the different architectural choices available once you commit to building a detector. One category in this taxonomy is anchor-free detection, exemplified by FCOS and CenterNet, which is distinguished by using points or centers to represent objects instead of relying on a predefined set of anchor boxes at each spatial location. This contrasts with anchor-based approaches (both one-stage and two-stage, covered elsewhere in the broader detector landscape) and with query-based approaches such as DETR-style set prediction, which uses learned queries and bipartite matching rather than either anchors or per-pixel center points.
+Within object detection itself, modern architectures span a broad **detector design space** defined by how candidate objects are represented and decoded:
+- **Two-stage region-proposal detectors** (R-CNN, Fast R-CNN, Faster R-CNN): generate candidate regions first, then pool per-region features for classification and box refinement.
+- **Anchor-based one-stage detectors** (SSD, RetinaNet, YOLOv3 to YOLOv5): tile predefined anchor boxes across every pyramid grid cell and predict offsets and classes in one pass.
+- **Anchor-free detectors** (FCOS, CenterNet, YOLOv8): represent objects directly by spatial points or object centers and regress distances to box edges or width/height, eliminating hand-tuned anchor hyperparameters.
+- **Query-based Transformer detectors** (DETR, Deformable DETR, DINO): use learned object queries with cross-attention and bipartite matching to predict an unordered set of boxes directly, modeling global scene context.
 
-The deck's practical conclusion is that autonomous driving systems often use hybrids across this design space, rather than committing to a single detector philosophy throughout the stack. Dense heads (the kind used in anchor-based or anchor-free one-stage detectors) are favored where latency is the dominant constraint, since they tend to be fast. Transformer-based heads are used where global context across the whole scene is valuable, since attention mechanisms can model long-range relationships that convolutional dense heads struggle with. Task-specific heads are used for specialized outputs like lanes, depth, or occupancy, which do not map cleanly onto a generic "box per object" detection head. Different needs within the same AV stack favor different points in this design space, which is why production systems tend to mix and match rather than using one uniform detector architecture everywhere.
+In production autonomous driving stacks, no single point in this design space dominates every perception requirement. Consequently, AV perception systems commonly deploy **hybrid architectures**: dense convolutional heads handle latency-critical 2D/3D object detection, Transformer query heads supply global scene context and cross-camera association, and task-specific heads produce non-box outputs such as lane geometry, dense depth, and 3D occupancy.
 
 ## Key Concepts
 
-- **Classification pathway:** C5 -> AdaptiveAvgPool2d(1,1) -> flatten -> fully connected logits; output is one vector per image.
-- **Detection pathway:** C3/C4/C5 -> FPN/PAN/BiFPN neck -> dense anchors or queries; output is many boxes per image.
-- **Key architectural difference:** classification collapses all spatial information via global average pooling into a single per-image vector, while detection preserves and fuses multi-scale spatial features to produce many localized boxes per image.
-- **Anchor-free detectors (FCOS, CenterNet):** use points or centers to represent objects instead of predefined anchor boxes; this is one category in the deck's detector design-space taxonomy.
-- **Why AV systems use hybrids:** dense heads support latency-sensitive detection, transformer heads provide global context, and task-specific heads handle specialized outputs like lanes, depth, and occupancy; different needs favor different points in the design space.
+- **Classification pathway:** $C_5 \to \text{AdaptiveAvgPool2d}(1, 1) \to \text{Flatten} \to \text{Linear (FC logits)}$, outputting one class-score vector per image.
+- **Detection pathway:** $C_3, C_4, C_5 \to \text{FPN/PAN/BiFPN neck} \to \text{Dense anchors, center points, or queries}$, outputting many localized bounding boxes per image.
+- **Core structural divergence:** Classification discards spatial coordinates via global average pooling to make one image-level decision; detection preserves multi-scale spatial grids to make many localized decisions.
+- **Anchor-free detection (FCOS, CenterNet):** Predicts object classes and box extents directly from spatial grid points or object centers instead of predefined multi-scale anchor templates.
+- **Hybrid AV perception stacks:** Combine dense heads (low-latency detection), Transformer heads (global scene context), and task-specific heads (lanes, depth, occupancy) on top of shared multi-scale backbones.
 
 ## Worked Examples
 
-**Pathway comparison (structural, as given in the deck):**
+**Tensor-shape divergence on a $640 \times 640$ input image.** Assume a ResNet-50 backbone extracts $C_3$ ($[1, 512, 80, 80]$), $C_4$ ($[1, 1024, 40, 40]$), and $C_5$ ($[1, 2048, 20, 20]$) for a $10$-class driving dataset:
 
-- Classification: C5 -> AdaptiveAvgPool2d(1,1) -> flatten -> fully connected logits -> one vector per image.
-- Detection: C3/C4/C5 -> FPN/PAN/BiFPN -> dense anchors or queries -> many boxes per image.
+- **Classification branch:**
+  1. Take $C_5$ of shape $[1, 2048, 20, 20]$.
+  2. Apply $\text{AdaptiveAvgPool2d}(1, 1) \to [1, 2048, 1, 1]$.
+  3. Flatten $\to [1, 2048]$, then linear layer $(2048 \to 10) \to [1, 10]$.
+  4. Result: $1$ vector of $10$ class logits; all $20 \times 20 = 400$ spatial locations are averaged away.
 
-This is a structural comparison of two concrete pipelines built on the same backbone stages (C3, C4, C5), rather than a numerical computation, but it is specific enough to count as a worked structural example.
+- **Detection branch (FPN neck at $256$ channels, $A = 3$ anchors per cell):**
+  1. Project and fuse $C_3, C_4, C_5$ into $P_3$ ($80 \times 80$), $P_4$ ($40 \times 40$), and $P_5$ ($20 \times 20$), each with $256$ channels.
+  2. Total spatial locations across the three scales:
+
+$$
+N_{\text{cells}} = 80^2 + 40^2 + 20^2 = 6{,}400 + 1{,}600 + 400 = 8{,}400
+$$
+
+  3. With $A = 3$ anchors per cell, the dense head evaluates $8{,}400 \times 3 = 25{,}200$ localized candidate boxes per image (each with box coordinates and class scores) before confidence thresholding and NMS.
 
 ## Practice Questions
 
-**Q1.** What happens to spatial information in the classification pathway that does not happen in the detection pathway?
+**Q1.** What happens to spatial geometry in the classification pathway that does not happen in the object detection pathway?
 
-> **Answer:** In classification, spatial information is collapsed entirely: C5 passes through adaptive average pooling (to 1x1), then flattening, producing a single vector per image with no location information. Detection instead preserves spatial structure by fusing multi-scale features (C3, C4, C5) through a neck like FPN, PAN, or BiFPN, ultimately producing many localized boxes per image.
+> **Answer:** The classification pathway passes $C_5$ through $\text{AdaptiveAvgPool2d}(1, 1)$ and flattening, collapsing the entire 2D spatial grid into one image-level vector and erasing object locations. The detection pathway instead preserves spatial grids across $C_3$, $C_4$, and $C_5$, fuses them via a feature pyramid neck, and predicts many localized bounding boxes per image.
 
-**Q2.** Why does detection use C3, C4, and C5 together instead of just the final backbone stage C5, as classification does?
+**Q2.** Why does object detection pull $C_3$, $C_4$, and $C_5$ from the backbone rather than using only $C_5$ as classification does?
 
-> **Answer:** Detection needs to find objects at varying scales and positions, so it relies on multi-scale features: C3, C4, and C5 are fused through a neck (FPN/PAN/BiFPN) to combine the different resolutions and semantic strengths of each stage, whereas classification only needs a single holistic judgment about the entire image and so can rely solely on the final, most semantically rich stage, C5.
+> **Answer:** Classification requires one global semantic label per image, so the semantically richest stage $C_5$ suffices. Object detection must locate objects spanning huge scale differences, requiring the fine spatial resolution of $C_3$ alongside the deeper semantics of $C_4$ and $C_5$ fused through an FPN, PANet, or BiFPN neck.
 
-**Q3.** What distinguishes anchor-free detectors like FCOS and CenterNet from other points in the detector design space?
+**Q3.** How do anchor-free detectors such as FCOS and CenterNet represent objects differently from anchor-based detectors?
 
-> **Answer:** Anchor-free detectors use points or centers to represent objects, rather than relying on a predefined set of anchor boxes placed at each spatial location, distinguishing them from anchor-based detectors in the same design-space taxonomy.
+> **Answer:** Instead of tiling predefined anchor boxes of fixed scales and aspect ratios at every feature cell and regressing offsets from them, anchor-free detectors represent objects directly via spatial points or object centers and predict box distances or dimensions directly from those locations.
 
-**Q4.** Give an example of why an autonomous driving stack might use more than one type of detection head rather than a single uniform architecture.
+**Q4.** Why do production autonomous driving stacks combine hybrid heads across the detector design space rather than using one uniform head architecture?
 
-> **Answer:** Per the deck, different tasks reward different design-space points: dense heads are favored for latency-sensitive detection, transformer heads provide useful global context for scene-level reasoning, and task-specific heads are needed for outputs like lanes, depth, or occupancy that don't fit a generic box-detection head. This is why the deck states AV systems "often use hybrids" across the detector design space.
+> **Answer:** Different driving perception tasks have conflicting demands: dense convolutional heads deliver predictable low latency for 2D/3D object detection, Transformer heads capture global cross-object and multi-camera context, and task-specific heads represent structured non-box outputs such as lanes, dense depth, and 3D occupancy.
 
-**Q5.** In the classification pathway, what specific operation reduces the backbone's output to a single value per channel before the fully connected layer?
+**Q5.** For a $640 \times 640$ input image with FPN strides $8$, $16$, and $32$ ($P_3, P_4, P_5$), how many total spatial grid cells feed an anchor-free single-point head across all three pyramid levels?
 
-> **Answer:** Adaptive average pooling to size (1,1), denoted AdaptiveAvgPool2d(1,1) in the deck, collapses each channel's spatial map down to a single value, which is then flattened and passed to the fully connected layer that produces the final class logits.
+> **Answer:** The grids have sizes $80 \times 80 = 6{,}400$, $40 \times 40 = 1{,}600$, and $20 \times 20 = 400$, giving $6{,}400 + 1{,}600 + 400 = 8{,}400$ spatial prediction locations per image.

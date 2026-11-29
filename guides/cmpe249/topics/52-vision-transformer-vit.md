@@ -2,40 +2,64 @@
 
 ## Overview
 
-The Vision Transformer treats an image as a sequence of patches, so the standard transformer architecture, originally developed for text, can be applied to vision with minimal modification.
+The Vision Transformer (ViT, Dosovitskiy et al., 2020) treats an image as a sequence of fixed-size patches so that a standard Transformer encoder originally designed for text can be applied to vision with minimal architectural changes.
 
-**Input processing.** A 224x224 image is split into non-overlapping 16x16 patches, giving (224/16)^2 = 14x14 = 196 patches total. Each patch is flattened into a one-dimensional vector: a 16x16 patch with 3 color channels gives 16*16*3 = 768 values. This flattened vector is then linearly projected into a d-dimensional embedding space (commonly d=768) via a fully-connected layer. A special [CLS] (classification) token is prepended to the sequence of patch embeddings, bringing the total token count to 197. A positional encoding (either learned or sinusoidal) is added to each token's embedding, since the transformer's self-attention mechanism has no inherent notion of spatial order on its own.
+**Input processing.** An image of height $H$, width $W$, and $C$ channels (e.g., $224 \times 224 \times 3$) is partitioned into non-overlapping $P \times P$ patches (e.g., $P = 16$). The number of patches $N$ and flattened patch dimension are:
 
-**Transformer encoder.** The sequence of 197 tokens is processed through L stacked transformer blocks, each containing multi-head self-attention followed by a feedforward (MLP) sublayer, following the standard transformer encoder design.
+$$
+N = \frac{H W}{P^2} = \frac{224 \times 224}{16^2} = 14 \times 14 = 196, \qquad P^2 C = 16 \times 16 \times 3 = 768
+$$
 
-**Output and classification.** After the final transformer block, the [CLS] token's embedding (not the patch tokens) is extracted and passed through a small MLP classification head to produce class logits. The idea is that the [CLS] token, having attended to all patch tokens through the stacked self-attention layers, accumulates a global summary representation of the entire image.
+Each patch is linearly projected into a $D$-dimensional embedding space (e.g., $D = 768$). In PyTorch, this patch extraction plus linear projection is implemented in one step via `nn.Conv2d(in_channels=3, out_channels=D, kernel_size=P, stride=P)`. A learnable `[CLS]` token is prepended to the $N$ patch embeddings, yielding $N + 1 = 197$ tokens. A learnable position embedding of shape $(N + 1) \times D$ is then added element-wise to inject spatial order.
 
-**Key insight and limitation.** ViT treats images purely as sequences of patches, allowing the same scaling laws and architectures that work for text transformers to be applied to vision. However, ViT requires large-scale pretraining, typically on datasets like ImageNet-21k or JFT, far larger than standard ImageNet-1k, to perform well; it does not learn strong representations from ImageNet-1k alone, since it lacks the convolutional inductive biases (such as locality and translation equivariance) that let CNNs generalize well from smaller datasets. Modern practice often uses DINOv2 or similar self-supervised ViT variants pretrained on large, diverse internet-scale image collections, providing strong off-the-shelf visual features without requiring task-specific large-scale labeled pretraining.
+**Transformer encoder.** The $197$ tokens pass through $L$ stacked pre-norm Transformer encoder blocks, each applying Multi-Head Self-Attention (MSA) and an MLP with LayerNorm before each sublayer and residual connections after each sublayer:
+
+$$
+\mathbf{z}'_\ell = \text{MSA}(\text{LN}(\mathbf{z}_{\ell-1})) + \mathbf{z}_{\ell-1}, \qquad \mathbf{z}_\ell = \text{MLP}(\text{LN}(\mathbf{z}'_\ell)) + \mathbf{z}'_\ell
+$$
+
+**Classification head.** After the final encoder layer, the `[CLS]` token embedding at index $0$ (`x[:, 0]`) is extracted and passed through a LayerNorm and linear/MLP head to predict class logits.
+
+**Inductive bias and data scaling.** Because ViT discards convolutional inductive biases (spatial locality and translation equivariance), it underperforms comparable CNNs when trained from scratch on moderate datasets like ImageNet-1k alone. Pretraining on large-scale datasets (ImageNet-21k, JFT-300M) or via self-supervised frameworks such as DINOv2 allows ViT to learn strong, transferable visual features that outperform CNNs at scale.
 
 ## Key Concepts
 
-- The total token count of 197 (196 patches plus 1 [CLS] token) for a 224x224 image with 16x16 patches is a specific, memorable number worth retaining, since it recurs across many ViT-based architecture discussions.
-- Positional encoding is necessary precisely because self-attention, as a mechanism, computes relationships between tokens based purely on their content (via queries, keys, and values), with no inherent sense of which token came "before" or "after," or in vision's case, which patch is spatially adjacent to which. Without positional encoding, shuffling the patch order would produce an identical set of attention computations.
-- The [CLS] token's role is specifically to serve as a dedicated summary slot: unlike the 196 patch tokens, which each start out representing a specific local image region, the [CLS] token starts with no inherent spatial meaning and is free to accumulate a global representation through attention over all other tokens across the stacked encoder layers.
-- ViT's dependence on large-scale pretraining is a direct consequence of giving up the convolutional inductive biases (locality, translation equivariance) that CNNs have built in architecturally; ViT must instead learn these useful properties from data, which requires substantially more training examples than a CNN needs to reach comparable performance.
+- **Token count and scaling:** For $224 \times 224$ input with $P = 16$, ViT processes $N = 196$ patches plus $1$ `[CLS]` token ($197$ total tokens). Doubling patch size $P$ reduces sequence length $N$ by $4\times$ (cutting quadratic self-attention cost by $16\times$) while quadrupling raw patch size $P^2 C$.
+- **Why position embeddings are mandatory:** Self-attention computes pairwise dot products purely from token content and is permutation-invariant. Without position embeddings, permuting all image patches leaves the set of attention outputs unchanged, erasing spatial structure.
+- **Equivalence of strided `Conv2d` to patch projection:** A `Conv2d` with `kernel_size = stride = P` slides non-overlapping $P \times P$ windows across the image and applies the same learned linear weights to each patch, matching manual patch flattening followed by `nn.Linear` in a single fused GPU kernel.
+- **Role of the `[CLS]` token:** Prepended at index $0$ (following BERT), the `[CLS]` token carries no fixed image patch of its own and aggregates a global image representation across layers via self-attention.
 
 ## Worked Examples
 
-**Patch and token count derivation for 224x224 input, 16x16 patches.** Number of patches along each spatial dimension: 224 / 16 = 14. Total number of patches: 14 * 14 = 196. Flattened patch dimension: 16 * 16 * 3 (color channels) = 768 values per patch, before the linear projection into the embedding space. Total token count after prepending the [CLS] token: 196 + 1 = 197.
+**Patch count and flattened dimension for $224 \times 224 \times 3$ input with $P = 16$ vs. $P = 32$:**
+
+- With $P = 16$:
+
+$$
+N = \frac{224 \times 224}{16^2} = 14^2 = 196, \qquad \text{tokens} = 196 + 1 = 197, \qquad P^2 C = 16^2 \times 3 = 768
+$$
+
+- Doubling patch size to $P = 32$:
+
+$$
+N = \frac{224 \times 224}{32^2} = 7^2 = 49, \qquad \text{tokens} = 49 + 1 = 50, \qquad P^2 C = 32^2 \times 3 = 3{,}072
+$$
+
+Doubling $P$ divides $N$ by $4$ ($196 \to 49$) and multiplies flattened patch dimension by $4$ ($768 \to 3{,}072$).
 
 ## Practice Questions
 
-**Q1.** For a 224x224 input image split into 16x16 patches, how many patches are produced, and what is the total token count fed into the transformer encoder?
-> **Answer:** Number of patches: (224/16)^2 = 14 * 14 = 196. After prepending the [CLS] token, the total token count fed into the transformer encoder is 196 + 1 = 197.
+**Q1.** For a $224 \times 224$ RGB image with patch size $P = 16$, what are the number of patches $N$, the flattened patch dimension, and the total encoder token count?
+> **Answer:** $N = (224/16)^2 = 196$ patches, flattened patch dimension $P^2 C = 16^2 \times 3 = 768$, and total tokens $N + 1 = 197$ after prepending the `[CLS]` token.
 
-**Q2.** Why must a positional encoding be added to each patch embedding before the transformer encoder processes the sequence?
-> **Answer:** Self-attention computes relationships between tokens based on their content (through learned query, key, and value projections), with no built-in sense of token order or spatial position. Without an explicit positional encoding added to each patch's embedding, the model would have no way to distinguish, for example, a patch from the top-left corner of the image from one at the bottom-right, since the raw attention computation treats the sequence as an unordered set of content vectors.
+**Q2.** Why must ViT add position embeddings to patch tokens before entering the Transformer encoder?
+> **Answer:** Self-attention is permutation-invariant and operates on token content alone without built-in awareness of spatial layout. Adding a learnable $(N + 1) \times D$ position embedding injects patch location information.
 
-**Q3.** What is the purpose of the [CLS] token in ViT, and why is its final-layer embedding used for classification rather than, say, averaging all 196 patch-token embeddings?
-> **Answer:** The [CLS] token is a dedicated learnable token prepended to the patch sequence specifically to serve as a global summary representation. Through the stacked self-attention layers, it attends to and accumulates information from all 196 patch tokens, becoming a learned aggregate representation of the whole image by the final layer. Using its final embedding for classification follows the same convention established by BERT-style text transformers, where a dedicated classification token plays an analogous aggregating role; this is an architectural design choice (one that could in principle be replaced by patch-embedding averaging), rather than a strict mathematical necessity.
+**Q3.** How does `nn.Conv2d(3, D, kernel_size=P, stride=P)` implement ViT's linear patch projection?
+> **Answer:** Setting stride equal to kernel size extracts non-overlapping $P \times P$ patches and applies the same $D$-output linear transformation to each patch in one efficient operation.
 
-**Q4.** Why does ViT require substantially larger-scale pretraining datasets (such as ImageNet-21k or JFT) compared to a standard CNN trained on ImageNet-1k, to reach comparable performance?
-> **Answer:** CNNs have built-in convolutional inductive biases, specifically locality (nearby pixels are processed together) and translation equivariance (the same filter detects a pattern regardless of its position in the image), which make them naturally efficient at learning from comparatively smaller datasets. ViT has no such built-in bias; it treats the image purely as an unordered (before positional encoding) sequence of patches, and must learn useful spatial relationships and locality patterns entirely from data through self-attention. This requires substantially more training examples to reach performance comparable to a well-tuned CNN, which is why ViT needs large-scale pretraining on datasets far bigger than ImageNet-1k to perform well.
+**Q4.** Why does ViT require larger pretraining datasets than CNNs to reach strong accuracy?
+> **Answer:** CNNs hard-code locality and translation equivariance into their architecture, which regularizes learning on smaller datasets. ViT lacks these built-in priors and must learn spatial structure from data, requiring large supervised datasets (e.g., ImageNet-21k) or self-supervised pretraining (e.g., DINOv2).
 
-**Q5.** What is the role of modern approaches like DINOv2 in the practical use of Vision Transformers?
-> **Answer:** DINOv2 and similar self-supervised ViT variants are pretrained on large, diverse internet-scale image collections using self-supervised objectives (not requiring human-labeled classes). This produces strong, general-purpose visual feature representations that can be used off-the-shelf for many downstream tasks, without each individual application needing to perform its own large-scale labeled pretraining from scratch, addressing ViT's core limitation of needing large labeled datasets to train well.
+**Q5.** Write the pre-norm encoder block equations for ViT and identify where LayerNorm and residual connections sit.
+> **Answer:** $\mathbf{z}'_\ell = \text{MSA}(\text{LN}(\mathbf{z}_{\ell-1})) + \mathbf{z}_{\ell-1}$ and $\mathbf{z}_\ell = \text{MLP}(\text{LN}(\mathbf{z}'_\ell)) + \mathbf{z}'_\ell$. LayerNorm is applied before each sublayer (MSA and MLP), and residual connections are added after each sublayer.

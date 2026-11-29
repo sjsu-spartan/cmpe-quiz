@@ -2,52 +2,86 @@
 
 ## Overview
 
-RegNet, introduced under the framing "Designing Network Design Spaces," takes a fundamentally different approach to building CNN backbones compared to hand-designing a single fixed architecture. Rather than proposing one network, RegNet searches a low-dimensional family of regular networks by parameterizing properties such as widths, depths, number of groups, bottleneck ratio, and overall stage structure. The deck states explicitly that the goal is not to find the single most complex network, but to produce a predictable, scalable family of networks that behaves consistently across different compute budgets. This design-space view is directly connected to autonomous driving deployment: real-time AV systems reward accuracy per FLOP, memory locality, and predictable scaling behavior as compute budgets change, all of which RegNet's design-space search is built to target.
+RegNet ("Designing Network Design Spaces", Radosavovic et al., CVPR 2020) shifts backbone engineering away from hand-crafting a single fixed CNN toward searching a low-dimensional family of regular networks. Rather than tuning one irregular architecture, RegNet parameterizes stage widths, depths, group widths, bottleneck ratios, and stage structure to produce a predictable, smoothly scalable model family across compute regimes. This design-space methodology aligns tightly with autonomous driving deployment, where real-time embedded hardware rewards high accuracy per FLOP, regular memory locality, and predictable latency scaling as compute budgets vary across vehicle platforms.
 
-Two specific architectural mechanisms underlie RegNet's efficiency, and the deck covers both: grouped convolution and Squeeze-and-Excitation (SE) blocks. Grouped convolution works by dividing the input channels into G groups and performing convolution independently within each group, rather than mixing all channels together as in a standard convolution. The deck gives the compute cost explicitly: standard convolution has a multiply-accumulate (MAC) cost proportional to H*W*K^2*C_in*C_out, while grouped convolution's MAC cost is that same quantity divided by G. In other words, increasing the number of groups reduces compute cost roughly proportionally. However, this comes with a real tradeoff: as G grows very large, cross-channel interaction weakens, because channels in different groups never get to influence each other directly. The deck notes this weakening must be compensated for, typically with 1x1 convolutions that mix channels after the grouped convolution.
+Two lightweight architectural mechanisms underpin efficiency in RegNet and related modern CNN backbones (such as ResNeXt, RegNetY, and EfficientNet): grouped convolution and Squeeze-and-Excitation (SE) blocks.
 
-Squeeze-and-Excitation (SE) blocks address a different problem: giving the network a lightweight way to reweight channels based on their global importance. The deck describes SE as a three-step process. First, Squeeze: a global average pool collapses each channel's spatial map down to a single number, summarizing that channel's overall activation. Second, Excitation: those per-channel summary values are fed into a small MLP with a bottleneck (a narrow hidden layer), which learns a per-channel importance weight. Third, Scale: the original feature maps are multiplied by these learned per-channel weights, amplifying useful channels and suppressing less useful ones.
+Grouped convolution partitions the input and output channels into $G$ disjoint groups and performs spatial convolutions independently within each group. Whereas a standard convolution incurs multiply-accumulate (MAC) cost:
 
-The deck describes SE as "cheap" specifically because it operates on channel-level statistics (a single number per channel) rather than on dense, per-pixel spatial attention maps, which would be far more expensive to compute. SE-like blocks are used in RegNetY and EfficientNet to improve accuracy with only modest computational overhead, and the deck also connects this component to Tesla's backbone design. In the deck's broader summary table synthesizing these backbone engineering constraints, grouped convolution is explicitly attributed to the RegNet and ResNeXt lines of work, with its stated role being to reduce computation while retaining expressiveness, distinguishing it from SE's role of channel-wise reweighting.
+$$
+\text{MAC}_{\text{std}} = H \cdot W \cdot K^2 \cdot C_{\text{in}} \cdot C_{\text{out}}
+$$
+
+a grouped convolution with $G$ groups runs $G$ independent sub-convolutions of width $C_{\text{in}}/G \to C_{\text{out}}/G$, reducing compute and parameter count by a factor of $G$:
+
+$$
+\text{MAC}_{\text{grp}} = G \cdot \left(H \cdot W \cdot K^2 \cdot \frac{C_{\text{in}}}{G} \cdot \frac{C_{\text{out}}}{G}\right) = \frac{H \cdot W \cdot K^2 \cdot C_{\text{in}} \cdot C_{\text{out}}}{G}
+$$
+
+The tradeoff is representation mixing: as $G$ grows large, channels in distinct groups cannot interact inside the grouped spatial convolution. Architectures such as RegNet and ResNeXt compensate by pairing grouped $3 \times 3$ convolutions with full-width $1 \times 1$ pointwise convolutions that remix information across all channels.
+
+Squeeze-and-Excitation (SE) blocks address channel-level feature adaptation rather than spatial compute reduction. An SE block executes three steps:
+1. **Squeeze:** Global average pooling collapses each channel's $H \times W$ spatial map into a single scalar summary statistic, forming a vector $z \in \mathbb{R}^C$.
+2. **Excitation:** A compact two-layer MLP with a bottleneck reduction ratio $r$ (mapping $C \to C/r \to C$ with ReLU and sigmoid activations) predicts per-channel importance weights $s \in (0, 1)^C$.
+3. **Scale:** Each original feature map channel is multiplied by its scalar weight $s_c$, amplifying informative channels and suppressing less relevant ones.
+
+Because SE operates on 1D channel summary vectors ($C$ scalars) instead of dense $H \times W$ spatial attention maps, its FLOP overhead is tiny. SE blocks boost accuracy cheaply in RegNetY, EfficientNet, and automotive perception backbones such as Tesla's RegNet-based vision trunk.
 
 ## Key Concepts
 
-- **RegNet's core idea:** a design-space search over a low-dimensional family of regular networks, parameterizing widths, depths, groups, bottleneck ratio, and stage structure, aiming for a predictable, scalable family across compute budgets rather than one hand-crafted architecture.
-- **Autonomous driving motivation for RegNet-style design:** real-time deployment rewards accuracy per FLOP, memory locality, and predictable scaling, which RegNet's design-space search directly targets.
-- **Grouped convolution cost formula:** standard convolution MACs scale as H*W*K^2*C_in*C_out; grouped convolution (G groups) scales as that quantity divided by G.
-- **Grouped convolution tradeoff:** larger G reduces compute but weakens cross-channel interaction unless compensated by 1x1 mixing convolutions.
-- **Squeeze-and-Excitation's three steps:** Squeeze (global average pool per channel), Excitation (feed summary values to a bottlenecked MLP), Scale (multiply original features by the learned per-channel weights).
-- **Why SE is "cheap":** it operates on channel statistics (one value per channel), not dense spatial attention maps.
-- **Where SE is used:** RegNetY, EfficientNet, and described as part of Tesla's backbone.
-- **Summary table attribution:** Grouped Convolution is based on RegNet and ResNeXt, with the role of reducing computation while retaining expressiveness.
+- **RegNet design-space paradigm:** Searches a low-dimensional family of regular networks parameterized by stage widths, depths, group count/width, bottleneck ratio, and stage structure to deliver predictable scaling across compute budgets.
+- **Autonomous driving fit:** Real-time AV deployment prioritizes accuracy per FLOP, clean memory locality, and predictable latency scaling across hardware tiers rather than maximum parameter count.
+- **Grouped convolution MAC reduction:** Dividing channels into $G$ groups cuts both parameters and MACs by a factor of $G$: $\text{MAC}_{\text{grp}} = \frac{1}{G} H W K^2 C_{\text{in}} C_{\text{out}}$.
+- **Grouped convolution tradeoff and mitigation:** Large $G$ weakens cross-channel interaction because groups do not communicate; $1 \times 1$ pointwise convolutions are paired around the grouped layer to restore full cross-channel mixing.
+- **Grouped convolution lineage:** Central to RegNet and ResNeXt, reducing spatial compute while preserving expressive multi-branch capacity.
+- **Squeeze-and-Excitation (SE) steps:** Squeeze (global average pooling per channel), Excitation (bottleneck MLP producing per-channel sigmoid gates), Scale (channel-wise multiplication with the input feature map).
+- **Why SE is computationally cheap:** It computes attention over $C$ global channel statistics rather than $H \times W$ pixel pairs, adding minimal FLOPs for consistent accuracy gains.
+- **SE adoption:** Used in RegNetY, EfficientNet, and Tesla's multi-camera visual backbone.
 
 ## Worked Examples
 
-**Grouped convolution MAC cost comparison (as given in the deck):**
+**Grouped convolution MAC comparison.** Consider a $3 \times 3$ convolution ($K = 3$) over a $56 \times 56$ feature map with $C_{\text{in}} = C_{\text{out}} = 256$.
 
-- Standard convolution MACs: H * W * K^2 * C_in * C_out
-- Grouped convolution MACs (G groups): (H * W * K^2 * C_in * C_out) / G
+For a standard convolution ($G = 1$):
 
-This shows that compute cost scales inversely with the number of groups G, a shape/cost-counting relationship rather than a full mathematical derivation, used to justify why grouped convolution reduces computation relative to standard convolution.
+$$
+\text{MAC}_{\text{std}} = 56 \times 56 \times 3^2 \times 256 \times 256 = 1{,}849{,}688{,}064 \approx 1.85\text{ GMACs}
+$$
+
+For a grouped convolution with $G = 8$ groups (each group has $32$ input and $32$ output channels):
+
+$$
+\text{MAC}_{\text{grp}} = \frac{1{,}849{,}688{,}064}{8} = 231{,}211{,}008 \approx 0.231\text{ GMACs}
+$$
+
+Grouping with $G = 8$ cuts spatial MACs and weights by $8\times$. A follow-up $1 \times 1$ mixing convolution costs $56 \times 56 \times 1 \times 256 \times 256 \approx 0.206\text{ GMACs}$, so the combined grouped $3 \times 3$ plus $1 \times 1$ mixing step ($0.437\text{ GMACs}$) still saves more than $4\times$ compute over a standard $3 \times 3$ layer while restoring cross-channel mixing.
+
+**SE block cost vs. spatial feature size.** For the same $56 \times 56 \times 256$ feature map and SE bottleneck reduction ratio $r = 16$ (hidden size $256 / 16 = 16$), the Excitation MLP performs:
+
+$$
+\text{MAC}_{\text{SE-MLP}} = 256 \times 16 + 16 \times 256 = 8{,}192\text{ MACs}
+$$
+
+Even including the global average pool ($56 \times 56 \times 256 = 802{,}816$ additions) and channel scaling ($802{,}816$ multiplications), total SE overhead is under $0.002\text{ GMACs}$, less than $1\%$ of the grouped $3 \times 3$ convolution's cost.
 
 ## Practice Questions
 
-**Q1.** How does RegNet's approach to backbone design differ philosophically from hand-designing a single CNN architecture?
+**Q1.** How does RegNet's design-space methodology differ from hand-designing a single CNN architecture, and why does it suit autonomous driving?
 
-> **Answer:** Instead of proposing one fixed architecture, RegNet searches a low-dimensional design space by parameterizing widths, depths, number of groups, bottleneck ratio, and stage structure. The goal, per the deck, is not the single most complex network but a predictable, scalable family of networks that behaves consistently across different compute budgets.
+> **Answer:** Instead of crafting one fixed architecture, RegNet parameterizes widths, depths, group widths, bottleneck ratios, and stage structure to find a regular, smoothly scalable model family. This suits autonomous driving because real-time deployment rewards accuracy per FLOP, regular memory locality, and predictable scaling across compute budgets.
 
-**Q2.** Using the deck's MAC cost formulas, explain what happens to compute cost when the number of groups G in a grouped convolution is doubled.
+**Q2.** Using the MAC cost equations, explain how doubling the number of groups $G$ affects a grouped convolution's compute cost and cross-channel expressiveness.
 
-> **Answer:** Since grouped convolution MACs scale as (H*W*K^2*C_in*C_out) / G, doubling G approximately halves the compute cost relative to the previous group count, since the cost is inversely proportional to G.
+> **Answer:** Because $\text{MAC}_{\text{grp}} = (H W K^2 C_{\text{in}} C_{\text{out}}) / G$, doubling $G$ halves both MACs and parameters in the grouped layer. However, larger $G$ restricts each filter to a smaller channel subset, weakening cross-channel interaction unless compensated by $1 \times 1$ mixing convolutions.
 
-**Q3.** What is the downside of using a very large number of groups G in grouped convolution, and how is it typically mitigated?
+**Q3.** A $3 \times 3$ layer operates on a $56 \times 56$ map with $C_{\text{in}} = C_{\text{out}} = 256$. What factor of MAC reduction does switching from $G = 1$ to $G = 16$ achieve in that $3 \times 3$ layer?
 
-> **Answer:** A very large G weakens cross-channel interaction, since channels in separate groups cannot influence each other within the grouped convolution itself. The deck notes this is typically compensated for using 1x1 convolutions, which mix information across channels after the grouped convolution step.
+> **Answer:** Switching from $G = 1$ to $G = 16$ reduces the $3 \times 3$ layer's MACs and parameters by exactly $16\times$ (from about $1.85\text{ GMACs}$ down to about $0.116\text{ GMACs}$).
 
-**Q4.** Walk through the three steps of a Squeeze-and-Excitation block and explain what each step computes.
+**Q4.** Describe the three steps of a Squeeze-and-Excitation (SE) block and what tensor shape each produces for an input of shape $C \times H \times W$.
 
-> **Answer:** Squeeze applies global average pooling to each channel, collapsing its spatial map into a single summary value. Excitation feeds these per-channel values into a small MLP with a bottleneck layer, producing a learned importance weight per channel. Scale then multiplies the original feature maps by these learned weights, amplifying important channels and suppressing less useful ones.
+> **Answer:** Squeeze applies global average pooling per channel to produce a $C$-element summary vector. Excitation feeds that vector through a bottleneck MLP ($C \to C/r \to C$ with ReLU and sigmoid) to emit $C$ channel weights in $(0, 1)$. Scale multiplies each $H \times W$ channel slice of the input by its learned scalar weight, returning a reweighted $C \times H \times W$ tensor.
 
-**Q5.** Why does the deck describe SE blocks as "cheap," and name two architectures that use SE-like components.
+**Q5.** Why is an SE block far cheaper than dense spatial self-attention, and which production-relevant backbones incorporate SE?
 
-> **Answer:** SE is cheap because it operates on channel-level statistics, a single pooled value per channel, rather than computing dense, per-pixel spatial attention, which would be far more expensive. RegNetY and EfficientNet are both cited as using SE-like blocks to improve accuracy with only modest overhead.
+> **Answer:** SE computes weights over a $C$-dimensional vector of pooled channel statistics rather than pairwise interactions over all $H \times W$ spatial locations, keeping FLOPs negligible. SE blocks are used in RegNetY, EfficientNet, and Tesla's visual perception backbone.

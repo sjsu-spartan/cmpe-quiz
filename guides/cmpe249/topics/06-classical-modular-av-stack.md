@@ -2,56 +2,78 @@
 
 ## Overview
 
-Deck 3 presents the classical autonomous driving stack as a strict, ordered pipeline with five stages: Sensors, Perception, Prediction, Planning, and Control. Each stage consumes the output of the previous stage and produces a specific, well-defined output of its own. Sensors is the first stage and lists cameras, LiDAR, radar, and GNSS/IMU as its inputs, capturing raw information about the world. Perception then takes that raw sensor data and produces objects, lanes, free space, and occupancy, which is to say it detects, segments, and tracks structure out of the raw signal.
+The classical autonomous driving stack is structured as a strict, forward-flowing pipeline of five discrete stages: Sensors, Perception, Prediction, Planning, and Control. Each stage consumes the explicit output of the preceding stage and produces a well-defined intermediate representation for the next:
 
-Prediction consumes Perception's output and is defined by a function distinct from Perception: forecasting agent futures and intent. Where Perception only detects what currently exists in the scene, Prediction reasons about what the detected agents will do next. Planning then consumes Prediction's forecasts and is responsible for route, behavior, and trajectory decisions, described in the deck as "maneuver and trajectory optimization." Finally, Control executes the planned trajectory, producing steering, throttle, and brake commands as the stable, real-time execution of whatever Planning has decided.
+- **Sensors:** Cameras, LiDAR, radar, and GNSS/IMU capture raw environmental observations and ego-motion measurements.
+- **Perception:** Detects, segments, and tracks structure from raw sensor streams, outputting objects, lanes, free space, and occupancy.
+- **Prediction:** Consumes Perception's detections and forecasts surrounding agents' future trajectories and intent. Unlike Perception, which estimates what exists right now, Prediction models how those detected agents will behave next.
+- **Planning:** Consumes Prediction's forecasts to make route, behavior, and trajectory decisions (maneuver and trajectory optimization) subject to goals, physical constraints, and safety risk.
+- **Control:** Executes the planned trajectory through stable real-time steering, throttle, and brake commands.
 
-The deck explains that this stack became modular "by necessity," and explicitly lists the benefits that modularity provided: clear interfaces between stages, the ability to write unit tests for each stage independently, human-readable constraints at each interface, and easier construction of safety cases, since each stage's behavior and failure modes can be reasoned about somewhat independently. This made the classical stack interpretable and debuggable stage by stage.
+The classical AV stack became modular by necessity. Dividing the system along explicit stage boundaries yielded four major engineering benefits:
 
-However, the deck is equally explicit about the weaknesses this modularity introduces. Because information flows strictly forward through the pipeline, errors introduced early can accumulate: a systematic under-detection in Perception (for example, failing to detect an unusual vehicle shape) is inherited by Prediction and Planning, which both consume Perception's output as their input, and the error can compound rather than being independently corrected downstream. The deck names this weakness directly as error accumulation and brittle handoffs, alongside expensive HD-map dependence, limited open-world semantic reasoning, hand-engineered semantics, and weak common-sense reasoning. These weaknesses motivate the open research question the deck poses explicitly: "Which interfaces should remain explicit, and which should be learned?", framing the classical modular stack not as obsolete but as one end of a design spectrum against end-to-end learned alternatives.
+- **Clear interfaces** specifying exact input and output schemas between teams and modules.
+- **Independent unit tests** allowing Perception, Prediction, Planning, and Control to be verified separately.
+- **Human-readable constraints** making intermediate outputs (bounding boxes, predicted paths, kinematic limits) inspectable and debuggable.
+- **Easier safety cases** because failure modes can be isolated and argued stage by stage.
+
+That same modularity introduces structural weaknesses. Because information flows strictly forward through hand-designed interfaces, early errors propagate and compound downstream, a failure mode known as **error accumulation** and **brittle handoffs**. If Perception systematically under-detects an unusual vehicle shape, Prediction cannot forecast an agent it never received, Planning optimizes a path blind to the obstacle, and Control faithfully tracks that unsafe path without independent sensing. Additional limitations include **expensive HD-map dependence**, **hand-engineered intermediate semantics**, **limited open-world semantic reasoning**, and **weak common-sense reasoning**.
+
+Weighing these strengths (interpretability, unit testing, safety cases) against these weaknesses (error accumulation, brittle handoffs, narrow open-world semantics) leads to the central open architectural question in modern autonomy: **"Which interfaces should remain explicit, and which should be learned?"** Rather than treating modular and end-to-end stacks as an all-or-nothing choice, this question frames stack design as a spectrum balancing verifiability against end-to-end optimization.
 
 ## Key Concepts
 
-- Pipeline order: Sensors -> Perception -> Prediction -> Planning -> Control.
-- Sensors stage inputs: cameras, LiDAR, radar, GNSS/IMU.
-- Perception stage output: objects, lanes, free space, occupancy (detecting, segmenting, and tracking from raw sensor data).
-- Prediction stage function: agent futures and intent, built on top of what Perception has already detected; this is the defining distinction between Prediction and Perception.
-- Planning stage function: route, behavior, and trajectory ("maneuver and trajectory optimization"), consuming Prediction's forecasts to decide what the vehicle should do next.
-- Control stage function: steering, throttle, and brake, i.e., stable real-time execution of the trajectory Planning selected.
-- Modularity benefits ("modular by necessity"): clear interfaces, unit tests, human-readable constraints, easier safety cases.
-- Modularity weaknesses: error accumulation, brittle handoffs, expensive HD-map dependence, limited open-world semantic reasoning, hand-engineered semantics, weak common-sense reasoning.
-- Error accumulation mechanism: because the stack is strictly forward-flowing, a missed detection in Perception is inherited and potentially compounded by Prediction and Planning, since each stage only has access to the prior stage's output, not independent verification.
-- Open research question posed by the deck: "Which interfaces should remain explicit, and which should be learned?", framing the strengths/weaknesses tradeoff as an active design choice rather than a settled matter.
+- **Pipeline order:** Sensors -> Perception -> Prediction -> Planning -> Control.
+- **Sensors stage:** Cameras, LiDAR, radar, and GNSS/IMU raw data acquisition.
+- **Perception stage:** Outputs objects, lanes, free space, and occupancy by detecting, segmenting, and tracking from raw sensor data.
+- **Prediction stage:** Forecasts surrounding agent futures and intent on top of Perception's current-scene detections.
+- **Planning stage:** Performs route, behavior, and trajectory generation (maneuver and trajectory optimization) from predicted agent futures and ego goals.
+- **Control stage:** Generates real-time steering, throttle, and brake commands for stable trajectory tracking.
+- **Strengths of modularity ("modular by necessity"):** Clear interfaces, independent unit tests, human-readable constraints, and easier safety cases.
+- **Weaknesses of modularity:** Error accumulation, brittle handoffs, expensive HD-map dependence, hand-engineered semantics, limited open-world semantic reasoning, and weak common-sense reasoning.
+- **Error accumulation mechanism:** Strictly forward-flowing interfaces pass early misses (such as Perception under-detection) to downstream stages that have no independent raw-sensor recovery path.
+- **Open architectural question:** "Which interfaces should remain explicit, and which should be learned?"
 
 ## Worked Examples
 
-The source material contains one clear structural example: tracing a single failure through the pipeline.
+### Tracing Error Propagation and Serial Reliability Compounding
 
-- Setup: Perception systematically under-detects an unusual vehicle shape (an object class it was not well-trained to recognize).
-- Step 1 (Perception): the object is missed or misclassified, so it does not appear correctly in Perception's output (objects, lanes, free space, occupancy).
-- Step 2 (Prediction): since Prediction consumes Perception's output as its input, it cannot forecast the future trajectory/intent of an agent it was never told exists, or it forecasts incorrectly based on a wrong detection.
-- Step 3 (Planning): since Planning consumes Prediction's forecasts, it makes a route/behavior/trajectory decision without accounting for the missed object, inheriting the original Perception error.
-- Step 4 (Control): Control executes the trajectory Planning selected, with no independent way to re-detect the missed object, since Control's role is execution, not sensing.
-- Conclusion: this is precisely the "error accumulation" and "brittle handoffs" weakness named in the deck; because information flows strictly forward through five discrete stages, an early-stage error is not independently corrected by later stages and can compound.
+Consider an unusual vehicle (such as a low flatbed trailer carrying an irregular load) entering the vehicle's path in a strictly forward-flowing modular AV stack:
+
+1. **Stage-by-stage failure trace:**
+   - **Perception:** Under-detects or misclassifies the unusual trailer shape, omitting it from the output list of objects, lanes, free space, and occupancy.
+   - **Prediction:** Consumes Perception's object list; because the trailer is absent, Prediction generates no future trajectory or intent forecast for it.
+   - **Planning:** Consumes Prediction's forecasts and optimizes a route, behavior, and trajectory that passes through the occupied space.
+   - **Control:** Tracks Planning's selected trajectory via steering, throttle, and brake with no independent perception path to detect the missed trailer.
+
+2. **Quantitative serial error compounding:** Suppose on a rare edge-case scenario, Perception, Prediction, Planning, and Control succeed independently with probabilities $p_1 = 0.95$, $p_2 = 0.92$, $p_3 = 0.96$, and $p_4 = 0.99$. Without cross-stage recovery, end-to-end scenario success probability is the product:
+
+$$P_{\text{sys}} = p_1 \cdot p_2 \cdot p_3 \cdot p_4 = 0.95 \times 0.92 \times 0.96 \times 0.99 \approx 0.831$$
+
+Even though every individual module exceeds $92\%$ reliability, serial error accumulation yields an overall failure rate of $1 - 0.831 = 16.9\%$. If Perception recall on the unusual vehicle class drops to $p_1 = 0.60$, overall success drops to:
+
+$$P_{\text{sys}}' = 0.60 \times 0.92 \times 0.96 \times 0.99 \approx 0.525$$
+
+No improvement in Control ($p_4 \to 1.00$) can overcome an upstream Perception miss in a strictly serial pipeline.
 
 ## Practice Questions
 
-**Q1.** List the five stages of the classical AV stack in order, and give the single-sentence output/function of each.
+**Q1.** List the five stages of the classical modular AV stack in order and state the primary input or output of each.
 
-> **Answer:** Sensors (cameras, LiDAR, radar, GNSS/IMU) capture raw environmental data. Perception produces objects, lanes, free space, and occupancy from that raw data. Prediction forecasts agent futures and intent based on Perception's output. Planning decides route, behavior, and trajectory based on Prediction's forecasts. Control executes steering, throttle, and brake commands to carry out Planning's chosen trajectory.
+> **Answer:** Sensors (cameras, LiDAR, radar, GNSS/IMU) capture raw measurements. Perception outputs objects, lanes, free space, and occupancy. Prediction outputs forecasts of agent futures and intent. Planning outputs route, behavior, and optimized trajectories. Control outputs real-time steering, throttle, and brake commands.
 
-**Q2.** What specifically distinguishes the Prediction stage from the Perception stage in the classical AV stack?
+**Q2.** What distinguishes Prediction's role from Perception's role in the classical AV stack?
 
-> **Answer:** Perception is limited to detecting, segmenting, and tracking what currently exists in the scene, producing objects, lanes, free space, and occupancy. Prediction goes a step further by forecasting what the detected agents will do next, their future trajectories and intent, which Perception itself does not do.
+> **Answer:** Perception detects, segments, and tracks what currently exists in the scene (objects, lanes, free space, occupancy). Prediction builds on those detections to forecast what surrounding agents will do next, estimating their future trajectories and intent.
 
-**Q3.** Name the four specific benefits the deck attributes to the classical stack's modularity, and explain why these mattered.
+**Q3.** Name four engineering benefits that made the classical AV stack "modular by necessity," and four weaknesses that limit it.
 
-> **Answer:** The deck lists clear interfaces, unit tests, human-readable constraints, and easier safety cases as the benefits of modularity. These mattered because they allowed each stage to be developed, tested, and reasoned about somewhat independently, making the system's behavior and failure modes interpretable and debuggable at each stage rather than only at the system level.
+> **Answer:** Benefits: clear interfaces, independent unit tests, human-readable constraints, and easier safety cases. Weaknesses: error accumulation, brittle handoffs, expensive HD-map dependence, and limited open-world semantic reasoning (alongside hand-engineered semantics and weak common-sense reasoning).
 
-**Q4.** Describe the "error accumulation" weakness of the classical stack using a concrete example of a Perception failure.
+**Q4.** In a strictly forward-flowing modular stack where Perception, Prediction, Planning, and Control have independent scenario success probabilities $p_1 = 0.95$, $p_2 = 0.92$, $p_3 = 0.96$, and $p_4 = 0.99$, what is the end-to-end failure rate, and what happens to $P_{\text{sys}}$ if Perception drops to $p_1 = 0.60$?
 
-> **Answer:** If Perception systematically under-detects an unusual object (for example, an irregularly shaped vehicle), that missed detection is passed forward as input to Prediction, which cannot forecast the future behavior of an agent it never correctly detected. Planning then makes a trajectory decision without accounting for that agent, since it only sees Prediction's (already degraded) output. Because the pipeline flows strictly forward with no independent cross-checking, the original Perception error compounds through Prediction and Planning rather than being corrected.
+> **Answer:** Baseline success is $P_{\text{sys}} = 0.95 \times 0.92 \times 0.96 \times 0.99 \approx 0.831$, giving a $16.9\%$ failure rate. If Perception drops to $0.60$, system success falls to $0.60 \times 0.92 \times 0.96 \times 0.99 \approx 0.525$ (a $47.5\%$ failure rate), illustrating upstream error accumulation.
 
-**Q5.** What open research question does the deck pose in response to the classical stack's tradeoffs, and what does it imply about the future of the stack's design?
+**Q5.** Why is "Which interfaces should remain explicit, and which should be learned?" the central open architectural question emerging from the classical modular stack?
 
-> **Answer:** The deck poses the question, "Which interfaces should remain explicit, and which should be learned?" This implies that the classical fully modular stack and a fully end-to-end learned system represent two ends of a spectrum, and that future AV stack design is an open question of choosing which stage boundaries should remain hand-engineered and interpretable versus which should be replaced by learned, possibly less interpretable, components.
+> **Answer:** Explicit hand-designed interfaces enable unit testing, human-readable constraints, and structured safety cases, but they also cause information loss, brittle handoffs, and error accumulation. Deciding which boundaries to keep explicit for safety verification and which to learn end-to-end defines the core tradeoff of modern AV stack design.

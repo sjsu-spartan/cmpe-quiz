@@ -2,49 +2,73 @@
 
 ## Overview
 
-The course opens by defining autonomous systems as "Physical AI systems," a label chosen deliberately to avoid two common misconceptions. Physical AI is not defined by running on physical hardware instead of the cloud, and it is not defined by requiring specific sensors such as cameras or LiDAR. Instead, the course's mental model defines Physical AI as systems that perceive the world, reason under uncertainty, act in real time, and learn from feedback. This definition centers on a capability loop rather than on any particular piece of hardware.
+Physical AI systems are autonomous agents that perceive the physical world, reason under uncertainty, act in real time, and learn from feedback. This framing defines Physical AI by a closed functional capability loop rather than by hardware traits. Running on embedded hardware instead of cloud servers does not by itself make a system Physical AI, nor does equipping a machine with specific sensors such as cameras or LiDAR.
 
-That capability loop is made concrete through a five-stage pipeline: Perception, Prediction, Planning, Control, and a Learning loop. Each stage has a distinct, non-overlapping responsibility. Perception handles multi-sensor scene understanding, turning raw sensor input into a structured view of the world. Prediction is scoped to "agents, intent, uncertainty," meaning it forecasts the future trajectories and intentions of other agents in the scene. Planning is scoped to "goals, constraints, risk," meaning it decides what the system should do next given those predictions. Control is responsible for stable, real-time execution, such as steering, throttle, and braking. The Learning loop closes the cycle and is explicitly scoped to data, simulation, and evaluation, feeding results back to improve the system over time.
+That capability loop is structured as a five-stage architecture: Perception, Prediction, Planning, Control, and the Learning loop. Each stage owns a distinct engineering responsibility:
 
-A key instructional point is that this is framed as a closed loop rather than a one-way pipeline from sensors to actuators. The reason given is specifically that the Learning loop stage feeds data, simulation, and evaluation results back into the system, which is what distinguishes Physical AI from a simple open-loop sense-then-act pipeline. Removing any one stage has a specific, identifiable cost: removing Prediction, for example, would not affect object detection or actuator execution, but it would remove the system's ability to anticipate the future intent or trajectory of other agents before planning a response, forcing Planning to react only to the current detected state.
+- **Perception:** Multi-sensor scene understanding that converts raw sensor streams into a structured view of the environment.
+- **Prediction:** Forecasting agents, intent, and uncertainty to estimate how surrounding road users or actors will move next.
+- **Planning:** Evaluating goals, constraints, and risk to choose the system's next maneuver or trajectory.
+- **Control:** Stable real-time execution that converts the planned trajectory into actuator commands such as steering, throttle, and braking.
+- **Learning loop:** Data collection, simulation, and evaluation that feed deployment outcomes back into model training and system updates.
 
-Finally, the course uses this loop to explain its own scope. It distinguishes "Autonomous Driving" from the broader framing of "Intelligent Autonomous Systems," the title of the course itself. The distinction is not that the broader framing excludes vehicles, nor that it is purely theoretical, nor that it drops the learning component. Rather, the course explicitly frames the shift as moving "from Autonomous Driving to Intelligent Autonomous Systems" by generalizing the same perceive-reason-act-learn loop beyond cars to a broader class of embodied domains.
+Autonomy is modeled as a closed loop rather than a one-way sense-then-act pipeline because the Learning loop feeds operational data, simulation results, and evaluation findings back to improve the system over time. While Control closes a fast inner tracking loop on actuator state, the Learning loop closes the outer improvement cycle across deployments.
+
+Removing any stage eliminates a specific capability. Deleting Prediction does not impair object detection or actuator execution, but it strips away the ability to anticipate other agents' future trajectories and intent, forcing Planning to react only to the instantaneous detected state. Deleting Planning leaves Control with no goal-directed, constraint-aware trajectory to track.
+
+This five-stage loop also explains the distinction between Autonomous Driving and Intelligent Autonomous Systems. Autonomous Driving applies the loop specifically to on-road vehicles, whereas Intelligent Autonomous Systems generalizes the same perceive-predict-plan-act-learn loop across broader embodied domains such as robotics and industrial automation without excluding vehicles or removing the learning component.
 
 ## Key Concepts
 
-- Physical AI is defined by a capability loop (perceive, reason under uncertainty, act in real time, learn from feedback), not by hardware embodiment or sensor type.
-- The five-stage pipeline order is Perception, then Prediction, then Planning, then Control, with a Learning loop that wraps back around the whole cycle.
-- Perception: multi-sensor scene understanding (turns raw sensor data into a usable world view).
-- Prediction: agents, intent, uncertainty (forecasts what other agents will do next).
-- Planning: goals, constraints, risk (decides the system's own next move).
-- Control: stable real-time execution (steering, throttle, braking, or equivalent actuation).
-- Learning loop: data, simulation, and evaluation that feed back to improve the system, which is the specific mechanism that makes this a closed loop rather than an open-loop pipeline.
-- Removing Prediction specifically removes the ability to anticipate other agents' future intent/trajectory before acting; it does not remove sensing (Perception) or actuation (Control) capability.
-- A system with only Perception and Control, and no Prediction or Planning, can sense and act but cannot reason about future agent intent or select among goal-directed trajectories under constraints and risk; it is purely reactive.
-- The course's own title, "Intelligent Autonomous Systems," generalizes the perceive-reason-act-learn loop beyond Autonomous Driving to other embodied domains, rather than treating AV as the only valid application.
+- **Capability-based definition of Physical AI:** Defined by perceiving the physical world, reasoning under uncertainty, acting in real time, and learning from feedback, not by compute location or mandatory sensor hardware.
+- **Five-stage loop sequence:** Perception, Prediction, Planning, Control, and the Learning loop wrapping back to update the system.
+- **Perception:** Multi-sensor scene understanding that transforms raw sensor inputs into objects, geometry, and environmental state.
+- **Prediction:** Modeling surrounding agents, their intent, and behavioral uncertainty over future horizons.
+- **Planning:** Selecting goal-directed actions and trajectories under kinematic constraints and safety risk.
+- **Control:** Executing planned trajectories reliably in real time via steering, throttle, braking, or equivalent robotic actuation.
+- **Learning loop:** Closing the system cycle through fleet data, simulation, and evaluation so performance improves continuously across deployments.
+- **Open-loop vs. closed-loop autonomy:** Stopping at Control yields a one-way sense-then-act pipeline with static capability; adding the Learning loop creates a closed improvement cycle.
+- **Stage-ablation effects:** A system with only Perception and Control is purely reactive because it cannot forecast agent intent (Prediction) or weigh goals, constraints, and risk (Planning).
+- **Autonomous Driving vs. Intelligent Autonomous Systems:** Intelligent Autonomous Systems generalizes the same five-stage loop beyond cars to diverse embodied physical domains.
 
 ## Worked Examples
 
-No numerical worked example for this topic; it is primarily conceptual.
+### Real-Time Loop Latency Budget vs. Offline Learning Loop
+
+Consider an autonomous vehicle traveling at $v = 25\text{ m/s}$ ($90\text{ km/h}$) whose online autonomy stack runs at $f = 10\text{ Hz}$.
+
+1. **Online cycle period:** Running at $10\text{ Hz}$ gives a per-cycle real-time budget of:
+
+$$T_{\text{cycle}} = \frac{1}{f} = \frac{1}{10\text{ Hz}} = 100\text{ ms}$$
+
+2. **Stage latency summation:** Suppose Perception takes $45\text{ ms}$, Prediction takes $20\text{ ms}$, Planning takes $25\text{ ms}$, and Control takes $5\text{ ms}$. The total online sense-to-act latency is:
+
+$$T_{\text{online}} = 45 + 20 + 25 + 5 = 95\text{ ms} < 100\text{ ms}$$
+
+3. **Distance traveled during one latency window:** While the vehicle processes a single sensor frame through Control, it moves forward by:
+
+$$d = v \cdot T_{\text{online}} = 25\text{ m/s} \times 0.095\text{ s} = 2.375\text{ m}$$
+
+4. **Role of the Learning loop:** Data logging, edge-case simulation, evaluation, and model retraining run asynchronously outside this $100\text{ ms}$ real-time budget. They close the outer improvement loop across driving sessions without delaying onboard real-time actuation.
 
 ## Practice Questions
 
-**Q1.** A fellow student argues that "Physical AI" just means any AI system attached to sensors and motors. What is wrong with this definition based on the course's framing?
+**Q1.** Why is it inaccurate to define Physical AI simply as any AI model attached to physical sensors and motors?
 
-> **Answer:** This definition focuses on hardware embodiment rather than capability. The course defines Physical AI as systems that perceive the world, reason under uncertainty, act in real time, and learn from feedback, a functional loop, not a claim about having sensors or motors attached. A system could have sensors and actuators and still fail to qualify if it lacks reasoning under uncertainty or a feedback-driven learning mechanism.
+> **Answer:** That definition focuses on hardware embodiment rather than system capability. Physical AI is defined functionally as systems that perceive the world, reason under uncertainty, act in real time, and learn from feedback. A machine with sensors and motors that lacks uncertainty reasoning or feedback-driven learning does not meet this functional definition.
 
-**Q2.** Match each of the five pipeline stages (Perception, Prediction, Planning, Control, Learning loop) to its one-line scope as given in the course material.
+**Q2.** State the one-line engineering responsibility of each of the five stages in the Physical AI loop.
 
-> **Answer:** Perception: multi-sensor scene understanding. Prediction: agents, intent, uncertainty. Planning: goals, constraints, risk. Control: stable real-time execution. Learning loop: data, simulation, and evaluation that close the cycle.
+> **Answer:** Perception performs multi-sensor scene understanding. Prediction forecasts agents, intent, and uncertainty. Planning selects actions using goals, constraints, and risk. Control provides stable real-time actuation (steering, throttle, braking). The Learning loop closes the cycle via data, simulation, and evaluation.
 
-**Q3.** Explain, using the stage definitions, what specifically would be lost if the Planning stage were removed but Perception, Prediction, and Control remained intact.
+**Q3.** What specific system capability is lost if Planning is removed while Perception, Prediction, and Control remain intact?
 
-> **Answer:** The system would still be able to sense the scene (Perception) and forecast other agents' intent (Prediction), but it would lose the ability to translate goals, constraints, and risk into a chosen course of action. Control would have no deliberate, goal-directed decision to execute, since Planning is the stage responsible for deciding what the system should do next.
+> **Answer:** The system can still sense the environment (Perception) and forecast how surrounding agents might move (Prediction), but it loses the ability to translate goals, constraints, and safety risk into a deliberate trajectory. Control is left without a reasoned, goal-directed path to track.
 
-**Q4.** Why does the course insist on calling this a "loop" rather than a "pipeline," and which specific stage justifies that word choice?
+**Q4.** An online autonomy stack runs at $f = 10\text{ Hz}$ on a vehicle moving at $v = 25\text{ m/s}$, with stage latencies of $45\text{ ms}$ (Perception), $20\text{ ms}$ (Prediction), $25\text{ ms}$ (Planning), and $5\text{ ms}$ (Control). Does it meet its cycle budget, and how far does the vehicle travel during one sense-to-act cycle?
 
-> **Answer:** It is called a loop because the Learning loop stage explicitly closes the cycle: it takes data, simulation results, and evaluation outcomes and feeds them back to improve the system over time. A pipeline implies a one-way flow from sensors to actuators with no feedback mechanism, which does not match how the Learning loop stage is described.
+> **Answer:** The cycle budget is $T_{\text{cycle}} = 1 / 10\text{ Hz} = 100\text{ ms}$. Total online latency is $45 + 20 + 25 + 5 = 95\text{ ms}$, which fits within the $100\text{ ms}$ deadline with $5\text{ ms}$ of margin. During those $95\text{ ms}$, the vehicle travels $d = 25 \times 0.095 = 2.375\text{ m}$.
 
-**Q5.** How does the course's distinction between "Autonomous Driving" and "Intelligent Autonomous Systems" relate to the five-stage loop?
+**Q5.** How does Intelligent Autonomous Systems relate to Autonomous Driving under this five-stage architecture?
 
-> **Answer:** The course frames Intelligent Autonomous Systems as a generalization of the same perceive/reason/act/learn loop used for Autonomous Driving, applied to a broader set of embodied domains beyond cars. It does not exclude vehicles, remove the learning component, or become purely theoretical; it simply widens the scope of where the same loop applies.
+> **Answer:** Intelligent Autonomous Systems generalizes the same perceive-predict-plan-act-learn loop used in Autonomous Driving to a wider set of embodied domains beyond cars, such as manipulation robots and industrial automation. It retains vehicles as a core domain and preserves real-time actuation and feedback learning.

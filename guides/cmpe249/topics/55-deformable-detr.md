@@ -2,42 +2,68 @@
 
 ## Overview
 
-Deformable DETR (2021) directly targets the original DETR's two main weaknesses: slow convergence and poor small-object detection, while keeping DETR's core set-prediction and Hungarian-matching framework entirely intact.
+Deformable DETR (Zhu et al., 2021) directly solves the two main engineering bottlenecks of original DETR (slow $500$-epoch convergence and weak small-object detection) while keeping set prediction and Hungarian bipartite matching intact. Both bottlenecks stem from the cost of running dense global self-attention over high-resolution feature maps.
 
-**Key innovation: sparse attention with reference points.** Instead of computing dense attention across the entire feature map (which scales as O(H*W) per query, where H and W are the feature map's spatial dimensions), each query in Deformable DETR attends only to a small number, K, of sparse reference points per feature-map level. A typical configuration uses K=4 reference points per query per scale, across multiple feature-map scales drawn from a feature pyramid (commonly strides 8, 16, 32, and 64). Each reference point is a learned spatial location; the attention module itself learns to predict small offsets from a base reference position, conditioned on the query, rather than attending uniformly everywhere.
+**Core innovation: multi-scale deformable attention.** Instead of attending to every spatial location across the feature map, each query attends only to a small, fixed number $K$ of learned sampling points (typically $K = 4$) per attention head and per feature-pyramid level $l \in \{1, \dots, L\}$ (typically $L = 4$ scales at strides $8, 16, 32, 64$). Each sampling location is computed by adding a learned query-conditioned offset to a base reference point:
 
-**Benefits of this design:**
-1. **Roughly 10x faster convergence.** By restricting attention to a small number of informative points rather than the entire feature map, useful gradient signal reaches the relevant parts of the network much more directly, dramatically speeding up training compared to dense global attention.
-2. **Better small-object detection.** Multi-scale features drawn from an FPN-style pyramid let different queries effectively operate at the resolution appropriate for the objects they are specializing in, directly addressing DETR's single-scale weakness.
-3. **Computational efficiency.** Attention cost per query drops from O(H*W) to O(K), where K is a small, fixed number of reference points, a substantial reduction when H*W (the full feature map's spatial extent) is large.
+$$
+p_{lqhk} = p_{lqh}^{\text{ref}} + \Delta p_{lqhk}
+$$
+
+where $q$ indexes the query, $h \in \{1, \dots, M\}$ indexes the attention head, $l \in \{1, \dots, L\}$ indexes the feature level, and $k \in \{1, \dots, K\}$ indexes the sampling point. Both the sampling offsets $\Delta p_{lqhk}$ and normalized attention weights $A_{lqhk}$ are predicted directly from the query feature via linear projections, acting as a learned pre-filter for salient spatial locations.
+
+**Computational complexity.** Because each query attends to only $M L K$ sampled points instead of all $H W$ spatial tokens:
+
+- **Total deformable attention complexity:** $O(N_q M L K)$, which is **linear** in the number of queries $N_q$ (and linear in spatial tokens $H W$ in the encoder where $N_q = H W$, replacing quadratic $O((HW)^2)$ global attention).
+
+**Three direct benefits:**
+
+1. **Roughly $10\times$ faster convergence:** Converges in roughly $50$ epochs on COCO instead of DETR's roughly $500$ epochs, because sparse reference-anchored sampling focuses gradients immediately onto informative local regions.
+2. **Stronger small-object detection ("multi-scale for free"):** Every query samples points directly across all $L$ backbone feature levels inside the attention layer itself, fusing multi-scale context without needing an extra Feature Pyramid Network (FPN).
+3. **High-resolution scalability:** Linear spatial scaling makes stride-$8$ and multi-scale attention computationally tractable.
 
 ## Key Concepts
 
-- "Sparse" in Deformable DETR refers specifically to sparse attention computation, not to sparse predictions overall. The model still predicts on all feature-map scales and still produces the same overall number of output predictions (N queries) as standard DETR; what changes is that each individual query only attends to a small number (K) of points per scale when computing its attention-weighted context, rather than every point in the full feature map. This is a common point of confusion worth being precise about.
-- The "10x faster convergence" improvement and the "better small-object detection" improvement come from two distinct but complementary design choices: sparse reference-point attention addresses convergence speed (and compute cost), while the multi-scale feature pyramid specifically addresses small-object detection. Both changes are present together in Deformable DETR, but they solve different problems.
-- Deformable DETR's reference points are learned and query-dependent, not fixed in advance; the model learns, for each query, which small set of locations (via base position plus a learned offset) are most useful to attend to, which is itself a form of learned, content-adaptive sparsity rather than a hand-designed sparse pattern.
+- **"Sparse" refers to attention sampling, not fewer output boxes:** Deformable DETR still outputs the full set of $N$ object query predictions across all feature scales. Only the internal attention computation per query is sparse ($K$ learned points per head and level instead of all $H W$ pixels).
+- **Two distinct gains from two paired changes:** Sparse reference-point attention removes quadratic compute and accelerates convergence ($10\times$ fewer epochs), while multi-scale sampling across strides $8, 16, 32, 64$ directly improves small-object localization.
+- **Query-dependent learned offsets:** Unlike fixed dilated convolutions or hand-crafted sparse grids, sampling locations $p_{lqh}^{\text{ref}} + \Delta p_{lqhk}$ adapt dynamically to the content of each query and image.
+- **Two-stage query initialization:** In the two-stage variant of Deformable DETR, the encoder scores spatial tokens and selects the top-$K$ encoder proposals to initialize decoder queries, replacing random query initialization with informative spatial priors.
 
-### ELI5: why "sparse attention" does not mean "fewer predictions"
+### Intuition: Why Sparse Attention Does Not Mean Fewer Predictions
 
-A common misconception is that Deformable DETR's sparsity means it predicts less, or processes less overall. In reality, every query still produces a full prediction (class and box), and the model still has the same N queries total as standard DETR, and still operates across all feature-map scales. What is actually sparse is purely the attention computation within each query: instead of each of the N queries computing an attention weight against every single spatial location (potentially many thousands of locations) across the whole feature map, each query now only computes attention against a small number of learned reference points, say 4, per feature-map scale. The total number of output boxes is unchanged; only the internal cost of computing each query's attention-weighted representation is reduced.
+A frequent misconception is that sparse attention reduces how many objects the detector can output. In practice, every decoder query still predicts a class and bounding box across all pyramid scales. What becomes sparse is where each query looks: instead of computing dot products against tens of thousands of background pixels, each query checks $K = 4$ learned points around its reference anchor at each scale. Output capacity is unchanged while attention compute drops dramatically.
 
 ## Worked Examples
 
-No new standalone numerical computation beyond the qualitative configuration numbers already stated (K=4 reference points per query per scale, strides 8/16/32/64 for the multi-scale pyramid, and the roughly 10x convergence speedup); this topic is primarily about understanding the architectural mechanism and its motivation rather than performing new arithmetic.
+**Comparing attention operations per head on a stride-$8$ feature map ($100 \times 160 = 16{,}000$ tokens):**
+
+- **Vanilla DETR global encoder self-attention:** Each of $N_q = 16{,}000$ query tokens attends to all $16{,}000$ key tokens:
+
+$$
+16{,}000 \times 16{,}000 = 2.56 \times 10^8 \text{ query-key interactions per head}
+$$
+
+- **Multi-scale deformable encoder attention** ($L = 4$ feature levels, $K = 4$ sampling points per level per head, so $L K = 16$ sampled points per query per head):
+
+$$
+16{,}000 \times (4 \times 4) = 2.56 \times 10^5 \text{ query-key samples per head}
+$$
+
+For that stride-$8$ level, deformable attention performs $1{,}000\times$ fewer attention interactions per head than dense global self-attention while simultaneously reading all $L = 4$ scales.
 
 ## Practice Questions
 
-**Q1.** What specific architectural change does Deformable DETR make relative to the original DETR, and what computational complexity does this change achieve per query?
-> **Answer:** Instead of computing dense attention across the entire feature map (O(H*W) per query, where H*W is the spatial extent of the feature map), each query in Deformable DETR attends only to a small, fixed number K of learned reference points per feature-map scale (typically K=4), reducing the per-query attention cost to O(K), a substantial reduction when the feature map is large.
+**Q1.** How does deformable attention compute its sampling locations, and what is its overall computational complexity?
+> **Answer:** Each sampling location adds a learned offset to a query's reference point: $p_{lqhk} = p_{lqh}^{\text{ref}} + \Delta p_{lqhk}$. Overall complexity is $O(N_q M L K)$ (linear in the number of queries $N_q$, with $M$ heads, $L$ levels, and $K$ points per head/level), avoiding quadratic $O((HW)^2)$ scaling.
 
-**Q2.** A student claims "Deformable DETR's sparse attention means it makes fewer predictions than standard DETR." Is this correct? Explain.
-> **Answer:** This is incorrect. Deformable DETR still uses the same number of queries (N) and produces the same number of output predictions as standard DETR, operating across all feature-map scales just as before. What is sparse is specifically the attention computation within each query: rather than attending to every spatial location in the full feature map, each query attends only to a small number of learned reference points per scale. The sparsity applies to the internal attention mechanism, not to the number of final output predictions.
+**Q2.** Does Deformable DETR's sparse attention reduce the number of predicted detections? Explain.
+> **Answer:** No. Deformable DETR preserves the full set of $N$ decoder object queries and outputs a class and box for every query. Sparsity applies strictly to the internal attention sampling ($K$ learned points per scale instead of all feature pixels).
 
-**Q3.** What two separate problems do Deformable DETR's two main design changes (sparse reference-point attention, and multi-scale feature pyramids) each solve?
-> **Answer:** Sparse reference-point attention primarily addresses slow convergence and high computational cost, since restricting attention to a small number of informative points lets useful gradient signal reach the relevant parts of the network much more directly and cheaply than dense global attention. The multi-scale feature pyramid (drawing features from multiple strides, such as 8, 16, 32, and 64) primarily addresses poor small-object detection, by letting queries effectively specialize at whichever resolution is appropriate for the object scale they are detecting, something the original DETR's single-scale design could not do.
+**Q3.** How does Deformable DETR achieve multi-scale aggregation without a separate FPN?
+> **Answer:** Each query's deformable attention layer directly samples $K$ points from every backbone feature level $l \in \{1, \dots, L\}$ (e.g., strides $8, 16, 32, 64$) in one unified operation, aggregating multi-scale features directly inside attention.
 
-**Q4.** Deformable DETR's reference points are described as "learned." What does this mean in practice, and why does it matter?
-> **Answer:** Rather than using a fixed, hand-designed pattern of attention locations, each query learns, via the attention module's own parameters, both a base reference position and a small offset from that position, conditioned on the specific query's current representation. This means the set of locations a given query attends to is content-adaptive and learned during training, not predetermined, allowing the model to discover which spatial locations are actually most informative for each query's specialization, rather than relying on a fixed heuristic.
+**Q4.** How do Deformable DETR's training schedule and small-object accuracy compare to vanilla DETR?
+> **Answer:** Deformable DETR converges in roughly $50$ epochs instead of vanilla DETR's roughly $500$ epochs (a $10\times$ reduction) while achieving higher COCO AP, especially on small objects.
 
-**Q5.** By roughly what factor does Deformable DETR improve training convergence speed compared to the original DETR, and what is the primary mechanism responsible?
-> **Answer:** Deformable DETR converges roughly 10x faster than the original DETR. The primary mechanism is the sparse, reference-point-based attention: by limiting each query's attention computation to a small number of learned, informative points rather than the entire feature map, gradient signal during training reaches the relevant parts of the network far more directly and efficiently, substantially speeding up the number of epochs needed to reach strong accuracy.
+**Q5.** Why are Deformable DETR's sampling offsets described as content-adaptive?
+> **Answer:** Rather than using fixed hand-crafted grid offsets, a linear layer predicts $\Delta p_{lqhk}$ and attention weights directly from each query's feature vector, allowing each query to focus dynamically on salient object regions.
