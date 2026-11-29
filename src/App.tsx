@@ -60,12 +60,12 @@ export default function App() {
     setScreen('mode');
   }, [quiz]);
 
-  const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true) => {
+  const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true, parts?: string[], filterLabel?: string) => {
     if (!quiz.courseId) return;
     const allQ = allQuestions[quiz.courseId];
     if (!allQ || allQ.length === 0) return;
-    const quizMode = part ? 'part' : tier ? 'tier' : count >= allQ.length ? 'all' : 'quick';
-    quiz.initQuiz(quiz.courseId, allQ, count, quizMode, shouldShuffle, tier, part);
+    const quizMode = (part || (parts && parts.length > 0)) ? 'part' : tier ? 'tier' : count >= allQ.length ? 'all' : 'quick';
+    quiz.initQuiz(quiz.courseId, allQ, count, quizMode, shouldShuffle, tier, part, parts, filterLabel);
     timer.start();
     setScreen('quiz');
   }, [quiz, allQuestions, timer]);

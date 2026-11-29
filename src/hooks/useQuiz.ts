@@ -36,12 +36,16 @@ export function useQuiz() {
     shouldShuffle: boolean,
     tier?: string | null,
     part?: string | null,
+    parts?: string[] | null,
+    filterLabel?: string | null,
   ) => {
-    // First narrow down to the relevant subset of questions: an exact part/tier/
-    // part+tier filter match, or a random sample of `count` questions (in original
-    // order) when no filter is given.
+    // First narrow down to the relevant subset of questions: group parts list,
+    // exact single part, tier, or a random sample of `count` questions.
     let subset: Question[];
-    if (part && tier) {
+    if (parts && parts.length > 0) {
+      const partSet = new Set(parts);
+      subset = allQ.filter((q) => !!q.lectureReference && partSet.has(q.lectureReference) && (!tier || q.tier === tier));
+    } else if (part && tier) {
       subset = allQ.filter((q) => q.lectureReference === part && q.tier === tier);
     } else if (part) {
       subset = allQ.filter((q) => q.lectureReference === part);
@@ -54,10 +58,8 @@ export function useQuiz() {
       indices.sort((a, b) => a - b);
       subset = indices.map((i) => allQ[i]);
     }
-    // The shuffle toggle then controls only the presentation order of that subset,
-    // applied uniformly across every mode (part/tier filters previously ignored
-    // it and always stayed in the data file's original order).
     const selected = shouldShuffle ? shuffle(subset) : subset;
+    const hasPartScope = !!(part || (parts && parts.length > 0));
     setCourseId(cId);
     setQuestions(selected);
     setCurrentIndex(0);
@@ -65,8 +67,8 @@ export function useQuiz() {
     setAnswered(0);
     setAnswers([]);
     setMode(quizMode);
-    setModuleFilter(part ?? tier ?? null);
-    setTierFilter(part ? tier ?? null : null);
+    setModuleFilter(filterLabel ?? part ?? tier ?? null);
+    setTierFilter(hasPartScope ? tier ?? null : null);
     setExamPaper(null);
     setStartTime(Date.now());
   }, []);

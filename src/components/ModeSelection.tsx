@@ -6,7 +6,7 @@ interface ModeSelectionProps {
   courseTitle: string;
   questions: Question[];
   examPapers?: ExamPaper[];
-  onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean) => void;
+  onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string) => void;
   onStartExam: (paper: ExamPaper) => void;
   onBack: () => void;
 }
@@ -136,6 +136,31 @@ const PART_GROUPS_BY_COURSE: Record<string, PartGroupDef[]> = {
   cmpe258: CMPE258_PART_GROUPS,
 };
 
+interface CoarseGroupDef {
+  id: string;
+  label: string;
+  parts: number[];
+}
+
+const COARSE_GROUPS_BY_COURSE: Record<string, CoarseGroupDef[]> = {
+  cmpe249: [
+    { id: 'g1', label: 'Group 1: Foundations of Physical AI & AV Architectures', parts: [1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21, 22] },
+    { id: 'g2', label: 'Group 2: 2D Camera Perception, Backbones & Detection (R-CNN, YOLO, DETR)', parts: [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56] },
+    { id: 'g3', label: 'Group 3: 3D LiDAR Perception & 3D Metrics (Post-Midterm)', parts: [57, 58, 59, 60, 61, 62, 63] },
+    { id: 'g4', label: 'Group 4: Camera 3D, Depth Foundation Models & BEV Transformers', parts: [7, 9, 10, 11, 64, 65, 66, 67, 68, 69, 71, 72, 73, 74, 75, 77] },
+    { id: 'g5', label: 'Group 5: 3D Semantic Occupancy Perception', parts: [8, 76, 78, 79, 80, 81, 82, 83, 84] },
+    { id: 'g6', label: 'Group 6: Lanes, End-to-End Driving (UniAD) & VLA/VLM Stacks', parts: [12, 13, 14, 15, 16, 85, 86, 87, 88, 89] },
+  ],
+  cmpe258: [
+    { id: 'g1', label: 'Group 1: Foundations, Loss Functions & PyTorch (Topics 01-13)', parts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] },
+    { id: 'g2', label: 'Group 2: Optimization & Regularization (Topics 14-19)', parts: [14, 15, 16, 17, 18, 19] },
+    { id: 'g3', label: 'Group 3: CNNs, Normalization & Distillation (Topics 20-30)', parts: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30] },
+    { id: 'g4', label: 'Group 4: Sequence Modeling (RNN/LSTM/GRU) & Transformers (Topics 31-37)', parts: [31, 32, 33, 34, 35, 36, 37] },
+    { id: 'g5', label: 'Group 5: Language Models, Retrieval & Decoder-Only LLMs (Topics 38-51)', parts: [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51] },
+    { id: 'g6', label: 'Group 6: LLM Post-Training, Agentic RL, PRMs & LoRA (Topics 52-69)', parts: [52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69] },
+  ],
+};
+
 const TOPIC_TIER_LABEL: Record<'high' | 'medium' | 'low', string> = {
   high: 'High',
   medium: 'Medium',
@@ -174,7 +199,43 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, on
   const tiers = useMemo(() => getAvailableTiers(questions), [questions]);
   const parts = useMemo(() => getAvailableParts(questions), [questions]);
   const [selectedPart, setSelectedPart] = useState('');
+  const [selectedGroupId, setSelectedGroupId] = useState('');
+  const [showIndividualParts, setShowIndividualParts] = useState(false);
   const total = questions.length;
+
+  const coarseGroups = COARSE_GROUPS_BY_COURSE[courseId];
+  const partByNum = useMemo(() => {
+    const map = new Map<number, string>();
+    for (const p of parts) {
+      const m = p.match(/^Part (\d+):/);
+      if (m) map.set(parseInt(m[1], 10), p);
+    }
+    return map;
+  }, [parts]);
+
+  const activeGroup = useMemo(
+    () => coarseGroups?.find((g) => g.id === selectedGroupId) ?? null,
+    [coarseGroups, selectedGroupId]
+  );
+
+  const activeGroupPartRefs = useMemo(
+    () =>
+      activeGroup
+        ? activeGroup.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p)
+        : [],
+    [activeGroup, partByNum]
+  );
+
+  const activeGroupQuestions = useMemo(() => {
+    if (activeGroupPartRefs.length === 0) return [];
+    const set = new Set(activeGroupPartRefs);
+    return questions.filter((q) => !!q.lectureReference && set.has(q.lectureReference));
+  }, [questions, activeGroupPartRefs]);
+
+  const activeGroupTiers = useMemo(
+    () => getAvailableTiers(activeGroupQuestions),
+    [activeGroupQuestions]
+  );
 
   const partTiers = useMemo(
     () => getAvailableTiers(questions.filter((q) => q.lectureReference === selectedPart)),
@@ -318,9 +379,84 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, on
           </div>
         )}
 
-        {parts.length > 0 && (
+        {coarseGroups && coarseGroups.length > 0 && (
           <div className="mode-section">
-            <h3 className="mode-section-title">By Part</h3>
+            <h3 className="mode-section-title">By Study Group</h3>
+            <div className="mode-part-row">
+              <select
+                className="review-tier-select mode-part-select"
+                value={selectedGroupId}
+                onChange={(e) => setSelectedGroupId(e.target.value)}
+              >
+                <option value="">Choose a study group (1 to {coarseGroups.length})…</option>
+                {coarseGroups.map((g) => {
+                  const refs = new Set(g.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p));
+                  const qCount = questions.filter((q) => !!q.lectureReference && refs.has(q.lectureReference)).length;
+                  return (
+                    <option key={g.id} value={g.id}>
+                      {g.label} ({qCount}q)
+                    </option>
+                  );
+                })}
+              </select>
+              {activeGroup && activeGroupQuestions.length > 0 && (
+                <div className="mode-part-tier-pills">
+                  <button
+                    className="mode-part-tier-pill"
+                    onClick={() =>
+                      onStartQuiz(
+                        activeGroupQuestions.length,
+                        undefined,
+                        undefined,
+                        shuffle,
+                        activeGroupPartRefs,
+                        activeGroup.label
+                      )
+                    }
+                  >
+                    All <span className="pill-count">{activeGroupQuestions.length}q</span>
+                  </button>
+                  {activeGroupTiers.map((tier) => {
+                    const shortLabel = tier.replace(/^Tier \d+ — /, '');
+                    const isHigh = tier.includes('Highest') || tier.includes('Tier 1');
+                    const tCount = activeGroupQuestions.filter((q) => q.tier === tier).length;
+                    return (
+                      <button
+                        key={tier}
+                        className={`mode-part-tier-pill ${isHigh ? 'tier-high' : ''}`}
+                        onClick={() =>
+                          onStartQuiz(
+                            tCount,
+                            tier,
+                            undefined,
+                            shuffle,
+                            activeGroupPartRefs,
+                            activeGroup.label
+                          )
+                        }
+                      >
+                        {shortLabel} <span className="pill-count">{tCount}q</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+            {parts.length > 0 && (
+              <button
+                className="sg-back"
+                style={{ marginTop: 10 }}
+                onClick={() => setShowIndividualParts((s) => !s)}
+              >
+                {showIndividualParts ? '▾ Hide individual topics' : `▸ Or pick a single topic (${parts.length} topics)`}
+              </button>
+            )}
+          </div>
+        )}
+
+        {parts.length > 0 && (!coarseGroups || showIndividualParts) && (
+          <div className="mode-section">
+            <h3 className="mode-section-title">By Individual Topic</h3>
             <div className="mode-part-row">
               <select
                 className="review-tier-select mode-part-select"
