@@ -1,5 +1,6 @@
 # YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)
 
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

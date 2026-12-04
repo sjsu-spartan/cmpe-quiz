@@ -1,5 +1,6 @@
 # YOLOv3 Architecture (Darknet-53, Multi-Scale Prediction)
 
+> **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
 ## Overview
 

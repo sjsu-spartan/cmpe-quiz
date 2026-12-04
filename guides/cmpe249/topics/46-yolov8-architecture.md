@@ -1,5 +1,6 @@
 # YOLOv8 Architecture: Decoupled Head, Task-Aligned Learning, and Distribution Focal Loss
 
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

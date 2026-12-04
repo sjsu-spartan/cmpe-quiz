@@ -1,0 +1,738 @@
+{
+  "cmpe258": {
+    "note": "Module weights come from the instructor's final-exam outline (Fall 2026). The outline calls itself a high-level reference and says it is not exhaustive.",
+    "statedSplit": {
+      "pre": 0.25,
+      "post": 0.75
+    },
+    "moduleSplit": {
+      "pre": 0.25,
+      "post": 0.75
+    },
+    "midtermCutoff": 37,
+    "modules": [
+      {
+        "id": "m1",
+        "number": 1,
+        "name": "Pre-Midterm Deep Learning Foundations",
+        "weight": 0.25,
+        "phase": "pre",
+        "parts": [
+          5,
+          7,
+          8,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          6,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "topics": [
+          {
+            "name": "Optimization, regularization, and losses",
+            "parts": [
+              5,
+              7,
+              8,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "weight": 0.08333333333333333
+          },
+          {
+            "name": "Activations and CNN architectures",
+            "parts": [
+              6,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "weight": 0.08333333333333333
+          },
+          {
+            "name": "Sequence models and the Transformer",
+            "parts": [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "weight": 0.08333333333333333
+          }
+        ],
+        "gaps": [
+          "MoE routing has only a few questions, all inside Part 6 (SwiGLU deck)."
+        ]
+      },
+      {
+        "id": "m2",
+        "number": 2,
+        "name": "Encoder-Only Models, Tokenization, Sentence Embeddings and RAG",
+        "weight": 0.15,
+        "phase": "post",
+        "parts": [
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "topics": [
+          {
+            "name": "BERT and RoBERTa",
+            "parts": [
+              38,
+              39
+            ],
+            "weight": 0.049999999999999996
+          },
+          {
+            "name": "Tokenization and embeddings",
+            "parts": [
+              40
+            ],
+            "weight": 0.049999999999999996
+          },
+          {
+            "name": "SBERT and RAG metrics",
+            "parts": [
+              41,
+              42,
+              43,
+              44
+            ],
+            "weight": 0.049999999999999996
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "m3",
+        "number": 3,
+        "name": "Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding",
+        "weight": 0.15,
+        "phase": "post",
+        "parts": [
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "topics": [
+          {
+            "name": "Encoder-decoder vs decoder-only models",
+            "parts": [
+              45,
+              46,
+              47,
+              48
+            ],
+            "weight": 0.0375
+          },
+          {
+            "name": "Evaluation metrics",
+            "parts": [
+              49,
+              50,
+              51
+            ],
+            "weight": 0.0375
+          },
+          {
+            "name": "Scaling laws and data engineering",
+            "parts": [
+              70,
+              71,
+              72
+            ],
+            "weight": 0.0375
+          },
+          {
+            "name": "Decoding strategies",
+            "parts": [
+              73,
+              74
+            ],
+            "weight": 0.0375
+          }
+        ],
+        "gaps": [
+          "Pre-training data engineering is covered by one topic (Part 72) from a handful of slides, so its depth is limited."
+        ]
+      },
+      {
+        "id": "m4",
+        "number": 4,
+        "name": "Post-Training Alignment: RLHF (PPO), GRPO and DPO",
+        "weight": 0.2,
+        "phase": "post",
+        "parts": [
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61
+        ],
+        "topics": [
+          {
+            "name": "RLHF and PPO",
+            "parts": [
+              52,
+              53,
+              54,
+              55
+            ],
+            "weight": 0.06666666666666667
+          },
+          {
+            "name": "GRPO, DeepSeek-R1, and RLVR",
+            "parts": [
+              56,
+              57,
+              58,
+              59,
+              60
+            ],
+            "weight": 0.06666666666666667
+          },
+          {
+            "name": "DPO and on-policy vs off-policy",
+            "parts": [
+              61
+            ],
+            "weight": 0.06666666666666667
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "m5",
+        "number": 5,
+        "name": "On-Policy Distillation, Agentic RL, PRMs and LoRA",
+        "weight": 0.15,
+        "phase": "post",
+        "parts": [
+          62,
+          64,
+          63,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "topics": [
+          {
+            "name": "OPD, OPSD, and MOPD",
+            "parts": [
+              62,
+              64
+            ],
+            "weight": 0.0375
+          },
+          {
+            "name": "RLHF systems and rollout efficiency",
+            "parts": [
+              63
+            ],
+            "weight": 0.0375
+          },
+          {
+            "name": "LLM stages, multi-round RL, and PRMs",
+            "parts": [
+              65,
+              66,
+              67,
+              68
+            ],
+            "weight": 0.0375
+          },
+          {
+            "name": "LoRA",
+            "parts": [
+              69
+            ],
+            "weight": 0.0375
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "m6",
+        "number": 6,
+        "name": "Multimodal Deep Learning and Vision-Language Models",
+        "weight": 0.1,
+        "phase": "post",
+        "parts": [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "topics": [
+          {
+            "name": "ViT and visual attention grounding",
+            "parts": [
+              75
+            ],
+            "weight": 0.03333333333333333
+          },
+          {
+            "name": "CLIP and contrastive learning",
+            "parts": [
+              76,
+              77
+            ],
+            "weight": 0.03333333333333333
+          },
+          {
+            "name": "BLIP, BLIP-2, Flamingo, and modern VLMs",
+            "parts": [
+              78,
+              79,
+              80
+            ],
+            "weight": 0.03333333333333333
+          }
+        ],
+        "gaps": []
+      }
+    ],
+    "outsideOutline": [
+      1,
+      2,
+      3,
+      4,
+      9,
+      10,
+      11,
+      30
+    ]
+  },
+  "cmpe249": {
+    "note": "Module weights come from the instructor's final-exam outline (Fall 2026). The outline calls itself a high-level reference and says it is not exhaustive.",
+    "statedSplit": {
+      "pre": 0.25,
+      "post": 0.75
+    },
+    "moduleSplit": {
+      "pre": 0.2,
+      "post": 0.8
+    },
+    "midtermCutoff": 56,
+    "modules": [
+      {
+        "id": "m1",
+        "number": 1,
+        "name": "Modern 2D Object Detection and Transformer Detectors",
+        "weight": 0.2,
+        "phase": "pre",
+        "parts": [
+          25,
+          26,
+          27,
+          35,
+          36,
+          37,
+          38,
+          43,
+          44,
+          45,
+          46,
+          51,
+          47,
+          48,
+          49,
+          50,
+          52,
+          53,
+          54,
+          55,
+          56,
+          92
+        ],
+        "topics": [
+          {
+            "name": "CNN backbones and feature aggregation",
+            "parts": [
+              25,
+              26,
+              27,
+              35,
+              36,
+              37,
+              38,
+              43,
+              44,
+              45,
+              46,
+              51
+            ],
+            "weight": 0.06666666666666667
+          },
+          {
+            "name": "Anchor-free detection and label assignment",
+            "parts": [
+              47,
+              48,
+              49,
+              50
+            ],
+            "weight": 0.06666666666666667
+          },
+          {
+            "name": "DETR family and RT-DETR",
+            "parts": [
+              52,
+              53,
+              54,
+              55,
+              56,
+              92
+            ],
+            "weight": 0.06666666666666667
+          }
+        ],
+        "gaps": []
+      },
+      {
+        "id": "m2",
+        "number": 2,
+        "name": "LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception",
+        "weight": 0.15,
+        "phase": "post",
+        "parts": [
+          90,
+          62,
+          82,
+          91,
+          95,
+          84,
+          93
+        ],
+        "topics": [
+          {
+            "name": "LiDAR time-of-flight sensing",
+            "parts": [
+              90
+            ],
+            "weight": 0.049999999999999996
+          },
+          {
+            "name": "3D representations and segmentation losses",
+            "parts": [
+              62,
+              82,
+              91,
+              95
+            ],
+            "weight": 0.049999999999999996
+          },
+          {
+            "name": "Panoptic segmentation and PQ",
+            "parts": [
+              84,
+              93
+            ],
+            "weight": 0.049999999999999996
+          }
+        ],
+        "gaps": [
+          "Panoptic Quality: no slide in the repo defines PQ, SQ or RQ. Part 93 takes the definitions from the original paper (Kirillov et al., CVPR 2019), so check them against the lecture the professor gave.",
+          "Part 95 covers LiDAR segmentation metrics and losses from the lecture 18 deck. The deck's claims about the Lovasz loss are stated more strongly than the math supports, and the note says so."
+        ]
+      },
+      {
+        "id": "m3",
+        "number": 3,
+        "name": "3D LiDAR Object Detection and Multi-Benchmark Evaluation",
+        "weight": 0.15,
+        "phase": "post",
+        "parts": [
+          63,
+          57,
+          58,
+          59,
+          60,
+          61,
+          96
+        ],
+        "topics": [
+          {
+            "name": "3D detection benchmarks and metrics",
+            "parts": [
+              63
+            ],
+            "weight": 0.075
+          },
+          {
+            "name": "PointPillars and CenterPoint",
+            "parts": [
+              57,
+              58,
+              59,
+              60,
+              61,
+              96
+            ],
+            "weight": 0.075
+          }
+        ],
+        "gaps": [
+          "Fully sparse detectors and state space / serialized backbones: the lecture 19 deck has one summary table and nothing deeper, so there is no study topic."
+        ]
+      },
+      {
+        "id": "m4",
+        "number": 4,
+        "name": "Monocular, Self-Supervised and Foundation Depth Estimation",
+        "weight": 0.15,
+        "phase": "post",
+        "parts": [
+          42,
+          98,
+          97,
+          65,
+          66
+        ],
+        "topics": [
+          {
+            "name": "Projective geometry and depth ground truth",
+            "parts": [
+              42,
+              98
+            ],
+            "weight": 0.049999999999999996
+          },
+          {
+            "name": "Self-supervised monocular depth",
+            "parts": [
+              97
+            ],
+            "weight": 0.049999999999999996
+          },
+          {
+            "name": "Visual foundation models for depth",
+            "parts": [
+              65,
+              66
+            ],
+            "weight": 0.049999999999999996
+          }
+        ],
+        "gaps": [
+          "Monodepth2 (Part 97) is written from five lecture 20 slides. Median scaling at evaluation is background, not on the slides."
+        ]
+      },
+      {
+        "id": "m5",
+        "number": 5,
+        "name": "Multi-Camera 3D Perception and 3D Occupancy Networks",
+        "weight": 0.15,
+        "phase": "post",
+        "parts": [
+          9,
+          10,
+          11,
+          64,
+          68,
+          69,
+          71,
+          72,
+          73,
+          74,
+          75,
+          77,
+          99,
+          8,
+          67,
+          76,
+          78,
+          79,
+          80,
+          81,
+          83
+        ],
+        "topics": [
+          {
+            "name": "Multi-camera BEV paradigms",
+            "parts": [
+              9,
+              10,
+              11,
+              64,
+              68,
+              69,
+              71,
+              72,
+              73,
+              74,
+              75,
+              77,
+              99
+            ],
+            "weight": 0.075
+          },
+          {
+            "name": "3D occupancy networks",
+            "parts": [
+              8,
+              67,
+              76,
+              78,
+              79,
+              80,
+              81,
+              83
+            ],
+            "weight": 0.075
+          }
+        ],
+        "gaps": [
+          "Sparse Occupancy has no dedicated slides."
+        ]
+      },
+      {
+        "id": "m6",
+        "number": 6,
+        "name": "End-to-End Autonomous Driving and VLA Models",
+        "weight": 0.2,
+        "phase": "post",
+        "parts": [
+          12,
+          13,
+          86,
+          87,
+          88,
+          89,
+          94,
+          100,
+          14,
+          15,
+          16,
+          101,
+          102
+        ],
+        "topics": [
+          {
+            "name": "End-to-end driving and UniAD",
+            "parts": [
+              12,
+              13,
+              86,
+              87,
+              88,
+              89
+            ],
+            "weight": 0.06666666666666667
+          },
+          {
+            "name": "Post-UniAD planning paradigms",
+            "parts": [
+              94,
+              100
+            ],
+            "weight": 0.06666666666666667
+          },
+          {
+            "name": "Multimodal LLM and VLA driving",
+            "parts": [
+              14,
+              15,
+              16,
+              101,
+              102
+            ],
+            "weight": 0.06666666666666667
+          }
+        ],
+        "gaps": [
+          "Post-UniAD planning: Part 94 takes paper-level detail from the original papers, and Part 100 covers the lecture 26 slides on regression averaging, vocabulary scoring, and diffusion training. The two overlap on purpose.",
+          "Latency figures in Part 102 are illustrative. The lecture 26 deck gives no onboard timings."
+        ]
+      }
+    ],
+    "outsideOutline": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      39,
+      40,
+      41,
+      85
+    ]
+  }
+}

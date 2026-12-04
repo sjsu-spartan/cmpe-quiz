@@ -1,5 +1,6 @@
 # Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift
 
+> **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: DPO and on-policy vs off-policy, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

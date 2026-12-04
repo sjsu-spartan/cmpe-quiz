@@ -1,5 +1,6 @@
 # Tesla HydraNet (Shared Backbone + Task-Specific Heads)
 
+> **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
 ## Overview
 

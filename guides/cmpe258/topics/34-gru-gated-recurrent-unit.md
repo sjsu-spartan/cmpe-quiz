@@ -1,5 +1,6 @@
 # GRU (Gated Recurrent Unit)
 
+> **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Sequence models and the Transformer, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

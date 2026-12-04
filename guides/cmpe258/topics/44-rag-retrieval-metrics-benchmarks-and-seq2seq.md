@@ -1,5 +1,6 @@
 # RAG Retrieval Metrics, IR Benchmarks, and Encoder-Decoder Seq2Seq
 
+> **Final exam weight:** Module 2, Encoder-Only Models, Tokenization, Sentence Embeddings and RAG: **15% of the exam** (post-midterm), the instructor's figure. Topic: SBERT and RAG metrics, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

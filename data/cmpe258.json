@@ -11235,6 +11235,104 @@
   },
   {
     "num": 781,
+    "type": "tf",
+    "question": "In the Bradley-Terry model used by DPO, the probability that the chosen response $y_w$ is preferred over $y_l$ is the logistic sigmoid of the reward difference $r(x, y_w) - r(x, y_l)$.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Bradley-Terry sets $P(y_w \\succ y_l \\mid x) = \\sigma(r(x, y_w) - r(x, y_l))$, and DPO replaces the reward with the implicit reward $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 782,
+    "type": "tf",
+    "question": "If a DPO update raises $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$ by the same amount relative to $\\pi_{\\text{ref}}$, the DPO loss for that pair does not change.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The loss depends only on $\\beta(\\Delta_w - \\Delta_l)$. Adding the same amount to both log-ratios leaves the difference $\\Delta_w - \\Delta_l$ unchanged, so the margin and the loss are unchanged.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 783,
+    "type": "tf",
+    "question": "Standard DPO requires a separately trained reward model to score each preference pair during training.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The preference labels are already in the dataset and the reward is implicit in $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$, so no reward network is trained or queried.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 784,
+    "type": "tf",
+    "question": "With the same positive log-ratio gap ($\\Delta_w > \\Delta_l$), raising $\\beta$ from $0.1$ to $0.5$ lowers the DPO loss for that pair.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The scaled margin grows from $0.1 \\times 3.0 = 0.30$ to $0.5 \\times 3.0 = 1.50$ for a gap of $3.0$, so the loss drops from about $0.5544$ to about $0.2014$.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 785,
+    "type": "tf",
+    "question": "The DPO gradient on a preference pair is largest when the implicit ranking already strongly favors the chosen response.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The gradient is scaled by $\\sigma(-m)$, where $m$ is the scaled margin. This weight is small when $m$ is large and positive and large when the implicit ranking is wrong ($m < 0$).",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 786,
+    "type": "tf",
+    "question": "If the reference log-probabilities are removed from the DPO loss (treated as zero), the loss at initialization is no longer guaranteed to equal $\\ln 2$.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The margin becomes $\\beta(\\log \\pi_\\theta(y_w \\mid x) - \\log \\pi_\\theta(y_l \\mid x))$, which is generally nonzero at initialization. The ratio to $\\pi_{\\text{ref}}$ is what makes the initial margin exactly $0$.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 787,
+    "type": "tf",
+    "question": "To compute the DPO loss, the intractable partition function $Z(x)$ must be estimated by sampling responses from the policy.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "In the difference $r_\\theta(x, y_w) - r_\\theta(x, y_l)$ the term $\\beta \\log Z(x)$ appears in both rewards and cancels exactly, so no estimate is needed.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 788,
     "type": "mcq",
     "question": "Which components does DPO remove compared with standard PPO-based RLHF?",
     "tier": "Tier 1 — High Probability",
@@ -11250,7 +11348,7 @@
     "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
   },
   {
-    "num": 782,
+    "num": 789,
     "type": "mcq",
     "question": "What is the core theoretical weakness of standard offline DPO?",
     "tier": "Tier 1 — High Probability",
@@ -11266,7 +11364,7 @@
     "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
   },
   {
-    "num": 783,
+    "num": 790,
     "type": "mcq",
     "question": "How does DPO represent the reward function derived by Rafailov et al. (2023)?",
     "tier": "Tier 1 — High Probability",
@@ -11282,7 +11380,7 @@
     "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
   },
   {
-    "num": 784,
+    "num": 791,
     "type": "mcq",
     "question": "At the start of DPO training when $\\pi_\\theta = \\pi_{\\text{ref}}$, what is the exact value of the DPO loss?",
     "tier": "Tier 1 — High Probability",
@@ -11298,7 +11396,7 @@
     "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
   },
   {
-    "num": 785,
+    "num": 792,
     "type": "mcq",
     "question": "Why does normalizing by $\\pi_{\\text{ref}}(y \\mid x)$ not completely eliminate response-length effects in DPO?",
     "tier": "Tier 2 — Medium Probability",
@@ -11314,7 +11412,151 @@
     "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
   },
   {
-    "num": 786,
+    "num": 793,
+    "type": "mcq",
+    "question": "Which sequence of steps gives the DPO loss?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Solve the KL-regularized reward-maximization problem for the optimal policy, invert it to write the reward as $\\beta \\log(\\pi / \\pi_{\\text{ref}}) + \\beta \\log Z(x)$, substitute it into the Bradley-Terry preference probability so $Z(x)$ cancels, and take the negative log-likelihood of the labels",
+      "B": "Fit a reward model by regression on scalar scores, then run PPO with a clipped surrogate objective against that reward model and a frozen reference",
+      "C": "Start from the Bradley-Terry model, sample rollouts from $\\pi_\\theta$, estimate advantages with a critic, and apply the clipped probability ratio to the policy",
+      "D": "Drop the KL term so the optimal policy maximizes reward alone, then apply a sigmoid to the raw policy probabilities of the two responses"
+    },
+    "answer": "A",
+    "explanation": "The closed-form optimal policy of the KL-regularized objective defines the reward, and the Bradley-Terry likelihood of the observed preferences becomes a classification loss over $(x, y_w, y_l)$ with no reward network and no sampling.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 794,
+    "type": "mcq",
+    "question": "Let $\\beta = 0.2$, $\\log \\pi_\\theta(y_w \\mid x) = -10$, $\\log \\pi_{\\text{ref}}(y_w \\mid x) = -11$, $\\log \\pi_\\theta(y_l \\mid x) = -15$, and $\\log \\pi_{\\text{ref}}(y_l \\mid x) = -14$. What is the DPO loss?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "$0.5987$",
+      "B": "$0.9130$",
+      "C": "$0.5130$",
+      "D": "$0.6931$"
+    },
+    "answer": "C",
+    "explanation": "The shifts are $\\Delta_w = -10 - (-11) = +1$ and $\\Delta_l = -15 - (-14) = -1$. The margin is $0.2 \\times (1 - (-1)) = 0.4$, $\\sigma(0.4) = 1 / (1 + e^{-0.4}) = 1 / 1.6703 = 0.5987$, and the loss is $-\\ln(0.5987) = 0.5130$. The value $0.5987$ is the sigmoid before taking the log, and $0.9130$ results from reversing the margin sign.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 795,
+    "type": "mcq",
+    "question": "Let $\\beta = 0.5$. After an update, the chosen response has log-ratio shift $\\Delta_w = +0.6$ and the rejected response has shift $\\Delta_l = +0.2$. What is the DPO loss?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "$0.2000$",
+      "B": "$0.5981$",
+      "C": "$0.6931$",
+      "D": "$0.7981$"
+    },
+    "answer": "B",
+    "explanation": "The margin is $0.5 \\times (0.6 - 0.2) = 0.2$. Then $\\sigma(0.2) = 1 / (1 + e^{-0.2}) = 1 / 1.8187 = 0.5498$ and the loss is $-\\ln(0.5498) = 0.5981$. Both responses rose, but the chosen one rose more, so the loss is below $\\ln 2$. The value $0.7981$ results from reversing the margin sign.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 796,
+    "type": "mcq",
+    "question": "Two DPO runs use $\\beta = 0.1$ and $\\beta = 0.5$. How large must the log-ratio gap $\\Delta_w - \\Delta_l$ be in each run to reach a scaled margin of $1.5$?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "$3.0$ for $\\beta = 0.1$ and $15.0$ for $\\beta = 0.5$",
+      "B": "$1.5$ for both runs, because the margin does not depend on $\\beta$",
+      "C": "$0.15$ for $\\beta = 0.1$ and $0.75$ for $\\beta = 0.5$",
+      "D": "$15.0$ for $\\beta = 0.1$ and $3.0$ for $\\beta = 0.5$"
+    },
+    "answer": "D",
+    "explanation": "The margin is $m = \\beta(\\Delta_w - \\Delta_l)$, so the gap is $m / \\beta$. This gives $1.5 / 0.1 = 15.0$ and $1.5 / 0.5 = 3.0$. The larger $\\beta$ reaches the same margin with a smaller shift away from $\\pi_{\\text{ref}}$, which is why it anchors the policy more tightly.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 797,
+    "type": "mcq",
+    "question": "Why must $\\pi_{\\text{ref}}$ stay frozen during DPO training?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "A moving reference would no longer measure drift from the original SFT model, so the constraint would weaken",
+      "B": "A frozen reference is needed only to compute the sigmoid, which is undefined for trainable models during training",
+      "C": "Updating the reference would cause the partition function $Z(x)$ to stop cancelling in the Bradley-Terry difference",
+      "D": "A frozen reference lets DPO sample new rollouts without needing to run the policy at all"
+    },
+    "answer": "A",
+    "explanation": "The reference is a frozen copy of the original SFT model that acts as the anchor. The implicit reward $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$ is defined relative to that fixed distribution, and a moving reference would remove the constraint that keeps the policy near its starting point. The partition function cancels regardless of which reference is used.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 798,
+    "type": "mcq",
+    "question": "A team has a fixed set of labeled preference pairs, memory for only the trainable policy and one frozen copy, and no inference budget for generating many responses per prompt. Which approach fits, and why?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "PPO, because the critic supplies advantages from the stored static pairs without any generation",
+      "B": "GRPO, because group rollouts can simply be replaced by the stored chosen responses",
+      "C": "DPO, because it trains on the static pairs with the policy and frozen reference and needs no rollouts or critic",
+      "D": "PPO with the reward model removed, because the KL penalty alone defines the reward"
+    },
+    "answer": "C",
+    "explanation": "PPO holds four models (actor, reference, reward model, critic) and generates rollouts. GRPO drops the critic but samples groups of rollouts (the lecture mentions 16 or 64 per prompt). DPO needs only the two models and offline pairs.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 799,
+    "type": "mcq",
+    "question": "Which data pipeline makes a preference-learning method on-policy?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "A fixed human-labeled preference set collected once before training",
+      "B": "Pairs sampled once from the reference model and stored for all epochs",
+      "C": "A public preference set mixed with the model's own earlier outputs, frozen before training",
+      "D": "Responses sampled from the current $\\pi_\\theta$ and scored again as $\\theta$ changes"
+    },
+    "answer": "D",
+    "explanation": "On-policy training generates the responses under the current policy as it updates, as PPO and GRPO do. Any dataset fixed before training, including pairs sampled from the reference, makes the method off-policy, which is why standard DPO is offline.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 800,
+    "type": "mcq",
+    "question": "Compare two preference pairs under the same DPO model. In pair 1 the implicit ranking already favors the chosen response ($m = +2$). In pair 2 it favors the rejected response ($m = -2$). Which statement is correct?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Pair 2 gets the larger weight $\\sigma(-m)$, raising $\\log \\pi_\\theta(y_w \\mid x)$ and lowering $\\log \\pi_\\theta(y_l \\mid x)$",
+      "B": "Both pairs get the same gradient weight because $\\beta$ alone fixes the weight for every pair",
+      "C": "Pair 1 gets the larger gradient weight, because a high margin signals an informative training example",
+      "D": "Pair 2 gets zero gradient, because its loss is already saturated at the lowest value"
+    },
+    "answer": "A",
+    "explanation": "The gradient is $-\\beta \\sigma(-m)\\,[\\nabla \\log \\pi_\\theta(y_w \\mid x) - \\nabla \\log \\pi_\\theta(y_l \\mid x)]$. The weight is $\\sigma(2) = 0.8808$ for pair 2 and $\\sigma(-2) = 0.1192$ for pair 1, so the mis-ranked pair drives the larger update.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 801,
+    "type": "mcq",
+    "question": "How is the term $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$ used in PPO-based RLHF compared with DPO?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "PPO ignores it and DPO uses it as the clipping range",
+      "B": "Both use it only to normalize response length",
+      "C": "PPO subtracts it from the reward model score as a KL penalty, and DPO treats it as the implicit reward itself",
+      "D": "PPO uses it to train the critic and DPO uses it to train the reward model"
+    },
+    "answer": "C",
+    "explanation": "In PPO the adjusted reward is $r_\\phi(x, y) - \\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$, which penalizes drift from the frozen reference. In DPO the same quantity, scaled by $\\beta$, serves as the reward inside the Bradley-Terry comparison.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 802,
     "type": "sa",
     "question": "Compute the DPO loss for $\\beta = 0.1$, $\\log \\pi_\\theta(y_w \\mid x) = -12.0$, $\\log \\pi_{\\text{ref}}(y_w \\mid x) = -14.0$, $\\log \\pi_\\theta(y_l \\mid x) = -20.0$, and $\\log \\pi_{\\text{ref}}(y_l \\mid x) = -19.0$, and interpret the result relative to initialization.",
     "tier": "Tier 1 — High Probability",
@@ -11323,7 +11565,43 @@
     "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
   },
   {
-    "num": 787,
+    "num": 803,
+    "type": "sa",
+    "question": "Derive the DPO loss from the KL-regularized RLHF objective and the Bradley-Terry model. State where the reference model and $\\beta$ enter and why no reward model or sampling is needed.",
+    "tier": "Tier 3 — Low Probability",
+    "answerText": "The RLHF objective maximizes $\\mathbb{E}[r(x, y)] - \\beta\\, \\mathrm{KL}(\\pi \\,\\|\\, \\pi_{\\text{ref}})$. Its optimal policy is $\\pi^*(y \\mid x) = \\pi_{\\text{ref}}(y \\mid x) \\exp(r(x, y) / \\beta) / Z(x)$. Solving for the reward gives $r(x, y) = \\beta \\log(\\pi^*(y \\mid x) / \\pi_{\\text{ref}}(y \\mid x)) + \\beta \\log Z(x)$. The Bradley-Terry model says $P(y_w \\succ y_l \\mid x) = \\sigma(r(x, y_w) - r(x, y_l))$. Substituting the reward, the $\\beta \\log Z(x)$ terms cancel in the difference, leaving $\\sigma(\\beta \\log(\\pi_\\theta(y_w \\mid x) / \\pi_{\\text{ref}}(y_w \\mid x)) - \\beta \\log(\\pi_\\theta(y_l \\mid x) / \\pi_{\\text{ref}}(y_l \\mid x)))$. Taking the negative log-likelihood over the labeled pairs gives the DPO loss. The frozen reference enters through the log-ratios and $\\beta$ is the KL weight that scales the margin. Because the reward is expressed through the policy itself and the labels are already in the dataset, no separate reward model is trained and no responses are sampled during training.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 804,
+    "type": "sa",
+    "question": "With $\\beta = 0.25$, a pair has $\\log \\pi_{\\text{ref}}(y_w \\mid x) = -30.0$ and $\\log \\pi_{\\text{ref}}(y_l \\mid x) = -25.0$. At checkpoint 1 the policy has $\\log \\pi_\\theta(y_w \\mid x) = -29.0$ and $\\log \\pi_\\theta(y_l \\mid x) = -26.0$. At checkpoint 2 it has $-27.0$ and $-28.0$. Compute the loss and the gradient weight $\\sigma(-m)$ at each checkpoint and compare.",
+    "tier": "Tier 3 — Low Probability",
+    "answerText": "At checkpoint 1, $\\Delta_w = -29.0 - (-30.0) = +1.0$ and $\\Delta_l = -26.0 - (-25.0) = -1.0$. The margin is $m_1 = 0.25 \\times (1.0 - (-1.0)) = 0.50$. Then $\\sigma(0.5) = 1 / (1 + e^{-0.5}) = 1 / 1.6065 = 0.6225$, the loss is $-\\ln(0.6225) = 0.4741$, and the gradient weight is $\\sigma(-0.5) = 1 - 0.6225 = 0.3775$. At checkpoint 2, $\\Delta_w = -27.0 - (-30.0) = +3.0$ and $\\Delta_l = -28.0 - (-25.0) = -3.0$. The margin is $m_2 = 0.25 \\times 6.0 = 1.50$. Then $\\sigma(1.5) = 1 / 1.2231 = 0.8176$, the loss is $0.2014$, and the gradient weight is $1 - 0.8176 = 0.1824$. The loss fell from $0.4741$ to $0.2014$ and the gradient weight fell by a factor of about $2.07$ ($0.3775 / 0.1824$), so a pair that is already ranked correctly contributes a progressively smaller update.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 805,
+    "type": "sa",
+    "question": "Compare DPO with PPO-based RLHF in terms of required models, generation during training, and data type. Explain why DPO is called offline and off-policy, and one consequence for its use.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "PPO-based RLHF holds four models (actor, frozen reference, reward model, critic) and runs a rollout loop in which the actor generates responses that are scored, given advantages, and used for clipped updates. DPO keeps only the trainable policy and the frozen reference, trains with a single classification-style loss, and does no generation during training, so it needs less memory and less engineering. DPO needs labeled preference pairs $(x, y_w, y_l)$ rather than a reward signal on its own samples. Because the pairs are fixed before training, they were not produced by the current policy, which makes DPO offline and off-policy. As $\\theta$ updates, the model's natural outputs drift away from the stored responses, so it optimizes preferences over text it no longer produces (distribution shift). The lecture therefore presents DPO as well suited to stylistic alignment such as politeness or verbosity and weaker for deep multi-step reasoning, which benefits from the on-policy exploration of PPO or GRPO.",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 806,
+    "type": "sa",
+    "question": "A pair has $\\beta = 0.1$, $\\Delta_w = -3.0$, and $\\Delta_l = +2.0$. Compute the loss and the gradient weight $\\sigma(-m)$, and describe the direction of the update on $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$. Compare the weight with that of a correctly ranked pair with $m = +0.5$.",
+    "tier": "Tier 3 — Low Probability",
+    "answerText": "The margin is $m = 0.1 \\times (-3.0 - 2.0) = -0.50$. Then $\\sigma(-0.5) = 1 / (1 + e^{0.5}) = 1 / 2.6487 = 0.3775$ and the loss is $-\\ln(0.3775) = \\ln(2.6487) = 0.9741$, which is above $\\ln 2 \\approx 0.6931$. The gradient weight is $\\sigma(-m) = \\sigma(0.5) = 0.6225$. The gradient of the loss is $-\\beta \\sigma(-m)[\\nabla \\log \\pi_\\theta(y_w \\mid x) - \\nabla \\log \\pi_\\theta(y_l \\mid x)]$, so gradient descent raises the log-probability of the chosen response and lowers that of the rejected response. For the correctly ranked pair with $m = +0.5$ the weight is $\\sigma(-0.5) = 0.3775$, so the mis-ranked pair receives a weight about $1.65$ times larger ($0.6225 / 0.3775$).",
+    "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
+    "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md"
+  },
+  {
+    "num": 807,
     "type": "tf",
     "question": "On-Policy Self-Distillation (OPSD) requires deploying a second, strictly larger teacher model alongside the student.",
     "tier": "Tier 1 — High Probability",
@@ -11337,7 +11615,7 @@
     "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md"
   },
   {
-    "num": 788,
+    "num": 808,
     "type": "tf",
     "question": "In OPSD, the teacher branch receives privileged information (the ground-truth answer or reference solution) in its prompt.",
     "tier": "Tier 1 — High Probability",
@@ -11351,7 +11629,7 @@
     "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md"
   },
   {
-    "num": 789,
+    "num": 809,
     "type": "mcq",
     "question": "Which per-token divergence appears in the standard OPD objective?",
     "tier": "Tier 1 — High Probability",
@@ -11367,7 +11645,7 @@
     "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md"
   },
   {
-    "num": 790,
+    "num": 810,
     "type": "mcq",
     "question": "Through which logits must gradients flow during an OPSD update step?",
     "tier": "Tier 2 — Medium Probability",
@@ -11383,7 +11661,7 @@
     "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md"
   },
   {
-    "num": 791,
+    "num": 811,
     "type": "mcq",
     "question": "Which limitation is a primary drawback of OPD?",
     "tier": "Tier 2 — Medium Probability",
@@ -11399,7 +11677,7 @@
     "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md"
   },
   {
-    "num": 792,
+    "num": 812,
     "type": "mcq",
     "question": "Which failure mode is specific to OPSD's use of privileged ground-truth prompts?",
     "tier": "Tier 2 — Medium Probability",
@@ -11415,7 +11693,7 @@
     "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md"
   },
   {
-    "num": 793,
+    "num": 813,
     "type": "mcq",
     "question": "For student distribution $p = (0.7, 0.2, 0.1)$ and teacher distribution $q = (0.5, 0.3, 0.2)$, what is $D_{\\text{KL}}(p \\,\\Vert\\, q)$?",
     "tier": "Tier 2 — Medium Probability",
@@ -11431,7 +11709,7 @@
     "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md"
   },
   {
-    "num": 794,
+    "num": 814,
     "type": "sa",
     "question": "Explain how OPD combines the strengths of knowledge distillation and reinforcement learning, and write out its per-token objective.",
     "tier": "Tier 1 — High Probability",
@@ -11440,7 +11718,7 @@
     "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md"
   },
   {
-    "num": 795,
+    "num": 815,
     "type": "tf",
     "question": "After extracting only the Top-K token probabilities for distillation, they can be fed directly into KL divergence without re-normalization.",
     "tier": "Tier 2 — Medium Probability",
@@ -11454,7 +11732,7 @@
     "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md"
   },
   {
-    "num": 796,
+    "num": 816,
     "type": "tf",
     "question": "The GPU bubble refers to idle GPU compute caused by the strict sequential barrier between rollout generation and gradient updates in synchronous on-policy RL.",
     "tier": "Tier 1 — High Probability",
@@ -11468,7 +11746,7 @@
     "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md"
   },
   {
-    "num": 797,
+    "num": 817,
     "type": "mcq",
     "question": "With vocabulary size $V = 128{,}000$ and Top-K truncation at $K = 50$, by what factor are per-token probability storage and transfer reduced?",
     "tier": "Tier 2 — Medium Probability",
@@ -11484,7 +11762,7 @@
     "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md"
   },
   {
-    "num": 798,
+    "num": 818,
     "type": "mcq",
     "question": "For which hardware setting is time-sharing colocation most appropriate?",
     "tier": "Tier 2 — Medium Probability",
@@ -11500,7 +11778,7 @@
     "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md"
   },
   {
-    "num": 799,
+    "num": 819,
     "type": "mcq",
     "question": "What algorithmic trade-off is introduced by decoupling inference and training via an asynchronous ring buffer?",
     "tier": "Tier 1 — High Probability",
@@ -11516,7 +11794,7 @@
     "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md"
   },
   {
-    "num": 800,
+    "num": 820,
     "type": "mcq",
     "question": "Which two operations run concurrently in micro-batch pipeline overlap?",
     "tier": "Tier 2 — Medium Probability",
@@ -11532,7 +11810,7 @@
     "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md"
   },
   {
-    "num": 801,
+    "num": 821,
     "type": "mcq",
     "question": "In a synchronous setup with equal-sized separate inference and training pools, a 60-minute rollout phase, and a 20-minute update phase, what is the overall cluster utilization across both pools?",
     "tier": "Tier 2 — Medium Probability",
@@ -11548,7 +11826,7 @@
     "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md"
   },
   {
-    "num": 802,
+    "num": 822,
     "type": "sa",
     "question": "Explain why Top-K re-normalization works well for per-token distillation, compute the re-normalized distribution for kept probabilities $(0.60, 0.30, 0.05)$, and note one limitation of the approximation.",
     "tier": "Tier 2 — Medium Probability",
@@ -11557,7 +11835,7 @@
     "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md"
   },
   {
-    "num": 803,
+    "num": 823,
     "type": "tf",
     "question": "Training domain experts sequentially with RL on one domain after another prevents catastrophic forgetting because earlier domain weights stay frozen.",
     "tier": "Tier 1 — High Probability",
@@ -11571,7 +11849,7 @@
     "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md"
   },
   {
-    "num": 804,
+    "num": 824,
     "type": "tf",
     "question": "In the DeepSeek-V4 two-stage post-training pipeline, Stage 1 trains domain experts independently with GRPO and Stage 2 consolidates them into a single student via MOPD.",
     "tier": "Tier 1 — High Probability",
@@ -11585,7 +11863,7 @@
     "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md"
   },
   {
-    "num": 805,
+    "num": 825,
     "type": "mcq",
     "question": "What failure mode is referred to as the \"specialization trap\" in multi-domain LLM RL post-training?",
     "tier": "Tier 1 — High Probability",
@@ -11601,7 +11879,7 @@
     "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md"
   },
   {
-    "num": 806,
+    "num": 826,
     "type": "mcq",
     "question": "Why does MOPD avoid direct weight merging (task arithmetic) when combining GRPO specialists?",
     "tier": "Tier 1 — High Probability",
@@ -11617,7 +11895,7 @@
     "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md"
   },
   {
-    "num": 807,
+    "num": 827,
     "type": "mcq",
     "question": "How does Multi-Teacher On-Policy Distillation (MOPD) train a single student across multiple domains?",
     "tier": "Tier 1 — High Probability",
@@ -11633,7 +11911,7 @@
     "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md"
   },
   {
-    "num": 808,
+    "num": 828,
     "type": "mcq",
     "question": "For a rollout of $L = 2{,}048$ tokens and vocabulary size $V = 100{,}000$ stored in `bf16` (2 bytes/value), approximately how much memory do full-vocabulary teacher logits consume for one rollout?",
     "tier": "Tier 2 — Medium Probability",
@@ -11649,7 +11927,7 @@
     "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md"
   },
   {
-    "num": 809,
+    "num": 829,
     "type": "mcq",
     "question": "Suppose hardware interruptions occur at constant rate $\\lambda = 0.2\\text{ hr}^{-1}$, so a rollout of duration $T$ finishes uninterrupted with probability $e^{-\\lambda T}$. What is the survival probability of a 5-hour long-reasoning rollout versus a 0.5-hour short rollout?",
     "tier": "Tier 2 — Medium Probability",
@@ -11665,7 +11943,7 @@
     "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md"
   },
   {
-    "num": 810,
+    "num": 830,
     "type": "sa",
     "question": "Outline the DeepSeek-V4 two-stage post-training pipeline in order, explaining the role of cold-start SFT, Stage 1 GRPO experts, and Stage 2 MOPD consolidation.",
     "tier": "Tier 1 — High Probability",
@@ -11674,7 +11952,7 @@
     "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md"
   },
   {
-    "num": 811,
+    "num": 831,
     "type": "tf",
     "question": "RLVR is best suited to subjective creative-writing tasks where no objective automated checker exists.",
     "tier": "Tier 2 — Medium Probability",
@@ -11688,7 +11966,7 @@
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md"
   },
   {
-    "num": 812,
+    "num": 832,
     "type": "tf",
     "question": "Reasoning models such as OpenAI's o1 and DeepSeek-R1 demonstrated that scaling on-policy RL compute during post-training unlocks strong multi-step reasoning.",
     "tier": "Tier 2 — Medium Probability",
@@ -11702,7 +11980,7 @@
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md"
   },
   {
-    "num": 813,
+    "num": 833,
     "type": "mcq",
     "question": "What is the primary function of Supervised Fine-Tuning (SFT) in the LLM lifecycle?",
     "tier": "Tier 1 — High Probability",
@@ -11718,7 +11996,7 @@
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md"
   },
   {
-    "num": 814,
+    "num": 834,
     "type": "mcq",
     "question": "A base model achieves $\\text{pass@}1 = 0.20$ and $\\text{pass@}64 = 0.75$ on Benchmark X, but $\\text{pass@}64 = 0.00$ on Benchmark Y. What should you expect from outcome-only RLVR?",
     "tier": "Tier 2 — Medium Probability",
@@ -11734,7 +12012,7 @@
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md"
   },
   {
-    "num": 815,
+    "num": 835,
     "type": "mcq",
     "question": "An AI judge used to generate DPO preference pairs is wrong on $25\\%$ of subtle reasoning comparisons. How does this affect DPO training?",
     "tier": "Tier 2 — Medium Probability",
@@ -11750,7 +12028,7 @@
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md"
   },
   {
-    "num": 816,
+    "num": 836,
     "type": "mcq",
     "question": "Which option correctly groups **off-policy preference methods** versus **on-policy RL methods**?",
     "tier": "Tier 2 — Medium Probability",
@@ -11766,7 +12044,7 @@
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md"
   },
   {
-    "num": 817,
+    "num": 837,
     "type": "mcq",
     "question": "Which pair of LLM adaptation phases leaves the core model weights unchanged?",
     "tier": "Tier 2 — Medium Probability",
@@ -11782,7 +12060,7 @@
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md"
   },
   {
-    "num": 818,
+    "num": 838,
     "type": "sa",
     "question": "Explain when an engineering team should choose off-policy preference tuning (such as DPO) versus on-policy RLVR (such as GRPO with a verifier), and why their requirements differ.",
     "tier": "Tier 1 — High Probability",
@@ -11791,7 +12069,7 @@
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md"
   },
   {
-    "num": 819,
+    "num": 839,
     "type": "tf",
     "question": "Multi-Round SFT (Behavioral Cloning) eliminates exposure bias because flawless senior-engineer traces show every error state the agent might encounter.",
     "tier": "Tier 1 — High Probability",
@@ -11805,7 +12083,7 @@
     "studyGuideFile": "guides/cmpe258/topics/66-single-round-vs-multi-round-agent-training-and-exposure-bias.md"
   },
   {
-    "num": 820,
+    "num": 840,
     "type": "tf",
     "question": "Learning the metacognitive skill of self-correction is a key outcome of Multi-Round On-Policy RL.",
     "tier": "Tier 1 — High Probability",
@@ -11819,7 +12097,7 @@
     "studyGuideFile": "guides/cmpe258/topics/66-single-round-vs-multi-round-agent-training-and-exposure-bias.md"
   },
   {
-    "num": 821,
+    "num": 841,
     "type": "mcq",
     "question": "Which set of tools characterizes Multi-Round Training (\"The Autonomous Agent Era\")?",
     "tier": "Tier 1 — High Probability",
@@ -11835,7 +12113,7 @@
     "studyGuideFile": "guides/cmpe258/topics/66-single-round-vs-multi-round-agent-training-and-exposure-bias.md"
   },
   {
-    "num": 822,
+    "num": 842,
     "type": "mcq",
     "question": "What usually happens when a Multi-Round SFT agent hallucinates a bad bash command on Turn 1?",
     "tier": "Tier 1 — High Probability",
@@ -11851,7 +12129,7 @@
     "studyGuideFile": "guides/cmpe258/topics/66-single-round-vs-multi-round-agent-training-and-exposure-bias.md"
   },
   {
-    "num": 823,
+    "num": 843,
     "type": "mcq",
     "question": "A behavioral-cloning agent takes the right action with probability `0.90` per turn and fails permanently if it makes any mistake. What is its probability of completing a 4-turn trajectory without failing?",
     "tier": "Tier 2 — Medium Probability",
@@ -11867,7 +12145,7 @@
     "studyGuideFile": "guides/cmpe258/topics/66-single-round-vs-multi-round-agent-training-and-exposure-bias.md"
   },
   {
-    "num": 824,
+    "num": 844,
     "type": "mcq",
     "question": "Why does Multi-Round RL succeed where Multi-Round SFT stalls after an early mistake?",
     "tier": "Tier 2 — Medium Probability",
@@ -11883,7 +12161,7 @@
     "studyGuideFile": "guides/cmpe258/topics/66-single-round-vs-multi-round-agent-training-and-exposure-bias.md"
   },
   {
-    "num": 825,
+    "num": 845,
     "type": "mcq",
     "question": "In practice, why might an agent pipeline run Multi-Round SFT first and then Multi-Round RL?",
     "tier": "Tier 2 — Medium Probability",
@@ -11899,7 +12177,7 @@
     "studyGuideFile": "guides/cmpe258/topics/66-single-round-vs-multi-round-agent-training-and-exposure-bias.md"
   },
   {
-    "num": 826,
+    "num": 846,
     "type": "sa",
     "question": "Explain the difference between Single-Round Training (\"The Copilot Era\") and Multi-Round Training (\"The Autonomous Agent Era\"), including how both SFT and RL operate in each regime.",
     "tier": "Tier 1 — High Probability",
@@ -11908,7 +12186,7 @@
     "studyGuideFile": "guides/cmpe258/topics/66-single-round-vs-multi-round-agent-training-and-exposure-bias.md"
   },
   {
-    "num": 827,
+    "num": 847,
     "type": "tf",
     "question": "When framing Multi-Round RL for an autoregressive LLM, $x$ denotes the entire cumulative history of the environment and previous actions up to that moment, and $y$ denotes the single next action or token chosen.",
     "tier": "Tier 1 — High Probability",
@@ -11922,7 +12200,7 @@
     "studyGuideFile": "guides/cmpe258/topics/67-multi-round-rl-credit-assignment-and-trajectory-slicing.md"
   },
   {
-    "num": 828,
+    "num": 848,
     "type": "tf",
     "question": "Multi-Round SFT uses a scalar reward multiplier to weight helpful expert steps higher than minor setup steps.",
     "tier": "Tier 1 — High Probability",
@@ -11936,7 +12214,7 @@
     "studyGuideFile": "guides/cmpe258/topics/67-multi-round-rl-credit-assignment-and-trajectory-slicing.md"
   },
   {
-    "num": 829,
+    "num": 849,
     "type": "mcq",
     "question": "Why does cutting a 50-action bug-fix trajectory with a final `+1` test-pass reward into $(x, y)$ pairs create the Credit Assignment Problem?",
     "tier": "Tier 1 — High Probability",
@@ -11952,7 +12230,7 @@
     "studyGuideFile": "guides/cmpe258/topics/67-multi-round-rl-credit-assignment-and-trajectory-slicing.md"
   },
   {
-    "num": 830,
+    "num": 850,
     "type": "mcq",
     "question": "How does standard outcome-only GRPO apply gradients across a trajectory sliced into $(x, y)$ pairs?",
     "tier": "Tier 1 — High Probability",
@@ -11968,7 +12246,7 @@
     "studyGuideFile": "guides/cmpe258/topics/67-multi-round-rl-credit-assignment-and-trajectory-slicing.md"
   },
   {
-    "num": 831,
+    "num": 851,
     "type": "mcq",
     "question": "How does the per-step signal of a PRM compare to that of OPD?",
     "tier": "Tier 1 — High Probability",
@@ -11984,7 +12262,7 @@
     "studyGuideFile": "guides/cmpe258/topics/67-multi-round-rl-credit-assignment-and-trajectory-slicing.md"
   },
   {
-    "num": 832,
+    "num": 852,
     "type": "mcq",
     "question": "Why must $x$ contain the **entire cumulative history** of environment states and previous actions when slicing an agent trajectory?",
     "tier": "Tier 2 — Medium Probability",
@@ -12000,7 +12278,7 @@
     "studyGuideFile": "guides/cmpe258/topics/67-multi-round-rl-credit-assignment-and-trajectory-slicing.md"
   },
   {
-    "num": 833,
+    "num": 853,
     "type": "mcq",
     "question": "You have a 40-turn coding agent where outcome-only GRPO converges too slowly due to noisy gradients, and you do NOT have a stronger teacher LLM available for distillation. Which training method directly targets this bottleneck?",
     "tier": "Tier 2 — Medium Probability",
@@ -12016,7 +12294,7 @@
     "studyGuideFile": "guides/cmpe258/topics/67-multi-round-rl-credit-assignment-and-trajectory-slicing.md"
   },
   {
-    "num": 834,
+    "num": 854,
     "type": "sa",
     "question": "Suppose a 50-action trajectory succeeds (`+1`), containing 3 critical fix steps, 37 neutral steps, and 10 mistaken detour steps before recovery. Calculate the percentage of updates under outcome-only GRPO that positively reinforce mistaken detours, and explain how a PRM changes those updates.",
     "tier": "Tier 2 — Medium Probability",
@@ -12025,7 +12303,7 @@
     "studyGuideFile": "guides/cmpe258/topics/67-multi-round-rl-credit-assignment-and-trajectory-slicing.md"
   },
   {
-    "num": 835,
+    "num": 855,
     "type": "tf",
     "question": "Pure step-level PRMs are immune to reward hacking because scoring every step guarantees global problem-solving progress.",
     "tier": "Tier 1 — High Probability",
@@ -12039,7 +12317,7 @@
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md"
   },
   {
-    "num": 836,
+    "num": 856,
     "type": "tf",
     "question": "Outcome-Supervised Process Rewards (such as the LCA method) mathematically extract and project dense, step-level process rewards using solely cheap final-outcome (pass/fail) data.",
     "tier": "Tier 1 — High Probability",
@@ -12053,7 +12331,7 @@
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md"
   },
   {
-    "num": 837,
+    "num": 857,
     "type": "mcq",
     "question": "Which group consists of **Multimodal PRMs** designed for step-by-step verification on visual reasoning and grounded image tasks?",
     "tier": "Tier 2 — Medium Probability",
@@ -12069,7 +12347,7 @@
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md"
   },
   {
-    "num": 838,
+    "num": 858,
     "type": "mcq",
     "question": "Which pairing accurately matches specialized PRM names to their domains?",
     "tier": "Tier 2 — Medium Probability",
@@ -12085,7 +12363,7 @@
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md"
   },
   {
-    "num": 839,
+    "num": 859,
     "type": "mcq",
     "question": "Candidate A (a dead end) has mean step score `0.24` and trajectory score `0.00`. Candidate B (a correct solution) has mean step score `0.16` and trajectory score `0.90`. Under equal 50/50 weighting ($0.5 R_{\\text{step}} + 0.5 R_{\\text{traj}}$), what are their scores and which wins?",
     "tier": "Tier 1 — High Probability",
@@ -12101,7 +12379,7 @@
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md"
   },
   {
-    "num": 840,
+    "num": 860,
     "type": "mcq",
     "question": "A math RL agent trained with a step-only PRM starts outputting long chains of trivially true equations that never reach the target variable. Which fix directly addresses this issue?",
     "tier": "Tier 2 — Medium Probability",
@@ -12117,7 +12395,7 @@
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md"
   },
   {
-    "num": 841,
+    "num": 861,
     "type": "mcq",
     "question": "Your scalar PRM accurately flags syntax mistakes but misses subtle multi-step logical fallacies on out-of-distribution proofs. Which 2026 PRM innovation directly targets this weakness?",
     "tier": "Tier 2 — Medium Probability",
@@ -12133,7 +12411,7 @@
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md"
   },
   {
-    "num": 842,
+    "num": 862,
     "type": "sa",
     "question": "Contrast traditional scalar PRMs with Chain-of-Thought Reward Models (CoT-RM), naming at least two CoT-RM examples and explaining why CoT-RMs perform better.",
     "tier": "Tier 1 — High Probability",
@@ -12142,7 +12420,7 @@
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md"
   },
   {
-    "num": 843,
+    "num": 863,
     "type": "tf",
     "question": "LoRA adds permanent extra latency during real-world inference because $BAx$ must always be computed in a separate sequential branch after deployment.",
     "tier": "Tier 1 — High Probability",
@@ -12156,7 +12434,7 @@
     "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md"
   },
   {
-    "num": 844,
+    "num": 864,
     "type": "tf",
     "question": "Deploying LoRA as a merged single weight matrix still allows engineers to quickly swap different small LoRA adapters in and out for different tasks.",
     "tier": "Tier 2 — Medium Probability",
@@ -12170,7 +12448,7 @@
     "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md"
   },
   {
-    "num": 845,
+    "num": 865,
     "type": "mcq",
     "question": "What mathematical hypothesis underlies Low-Rank Adaptation (LoRA)?",
     "tier": "Tier 1 — High Probability",
@@ -12186,7 +12464,7 @@
     "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md"
   },
   {
-    "num": 846,
+    "num": 866,
     "type": "mcq",
     "question": "Given a frozen pre-trained weight matrix $W_0 \\in \\mathbb{R}^{d \\times k}$ and LoRA rank $r$, what are the dimensions of $A$ and $B$ in $\\Delta W = BA$?",
     "tier": "Tier 1 — High Probability",
@@ -12202,7 +12480,7 @@
     "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md"
   },
   {
-    "num": 847,
+    "num": 867,
     "type": "mcq",
     "question": "A projection matrix has shape $W_0 \\in \\mathbb{R}^{2048 \\times 1024}$. How many trainable parameters are in a rank $r = 8$ LoRA adapter for this layer?",
     "tier": "Tier 1 — High Probability",
@@ -12218,7 +12496,7 @@
     "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md"
   },
   {
-    "num": 848,
+    "num": 868,
     "type": "mcq",
     "question": "Suppose $W_0 x = [2.0, -1.0]^T$, $B A x = [0.5, 1.5]^T$, $\\alpha = 32$, and $r = 16$. What is the LoRA forward output $h = W_0 x + \\frac{\\alpha}{r} BAx$?",
     "tier": "Tier 1 — High Probability",
@@ -12234,7 +12512,7 @@
     "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md"
   },
   {
-    "num": 849,
+    "num": 869,
     "type": "mcq",
     "question": "For LoRA to reduce trainable parameters relative to dense $W_0 \\in \\mathbb{R}^{d \\times k}$, what inequality must rank $r$ satisfy?",
     "tier": "Tier 2 — Medium Probability",
@@ -12250,12 +12528,3105 @@
     "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md"
   },
   {
-    "num": 850,
+    "num": 870,
     "type": "sa",
     "question": "Explain the roles of the scaling factor $\\frac{\\alpha}{r}$ and the asymmetric initialization strategy ($A$ random Gaussian, $B$ zero) in LoRA.",
     "tier": "Tier 1 — High Probability",
     "answerText": "In $h = W_0 x + \\frac{\\alpha}{r} BAx$, scaling by $\\frac{\\alpha}{r}$ keeps the magnitude of the adapter's contribution mathematically stable when varying rank $r$, reducing the need to aggressively retune the learning rate. Initializing $A$ with a random Gaussian distribution and $B$ with absolute zeros guarantees $BA = 0$ at step 0, so $W_0 + BA = W_0$ preserves exact pre-trained baseline behavior on step 0 without destroying prior knowledge while keeping gradients active on $B$.",
     "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
     "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md"
+  },
+  {
+    "num": 871,
+    "type": "tf",
+    "question": "Kaplan et al. found that test loss falls as a smooth power law in parameters, data, and compute.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck reports this across about 7 orders of magnitude, with $\\alpha_N \\approx 0.076$ and $\\alpha_D \\approx 0.095$.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 872,
+    "type": "tf",
+    "question": "Chinchilla's rule of thumb is about 20 training tokens per model parameter.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck states $D \\approx 20N$, which follows from the loss exponents for parameters and tokens being roughly equal.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 873,
+    "type": "tf",
+    "question": "Kaplan recommended growing parameters and training tokens in equal proportion.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Kaplan recommended scaling parameters much faster than tokens at a fixed compute budget, $N \\propto C^{0.73}$. Equal growth is the Chinchilla recommendation.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 874,
+    "type": "tf",
+    "question": "The deck says Kaplan's result was biased because it used a fixed cosine learning-rate schedule that penalized short runs.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Under-trained short runs looked worse than they should, which pushed the recipe toward large models trained on few tokens.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 875,
+    "type": "tf",
+    "question": "Chinchilla, with 70B parameters and 1.4T tokens, used about the same compute as the 280B-parameter Gopher and outperformed it.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This is the deck's headline result and the reason for the industry shift toward smaller, data-heavier models.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 876,
+    "type": "tf",
+    "question": "GPT-3 was trained at roughly 1.7 tokens per parameter.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "175B parameters on 300B tokens gives $300/175 \\approx 1.7$, far below the Chinchilla ratio of 20.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 877,
+    "type": "mcq",
+    "question": "About how many training tokens per parameter does Chinchilla recommend?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "About 20",
+      "B": "About 1.7",
+      "C": "About 200",
+      "D": "About 2,000"
+    },
+    "answer": "A",
+    "explanation": "The rule of thumb is $D \\approx 20N$. The value 1.7 is GPT-3's ratio.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 878,
+    "type": "mcq",
+    "question": "At a fixed compute budget, what did Kaplan et al. recommend?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Scale tokens much faster than parameters",
+      "B": "Scale parameters much faster than tokens, with $N \\propto C^{0.73}$",
+      "C": "Scale parameters and tokens equally",
+      "D": "Hold parameters fixed and add only compute"
+    },
+    "answer": "B",
+    "explanation": "Kaplan found large models to be sample-efficient, so most extra compute went into parameters.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 879,
+    "type": "mcq",
+    "question": "Why does Chinchilla conclude that parameters and tokens should grow proportionally?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "The exponent for $N$ is much larger than the one for $D$",
+      "B": "The learning rate schedule is fixed",
+      "C": "The fitted exponents $\\alpha$ and $\\beta$ for $N$ and $D$ are roughly equal, about 0.5",
+      "D": "Compute is independent of both"
+    },
+    "answer": "C",
+    "explanation": "With $L(N,D) = E + A/N^{\\alpha} + B/D^{\\beta}$ and $\\alpha \\approx \\beta$, the loss-minimizing split under $6ND = C$ is proportional.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 880,
+    "type": "mcq",
+    "question": "GPT-3 has 175B parameters and was trained on 300B tokens. What is its tokens-per-parameter ratio?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "About 17",
+      "B": "About 0.6",
+      "C": "About 20",
+      "D": "About 1.7"
+    },
+    "answer": "D",
+    "explanation": "$300/175 \\approx 1.71$. Dividing the other way gives about 0.58.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 881,
+    "type": "mcq",
+    "question": "Using $C = 6ND$, about how many FLOPs did Chinchilla (70B parameters, 1.4T tokens) use?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "About $5.9\\times 10^{23}$",
+      "B": "About $5.9\\times 10^{21}$",
+      "C": "About $1.0\\times 10^{23}$",
+      "D": "About $5.9\\times 10^{25}$"
+    },
+    "answer": "A",
+    "explanation": "$6 \\times 70\\times 10^{9} \\times 1.4\\times 10^{12} = 5.88\\times 10^{23}$.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 882,
+    "type": "mcq",
+    "question": "For $C = 1.2\\times 10^{22}$ FLOPs with $C = 6ND$ and $D = 20N$, what is the compute-optimal parameter count?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "1B",
+      "B": "10B",
+      "C": "100B",
+      "D": "20B"
+    },
+    "answer": "B",
+    "explanation": "$C = 120N^2$, so $N = \\sqrt{1.2\\times 10^{22}/120} = 10^{10}$, with $D = 2\\times 10^{11}$ tokens.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 883,
+    "type": "mcq",
+    "question": "With $\\alpha_N = 0.076$, doubling the parameter count multiplies the loss by about:",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "0.50",
+      "B": "0.76",
+      "C": "0.95",
+      "D": "0.25"
+    },
+    "answer": "C",
+    "explanation": "$2^{-0.076} \\approx 0.949$, so loss falls about 5 percent per doubling, a slow power-law gain.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 884,
+    "type": "mcq",
+    "question": "Under Chinchilla's equal exponents, a 10 times larger compute budget grows both $N$ and $D$ by about:",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "10 times",
+      "B": "5.4 times",
+      "C": "1.9 times",
+      "D": "3.2 times"
+    },
+    "answer": "D",
+    "explanation": "Since $C = 6ND$ and $N \\propto D$, each grows by $\\sqrt{10} \\approx 3.16$. The values 5.4 and 1.9 are Kaplan's $N \\propto C^{0.73}$ and $D \\propto C^{0.27}$.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 885,
+    "type": "mcq",
+    "question": "At Chinchilla's compute ($5.88\\times 10^{23}$ FLOPs), how many tokens can a 280B-parameter model see under $C = 6ND$?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "About $3.5\\times 10^{11}$",
+      "B": "About $1.4\\times 10^{12}$",
+      "C": "About $3.5\\times 10^{13}$",
+      "D": "About $5.6\\times 10^{9}$"
+    },
+    "answer": "A",
+    "explanation": "$D = C/(6N) = 5.88\\times 10^{23}/(1.68\\times 10^{12}) = 3.5\\times 10^{11}$, only 1.25 tokens per parameter. This is derived arithmetic, not a number the deck states for Gopher.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 886,
+    "type": "sa",
+    "question": "Compare the Kaplan and Chinchilla recommendations for splitting a fixed compute budget, and give the deck's reason for the difference.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Kaplan found power laws in $N$, $D$, and $C$ and recommended scaling parameters much faster than tokens, $N \\propto C^{0.73}$, so models were large and trained on relatively few tokens (GPT-3 at 1.7 tokens per parameter). Chinchilla fitted $L(N,D) = E + A/N^{\\alpha} + B/D^{\\beta}$ under $6ND = C$, found $\\alpha \\approx \\beta \\approx 0.5$, and concluded parameters and tokens should grow together at about 20 tokens per parameter. The deck's explanation is that Kaplan used a fixed cosine learning-rate schedule that penalized short runs, so under-trained runs looked worse than they should.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 887,
+    "type": "sa",
+    "question": "A team has $C = 1.2\\times 10^{22}$ FLOPs. Using $C = 6ND$ and the Chinchilla rule, find $N$ and $D$, and state how many tokens per parameter a Kaplan-style 40B model would see at that compute.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "$C = 6N(20N) = 120N^2$, so $N = 10^{10}$ (10B) and $D = 2\\times 10^{11}$ (200B tokens). A 40B model at the same compute sees $D = C/(6N) = 1.2\\times 10^{22}/(2.4\\times 10^{11}) = 5\\times 10^{10}$ tokens, which is $5\\times 10^{10}/4\\times 10^{10} = 1.25$ tokens per parameter.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 888,
+    "type": "sa",
+    "question": "Explain how the allocation changes when compute grows 10 times under Kaplan's rule versus Chinchilla's rule, with numbers.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Under Kaplan, $N \\propto C^{0.73}$ gives $10^{0.73} \\approx 5.4$ times more parameters, and since $C = 6ND$ the token count grows $10^{0.27} \\approx 1.9$ times. Under Chinchilla, equal exponents give $\\sqrt{10} \\approx 3.2$ times more of both. So Kaplan spends most extra compute on a bigger model, while Chinchilla splits it evenly between model size and data.",
+    "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
+    "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md"
+  },
+  {
+    "num": 889,
+    "type": "tf",
+    "question": "Training cost is paid once, while inference cost is paid on every token served.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This asymmetry is the deck's core reason for over-training smaller models.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 890,
+    "type": "tf",
+    "question": "Over-training a smaller model far beyond the Chinchilla ratio can be economical when the model will be served heavily.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The smaller model is much cheaper at inference, which can outweigh the extra training tokens.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 891,
+    "type": "tf",
+    "question": "Modern small models are trained near Chinchilla's ratio of 20 tokens per parameter.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The deck's table shows ratios of about 290 for Llama 2 7B, about 1,900 for Llama 3 8B, and about 60,000 for Qwen3-0.6B.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 892,
+    "type": "tf",
+    "question": "The deck's lifetime compute formula is $6ND_{\\text{train}} + 2ND_{\\text{served}}$.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The first term is training and the second is serving, so serving cost grows with how much the model is used.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 893,
+    "type": "tf",
+    "question": "Serving compute exceeds training compute once $D_{\\text{served}} > 3D_{\\text{train}}$.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Setting $2ND_{\\text{served}} = 6ND_{\\text{train}}$ gives $D_{\\text{served}} = 3D_{\\text{train}}$, independent of $N$.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 894,
+    "type": "tf",
+    "question": "According to the deck, with over-training the loss falls faster than it does at the compute-optimal point.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The loss keeps falling but more slowly than at the compute-optimal point. The gain is a smaller model that is cheaper to serve.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 895,
+    "type": "mcq",
+    "question": "Why do teams intentionally over-train smaller models?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Inference is paid per token forever, so a smaller model is cheaper over its lifetime",
+      "B": "Chinchilla's rule is mathematically wrong",
+      "C": "Smaller models always reach lower loss than larger ones",
+      "D": "Training tokens are free"
+    },
+    "answer": "A",
+    "explanation": "The deck's argument is economic: serving cost dominates for a heavily used model.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 896,
+    "type": "mcq",
+    "question": "Llama 2 7B was trained on 2T tokens. About what is its tokens-per-parameter ratio?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "About 29",
+      "B": "About 290",
+      "C": "About 2,900",
+      "D": "About 20"
+    },
+    "answer": "B",
+    "explanation": "$2\\times 10^{12}/7\\times 10^{9} \\approx 286$.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 897,
+    "type": "mcq",
+    "question": "Llama 3 8B was trained on about 15T tokens. About what is its tokens-per-parameter ratio?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "About 190",
+      "B": "About 19,000",
+      "C": "About 1,900",
+      "D": "About 20"
+    },
+    "answer": "C",
+    "explanation": "$15\\times 10^{12}/8\\times 10^{9} \\approx 1{,}875$.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 898,
+    "type": "mcq",
+    "question": "About how many times Chinchilla's ratio of 20 is Llama 2 7B's ratio?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "About 2 times",
+      "B": "About 140 times",
+      "C": "About 1,400 times",
+      "D": "About 14 times"
+    },
+    "answer": "D",
+    "explanation": "$286/20 \\approx 14$.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 899,
+    "type": "mcq",
+    "question": "In $6ND_{\\text{train}} + 2ND_{\\text{served}}$, which term grows with how heavily the model is used?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "The $2ND_{\\text{served}}$ term",
+      "B": "The $6ND_{\\text{train}}$ term",
+      "C": "Neither term",
+      "D": "Both terms equally"
+    },
+    "answer": "A",
+    "explanation": "Serving tokens only appear in the second term, so heavy use makes it dominate.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 900,
+    "type": "mcq",
+    "question": "For a 7B model served for $10^{13}$ tokens, what is $2ND_{\\text{served}}$?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "$1.4\\times 10^{21}$",
+      "B": "$1.4\\times 10^{23}$",
+      "C": "$4.2\\times 10^{23}$",
+      "D": "$1.4\\times 10^{25}$"
+    },
+    "answer": "B",
+    "explanation": "$2 \\times 7\\times 10^{9} \\times 10^{13} = 1.4\\times 10^{23}$.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 901,
+    "type": "mcq",
+    "question": "A 7B model trained on 2T tokens has equal training and serving compute when it has served about:",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "0.67T tokens",
+      "B": "2T tokens",
+      "C": "6T tokens",
+      "D": "60T tokens"
+    },
+    "answer": "C",
+    "explanation": "Serving equals training when $D_{\\text{served}} = 3D_{\\text{train}} = 6\\text{T}$, regardless of model size.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 902,
+    "type": "mcq",
+    "question": "Qwen3-0.6B saw about 36T tokens (family). About what is its tokens-per-parameter ratio?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "About 600",
+      "B": "About 6,000",
+      "C": "About 600,000",
+      "D": "About 60,000"
+    },
+    "answer": "D",
+    "explanation": "$36\\times 10^{12}/0.6\\times 10^{9} = 60{,}000$.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 903,
+    "type": "mcq",
+    "question": "What does the deck say becomes the primary bottleneck as training token counts grow?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Acquiring enough data",
+      "B": "Memory for the optimizer state",
+      "C": "The number of GPUs only",
+      "D": "The size of the vocabulary"
+    },
+    "answer": "A",
+    "explanation": "Models are hungry for tokens, so getting enough high-quality data becomes the limiting resource.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 904,
+    "type": "mcq",
+    "question": "What does over-training trade away to gain a cheaper model?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "The model can no longer be fine-tuned",
+      "B": "Loss falls more slowly per extra token than at the compute-optimal point",
+      "C": "The tokenizer must be replaced",
+      "D": "The model cannot generate text"
+    },
+    "answer": "B",
+    "explanation": "The deck says the loss keeps falling with more data, only more slowly, in exchange for cheaper inference.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 905,
+    "type": "sa",
+    "question": "Explain why Chinchilla's recipe is not the whole story for a deployed model, using the lifetime FLOPs formula.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Chinchilla minimizes loss for a training budget, but a deployed model also pays $2N$ FLOPs for every token it serves. With lifetime FLOPs $\\approx 6ND_{\\text{train}} + 2ND_{\\text{served}}$, a large $D_{\\text{served}}$ makes serving the dominant cost, so reducing $N$ saves the most. The cheaper plan is a smaller model trained on many more tokens than $20N$, accepting that loss falls more slowly per extra token.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 906,
+    "type": "sa",
+    "question": "For a 7B model trained on $2\\times 10^{12}$ tokens and served for $10^{13}$ tokens, compute training and serving FLOPs and the serving share of the lifetime total. State what is assumed.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Training: $6 \\times 7\\times 10^{9} \\times 2\\times 10^{12} = 8.4\\times 10^{22}$. Serving: $2 \\times 7\\times 10^{9} \\times 10^{13} = 1.4\\times 10^{23}$. Lifetime total $2.24\\times 10^{23}$, so serving is $1.4/2.24 = 62.5$ percent. The served volume of $10^{13}$ tokens is an assumption for the example, not a figure from the deck.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 907,
+    "type": "sa",
+    "question": "Fill in tokens-per-parameter for GPT-3, Llama 2 7B, and Llama 3 8B, and say what trend the numbers show.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "GPT-3: $300\\text{B}/175\\text{B} \\approx 1.7$. Llama 2 7B: $2\\text{T}/7\\text{B} \\approx 290$. Llama 3 8B: $15\\text{T}/8\\text{B} \\approx 1{,}900$. The ratio has grown by orders of magnitude, far above Chinchilla's 20, because small models are now purposely over-trained for cheap inference.",
+    "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
+    "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md"
+  },
+  {
+    "num": 908,
+    "type": "tf",
+    "question": "Deduplication with MinHash removes near-duplicate text, which lowers memorization risk and saves compute.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck lists both benefits of removing redundant content.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 909,
+    "type": "tf",
+    "question": "Decontamination removes leaked benchmark questions so public test scores are not artificially inflated.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Leaked questions make a score an upper bound rather than a measure of reasoning.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 910,
+    "type": "tf",
+    "question": "The deck says there are plenty of unique high-quality human-text tokens to train Llama 3 8B on 15 trillion without repeating any.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "There are not 15 trillion unique high-quality tokens on the public internet. This is the data wall, handled by up-sampling the best data.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 911,
+    "type": "tf",
+    "question": "Developers may show a model gold-standard data for 3 to 4 epochs while seeing a general web scrape only once.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Repeating the highest-quality data reaches large token counts without adding low-quality spam.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 912,
+    "type": "tf",
+    "question": "Late in training, annealing concentrates long documents and only the highest-quality data.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck describes annealing, or mid-training, as a final refinement stage.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 913,
+    "type": "tf",
+    "question": "Grokking describes a model that first memorizes the training data and later switches to generalizing.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck says this switch can come after huge amounts of training, when validation loss drops.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 914,
+    "type": "mcq",
+    "question": "Which order matches the deck's data pipeline?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Crawl, extract text, language ID, dedup, quality filter, decontaminate, mixture",
+      "B": "Crawl, mixture, dedup, language ID, extract text, quality filter",
+      "C": "Quality filter, crawl, mixture, dedup, decontaminate, extract text",
+      "D": "Language ID, mixture, crawl, decontaminate, dedup, extract text"
+    },
+    "answer": "A",
+    "explanation": "The deck draws this exact left-to-right flow.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 915,
+    "type": "mcq",
+    "question": "Why must benchmark questions be removed from the training data?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "They make the tokenizer slower",
+      "B": "Leaked questions inflate public test scores into an upper bound",
+      "C": "They are illegal to store",
+      "D": "They reduce the vocabulary size"
+    },
+    "answer": "B",
+    "explanation": "A model that has seen the answers is not showing reasoning ability.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 916,
+    "type": "mcq",
+    "question": "What is the main purpose of MinHash deduplication in the pipeline?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Translate text into one language",
+      "B": "Compress the text to fewer bytes",
+      "C": "Remove near-duplicate text to reduce memorization and wasted compute",
+      "D": "Rank documents by educational value"
+    },
+    "answer": "C",
+    "explanation": "Redundant text costs compute and raises the risk of memorizing it.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 917,
+    "type": "mcq",
+    "question": "What is the data wall?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Models cannot read text longer than 4k tokens",
+      "B": "Hardware cannot store text files",
+      "C": "Tokenizers reject non-English text",
+      "D": "There are not enough unique high-quality human-text tokens to meet today's training token counts"
+    },
+    "answer": "D",
+    "explanation": "Llama 3 8B needed 15T tokens, more than the unique high-quality text available.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 918,
+    "type": "mcq",
+    "question": "How do developers reach huge token counts without low-quality spam?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Repeat the best data for 3 to 4 epochs and see general web data once",
+      "B": "Train every dataset for exactly one epoch",
+      "C": "Generate random tokens to fill the gap",
+      "D": "Drop the validation set"
+    },
+    "answer": "A",
+    "explanation": "Gold-standard data such as Wikipedia, verified code, or synthetic logic puzzles is repeated.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 919,
+    "type": "mcq",
+    "question": "How did FineWeb-Edu select text with high educational value?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "A fixed list of allowed websites",
+      "B": "A classifier trained on LLM-annotated data",
+      "C": "A regular expression for the word 'education'",
+      "D": "Manual labeling of every document"
+    },
+    "answer": "B",
+    "explanation": "The deck says quality classifiers trained on LLM-annotated data give more learning signal per token.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 920,
+    "type": "mcq",
+    "question": "Why are code and math up-weighted in modern mixtures?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "They are the largest part of Common Crawl",
+      "B": "They contain no duplicates",
+      "C": "They force strict step-by-step logic, formatting, and deductive reasoning",
+      "D": "They shorten the context window"
+    },
+    "answer": "C",
+    "explanation": "The deck ties code and math data to logical reasoning ability.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 921,
+    "type": "mcq",
+    "question": "What is annealing, or mid-training?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Lowering the temperature during sampling",
+      "B": "Removing the largest weights after training",
+      "C": "Mixing all domains equally from the start",
+      "D": "Concentrating long documents and top-quality data at the end of training"
+    },
+    "answer": "D",
+    "explanation": "It refines the model's capabilities with the best data late in the run.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 922,
+    "type": "mcq",
+    "question": "In the deck's compression view, what is the storage cost of pure memorization?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Roughly one parameter per token",
+      "B": "One parameter per million tokens",
+      "C": "Zero, since facts are free",
+      "D": "One parameter per rule only"
+    },
+    "answer": "A",
+    "explanation": "Generalization instead uses one rule for millions of tokens.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 923,
+    "type": "mcq",
+    "question": "Which sequence describes grokking?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Generalize first, then forget everything",
+      "B": "Memorize first, then suddenly generalize after much more training",
+      "C": "Never reach low training loss",
+      "D": "Loss rises until the learning rate is cut"
+    },
+    "answer": "B",
+    "explanation": "The deck says models can overfit first and then switch to generalization, shown when validation loss drops.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 924,
+    "type": "sa",
+    "question": "Describe the stages of a pre-training data pipeline and explain the role of deduplication and quality filtering.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "The deck's flow is crawl, extract text from HTML, language identification, MinHash deduplication, quality filtering, decontamination, and mixture. Deduplication removes near-duplicate text, reducing memorization risk and wasted compute. Quality filtering uses heuristics and classifiers, such as FineWeb-Edu's classifier trained on LLM-annotated data, because quality matters more than quantity.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 925,
+    "type": "sa",
+    "question": "Explain the data wall and how up-sampling and mixtures respond to it. Include the Llama 3 8B example.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Llama 3 8B needed 15 trillion tokens, but there are not 15 trillion unique high-quality human-text tokens on the public internet. Developers respond by repeating their best data for 3 to 4 epochs while seeing general web text once, and by designing mixtures that up-weight code, math, papers, and books, with annealing on the highest-quality data at the end.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 926,
+    "type": "sa",
+    "question": "Using the sequence $1, 2, 4, 8, 16$, explain 'compression is intelligence' and contrast memorization with generalization.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "To predict $32$ a model must infer the rule that each term doubles. Storing five numbers is memorization and costs about one parameter per token, while storing the rule $x_{n+1} = 2x_n$ is generalization and covers millions of tokens at low cost. Compressing the internet well therefore requires finding the shortest program that reproduces it, and trillions of tokens force this because the model cannot memorize everything.",
+    "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
+    "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md"
+  },
+  {
+    "num": 927,
+    "type": "tf",
+    "question": "Greedy decoding chooses the highest-probability next token at every step.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck writes it as $\\hat y_t = \\arg\\max_y P(y \\mid y_{<t}, X)$.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 928,
+    "type": "tf",
+    "question": "Beam search keeps the $k$ most probable partial hypotheses at each step, where $k$ is the beam size.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "It is far cheaper than exhaustive search but is not guaranteed to find the optimal sequence.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 929,
+    "type": "tf",
+    "question": "Greedy decoding is guaranteed to find the most probable full sequence.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Choosing the best token at each step can miss a sequence whose first token is less likely but whose continuation is much more likely.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 930,
+    "type": "tf",
+    "question": "Scaling a language model up to 175 billion parameters removes the repetition problem of decoding for the most likely string.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Holtzman et al. (ICLR 2020), cited in the deck, showed that even a 175B model repeats when decoding for the most likely string.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 931,
+    "type": "tf",
+    "question": "Beam search scores each hypothesis by the sum of its token log-probabilities, so all scores are negative and higher is better.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Log-probabilities of values below 1 are negative, and a higher score means a more probable hypothesis.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 932,
+    "type": "tf",
+    "question": "Setting `no_repeat_ngram_size=2` stops any $n$-gram of size 2 from appearing twice by setting the probability of repeating tokens to 0.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This is the $n$-gram penalty from Paulus et al. (2017) and Klein et al. (2017) shown in the deck.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 933,
+    "type": "tf",
+    "question": "The deck says GPT-4 typically uses beam search for chat generation.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "It says GPT models, including GPT-4, typically use sampling methods such as top-k and top-p, and that beam search is largely abandoned for chat.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 934,
+    "type": "mcq",
+    "question": "Which expression is greedy decoding?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "$\\arg\\max_y P(y \\mid y_{<t}, X)$",
+      "B": "$\\sum_y P(y \\mid y_{<t}, X)$",
+      "C": "$\\min_y P(y \\mid y_{<t}, X)$",
+      "D": "$\\text{sample}\\ y \\sim \\text{Uniform}$"
+    },
+    "answer": "A",
+    "explanation": "Greedy takes the single most probable token at each time step.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 935,
+    "type": "mcq",
+    "question": "In beam search, what does the beam size $k$ control?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "How many tokens are generated in total",
+      "B": "How many partial hypotheses are kept at each step",
+      "C": "The temperature of the softmax",
+      "D": "The size of the vocabulary"
+    },
+    "answer": "B",
+    "explanation": "Larger $k$ searches more candidates at higher cost.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 936,
+    "type": "mcq",
+    "question": "Why does greedy decoding often fall into repetitive loops?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "The vocabulary shrinks with every step",
+      "B": "The softmax overflows on long text",
+      "C": "Once a repeating pattern is in the context, repeating it is the most probable completion",
+      "D": "Greedy randomly resamples old tokens"
+    },
+    "answer": "C",
+    "explanation": "The deck calls this a self-reinforcing context and a local optimum of the probability landscape.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 937,
+    "type": "mcq",
+    "question": "Which setting forbids a 2-gram from appearing twice?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "`num_beams=2`",
+      "B": "`early_stopping=True`",
+      "C": "`max_new_tokens=2`",
+      "D": "`no_repeat_ngram_size=2`"
+    },
+    "answer": "D",
+    "explanation": "It sets the probability of tokens that would complete an already-seen $n$-gram to 0.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 938,
+    "type": "mcq",
+    "question": "In the deck's $k=2$ example, \"he hit\" has score $-1.7$ and \"he\" has $-0.7$. What is $\\log P(\\text{hit} \\mid \\text{he})$?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "$-1.0$",
+      "B": "$-1.7$",
+      "C": "$-2.4$",
+      "D": "$+1.0$"
+    },
+    "answer": "A",
+    "explanation": "The score adds log-probabilities, so $\\log P(\\text{hit} \\mid \\text{he}) = -1.7 - (-0.7) = -1.0$, a probability of about $0.37$.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 939,
+    "type": "mcq",
+    "question": "With $k=2$ the step-2 candidates score $-1.7, -2.9, -1.6, -1.8$. Which two does beam search keep?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "$-2.9$ and $-1.8$",
+      "B": "$-1.6$ and $-1.7$",
+      "C": "$-1.7$ and $-2.9$",
+      "D": "$-1.8$ and $-2.9$"
+    },
+    "answer": "B",
+    "explanation": "Higher is better because scores are negative log-probabilities, so the two largest values are kept.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 940,
+    "type": "mcq",
+    "question": "A first token has probabilities A $=0.6$, B $=0.4$. After A the best next token is $0.5$, after B it is $0.9$. Which statement is correct?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Greedy finds the highest-probability sequence at $0.60$",
+      "B": "Both paths have probability $0.45$",
+      "C": "The B path has probability $0.36$, higher than the greedy path's $0.30$",
+      "D": "The A path has probability $0.54$"
+    },
+    "answer": "C",
+    "explanation": "$0.4 \\times 0.9 = 0.36$ versus greedy's $0.6 \\times 0.5 = 0.30$, so greedy is not optimal.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 941,
+    "type": "mcq",
+    "question": "Why is exhaustive search over all sequences not used?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "It cannot compute probabilities",
+      "B": "It always returns the shortest sequence",
+      "C": "It requires a different tokenizer",
+      "D": "The number of sequences grows exponentially with length, far too large to enumerate"
+    },
+    "answer": "D",
+    "explanation": "With 50,000 tokens and 20 steps there are about $10^{94}$ sequences.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 942,
+    "type": "mcq",
+    "question": "In beam search, what happens when a hypothesis produces the end token?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "It is set aside as complete while the search continues with the others",
+      "B": "The whole search stops immediately",
+      "C": "It is deleted from the beam",
+      "D": "Its score is reset to zero"
+    },
+    "answer": "A",
+    "explanation": "Search ends at a cutoff step or after enough completed hypotheses, each with length-normalized scores.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 943,
+    "type": "mcq",
+    "question": "For which task does the deck say beam search is still commonly used?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Open-ended chat",
+      "B": "Machine translation",
+      "C": "Poetry generation with high creativity",
+      "D": "Random name generation"
+    },
+    "answer": "B",
+    "explanation": "Tasks that need accuracy and coherence, such as translation (GNMT, OpenNMT), summarization (BART, PEGASUS), and speech recognition (DeepSpeech).",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 944,
+    "type": "mcq",
+    "question": "Why are completed beam hypotheses normalized by length?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "To make all hypotheses end at the same token",
+      "B": "To raise the beam size automatically",
+      "C": "Summed log-probabilities penalize longer sequences unfairly",
+      "D": "To convert scores to probabilities above 1"
+    },
+    "answer": "C",
+    "explanation": "A longer sequence has more negative terms, so a per-token score is needed for a fair comparison.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 945,
+    "type": "sa",
+    "question": "Explain the four-step reason greedy decoding degenerates into repetition, and name one fix from the deck.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "(1) Greedy keeps choosing generic high-probability words, so text becomes bland. (2) A slightly repetitive structure appears. (3) The model recognizes the pattern in its context, and the most probable way to continue a repeating pattern is more repetition. (4) The next word is locked into the loop, a local optimum it cannot leave. One fix from the deck is an $n$-gram penalty such as `no_repeat_ngram_size=2`, which sets the probability of any token that would repeat a seen $n$-gram to 0. Holtzman et al. showed scale alone does not remove the problem.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 946,
+    "type": "sa",
+    "question": "Run beam search with $k=2$ on the deck's example and report which hypotheses survive each step and their scores.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Step 1 keeps \"he\" ($-0.7$) and \"I\" ($-0.9$). Step 2 candidates are \"he hit\" $-1.7$, \"he struck\" $-2.9$, \"I was\" $-1.6$, and \"I got\" $-1.8$, so it keeps \"I was\" ($-1.6$) and \"he hit\" ($-1.7$). Step 3 candidates are \"he hit a\" $-2.8$, \"he hit me\" $-2.5$, \"I was hit\" $-2.9$, and \"I was struck\" $-3.8$, so it keeps \"he hit me\" ($-2.5$) and \"he hit a\" ($-2.8$). Each score is a running sum of log-probabilities, so higher is better.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 947,
+    "type": "sa",
+    "question": "Show with numbers that greedy decoding can return a sequence of lower probability than the best sequence, and explain how beam search avoids it.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "With first-token probabilities A $=0.6$ and B $=0.4$, and best continuations of $0.5$ after A and $0.9$ after B, greedy gives $0.6 \\times 0.5 = 0.30$ while the sequence B then $0.9$ has $0.4 \\times 0.9 = 0.36$. Beam search with $k=2$ keeps both first tokens, extends each, and finds the $0.36$ sequence. It is still not guaranteed optimal, only less likely to miss good sequences than greedy.",
+    "lectureReference": "Part 73: Greedy Decoding and Beam Search",
+    "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md"
+  },
+  {
+    "num": 948,
+    "type": "tf",
+    "question": "Top-p (nucleus) sampling picks from the smallest set of tokens whose cumulative probability exceeds $p$.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This lets the number of candidate tokens adapt to the shape of the distribution.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 949,
+    "type": "tf",
+    "question": "A temperature of $\\tau > 1$ makes the output distribution flatter and more diverse.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Dividing logits by a larger $\\tau$ shrinks the differences between them.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 950,
+    "type": "tf",
+    "question": "As the temperature approaches 0, sampling approaches greedy decoding.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The largest logit dominates, so its probability approaches 1.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 951,
+    "type": "tf",
+    "question": "Top-$k$ sampling with a fixed $k$ is well matched to both flat and peaked distributions.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "A fixed $k$ removes viable options when the distribution is flat and admits too many unlikely ones when it is peaked. Top-$p$ was proposed to fix this.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 952,
+    "type": "tf",
+    "question": "Combining top-$k$ $=50$ with top-$p$ $=0.9$ first narrows to 50 tokens and then applies the 90 percent cumulative cutoff.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck describes top-$k$ as a coarse safety net applied before top-$p$.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 953,
+    "type": "tf",
+    "question": "Softmax output depends on the absolute size of the logits, not only on their differences.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Softmax is shift-invariant: $[0.1, 0.2]$ and $[2.0, 2.1]$ both give $[0.475, 0.525]$. Only scaling the logits, as temperature does, changes sharpness.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 954,
+    "type": "tf",
+    "question": "The deck recommends low temperature for code and math and temperature near 1 for brainstorming.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Rigid tasks want near-deterministic output, while creative tasks want diversity.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 955,
+    "type": "mcq",
+    "question": "What does top-$p$ sampling with $p = 0.9$ do?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Samples from the smallest set of tokens whose cumulative probability exceeds 0.9",
+      "B": "Samples only from the 90 most probable tokens",
+      "C": "Keeps every token with probability above 0.9",
+      "D": "Multiplies all probabilities by 0.9"
+    },
+    "answer": "A",
+    "explanation": "It is a cumulative-probability cutoff, not a count of tokens.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 956,
+    "type": "mcq",
+    "question": "What does raising the temperature do to the next-token distribution?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "It makes it more peaked",
+      "B": "It makes it more uniform",
+      "C": "It sorts the tokens by length",
+      "D": "It removes the least likely tokens"
+    },
+    "answer": "B",
+    "explanation": "Higher $\\tau$ shrinks gaps between logits, spreading probability across more tokens.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 957,
+    "type": "mcq",
+    "question": "What does top-$k$ sampling with $k = 1$ equal?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Beam search with $k = 5$",
+      "B": "Uniform random sampling",
+      "C": "Greedy decoding",
+      "D": "Nucleus sampling with $p = 1$"
+    },
+    "answer": "C",
+    "explanation": "With only one token allowed, the most probable token is always chosen.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 958,
+    "type": "mcq",
+    "question": "For logits $[2, 1, 0.5]$ at temperature $\\tau = 0.5$, which is the closest probability vector?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "$[0.63, 0.23, 0.14]$",
+      "B": "$[0.48, 0.29, 0.23]$",
+      "C": "$[0.34, 0.33, 0.33]$",
+      "D": "$[0.84, 0.11, 0.04]$"
+    },
+    "answer": "D",
+    "explanation": "Dividing by 0.5 doubles the logits to $[4, 2, 1]$, and softmax gives about $[0.844, 0.114, 0.042]$. The other vectors are $\\tau = 1$, $\\tau = 2$, and a very high $\\tau$.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 959,
+    "type": "mcq",
+    "question": "For probabilities $[0.90, 0.05, 0.03, 0.01, 0.01]$ and $p = 0.8$, how many tokens does top-$p$ keep?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "5"
+    },
+    "answer": "A",
+    "explanation": "The first token alone has cumulative probability $0.9 > 0.8$.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 960,
+    "type": "mcq",
+    "question": "For probabilities $[0.25, 0.25, 0.20, 0.15, 0.15]$ and $p = 0.8$, how many tokens does top-$p$ keep?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "1",
+      "B": "4",
+      "C": "2",
+      "D": "5"
+    },
+    "answer": "B",
+    "explanation": "The cumulative sums are $0.25, 0.50, 0.70, 0.85$, so four tokens are needed to exceed $0.8$.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 961,
+    "type": "mcq",
+    "question": "Why can top-$p$ be better than a fixed top-$k$?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "It always uses fewer tokens",
+      "B": "It removes the need for a softmax",
+      "C": "It varies the number of candidates with how uniform the distribution is",
+      "D": "It guarantees the most probable sequence"
+    },
+    "answer": "C",
+    "explanation": "Fixed $k$ is too strict for flat distributions and too loose for peaked ones.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 962,
+    "type": "mcq",
+    "question": "Softmax of $[0.1, 0.2]$ and of $[50.0, 50.1]$ are:",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Different, since the second has larger inputs",
+      "B": "Both equal to $[0.5, 0.5]$",
+      "C": "The second is more peaked",
+      "D": "The same, about $[0.475, 0.525]$"
+    },
+    "answer": "D",
+    "explanation": "Softmax depends only on logit differences, and both pairs differ by $0.1$.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 963,
+    "type": "mcq",
+    "question": "What does the distribution become as $\\tau \\to \\infty$?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Uniform, with every probability equal to $1/n$",
+      "B": "All mass on the top token",
+      "C": "All mass on the last token",
+      "D": "Undefined and unusable"
+    },
+    "answer": "A",
+    "explanation": "Every exponent approaches $e^0 = 1$, so all tokens become equally likely.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 964,
+    "type": "mcq",
+    "question": "Which method does the deck call the industry standard for chat?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Beam search",
+      "B": "Top-p (nucleus) sampling",
+      "C": "Exhaustive search",
+      "D": "Greedy decoding"
+    },
+    "answer": "B",
+    "explanation": "Beam search is described as largely abandoned for chat due to compute cost and repetitive text.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 965,
+    "type": "sa",
+    "question": "Explain top-$k$ and top-$p$ sampling, the weakness of top-$k$, and how top-$p$ addresses it.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Top-$k$ samples only from the $k$ most probable tokens, and top-$p$ samples from the smallest set whose cumulative probability exceeds $p$. A fixed $k$ is poorly matched to a distribution that changes at every step: a flat distribution loses many viable options, and a peaked one lets too many unlikely tokens through. Top-$p$ keeps few tokens when the model is confident and more when it is uncertain, because the cutoff is on cumulative probability.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 966,
+    "type": "sa",
+    "question": "Compute the softmax of logits $[2, 1, 0.5]$ at $\\tau = 1$ and $\\tau = 0.5$, and explain what the difference shows about temperature.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "At $\\tau = 1$ the probabilities are about $[0.629, 0.231, 0.140]$. At $\\tau = 0.5$ the logits become $[4, 2, 1]$ and the probabilities are about $[0.844, 0.114, 0.042]$. Lowering the temperature scales the logit gaps up, so the top token takes more probability and the distribution is spikier and less diverse. As $\\tau \\to 0$ it becomes greedy, and as $\\tau \\to \\infty$ it becomes uniform.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 967,
+    "type": "sa",
+    "question": "A slide says softmax shrinks differences when inputs are below 1 and amplifies them when above 1. Give a counterexample and say what actually controls sharpness.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Softmax is shift-invariant, so $[0.1, 0.2]$ (both below 1) and $[2.0, 2.1]$ (above 1) give the identical output $[0.475, 0.525]$, because both pairs differ by $0.1$. The absolute size of the inputs does not matter. What changes sharpness is scaling the logits, as in temperature: dividing by $\\tau < 1$ enlarges the gaps and by $\\tau > 1$ shrinks them.",
+    "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
+    "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md"
+  },
+  {
+    "num": 968,
+    "type": "tf",
+    "question": "ViT splits an image into fixed-size patches, linearly embeds each one, adds position embeddings, and feeds the sequence to a standard transformer encoder.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This is the model overview the deck quotes from the ViT paper.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 969,
+    "type": "tf",
+    "question": "For classification, ViT adds an extra learnable classification token to the patch sequence.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck says this is the standard approach.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 970,
+    "type": "tf",
+    "question": "ViT needs convolutional layers to process the patches.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "ViT uses a linear patch embedding followed by a standard transformer encoder, with alternating multiheaded self-attention and MLP blocks.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 971,
+    "type": "tf",
+    "question": "In RNN image captioning, the whole image must be encoded through a single context vector, which is a bottleneck.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck says the model needs to encode everything it wants to say within the context vector.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 972,
+    "type": "tf",
+    "question": "With attention, each captioning decoder step can use a different context vector that looks at different parts of the image.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This lets each word be tied to a specific image region.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 973,
+    "type": "tf",
+    "question": "In ViT, LayerNorm is applied after every block and residual connections before every block.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The deck says LayerNorm is applied before every block and residual connections after every block.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 974,
+    "type": "tf",
+    "question": "The ViT MLP block uses a GELU non-linearity.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck says the MLP contains two layers with a GELU non-linearity.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 975,
+    "type": "mcq",
+    "question": "How does ViT convert an image into a sequence for the transformer?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Split it into patches, linearly embed them, and add position embeddings",
+      "B": "Run a CNN and feed the final class label",
+      "C": "Convert the image to text with OCR",
+      "D": "Randomly sample single pixels"
+    },
+    "answer": "A",
+    "explanation": "The patch sequence plus position embeddings is the standard transformer input.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 976,
+    "type": "mcq",
+    "question": "What is the role of the extra learnable token in ViT?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "It stores the image caption",
+      "B": "Its output is used for classification",
+      "C": "It replaces the position embeddings",
+      "D": "It sets the patch size"
+    },
+    "answer": "B",
+    "explanation": "The deck says it is added to the sequence as the standard approach to classification.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 977,
+    "type": "mcq",
+    "question": "What is the bottleneck in RNN-based image captioning?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "The decoder has too many words",
+      "B": "The images are always blurry",
+      "C": "All image information must pass through one context vector",
+      "D": "The text must be in English only"
+    },
+    "answer": "C",
+    "explanation": "Attention fixes this by giving each step its own context vector.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 978,
+    "type": "mcq",
+    "question": "For a $224 \\times 224$ image and patch size 16, how many patches does ViT produce?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "14",
+      "B": "256",
+      "C": "50",
+      "D": "196"
+    },
+    "answer": "D",
+    "explanation": "$224/16 = 14$ per side, so $14 \\times 14 = 196$. Adding the classification token gives 197 tokens.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 979,
+    "type": "mcq",
+    "question": "For a $224 \\times 224$ image and patch size 14, how many patches are there?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "256",
+      "B": "196",
+      "C": "224",
+      "D": "512"
+    },
+    "answer": "A",
+    "explanation": "$224/14 = 16$ per side, so $16 \\times 16 = 256$.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 980,
+    "type": "mcq",
+    "question": "How many values does one $16 \\times 16$ RGB patch contain before the linear embedding?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "256",
+      "B": "768",
+      "C": "48",
+      "D": "3,072"
+    },
+    "answer": "B",
+    "explanation": "$16 \\times 16 \\times 3 = 768$.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 981,
+    "type": "mcq",
+    "question": "Moving from patch size 32 to patch size 16 on a $224 \\times 224$ image multiplies the patch count by:",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "2",
+      "B": "8",
+      "C": "4",
+      "D": "16"
+    },
+    "answer": "C",
+    "explanation": "$196/49 = 4$. The attention matrix grows by about 16 times, since it scales with the square of the token count.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 982,
+    "type": "mcq",
+    "question": "In the Visual7W model, how does the LSTM decide where to look?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "It uses a fixed center crop",
+      "B": "It always looks at the image corners first",
+      "C": "It ignores the question tokens",
+      "D": "It computes attention over the convolutional feature map from its previous hidden state at each word"
+    },
+    "answer": "D",
+    "explanation": "The deck says attention terms are computed from the previous hidden state and the feature map at each word.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 983,
+    "type": "mcq",
+    "question": "Where is LayerNorm applied in a ViT block?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Before every block",
+      "B": "After every block",
+      "C": "Only before the first block",
+      "D": "Never"
+    },
+    "answer": "A",
+    "explanation": "Residual connections come after every block.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 984,
+    "type": "mcq",
+    "question": "Which pair is a multi-modal text generation setting named in the deck?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Text-in, image-out only",
+      "B": "Image-in, text-out",
+      "C": "Text-in, text-out only",
+      "D": "Audio-in, audio-out only"
+    },
+    "answer": "B",
+    "explanation": "The deck names speech-guided (audio-in, text-out) and image-guided (image-in, text-out) text generation.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 985,
+    "type": "sa",
+    "question": "Explain how ViT processes an image, from patching to the classification output.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "The image is split into fixed-size patches, each patch is flattened and linearly embedded, position embeddings are added, and a learnable classification token is prepended. The resulting sequence goes through a standard transformer encoder that alternates multiheaded self-attention and MLP blocks, with LayerNorm before every block and residual connections after every block, and the MLP uses GELU. The output at the classification token is used to classify.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 986,
+    "type": "sa",
+    "question": "Compare image captioning with a plain RNN and with attention, and say how attention helps ground words in the image.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "A plain RNN captioner encodes the image into one context vector $c$ and decodes words from it, so everything it wants to say must pass through $c$, which is a bottleneck. With attention, each decoder step gets a different context vector that looks at different regions, so the word being generated can rely on the relevant region. The attention weights show which region each word used, which is the sense of grounding.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 987,
+    "type": "sa",
+    "question": "For a $224 \\times 224$ image, compute the number of tokens (with a classification token) for patch sizes 32 and 16, and the ratio of attention-matrix entries between them.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Patch size 32 gives $7 \\times 7 = 49$ patches, so 50 tokens. Patch size 16 gives $14 \\times 14 = 196$ patches, so 197 tokens. Attention compares every pair, so the matrix has $50^2 = 2{,}500$ versus $197^2 = 38{,}809$ entries, about 15.5 times more for the smaller patch size.",
+    "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
+    "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md"
+  },
+  {
+    "num": 988,
+    "type": "tf",
+    "question": "CLIP jointly trains an image encoder and a text encoder to predict the correct pairings in a batch of image-text examples.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This is the deck's definition from the OpenAI description.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 989,
+    "type": "tf",
+    "question": "CLIP needs a fixed list of predetermined object categories to be trained.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "CLIP learns from natural-language supervision on the internet, which lets it transfer zero-shot, unlike systems trained to predict a fixed category set.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 990,
+    "type": "tf",
+    "question": "CLIP embeddings are L2-normalized, so the similarity is a cosine similarity.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Normalization puts all embeddings on a unit hypersphere, so $s_{ij} = v_i^{\\top} t_j$ is cosine similarity.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 991,
+    "type": "tf",
+    "question": "CLIP's contrastive objective treats the other captions in a batch as negatives for each image.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Each image must pick its own caption among the $n$ candidates.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 992,
+    "type": "tf",
+    "question": "CLIP's text encoder reads the top-layer activation at the [EOS] token as the text feature.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "It is layer-normalized and linearly projected into the multimodal embedding space.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 993,
+    "type": "tf",
+    "question": "CLIP's text encoder can read sequences of any length.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "The maximum sequence length is capped at 76 tokens for computational efficiency.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 994,
+    "type": "tf",
+    "question": "RN50x64 uses about 64 times the compute of ResNet-50.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "RN50x4, RN50x16, and RN50x64 use roughly 4, 16, and 64 times ResNet-50's compute.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 995,
+    "type": "mcq",
+    "question": "What does CLIP train?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "An image encoder and a text encoder to align matching image-text pairs",
+      "B": "A single classifier over a fixed label set",
+      "C": "A text-to-image generator",
+      "D": "A speech recognizer"
+    },
+    "answer": "A",
+    "explanation": "The two encoders share one embedding space.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 996,
+    "type": "mcq",
+    "question": "How does CLIP classify an image zero-shot?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Retrain the image encoder on the new classes",
+      "B": "Compare the image embedding with text embeddings of class names and pick the best match",
+      "C": "Use only the pixel intensities",
+      "D": "Generate a caption and read its first word"
+    },
+    "answer": "B",
+    "explanation": "No class-specific training data is used.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 997,
+    "type": "mcq",
+    "question": "Which similarity does CLIP use between embeddings?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Euclidean distance only",
+      "B": "Edit distance",
+      "C": "Cosine similarity of L2-normalized vectors",
+      "D": "Jaccard similarity of tokens"
+    },
+    "answer": "C",
+    "explanation": "For unit vectors the dot product equals the cosine similarity.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 998,
+    "type": "mcq",
+    "question": "For a batch of 32 image-text pairs, how many entries are in the similarity matrix?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "32",
+      "B": "64",
+      "C": "496",
+      "D": "1,024"
+    },
+    "answer": "D",
+    "explanation": "$32 \\times 32 = 1{,}024$, with 32 positives on the diagonal and 31 negatives per row.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 999,
+    "type": "mcq",
+    "question": "What is the L2-normalized version of $[3, 4]$?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "$[0.6, 0.8]$",
+      "B": "$[0.3, 0.4]$",
+      "C": "$[3/7, 4/7]$",
+      "D": "$[1, 1]$"
+    },
+    "answer": "A",
+    "explanation": "The norm is $\\sqrt{9 + 16} = 5$, so each component is divided by 5.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 1000,
+    "type": "mcq",
+    "question": "Which description of CLIP's base text encoder is correct?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "300M parameters, 24 layers, width 1024, 16 heads",
+      "B": "63M parameters, 12 layers, width 512, 8 heads, lower-cased BPE with a 49,152 vocabulary",
+      "C": "10M parameters, 2 layers, character-level input",
+      "D": "63M parameters, 12 layers, a 50,000-word vocabulary with no BPE"
+    },
+    "answer": "B",
+    "explanation": "The deck also states a maximum sequence length of 76.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 1001,
+    "type": "mcq",
+    "question": "With width 512 and 8 attention heads, what is the dimension of each head?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "8",
+      "B": "512",
+      "C": "64",
+      "D": "4,096"
+    },
+    "answer": "C",
+    "explanation": "$512/8 = 64$.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 1002,
+    "type": "mcq",
+    "question": "Which activation gives CLIP's text feature?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "The first token's embedding only",
+      "B": "The mean of all token embeddings",
+      "C": "The [SOS] token's input embedding",
+      "D": "The top-layer activation at the [EOS] token"
+    },
+    "answer": "D",
+    "explanation": "It is layer-normalized and linearly projected into the shared space.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 1003,
+    "type": "mcq",
+    "question": "Which set matches the vision encoders CLIP trained?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "ResNets (including RN50x4, x16, x64) and ViT-B/32, ViT-B/16, ViT-L/14",
+      "B": "Only ResNet-50",
+      "C": "Only ViT-B/16",
+      "D": "VGG and AlexNet"
+    },
+    "answer": "A",
+    "explanation": "Five ResNets and three Vision Transformers were trained.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 1004,
+    "type": "mcq",
+    "question": "In the deck's pseudocode, what scales the cosine-similarity logits?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "A fixed constant of 1",
+      "B": "$\\exp(t)$ for a learned temperature parameter $t$",
+      "C": "The batch size",
+      "D": "The vocabulary size"
+    },
+    "answer": "B",
+    "explanation": "logits $= I_e T_e^{\\top} \\cdot \\exp(t)$.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 1005,
+    "type": "sa",
+    "question": "Explain how CLIP achieves zero-shot image classification, using the shared embedding space.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "CLIP trains an image encoder $f_\\theta$ and a text encoder $g_\\phi$ so that matching image-caption pairs have high cosine similarity. At test time each class name is written as a text prompt and encoded. The image is encoded and compared with every prompt by cosine similarity, and the class with the highest similarity is chosen. Because natural language is used to refer to visual concepts, no task-specific labeled examples are needed.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 1006,
+    "type": "sa",
+    "question": "Walk through the steps of the deck's CLIP pseudocode and say what each produces.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "(1) Extract features from each modality with the image and text encoders. (2) Project each into the joint embedding with learned matrices and L2-normalize, giving $I_e$ and $T_e$. (3) Compute scaled pairwise cosine similarities $\\text{logits} = I_e T_e^{\\top}\\cdot\\exp(t)$, an $n\\times n$ matrix with a learned temperature. (4) Use labels $0,\\ldots,n-1$ so the correct match is the diagonal, apply cross-entropy along both axes, and average the two losses.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 1007,
+    "type": "sa",
+    "question": "Describe CLIP's text encoder in detail and compute its attention head dimension.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "It is a 63M-parameter Transformer with 12 layers, width 512, and 8 attention heads, operating on lower-cased BPE with a 49,152 vocabulary. The maximum length is 76 and the text is bracketed by [SOS] and [EOS]. The top-layer activation at [EOS] is layer-normalized and linearly projected into the shared space. The head dimension is $512/8 = 64$.",
+    "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
+    "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md"
+  },
+  {
+    "num": 1008,
+    "type": "tf",
+    "question": "InfoNCE is equivalent to a cross-entropy over a batch where the correct class for image $I_i$ is text $T_i$.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck states the equivalence, and each row of similarities defines a distribution over candidate texts.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1009,
+    "type": "tf",
+    "question": "CLIP symmetrizes the InfoNCE loss by applying it in both directions, image to text and text to image.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The two losses are averaged.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1010,
+    "type": "tf",
+    "question": "In InfoNCE, $s_{ii}$ is the similarity between the matching image-text pair and $s_{ij}$ is the similarity with all captions including negatives.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "These are the definitions the deck gives for the loss.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1011,
+    "type": "tf",
+    "question": "InfoNCE directly computes the mutual information between the two modalities.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "Computing mutual information directly is intractable, so InfoNCE approximates it through a contrastive task of picking the matching $y$ among $N$ candidates.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1012,
+    "type": "tf",
+    "question": "A smaller temperature $\\tau$ makes the softmax over similarities sharper.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Dividing the similarities by a small $\\tau$ enlarges the gaps, concentrating probability on the largest similarity.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1013,
+    "type": "tf",
+    "question": "An uninformative model with batch size $N$ has an InfoNCE loss of $\\ln N$.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Every caption has probability $1/N$, so $-\\log(1/N) = \\ln N$.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1014,
+    "type": "tf",
+    "question": "In the deck's pseudocode, cross-entropy along `axis=1` of the logits corresponds to the image-to-text direction.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "`logits[i][j]` compares image $i$ with text $j$, so axis 1 normalizes over texts for each image.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1015,
+    "type": "mcq",
+    "question": "InfoNCE was introduced in which line of work?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Contrastive Predictive Coding (van den Oord et al., 2018)",
+      "B": "The original CNN papers",
+      "C": "BERT pre-training",
+      "D": "GPT-3"
+    },
+    "answer": "A",
+    "explanation": "The deck credits CPC and explains Info as mutual information and NCE as noise-contrastive estimation.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1016,
+    "type": "mcq",
+    "question": "What does InfoNCE train a model to do?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Predict the next word in a caption",
+      "B": "Identify which candidate $y$ matches a given $x$ among $N$ candidates",
+      "C": "Reconstruct the input pixels",
+      "D": "Predict the image class from a fixed set only"
+    },
+    "answer": "B",
+    "explanation": "One positive and $N-1$ negatives form the choice.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1017,
+    "type": "mcq",
+    "question": "What does the temperature $\\tau$ control in the loss?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "The batch size",
+      "B": "The learning rate schedule",
+      "C": "The sharpness of the softmax over similarities",
+      "D": "The number of encoder layers"
+    },
+    "answer": "C",
+    "explanation": "Smaller $\\tau$ gives a sharper distribution.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1018,
+    "type": "mcq",
+    "question": "For $N = 32$, what is the InfoNCE loss of a model whose similarities are all equal?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "$0$",
+      "B": "$\\ln 2 \\approx 0.69$",
+      "C": "$32$",
+      "D": "$\\ln 32 \\approx 3.47$"
+    },
+    "answer": "D",
+    "explanation": "Each candidate gets probability $1/32$, so the loss is $-\\ln(1/32)$.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1019,
+    "type": "mcq",
+    "question": "How is CLIP's final loss formed from the two directions?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "The average of the image-to-text and text-to-image losses",
+      "B": "Only the image-to-text loss",
+      "C": "The product of the two losses",
+      "D": "The larger of the two losses"
+    },
+    "answer": "A",
+    "explanation": "The pseudocode uses `loss = (loss_i + loss_t)/2`.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1020,
+    "type": "mcq",
+    "question": "In the pseudocode, which axis of `logits` normalizes over texts for each image?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "`axis=0`",
+      "B": "`axis=1`",
+      "C": "Both axes at once",
+      "D": "Neither"
+    },
+    "answer": "B",
+    "explanation": "Row $i$ holds the similarities of image $i$ with every text.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1021,
+    "type": "mcq",
+    "question": "In a batch of $N$ image-text pairs, how many negatives does each image have in the loss?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "$N$",
+      "B": "$N^2$",
+      "C": "$N - 1$",
+      "D": "1"
+    },
+    "answer": "C",
+    "explanation": "The other $N-1$ captions are the negatives.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1022,
+    "type": "mcq",
+    "question": "Why is mutual information not computed directly?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "It would give a negative loss",
+      "B": "It requires labels for every pixel",
+      "C": "It is the same as cosine similarity",
+      "D": "It is intractable, so InfoNCE approximates it with a contrastive task"
+    },
+    "answer": "D",
+    "explanation": "The deck says directly computing it is intractable.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1023,
+    "type": "mcq",
+    "question": "A model with no information has what InfoNCE loss on a batch of 32,768?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "About 10.4",
+      "B": "About 3.5",
+      "C": "About 32,768",
+      "D": "About 0.1"
+    },
+    "answer": "A",
+    "explanation": "$\\ln 32{,}768 \\approx 10.40$.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1024,
+    "type": "mcq",
+    "question": "Lowering $\\tau$ from 1 to 0.1 on a matrix with correct diagonal similarities generally does what to the loss?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "It raises it, since similarities shrink",
+      "B": "It lowers it, because a correct diagonal gets more of the softmax mass",
+      "C": "It leaves it unchanged",
+      "D": "It makes it negative"
+    },
+    "answer": "B",
+    "explanation": "In the $3\\times 3$ example the loss falls from about 0.73 to about 0.007.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1025,
+    "type": "sa",
+    "question": "State the InfoNCE loss for images as queries, explain why it is a cross-entropy, and explain why CLIP symmetrizes it.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "$\\mathcal{L}_{I\\to T} = -\\frac1N\\sum_i\\log\\frac{\\exp(s_{ii}/\\tau)}{\\sum_j\\exp(s_{ij}/\\tau)}$. Each row of similarities is passed through a softmax to give a categorical distribution over the $N$ candidate captions, and the target class is the matching caption $T_i$, so the log term is a cross-entropy. CLIP applies the same loss from text to image and averages the two, so both directions of the mapping are learned.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1026,
+    "type": "sa",
+    "question": "A model has no information about which caption goes with which image. Compute its loss for $N = 3$ and $N = 32$, and say what changes if training succeeds.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Each caption has probability $1/N$, so the loss is $\\ln N$: $\\ln 3 \\approx 1.10$ and $\\ln 32 \\approx 3.47$. If training succeeds the diagonal similarities become much larger than the off-diagonal ones, the softmax puts most mass on the correct caption, and the loss falls far below $\\ln N$, toward 0.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1027,
+    "type": "sa",
+    "question": "Use the matrix $S$ with rows $[0.9, 0.1, 0.2]$, $[0.2, 0.8, 0.1]$, $[0.1, 0.3, 0.7]$ and $\\tau = 1$ to compute the image-to-text InfoNCE loss, then describe how $\\tau = 0.1$ changes it.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "For each row $i$ the loss is $\\ln\\sum_j e^{s_{ij}} - s_{ii}$: row 1 is $\\ln(e^{0.9}+e^{0.1}+e^{0.2}) - 0.9 \\approx 0.666$, row 2 is about $0.716$, and row 3 is about $0.797$, giving a mean of about $0.726$. With $\\tau = 0.1$ the similarities are multiplied by 10, which makes the softmax much sharper and drops the loss to about $0.008$, since the correct diagonal now carries nearly all the probability.",
+    "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
+    "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md"
+  },
+  {
+    "num": 1028,
+    "type": "tf",
+    "question": "BLIP is pre-trained with three jointly optimized losses: ITC, ITM, and LM.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "ITC is contrastive alignment, ITM is binary match classification, and LM is caption generation.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1029,
+    "type": "tf",
+    "question": "BLIP's image-text matching (ITM) loss is a binary classification of match or no-match for an image-text pair.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "A small linear head on the [CLS] token predicts 1 for a positive pair and 0 for a negative pair.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1030,
+    "type": "tf",
+    "question": "BLIP's language-modeling loss trains the model to describe images by predicting caption tokens.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "It uses a causal image-grounded text decoder with cross-entropy.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1031,
+    "type": "tf",
+    "question": "In BLIP, ITC uses cross-attention between image and text.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "ITC trains the unimodal encoders, which act independently with no cross-attention yet. Cross-attention is in the image-grounded encoder and decoder.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1032,
+    "type": "tf",
+    "question": "The CapFilt step uses a captioner to generate synthetic captions and a filter to remove noisy ones.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The cleaned dataset is used to retrain the model.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1033,
+    "type": "tf",
+    "question": "The image-grounded text decoder uses causal self-attention in place of bidirectional self-attention.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "This allows autoregressive caption generation and it shares cross-attention and feed-forward layers with the encoder.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1034,
+    "type": "tf",
+    "question": "Salesforce's BlipForQuestionAnswering model answers a question about an image.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The deck shows the blip-vqa-base model answering 'What is the woman doing?'.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1035,
+    "type": "mcq",
+    "question": "What does BLIP's image-text contrastive (ITC) loss do?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Aligns global image and text embeddings, like CLIP's symmetric InfoNCE",
+      "B": "Classifies whether a pair matches",
+      "C": "Generates captions",
+      "D": "Filters noisy web data"
+    },
+    "answer": "A",
+    "explanation": "ITC trains the unimodal encoders. Matching classification is ITM, and generation is LM.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1036,
+    "type": "mcq",
+    "question": "What does BLIP's image-text matching (ITM) loss do?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Aligns global embeddings with InfoNCE",
+      "B": "Classifies whether an image-text pair is a match",
+      "C": "Predicts the next caption token",
+      "D": "Removes duplicate images"
+    },
+    "answer": "B",
+    "explanation": "It teaches fine-grained alignment using the image-grounded text encoder.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1037,
+    "type": "mcq",
+    "question": "What does BLIP's language modeling (LM) loss train?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Binary image-text matching",
+      "B": "Contrastive alignment",
+      "C": "Caption generation with next-token prediction",
+      "D": "Image classification"
+    },
+    "answer": "C",
+    "explanation": "It uses the image-grounded text decoder with causal self-attention.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1038,
+    "type": "mcq",
+    "question": "Which two components make up CapFilt?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "A tokenizer and a decoder",
+      "B": "An encoder and a resizer",
+      "C": "A teacher and a student only",
+      "D": "A captioner and a filter"
+    },
+    "answer": "D",
+    "explanation": "The captioner writes synthetic captions and the filter removes noisy ones.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1039,
+    "type": "mcq",
+    "question": "Why does BLIP use CapFilt?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Web image-text pairs are noisy, so it builds a cleaner dataset",
+      "B": "To shrink the image size",
+      "C": "To replace the ViT encoder",
+      "D": "To remove the language model"
+    },
+    "answer": "A",
+    "explanation": "The cleaned, larger dataset is used to retrain the model.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1040,
+    "type": "mcq",
+    "question": "How does the image-grounded text decoder differ from the encoder?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "It has no cross-attention",
+      "B": "It uses causal self-attention instead of bidirectional self-attention",
+      "C": "It uses convolutional layers",
+      "D": "It processes only the image"
+    },
+    "answer": "B",
+    "explanation": "Causal masking is needed for autoregressive generation.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1041,
+    "type": "mcq",
+    "question": "An ITM model gives $p(\\text{match}) = 0.9$ to a non-matching pair. What is the cross-entropy for that pair?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "About 0.11",
+      "B": "About 0.69",
+      "C": "About 2.30",
+      "D": "About 0.90"
+    },
+    "answer": "C",
+    "explanation": "$-\\ln(1 - 0.9) = -\\ln 0.1 \\approx 2.30$. The value 0.11 is the loss for a true pair at $0.9$.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1042,
+    "type": "mcq",
+    "question": "A caption's four token probabilities are $0.5, 0.4, 0.8, 0.25$. What is the average cross-entropy?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "About 0.40",
+      "B": "About 1.25",
+      "C": "About 0.10",
+      "D": "About 0.80"
+    },
+    "answer": "D",
+    "explanation": "$\\tfrac14(0.693 + 0.916 + 0.223 + 1.386) \\approx 0.805$.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1043,
+    "type": "mcq",
+    "question": "How are parameters shared in BLIP's mixture of encoder-decoder?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Same-colored blocks in the figure share parameters across the modes",
+      "B": "No parameters are shared",
+      "C": "Only the vision encoder is shared",
+      "D": "Every layer is duplicated three times"
+    },
+    "answer": "A",
+    "explanation": "The deck notes matching colors (green, brown, blue) indicate shared parameters.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1044,
+    "type": "mcq",
+    "question": "Which BLIP mode would you use for embedding-similarity retrieval?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "The image-grounded text decoder",
+      "B": "The unimodal encoders trained with ITC",
+      "C": "The LM head only",
+      "D": "The captioner from CapFilt"
+    },
+    "answer": "B",
+    "explanation": "ITC trains encoders that embed image and text separately, like CLIP.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1045,
+    "type": "sa",
+    "question": "Describe BLIP's three modes and three losses and say which loss belongs to which mode.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "The unimodal encoders embed the image and text separately and are trained with the image-text contrastive (ITC) loss, which aligns global embeddings like CLIP. The image-grounded text encoder adds cross-attention to image features with bidirectional self-attention and is trained with image-text matching (ITM), a binary match classifier. The image-grounded text decoder uses causal self-attention with the shared cross-attention and is trained with the language-modeling (LM) loss to generate captions. The three are optimized jointly with shared parameters.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1046,
+    "type": "sa",
+    "question": "Explain CapFilt and what problem it solves, and name one limit of relying on the model to clean its own data.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Web image-text pairs are noisy. CapFilt uses a captioner to generate synthetic captions for web images and a filter to discard noisy captions, giving a larger, cleaner dataset for retraining. A limit, stated here as my own reasoning rather than a slide claim, is that the captioner and filter come from the same model, so its own errors and biases can carry into the cleaned data.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1047,
+    "type": "sa",
+    "question": "Compare CLIP and BLIP in what each can do and how each is trained.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "CLIP trains two unimodal encoders with a symmetric InfoNCE loss, so it can embed and match images and text and classify zero-shot, but it cannot generate text. BLIP keeps that contrastive loss (ITC) and adds an image-grounded encoder with an ITM classification loss and an image-grounded decoder with an LM loss, so one model can understand, align, and generate. BLIP also cleans its web data with CapFilt.",
+    "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
+    "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
+  },
+  {
+    "num": 1048,
+    "type": "tf",
+    "question": "In BLIP-2, the image encoder and the large language model are both frozen.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Only the Q-Former between them is trained.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1049,
+    "type": "tf",
+    "question": "The Q-Former uses a small set of learned query tokens, about 32, that cross-attend to the frozen visual features.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The queries learn what to ask the image.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1050,
+    "type": "tf",
+    "question": "BLIP-2 trains the whole vision-language model end to end, like BLIP.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "BLIP-2's goal is to avoid that cost by freezing the image encoder and LLM and training only the Q-Former.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1051,
+    "type": "tf",
+    "question": "Text input to the Q-Former is used only during the first pre-training stage.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The text teaches the Q-Former in stage one.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1052,
+    "type": "tf",
+    "question": "In image-grounded text generation, the Q-Former's text tokens can see later text tokens.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "A multimodal causal mask is used, so text tokens see only earlier text tokens, plus all the learned queries.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1053,
+    "type": "tf",
+    "question": "The Q-Former is trained with image-text matching, image-text contrastive, and image-grounded text generation tasks.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Each uses a different attention mask.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1054,
+    "type": "tf",
+    "question": "In BLIP-2's HuggingFace implementation, `Blip2VisionModel` wraps a standard ViT.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The Q-Former is `Blip2QFormerModel` and the main body is `Blip2Model`.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1055,
+    "type": "mcq",
+    "question": "Which BLIP-2 component is the main trained module?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "The Q-Former",
+      "B": "The image encoder",
+      "C": "The language model",
+      "D": "The tokenizer"
+    },
+    "answer": "A",
+    "explanation": "The ViT and the LLM stay frozen.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1056,
+    "type": "mcq",
+    "question": "What problem does BLIP-2 address?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "Images that are too dark",
+      "B": "The huge cost of end-to-end training of vision-language models",
+      "C": "A lack of text data in English",
+      "D": "Missing positional encodings in ViT"
+    },
+    "answer": "B",
+    "explanation": "It reuses frozen off-the-shelf models and trains a small bridge.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1057,
+    "type": "mcq",
+    "question": "About how many learned query tokens does the Q-Former use?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "3",
+      "B": "320",
+      "C": "32",
+      "D": "3,200"
+    },
+    "answer": "C",
+    "explanation": "The deck gives $K \\approx 32$.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1058,
+    "type": "mcq",
+    "question": "A ViT gives 256 patch tokens and the Q-Former outputs 32 query tokens. By what factor are visual tokens reduced?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "2 times",
+      "B": "32 times",
+      "C": "224 times",
+      "D": "8 times"
+    },
+    "answer": "D",
+    "explanation": "$256/32 = 8$.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1059,
+    "type": "mcq",
+    "question": "How many attention scores does cross-attention from 32 queries to 257 visual tokens compute?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "8,224",
+      "B": "1,024",
+      "C": "66,049",
+      "D": "257"
+    },
+    "answer": "A",
+    "explanation": "$32 \\times 257 = 8{,}224$. Self-attention over 257 tokens would be $257^2 = 66{,}049$.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1060,
+    "type": "mcq",
+    "question": "Which mask does the Q-Former use for image-text matching?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "A causal mask only",
+      "B": "A bidirectional (multimodal) mask where queries and text see each other",
+      "C": "A uni-modal mask only",
+      "D": "No mask at all"
+    },
+    "answer": "B",
+    "explanation": "ITC uses a uni-modal mask and generation uses a multimodal causal mask.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1061,
+    "type": "mcq",
+    "question": "In image-grounded text generation, what can the text tokens see?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "All text tokens and no queries",
+      "B": "Only the image pixels",
+      "C": "Earlier text tokens and all the learned queries",
+      "D": "Only later text tokens"
+    },
+    "answer": "C",
+    "explanation": "The queries see each other, and the text is causal.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1062,
+    "type": "mcq",
+    "question": "What do the Q-Former's learned queries become during training?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "The image pixels",
+      "B": "The LLM's output tokens",
+      "C": "Copies of the text tokens",
+      "D": "Specialized questions that extract the information most relevant to the text"
+    },
+    "answer": "D",
+    "explanation": "They start random and are updated to capture objects, actions, and style.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1063,
+    "type": "mcq",
+    "question": "Which language models does the deck name as frozen LLMs for BLIP-2?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Flan-T5 and OPT",
+      "B": "GPT-2 and BERT only",
+      "C": "ResNet and EfficientNet",
+      "D": "Word2Vec and GloVe"
+    },
+    "answer": "A",
+    "explanation": "The deck shows the blip2-flan-t5-xl and blip2-opt variants.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1064,
+    "type": "mcq",
+    "question": "What does the Q-Former pass to the LLM?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "The raw image pixels",
+      "B": "A short, fixed set of language-aligned visual features",
+      "C": "The full set of ViT patch tokens unchanged",
+      "D": "A bag of class labels"
+    },
+    "answer": "B",
+    "explanation": "It condenses visual information into a small number of tokens.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1065,
+    "type": "sa",
+    "question": "Describe BLIP-2's architecture and explain why freezing the image encoder and the LLM makes it cheaper than BLIP.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "BLIP-2 places a Q-Former between a frozen image encoder (a ViT) and a frozen LLM (such as Flan-T5 or OPT). Only the Q-Former, with about 32 learned queries, is trained. BLIP trained the whole model end to end, which is very expensive as models grow. Freezing the two large models removes their training cost and lets BLIP-2 reuse strong pre-trained models.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1066,
+    "type": "sa",
+    "question": "Explain the Q-Former's role, with the numbers for a ViT on a $224 \\times 224$ image with $14 \\times 14$ patches.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "The ViT produces $16 \\times 16 = 256$ patch tokens. The Q-Former's 32 learned queries cross-attend to them and output 32 language-aligned tokens for the LLM, an 8 times reduction, and the cross-attention computes $32 \\times 257 = 8{,}224$ scores instead of the $257^2 = 66{,}049$ that self-attention over the visual tokens would need. The queries learn to extract what is relevant to the text.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1067,
+    "type": "sa",
+    "question": "List the Q-Former's three pre-training tasks with their attention masks.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "Image-text matching uses a bidirectional multimodal mask, so queries and text see each other. Image-text contrastive uses a uni-modal mask, so queries and text are processed separately. Image-grounded text generation uses a multimodal causal mask: queries see each other, text tokens see only earlier text tokens, and text can see all the queries.",
+    "lectureReference": "Part 79: BLIP-2: The Q-Former and Frozen Encoders",
+    "studyGuideFile": "guides/cmpe258/topics/79-blip-2-q-former-and-frozen-encoders.md"
+  },
+  {
+    "num": 1068,
+    "type": "tf",
+    "question": "Flamingo keeps both its vision encoder and its language model frozen.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "Only the Perceiver Resampler and the new gated cross-attention layers are trained.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1069,
+    "type": "tf",
+    "question": "Flamingo's Perceiver Resampler compresses many image features into a small, fixed number of visual tokens.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "It uses cross-attention with a few learnable queries, for example producing 64 tokens.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1070,
+    "type": "tf",
+    "question": "LLaVA connects a CLIP vision encoder to a language model with a small two-layer MLP projection.",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The MLP maps image features into the LLM's embedding space.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1071,
+    "type": "tf",
+    "question": "Flamingo's gating parameter $\\alpha_{\\text{xattn}}$ is initialized to a large value so that visual information dominates early training.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "B",
+    "explanation": "It is initialized to zero, so the layer adds nothing at the start and the frozen LLM stays stable. Training gradually opens the gate.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1072,
+    "type": "tf",
+    "question": "Flamingo is trained on web pages with images and text interleaved, which enables few-shot prompting with images.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "A prompt with example image-answer pairs lets the model infer the pattern for a new image.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1073,
+    "type": "tf",
+    "question": "InstructBLIP builds on BLIP-2's Q-Former and fine-tunes it with instruction-style tasks.",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "The goal is to make BLIP-2 follow natural-language instructions.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1074,
+    "type": "tf",
+    "question": "PaLI uses a ViT-G vision encoder with an mT5 text decoder.",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "True",
+      "B": "False"
+    },
+    "answer": "A",
+    "explanation": "It was trained on about 10B multilingual image-text samples.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1075,
+    "type": "mcq",
+    "question": "How is the gate parameter $\\alpha_{\\text{xattn}}$ initialized in Flamingo?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "To zero",
+      "B": "To one",
+      "C": "To a large random value",
+      "D": "To the image size"
+    },
+    "answer": "A",
+    "explanation": "$\\tanh(0) = 0$, so the layer outputs nothing at the start.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1076,
+    "type": "mcq",
+    "question": "What problem does the Perceiver Resampler solve?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "The LLM cannot read text",
+      "B": "The vision encoder outputs too many features for the LLM, so it compresses them to a few tokens",
+      "C": "The images are not square",
+      "D": "The tokenizer is too small"
+    },
+    "answer": "B",
+    "explanation": "Learned queries cross-attend to the image features and output a fixed small set of tokens.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1077,
+    "type": "mcq",
+    "question": "What connects LLaVA's CLIP vision encoder to its language model?",
+    "tier": "Tier 1 — High Probability",
+    "options": {
+      "A": "A Q-Former with 32 queries",
+      "B": "A Perceiver Resampler",
+      "C": "A small two-layer MLP projection",
+      "D": "A recurrent neural network"
+    },
+    "answer": "C",
+    "explanation": "The MLP maps image features into the LLM embedding space.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1078,
+    "type": "mcq",
+    "question": "What is $\\tanh(\\alpha)$ when $\\alpha = 1$?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "0",
+      "B": "About 0.46",
+      "C": "1",
+      "D": "About 0.76"
+    },
+    "answer": "D",
+    "explanation": "$\\tanh(1) \\approx 0.762$. At $\\alpha = 0$ it is 0, and at $\\alpha = 0.5$ it is about 0.46.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1079,
+    "type": "mcq",
+    "question": "What lets Flamingo answer a few-shot prompt of example images and labels?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Training on interleaved image-text web pages",
+      "B": "A fixed list of landmarks",
+      "C": "Fine-tuning at test time",
+      "D": "A larger vocabulary"
+    },
+    "answer": "A",
+    "explanation": "The model learned the pattern of examples followed by a question from interleaved data.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1080,
+    "type": "mcq",
+    "question": "In a Flamingo gated cross-attention layer, which is the query and which are keys and values?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "Visual tokens are the query, text is keys and values",
+      "B": "Text is the query, and the resampler's visual tokens are the keys and values",
+      "C": "Both are queries",
+      "D": "Both are keys and values only"
+    },
+    "answer": "B",
+    "explanation": "The text token looks at the visual tokens.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1081,
+    "type": "mcq",
+    "question": "A vision encoder outputs 4,096 features and the resampler outputs 64 tokens. What is the compression factor?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "4 times",
+      "B": "640 times",
+      "C": "64 times",
+      "D": "4,096 times"
+    },
+    "answer": "C",
+    "explanation": "$4096/64 = 64$.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1082,
+    "type": "mcq",
+    "question": "A CLIP ViT-L/14 on a $224 \\times 224$ image gives how many patch features for LLaVA's projector?",
+    "tier": "Tier 2 — Medium Probability",
+    "options": {
+      "A": "196",
+      "B": "64",
+      "C": "32",
+      "D": "256"
+    },
+    "answer": "D",
+    "explanation": "$224/14 = 16$ per side, so $16 \\times 16 = 256$.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1083,
+    "type": "mcq",
+    "question": "Which pairing of model and text backbone is correct?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "Kosmos-1 with a GPT-style decoder",
+      "B": "PaLI with LLaMA",
+      "C": "LLaVA with mT5",
+      "D": "Qwen-VL with BERT"
+    },
+    "answer": "A",
+    "explanation": "PaLI uses mT5 and LLaVA uses LLaMA or Vicuna.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1084,
+    "type": "mcq",
+    "question": "Which model is described as instruction-tuned BLIP-2?",
+    "tier": "Tier 3 — Low Probability",
+    "options": {
+      "A": "PaLI",
+      "B": "InstructBLIP",
+      "C": "Kosmos-1",
+      "D": "CLIP"
+    },
+    "answer": "B",
+    "explanation": "It fine-tunes BLIP-2's Q-Former on instruction-style datasets such as VQA, captioning, GQA, and visual reasoning.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1085,
+    "type": "sa",
+    "question": "Explain how Flamingo adds vision to a frozen language model without damaging it. Name the new components and the role of the gate.",
+    "tier": "Tier 1 — High Probability",
+    "answerText": "Flamingo keeps the vision encoder and the LLM frozen. A Perceiver Resampler compresses the encoder's many features into a fixed small set of visual tokens using learned queries and cross-attention. New gated XATTN-DENSE layers are inserted between the frozen LM blocks, where text tokens (queries) attend to the visual tokens (keys and values). The cross-attention output is multiplied by $\\tanh(\\alpha)$ with $\\alpha$ initialized to zero, so the layer initially adds nothing and the LLM is stable, and training opens the gate gradually.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1086,
+    "type": "sa",
+    "question": "Compare the vision-to-language bridges in BLIP-2, Flamingo, and LLaVA, and describe one tradeoff between the BLIP-2 and LLaVA designs using token counts.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "BLIP-2 uses a Q-Former with about 32 learned queries. Flamingo uses a Perceiver Resampler plus gated cross-attention layers inside the LLM. LLaVA uses a two-layer MLP projection. For a ViT-L/14 on a $224 \\times 224$ image with 256 patches, the Q-Former passes 32 tokens (an 8 times reduction) while LLaVA passes all 256, so BLIP-2 spends fewer LLM tokens and LLaVA keeps more visual detail at a higher token cost. The token counts are derived arithmetic, not figures on the slides.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
+  },
+  {
+    "num": 1087,
+    "type": "sa",
+    "question": "Summarize the five modern VLMs in the deck by vision backbone, text backbone, and core idea.",
+    "tier": "Tier 2 — Medium Probability",
+    "answerText": "PaLI: ViT-G with mT5, joint multilingual multimodal training. Kosmos-1: ViT with a GPT-style decoder, a unified perception-language model that also handles audio. LLaVA: CLIP ViT-L/14 with LLaMA or Vicuna, linked by a small MLP for conversational reasoning. InstructBLIP: a frozen ViT-L or ViT-G with Flan-T5 or Qwen, instruction-tuned through BLIP-2's Q-Former. Qwen-VL: a ViT-L or Swin-L with Qwen-7B or 14B, a Q-Former-like bridge with multi-turn instruction tuning, OCR, and high-resolution images.",
+    "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
+    "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
   }
 ]

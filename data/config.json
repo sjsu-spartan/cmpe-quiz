@@ -17,7 +17,7 @@
         {
           "id": "all",
           "file": "guides/cmpe249/overview.md",
-          "label": "Course Overview & Study Groups Map (Weeks 1 to 13)"
+          "label": "Course Overview & Study Groups Map (Weeks 1 to 14)"
         },
         {
           "id": "g1",
@@ -142,6 +142,13 @@
           "label": "Seq2Seq, Decoder-Only LLMs (GPT), Perplexity & BPB"
         },
         {
+          "id": "g3-c",
+          "file": "guides/cmpe258/g3c-scaling-data-and-decoding.md",
+          "group": "Group 3: Language Models, Retrieval & Decoder-Only LLMs (Post-Midterm)",
+          "subgroup": "5C · Scaling Laws, Over-Training, Data Engineering, Greedy/Beam, Top-k/Top-p/Temperature (Parts 70-74)",
+          "label": "Scaling Laws, Data Engineering & Decoding (Lecture 20)"
+        },
+        {
           "id": "g4-a",
           "file": "guides/cmpe258/g4a-rlhf-ppo-grpo-and-dpo.md",
           "group": "Group 4: LLM Post-Training, Agentic RL & PEFT (Post-Midterm)",
@@ -154,6 +161,13 @@
           "group": "Group 4: LLM Post-Training, Agentic RL & PEFT (Post-Midterm)",
           "subgroup": "6C-6D · OPD/MOPD, Multi-Round Agent RL, Credit Assignment, PRMs & LoRA (Parts 62-69)",
           "label": "OPD/MOPD, Multi-Round Agent RL, PRMs & LoRA"
+        },
+        {
+          "id": "g5-a",
+          "file": "guides/cmpe258/g5a-multimodal-vlms.md",
+          "group": "Group 5: Multimodal Deep Learning & Vision-Language Models (Post-Midterm)",
+          "subgroup": "7A · ViT, CLIP/InfoNCE, BLIP, BLIP-2, Flamingo, PaLI, Kosmos-1, LLaVA, InstructBLIP, Qwen-VL (Parts 75-80)",
+          "label": "Multimodal Models: ViT, CLIP, BLIP-2, Flamingo & Modern VLMs (Lecture 26)"
         }
       ]
     },

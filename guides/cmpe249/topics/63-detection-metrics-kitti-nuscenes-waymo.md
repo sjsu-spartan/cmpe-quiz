@@ -1,5 +1,6 @@
 # Detection Metrics Across KITTI, nuScenes, and Waymo
 
+> **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D detection benchmarks and metrics, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

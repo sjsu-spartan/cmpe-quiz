@@ -1,5 +1,6 @@
 # Natural Language Generation and the Limits of Encoder-Decoder Models
 
+> **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Encoder-decoder vs decoder-only models, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

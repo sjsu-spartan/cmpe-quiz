@@ -1,5 +1,6 @@
 # Depth Foundation Models: Losses, Data, and Metric Depth
 
+> **Final exam weight:** Module 4, Monocular, Self-Supervised and Foundation Depth Estimation: **15% of the exam** (post-midterm), the instructor's figure. Topic: Visual foundation models for depth, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
