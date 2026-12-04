@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Answer, Question, QuizMode } from '../types';
+import type { Answer, ExamModulesInfo, Question, QuizMode } from '../types';
 import { formatTime } from '../utils/formatTime';
 import { ModuleBreakdown } from './ModuleBreakdown';
 import { ReviewList } from './ReviewList';
@@ -23,6 +23,8 @@ interface SummaryScreenProps {
   pendingSACount?: number;
   onGradeExamSA?: (qIndex: number, isCorrect: boolean) => void;
   onOpenStudyGuide?: (question: Question) => void;
+  /** The instructor's module weights; adds a per-module breakdown to the results. */
+  examModules?: ExamModulesInfo;
 }
 
 export function SummaryScreen({
@@ -41,6 +43,7 @@ export function SummaryScreen({
   pendingSACount = 0,
   onGradeExamSA,
   onOpenStudyGuide,
+  examModules,
 }: SummaryScreenProps) {
   const isExam = mode === 'exam' && !!pointsTotal;
   const pct = isExam
@@ -95,7 +98,7 @@ export function SummaryScreen({
         )}
       </div>
 
-      <ModuleBreakdown answers={answers} />
+      <ModuleBreakdown answers={answers} examModules={examModules} />
 
       <ReviewList answers={answers} onGradeExamSA={onGradeExamSA} onOpenStudyGuide={onOpenStudyGuide} />
 

@@ -1,11 +1,13 @@
 import { useState, useMemo } from 'react';
-import type { ExamPaper, Question } from '../types';
+import type { ExamModulesInfo, ExamPaper, Question } from '../types';
 
 interface ModeSelectionProps {
   courseId: string;
   courseTitle: string;
   questions: Question[];
   examPapers?: ExamPaper[];
+  /** The instructor's final-exam module weights (CMPE 249 and CMPE 258 only). */
+  examModules?: ExamModulesInfo;
   onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string) => void;
   onStartExam: (paper: ExamPaper) => void;
   onBack: () => void;
@@ -63,6 +65,8 @@ const CMPE249_PART_TOPIC_TIER: Record<number, TopicTier> = {
   76: 'high', 77: 'high', 78: 'high', 79: 'medium', 80: 'medium', 81: 'high',
   82: 'medium', 83: 'medium', 84: 'high', 85: 'medium', 86: 'medium',
   87: 'high', 88: 'medium', 89: 'high',
+  90: 'high', 91: 'medium', 92: 'high', 93: 'high', 94: 'medium',
+  95: 'high', 96: 'medium', 97: 'high', 98: 'high', 99: 'medium', 100: 'high', 101: 'medium', 102: 'medium',
 };
 
 const CMPE258_PART_TOPIC_TIER: Record<number, TopicTier> = {
@@ -78,6 +82,8 @@ const CMPE258_PART_TOPIC_TIER: Record<number, TopicTier> = {
   56: 'high', 57: 'high', 58: 'high', 59: 'high', 60: 'medium', 61: 'high',
   62: 'high', 63: 'medium', 64: 'medium', 65: 'medium', 66: 'high',
   67: 'high', 68: 'high', 69: 'high',
+  70: 'high', 71: 'high', 72: 'medium', 73: 'high', 74: 'high',
+  75: 'medium', 76: 'high', 77: 'high', 78: 'medium', 79: 'high', 80: 'medium',
 };
 
 const PART_TOPIC_TIER_BY_COURSE: Record<string, Record<number, TopicTier>> = {
@@ -98,18 +104,19 @@ const CMPE249_PART_GROUPS: PartGroupDef[] = [
   { label: '2B. Two-Stage Detectors (R-CNN to Faster R-CNN)', parts: [28, 29, 30, 31, 32, 33] },
   { label: '2C. Single-Stage Detectors (YOLO v3 to YOLO11)', parts: [34, 35, 36, 37, 38, 43, 44, 45, 46, 47, 48, 49, 50, 51] },
   { label: '2D. 2D Metrics, Annotations & KITTI Calibration', parts: [39, 40, 41, 42] },
-  { label: '2E. Vision Transformers & DETR Family', parts: [52, 53, 54, 55, 56] },
-  { label: '3A. PointPillars (LiDAR 3D, Post-Midterm)', parts: [57, 58, 59, 60] },
+  { label: '2E. Vision Transformers & DETR Family (incl. RT-DETR)', parts: [52, 53, 54, 55, 56, 92] },
+  { label: '3A. VoxelNet, SECOND & PointPillars (LiDAR 3D, Post-Midterm)', parts: [57, 58, 59, 60, 96] },
   { label: '3B. CenterPoint, 3D Families & 3D Metrics (Post-Midterm)', parts: [61, 62, 63] },
-  { label: '4A. Monocular Depth, DPT & Depth Foundation Models', parts: [64, 65, 66, 68] },
-  { label: '4B. Explicit BEV Design & Depth Lifting (LSS, BEVDepth)', parts: [7, 9, 10, 11, 67, 69] },
+  { label: '3C. LiDAR Sensing, Segmentation & Panoptic Quality (Post-Midterm)', parts: [90, 91, 93, 95] },
+  { label: '4A. Monocular Depth, Monodepth2, DPT & Depth Foundation Models', parts: [64, 65, 66, 68, 97, 98] },
+  { label: '4B. Explicit BEV Design & Depth Lifting (LSS, BEVDepth)', parts: [7, 9, 10, 11, 67, 69, 99] },
   { label: '4C. Query-Based BEV Transformers & Fusion (BEVFormer, PETR)', parts: [71, 72, 73, 74, 75, 77] },
   { label: '5A. 3D Semantic Occupancy Foundations & Tesla Occupancy', parts: [8, 76, 78] },
   { label: '5B. Occupancy Architectures (MonoScene, TPVFormer, FlashOcc)', parts: [79, 80, 83] },
   { label: '5C. Occupancy Metrics, Losses & Output Maturity', parts: [81, 82, 84] },
   { label: '6A. End-to-End Paradigms, Tradeoffs & Early E2E (2018-2022)', parts: [12, 13, 87, 88] },
-  { label: '6B. Differentiable Modular Stacks & Tesla Lanes (UniAD)', parts: [85, 89] },
-  { label: '6C. Industry E2E Deployments & VLA/VLM Driving', parts: [14, 15, 16, 86] },
+  { label: '6B. Differentiable Modular Stacks, Post-UniAD Planning & Tesla Lanes (UniAD)', parts: [85, 89, 94, 100] },
+  { label: '6C. Industry E2E Deployments, VLA/VLM Driving & World Models', parts: [14, 15, 16, 86, 101, 102] },
 ];
 
 const CMPE258_PART_GROUPS: PartGroupDef[] = [
@@ -125,10 +132,12 @@ const CMPE258_PART_GROUPS: PartGroupDef[] = [
   { label: '4B. Attention & Transformer Architecture', parts: [35, 36, 37] },
   { label: '5A. Encoders, Tokenization, SBERT & RAG (Post-Midterm)', parts: [38, 39, 40, 41, 42, 43, 44] },
   { label: '5B. Seq2Seq, Decoder-Only GPT, PPL & BPB (Post-Midterm)', parts: [45, 46, 47, 48, 49, 50, 51] },
+  { label: '5C. Scaling Laws, Data Engineering & Decoding (Post-Midterm)', parts: [70, 71, 72, 73, 74] },
   { label: '6A. RLHF, PPO & DPO Preference Alignment (Post-Midterm)', parts: [52, 53, 54, 55, 61] },
   { label: '6B. Reasoning RL & GRPO (DeepSeek-R1, Post-Midterm)', parts: [56, 57, 58, 59, 60] },
   { label: '6C. On-Policy Distillation & LLM Phases (OPD, MOPD)', parts: [62, 63, 64, 65] },
   { label: '6D. Multi-Round Agent RL, Process Reward Models & LoRA', parts: [66, 67, 68, 69] },
+  { label: '7A. ViT, CLIP, BLIP, BLIP-2, Flamingo & Modern VLMs (Post-Midterm)', parts: [75, 76, 77, 78, 79, 80] },
 ];
 
 const PART_GROUPS_BY_COURSE: Record<string, PartGroupDef[]> = {
@@ -145,19 +154,20 @@ interface CoarseGroupDef {
 const COARSE_GROUPS_BY_COURSE: Record<string, CoarseGroupDef[]> = {
   cmpe249: [
     { id: 'g1', label: 'Group 1: Foundations of Physical AI & AV Architectures', parts: [1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21, 22] },
-    { id: 'g2', label: 'Group 2: 2D Camera Perception, Backbones & Detection (R-CNN, YOLO, DETR)', parts: [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56] },
-    { id: 'g3', label: 'Group 3: 3D LiDAR Perception & 3D Metrics (Post-Midterm)', parts: [57, 58, 59, 60, 61, 62, 63] },
-    { id: 'g4', label: 'Group 4: Camera 3D, Depth Foundation Models & BEV Transformers', parts: [7, 9, 10, 11, 64, 65, 66, 67, 68, 69, 71, 72, 73, 74, 75, 77] },
+    { id: 'g2', label: 'Group 2: 2D Camera Perception, Backbones & Detection (R-CNN, YOLO, DETR)', parts: [23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 92] },
+    { id: 'g3', label: 'Group 3: 3D LiDAR Perception & 3D Metrics (Post-Midterm)', parts: [57, 58, 59, 60, 61, 62, 63, 90, 91, 93, 95, 96] },
+    { id: 'g4', label: 'Group 4: Camera 3D, Depth Foundation Models & BEV Transformers', parts: [7, 9, 10, 11, 64, 65, 66, 67, 68, 69, 71, 72, 73, 74, 75, 77, 97, 98, 99] },
     { id: 'g5', label: 'Group 5: 3D Semantic Occupancy Perception', parts: [8, 76, 78, 79, 80, 81, 82, 83, 84] },
-    { id: 'g6', label: 'Group 6: Lanes, End-to-End Driving (UniAD) & VLA/VLM Stacks', parts: [12, 13, 14, 15, 16, 85, 86, 87, 88, 89] },
+    { id: 'g6', label: 'Group 6: Lanes, End-to-End Driving (UniAD) & VLA/VLM Stacks', parts: [12, 13, 14, 15, 16, 85, 86, 87, 88, 89, 94, 100, 101, 102] },
   ],
   cmpe258: [
     { id: 'g1', label: 'Group 1: Foundations, Loss Functions & PyTorch (Topics 01-13)', parts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] },
     { id: 'g2', label: 'Group 2: Optimization & Regularization (Topics 14-19)', parts: [14, 15, 16, 17, 18, 19] },
     { id: 'g3', label: 'Group 3: CNNs, Normalization & Distillation (Topics 20-30)', parts: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30] },
     { id: 'g4', label: 'Group 4: Sequence Modeling (RNN/LSTM/GRU) & Transformers (Topics 31-37)', parts: [31, 32, 33, 34, 35, 36, 37] },
-    { id: 'g5', label: 'Group 5: Language Models, Retrieval & Decoder-Only LLMs (Topics 38-51)', parts: [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51] },
+    { id: 'g5', label: 'Group 5: Language Models, Retrieval, Decoding & Scaling (Topics 38-51, 70-74)', parts: [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 70, 71, 72, 73, 74] },
     { id: 'g6', label: 'Group 6: LLM Post-Training, Agentic RL, PRMs & LoRA (Topics 52-69)', parts: [52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69] },
+    { id: 'g7', label: 'Group 7: Multimodal Deep Learning & Vision-Language Models (Topics 75-80)', parts: [75, 76, 77, 78, 79, 80] },
   ],
 };
 
@@ -193,7 +203,7 @@ function getPartTierLabel(courseId: string, part: string, partTiers: string[], p
   return dominant.replace(/^Tier \S+ — /, '');
 }
 
-export function ModeSelection({ courseId, courseTitle, questions, examPapers, onStartQuiz, onStartExam, onBack }: ModeSelectionProps) {
+export function ModeSelection({ courseId, courseTitle, questions, examPapers, examModules, onStartQuiz, onStartExam, onBack }: ModeSelectionProps) {
   const [shuffle, setShuffle] = useState(true);
   const [customCount, setCustomCount] = useState(Math.min(30, Math.floor(questions.length / 2)));
   const tiers = useMemo(() => getAvailableTiers(questions), [questions]);
@@ -212,6 +222,25 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, on
     }
     return map;
   }, [parts]);
+
+  /** Text like "exam weight 20%" when every counted Part of a study group sits in one module,
+   * "exam weight 15% to 20%" when it spans several, or "not in the outline" when none do. */
+  const groupWeight = (partNums: number[]): string => {
+    if (!examModules) return '';
+    const hit = new Map<number, number>();
+    let outside = 0;
+    for (const n of partNums) {
+      const mod = examModules.modules.find((m) => m.parts.includes(n));
+      if (mod) hit.set(mod.number, mod.weight);
+      else outside++;
+    }
+    if (hit.size === 0) return 'not in the outline';
+    const ws = [...hit.values()].sort((a, b) => a - b);
+    const lo = Math.round(ws[0] * 100);
+    const hi = Math.round(ws[ws.length - 1] * 100);
+    const base = lo === hi ? `exam weight ${lo}%` : `exam weight ${lo}% to ${hi}%`;
+    return outside > 0 ? `${base}, some topics outside the outline` : base;
+  };
 
   const activeGroup = useMemo(
     () => coarseGroups?.find((g) => g.id === selectedGroupId) ?? null,
@@ -304,11 +333,102 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, on
           <p className="mode-subtitle">{total} questions available</p>
         </div>
 
+        {examModules && (
+          <div className="mode-section exam-weights">
+            <h3 className="mode-section-title">📊 Final Exam Weights</h3>
+            <p className="mode-section-hint">{examModules.note}</p>
+            <p className="mode-section-hint">
+              Topic weights are an equal split of each module across the instructor's outline bullets (an assumption; the instructor gave module weights only).
+            </p>
+            <p className="mode-section-hint">
+              Stated split: about {Math.round(examModules.statedSplit.pre * 100)}% pre-midterm and{' '}
+              {Math.round(examModules.statedSplit.post * 100)}% post-midterm. The six module weights add to{' '}
+              {Math.round(examModules.moduleSplit.pre * 100)}% and {Math.round(examModules.moduleSplit.post * 100)}%.
+            </p>
+            <div className="exam-weight-list">
+              {examModules.modules.map((m) => {
+                const refs = new Set(m.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p));
+                const modQuestions = questions.filter((q) => !!q.lectureReference && refs.has(q.lectureReference));
+                return (
+                  <div key={m.id} className="exam-weight-row">
+                    <div className="exam-weight-head">
+                      <span className="exam-weight-name">Module {m.number}: {m.name}</span>
+                      <span className="exam-weight-pct">{Math.round(m.weight * 100)}%</span>
+                    </div>
+                    <div className="breakdown-bar-track">
+                      <div className="breakdown-bar-fill" style={{ width: `${m.weight * 100 * 3}%`, background: 'var(--color-primary)' }} />
+                    </div>
+                    {m.topics && m.topics.length > 1 && (
+                      <ul className="exam-weight-topics">
+                        {m.topics.map((t) => {
+                          const trefs = new Set(t.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p));
+                          const tq = questions.filter((q) => !!q.lectureReference && trefs.has(q.lectureReference));
+                          return (
+                            <li key={t.name}>
+                              <span className="exam-weight-topic-name">{t.name}</span>
+                              <span className="exam-weight-topic-pct">{(t.weight * 100).toFixed(1)}%</span>
+                              <span className="exam-weight-topic-q">{tq.length}q</span>
+                              {tq.length > 0 && (
+                                <button
+                                  className="exam-weight-practice exam-weight-practice-small"
+                                  onClick={() =>
+                                    onStartQuiz(tq.length, undefined, undefined, shuffle, [...trefs], `${t.name} (${(t.weight * 100).toFixed(1)}% of exam)`)
+                                  }
+                                >
+                                  Practice
+                                </button>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                    <div className="exam-weight-meta">
+                      <span>
+                        {m.phase === 'pre' ? 'Pre-midterm' : 'Post-midterm'} · {m.topics ? m.topics.length : m.parts.length} topics · {modQuestions.length} questions
+                      </span>
+                      {refs.size > 0 && modQuestions.length > 0 && (
+                        <button
+                          className="exam-weight-practice"
+                          onClick={() =>
+                            onStartQuiz(
+                              modQuestions.length,
+                              undefined,
+                              undefined,
+                              shuffle,
+                              [...refs],
+                              `Module ${m.number} (${Math.round(m.weight * 100)}% of exam)`
+                            )
+                          }
+                        >
+                          Practice this module
+                        </button>
+                      )}
+                    </div>
+                    {m.gaps.length > 0 && (
+                      <details className="exam-weight-gaps">
+                        <summary>
+                          {m.gaps.length} outline topic{m.gaps.length > 1 ? 's' : ''} without material yet
+                        </summary>
+                        <ul>
+                          {m.gaps.map((g) => (
+                            <li key={g}>{g}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {examPapers && examPapers.length > 0 && (
           <div className="mode-section">
             <h3 className="mode-section-title">📝 Mock Exam</h3>
             <p className="mode-section-hint">
-              {examPapers[0].totalQuestions} questions · {examPapers[0].totalPoints} pts · cumulative, weighted toward recent material
+              {examPapers[0].totalQuestions} questions · {examPapers[0].totalPoints} pts · {examModules ? "drawn by the instructor's module weights" : 'cumulative, weighted toward recent material'}
             </p>
             {examPaperGroups.map((group) => (
               <div key={group.label} className="mode-exam-group">
@@ -322,6 +442,14 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, on
                     >
                       <span className="exam-paper-label">Exam {paper.paperNum}</span>
                       <span className="exam-paper-meta">{Math.round(paper.postMidtermShare * 100)}% post-midterm</span>
+                      {paper.moduleCounts && (
+                        <span className="exam-paper-meta" title="Questions per module in this paper">
+                          {Object.entries(paper.moduleCounts)
+                            .filter(([, n]) => n > 0)
+                            .map(([id, n]) => `${id.toUpperCase()} ${n}`)
+                            .join(' · ')}
+                        </span>
+                      )}
                     </button>
                   ))}
                 </div>
@@ -392,9 +520,10 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, on
                 {coarseGroups.map((g) => {
                   const refs = new Set(g.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p));
                   const qCount = questions.filter((q) => !!q.lectureReference && refs.has(q.lectureReference)).length;
+                  const w = groupWeight(g.parts);
                   return (
                     <option key={g.id} value={g.id}>
-                      {g.label} ({qCount}q)
+                      {g.label} ({qCount}q{w ? `, ${w}` : ''})
                     </option>
                   );
                 })}

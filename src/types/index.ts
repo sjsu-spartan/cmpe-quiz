@@ -21,6 +21,10 @@ export interface Question {
    * questions loaded from an exams-<course>.json paper; absent for the regular
    * practice-question banks, which score by count, not points. */
   points?: number;
+  /** Outline module id (m1..m6) this question counts toward. Only set on mock-exam questions. */
+  module?: string;
+  /** Outline topic this question counts toward. Only set on mock-exam questions. */
+  topic?: string;
 }
 
 export interface ExamSection {
@@ -35,7 +39,35 @@ export interface ExamPaper {
   totalPoints: number;
   totalQuestions: number;
   postMidtermShare: number;
+  /** Questions per outline module (m1..m6), from generate_mock_exams.py. */
+  moduleCounts?: Record<string, number>;
+  /** Questions per topic, keyed "m1|Topic name". */
+  topicCounts?: Record<string, number>;
+  /** Module weights actually used for this paper, after dropping modules with no questions. */
+  moduleWeights?: Record<string, number>;
   sections: ExamSection[];
+}
+
+export interface ExamModule {
+  id: string;
+  number: number;
+  name: string;
+  /** Fraction of the exam, from the instructor's outline (0.2 means 20%). */
+  weight: number;
+  phase: 'pre' | 'post';
+  parts: number[];
+  /** Outline bullets with their share of the exam. Present once a module is split into topics. */
+  topics?: { name: string; parts: number[]; weight: number }[];
+  gaps: string[];
+}
+
+export interface ExamModulesInfo {
+  note: string;
+  statedSplit: { pre: number; post: number };
+  moduleSplit: { pre: number; post: number };
+  midtermCutoff: number;
+  modules: ExamModule[];
+  outsideOutline: number[];
 }
 
 export interface FormulaItem {

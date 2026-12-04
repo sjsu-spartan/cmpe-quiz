@@ -1,5 +1,6 @@
 # Occupancy Loss: Weighted Cross-Entropy, Factorization, Lovasz, and Visibility Masking
 
+> **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

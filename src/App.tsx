@@ -16,7 +16,7 @@ import type { ExamPaper, Question, Screen } from './types';
 
 export default function App() {
   const { config, loading: configLoading, error: configError } = useConfig();
-  const { questions: allQuestions, formulas, exams, loading: dataLoading } = useQuestions(config);
+  const { questions: allQuestions, formulas, exams, examModules, loading: dataLoading } = useQuestions(config);
   const { theme, toggle: toggleTheme } = useTheme();
   const timer = useTimer();
   const quiz = useQuiz();
@@ -273,6 +273,7 @@ export default function App() {
           courseTitle={courseTitle}
           questions={allQuestions[quiz.courseId] || []}
           examPapers={exams[quiz.courseId]}
+          examModules={quiz.courseId ? examModules[quiz.courseId] : undefined}
           onStartQuiz={handleStartQuiz}
           onStartExam={handleStartExam}
           onBack={handleBackToCourses}
@@ -315,6 +316,7 @@ export default function App() {
           pendingSACount={quiz.pendingSACount}
           onGradeExamSA={handleGradeExamSA}
           onOpenStudyGuide={handleOpenQuestionStudyGuide}
+          examModules={quiz.courseId ? examModules[quiz.courseId] : undefined}
         />
       )}
 

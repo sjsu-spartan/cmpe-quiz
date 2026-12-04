@@ -1,5 +1,6 @@
 # LLM-Style Architectures in Autonomous Driving (Waymo EMMA, MindVLA)
 
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal LLM and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

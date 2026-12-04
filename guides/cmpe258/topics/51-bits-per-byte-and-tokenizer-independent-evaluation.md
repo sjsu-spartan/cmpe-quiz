@@ -1,5 +1,6 @@
 # Bits per Byte: Tokenizer-Independent Evaluation of Language Models
 
+> **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Evaluation metrics, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

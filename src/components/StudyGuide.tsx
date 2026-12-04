@@ -16,7 +16,8 @@ interface StudyGuideProps {
 }
 
 function stripGithubNav(text: string): string {
-  return text.replace(/^<!--\s*sg-nav\s*-->.*$/gm, '').trim();
+  // The marker is at the end of the line (so GitHub renders the links); the start-of-line layout is still accepted.
+  return text.replace(/^(?=.*<!--\s*sg-nav\s*-->).*$/gm, '').trim();
 }
 
 const MathMarkdownViewer = memo(function MathMarkdownViewer({ html }: { html: string }) {

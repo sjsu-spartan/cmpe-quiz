@@ -1,5 +1,6 @@
 # Choosing a Perception Output: Detection, Segmentation, Panoptic, Occupancy, and Method Maturity
 
+> **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: Panoptic segmentation and PQ, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

@@ -1,5 +1,6 @@
 # Top-K Token Distributions, the GPU Bubble, and Rollout Engineering
 
+> **Final exam weight:** Module 5, On-Policy Distillation, Agentic RL, PRMs and LoRA: **15% of the exam** (post-midterm), the instructor's figure. Topic: RLHF systems and rollout efficiency, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 

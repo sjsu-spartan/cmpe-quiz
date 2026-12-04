@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import type { AppConfig, Question, FormulaSection, ExamPaper } from '../types';
+import type { AppConfig, Question, FormulaSection, ExamPaper, ExamModulesInfo } from '../types';
 
 export function useQuestions(config: AppConfig | null) {
   const [questions, setQuestions] = useState<Record<string, Question[]>>({});
   const [formulas, setFormulas] = useState<Record<string, FormulaSection[]>>({});
   const [exams, setExams] = useState<Record<string, ExamPaper[]>>({});
+  const [examModules, setExamModules] = useState<Record<string, ExamModulesInfo>>({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -26,6 +27,12 @@ export function useQuestions(config: AppConfig | null) {
       if (!r.ok) return null;
       return ['e', c.id, await r.json()] as const;
     });
+
+    // Optional: the instructor's module weights. Missing file just hides the weight UI.
+    const moduleFetch = fetch('data/exam-modules.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    moduleFetch.then((m) => { if (!cancelled && m) setExamModules(m); });
 
     Promise.all([...questionFetches, ...formulaFetches, ...examFetches])
       .then((results) => {
@@ -55,5 +62,5 @@ export function useQuestions(config: AppConfig | null) {
     return () => { cancelled = true; };
   }, [config]);
 
-  return { questions, formulas, exams, loading };
+  return { questions, formulas, exams, examModules, loading };
 }
