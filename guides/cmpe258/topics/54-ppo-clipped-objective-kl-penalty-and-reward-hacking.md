@@ -28,21 +28,21 @@ r_\phi(x, y) - \beta \log \dfrac{\pi_\theta(a_T \mid s_T)}{\pi_{\text{ref}}(a_T 
 \end{cases}$$
 
 Summing $r_t$ from $t = 1$ to $T$ recovers the sequence-level adjusted reward $R(x, y)$ exactly. Note that on an individual token where $\pi_\theta(a_t \mid s_t) < \pi_{\text{ref}}(a_t \mid s_t)$, the log-ratio is negative so $-\beta \log(\pi_\theta / \pi_{\text{ref}})$ is positive, even though the expected KL divergence $\mathbb{E}_{\pi_\theta}[\log(\pi_\theta / \pi_{\text{ref}})] \ge 0$ is always non-negative.
-- **Probability ratio ($r_t(\theta)$).** During mini-batch updates, PPO compares the updated policy against the policy $\pi_{\text{old}}$ that generated the rollout buffer:
+- **Probability ratio ($r_t(\theta) $).** During mini-batch updates, PPO compares the updated policy against the policy $\pi_{\text{old}}$ that generated the rollout buffer:
 
 $$r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\text{old}}(a_t \mid s_t)} = \exp\!\left(\log \pi_\theta(a_t \mid s_t) - \log \pi_{\text{old}}(a_t \mid s_t)\right)$$
 
 At the first gradient step of a batch, $\pi_\theta = \pi_{\text{old}}$, so $r_t(\theta) = 1$.
 - **PPO clipped surrogate objective.** To prevent destructively large policy jumps within a batch, PPO maximizes:
 
-$$\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\!\left( r_t(\theta) A_t,\; \operatorname{clip}\!\left(r_t(\theta),\, 1 - \varepsilon,\, 1 + \varepsilon\right) A_t \right) \right]$$
+$$\mathcal{L}^{\text{CLIP}}(\theta) = \mathbb{E}_t \left[ \min\!\left( r_t(\theta) A_t,\; \mathrm{clip}\!\left(r_t(\theta),\, 1 - \varepsilon,\, 1 + \varepsilon\right) A_t \right) \right]$$
 
 where $\varepsilon$ is typically $0.1$ to $0.2$ (commonly $\varepsilon = 0.2$, giving the interval $[0.8, 1.2]$).
 - **Asymmetric behavior of the $\min$ operator.** The $\min$ selects the more pessimistic (lower) bound:
   - If $A_t > 0$ and $r_t(\theta) > 1 + \varepsilon$, the clipped branch $(1 + \varepsilon) A_t$ is selected and the gradient with respect to $r_t(\theta)$ is zero, removing incentive to push the token probability higher in this batch.
   - If $A_t < 0$ and $r_t(\theta) < 1 - \varepsilon$, the clipped branch $(1 - \varepsilon) A_t$ is more negative and selected, zeroing the gradient so the policy stops lowering that token's probability further in this batch.
   - If the ratio moves in the harmful direction ($A_t < 0$ with $r_t(\theta) > 1 + \varepsilon$, or $A_t > 0$ with $r_t(\theta) < 1 - \varepsilon$), the unclipped branch is smaller (more pessimistic) and stays active, keeping a nonzero gradient that pulls the policy back.
-- **Two constraints, two anchors, two timescales.** The KL penalty ($\beta$) anchors $\pi_\theta$ to the frozen $\pi_{\text{ref}}$ across all training iterations to prevent long-run reward hacking. Clipping ($\varepsilon$) anchors $\pi_\theta$ to $\pi_{\text{old}}$ within one batch's mini-batch epochs to stabilize each update. Clipping is a local trust-region heuristic rather than an absolute mathematical proof of global stability; overly large learning rates or extreme advantages can still destabilize training.
+- **Two constraints, two anchors, two timescales.** The KL penalty ($\beta $) anchors $\pi_\theta$ to the frozen $\pi_{\text{ref}}$ across all training iterations to prevent long-run reward hacking. Clipping ($\varepsilon $) anchors $\pi_\theta$ to $\pi_{\text{old}}$ within one batch's mini-batch epochs to stabilize each update. Clipping is a local trust-region heuristic rather than an absolute mathematical proof of global stability; overly large learning rates or extreme advantages can still destabilize training.
 
 ### Common Pitfalls
 
@@ -83,9 +83,9 @@ The per-token rewards sum identically to $R(x, y)$, providing dense regularizati
 
 ### Example 2: Evaluating the PPO Clipped Objective Across Four Regimes
 
-Let $\varepsilon = 0.2$, so the clipping interval is $[0.8, 1.2]$. For each case, compare the unclipped term $r A$ with the clipped term $\operatorname{clip}(r, 0.8, 1.2) A$ and take the minimum.
+Let $\varepsilon = 0.2$, so the clipping interval is $[0.8, 1.2]$. For each case, compare the unclipped term $r A$ with the clipped term $\mathrm{clip}(r, 0.8, 1.2) A$ and take the minimum.
 
-| Case | $r$ | $A$ | Unclipped $r A$ | Clipped $\operatorname{clip}(r) A$ | Objective $\min$ | Gradient through $r$ |
+| Case | $r$ | $A$ | Unclipped $r A$ | Clipped $\mathrm{clip}(r) A$ | Objective $\min$ | Gradient through $r$ |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | a | 1.5 | 2 | 3.0 | $1.2 \times 2 = 2.4$ | 2.4 | Zero (clipped) |
 | b | 0.5 | -1 | -0.5 | $0.8 \times (-1) = -0.8$ | -0.8 | Zero (clipped) |
@@ -93,13 +93,13 @@ Let $\varepsilon = 0.2$, so the clipping interval is $[0.8, 1.2]$. For each case
 | d | 0.9 | 1 | 0.9 | $0.9 \times 1 = 0.9$ | 0.9 | Nonzero (inside interval) |
 
 - **Case a:** Ratio exceeds $1.2$ with positive advantage. The clipped branch is lower, flattening the gradient so the actor gets no extra credit for pushing the token probability past $1.2\times$.
-- **Case b:** Ratio drops below $0.8$ with negative advantage. The clipped branch ($-0.8$) is lower than $-0.5$, flattening the gradient so the actor stops reducing the token probability further in this update.
-- **Case c:** Ratio exceeds $1.2$ despite a negative advantage (harmful move). The unclipped branch ($-1.5$) is lower than $-1.2$, so $\min$ keeps it active and applies a strong corrective gradient.
+- **Case b:** Ratio drops below $0.8$ with negative advantage. The clipped branch ($-0.8 $) is lower than $-0.5$, flattening the gradient so the actor stops reducing the token probability further in this update.
+- **Case c:** Ratio exceeds $1.2$ despite a negative advantage (harmful move). The unclipped branch ($-1.5 $) is lower than $-1.2$, so $\min$ keeps it active and applies a strong corrective gradient.
 - **Case d:** Ratio lies inside $[0.8, 1.2]$, so both branches agree and standard policy gradients flow.
 
 ### Example 3: Comparing the KL Penalty and PPO Clipping
 
-| Property | KL penalty ($\beta$) | Clipped objective ($\varepsilon$) |
+| Property | KL penalty ($\beta $) | Clipped objective ($\varepsilon $) |
 | :--- | :--- | :--- |
 | Anchor policy | Frozen SFT reference $\pi_{\text{ref}}$ | Rollout policy $\pi_{\text{old}}$ |
 | Effective timescale | Entire RLHF training run | Single PPO iteration (mini-batch epochs) |
@@ -112,9 +112,9 @@ Let $\varepsilon = 0.2$, so the clipping interval is $[0.8, 1.2]$. For each case
 
 > **Answer:** A reward model $r_\phi(x, y)$ is an imperfect neural approximation trained on finite human rankings. Under an unconstrained objective $\max_\theta \mathbb{E}[r_\phi(x, y)]$, gradient ascent actively searches for out-of-distribution inputs where $r_\phi$ overestimates quality. Concrete symptoms include repeating specific trigger words, producing verbose sycophantic filler, or generating incoherent text that earns high RM scores despite failing human evaluation.
 
-**Q2.** A two-token response has $\pi_\theta = 0.6, \pi_{\text{ref}} = 0.2$ on token 1 and $\pi_\theta = 0.4, \pi_{\text{ref}} = 0.5$ on token 2, with reward model score $r_\phi = 1.2$ and $\beta = 0.1$. Compute the adjusted sequence reward $R(x, y)$ and verify it using the per-token rewards $r_1$ and $r_2$.
+**Q2.** The adjusted sequence reward is $R(x, y) = r_\phi(x, y) - \beta \log(\pi_\theta(y \mid x) / \pi_{\text{ref}}(y \mid x))$. Explain how it decomposes into per-token rewards, where the reward model score is placed, and why a single token can receive a positive KL adjustment.
 
-> **Answer:** For token 1, $\ln(0.6 / 0.2) = \ln(3) \approx 1.098612$. For token 2, $\ln(0.4 / 0.5) = \ln(0.8) \approx -0.223144$. The summed log-ratio is $0.875468$, giving a penalty of $0.1 \times 0.875468 = 0.087547$ and sequence reward $R = 1.2 - 0.087547 = 1.112453$. Per token, $r_1 = -0.1(1.098612) = -0.109861$ and $r_2 = 1.2 - 0.1(-0.223144) = 1.222314$. Their sum is $-0.109861 + 1.222314 = 1.112453$, matching $R$. Because $\pi_\theta < \pi_{\text{ref}}$ on token 2, its individual log-ratio is negative and contributes a slight positive adjustment.
+> **Answer:** Because $\pi(y \mid x)$ factorizes over tokens, the log-ratio is a sum of per-token log-ratios, so each token $t < T$ receives $r_t = -\beta \log(\pi_\theta(a_t \mid s_t) / \pi_{\text{ref}}(a_t \mid s_t))$. The reward model score $r_\phi(x, y)$ is added only at the terminal token $T$. Summing $r_t$ over all tokens recovers $R(x, y)$ exactly. On a token where $\pi_\theta < \pi_{\text{ref}}$ the log-ratio is negative, so its adjustment is positive, even though the expected KL divergence over sampled tokens is always non-negative.
 
 **Q3.** With $\varepsilon = 0.2$, $r_t(\theta) = 1.5$, and $A_t = -1$, explain why the PPO objective does not zero out the gradient even though $r_t(\theta)$ exceeds $1 + \varepsilon$.
 

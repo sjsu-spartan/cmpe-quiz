@@ -29,7 +29,7 @@ $$
 - **Mean per-token cross-entropy loss.** In mini-batch training over a context window of length $T$ and vocabulary size $V$, let $z_t \in \mathbb{R}^V$ be the output logit vector at step $t$ and $y_t$ be the true next token. The mean per-token cross-entropy (in nats) is:
 
 $$
-\mathcal{L}_{\text{CE}} = -\frac{1}{T} \sum_{t=1}^{T} \log \operatorname{softmax}(z_t)_{y_t}
+\mathcal{L}_{\text{CE}} = -\frac{1}{T} \sum_{t=1}^{T} \log \mathrm{softmax}(z_t)_{y_t}
 $$
 
 - **The shift trick.** Given a token sequence $(x_0, x_1, \dots, x_{N-1})$ of length $N$, the model predicts $x_{t+1}$ from the representation at position $t$. In code, drop the last logit position (`logits[:, :-1, :]`) and the first label position (`labels[:, 1:]`) so that logit index $t$ aligns with target $x_{t+1}$, leaving $N - 1$ prediction pairs per sequence.
@@ -106,9 +106,9 @@ Consider a batch of $B = 2$ sequences, context length $T = 5$, and vocabulary si
 
 > **Answer:** Because position $t$ already receives token $x_t$ as its input and causal attention allows self-attention to position $t$, pairing `logits[:, t, :]` with `labels[:, t]` asks the model to output a token it already observes. The network learns a trivial identity (copy) mapping that drives training loss near zero without learning next-token prediction.
 
-**Q4.** A sequence has three predicted true-token probabilities: $0.5$, $0.25$, and $0.125$. Compute the mean cross-entropy in nats and the resulting perplexity.
+**Q4.** Why does the mean per-token cross-entropy connect directly to perplexity, and what does a lower mean loss say about the probabilities the model gives to the true tokens?
 
-> **Answer:** The per-position losses are $-\ln(0.5) \approx 0.693$, $-\ln(0.25) \approx 1.386$, and $-\ln(0.125) \approx 2.079\text{ nats}$. Their mean is $4.159 / 3 \approx 1.386\text{ nats}$, which gives $\text{PPL} = \exp(1.386) = 4.0$. Equivalently, the geometric mean probability is $(1/64)^{1/3} = 1/4$, whose reciprocal is $4.0$.
+> **Answer:** Perplexity is the exponential of the mean per-token cross-entropy, equivalently the inverse geometric mean of the true-token probabilities. A lower mean loss means the model assigns higher probability to the true next tokens on average, so perplexity falls as well. Both quantities are computed from the same per-position terms $-\ln P(x_{t+1} \mid x_{\le t})$.
 
 **Q5.** Consider a batch of $B = 8$ sequences of length $T = 4096$ with vocabulary size $V = 50{,}000$. How many token loss terms enter the average after applying the shift trick, and when does per-sequence averaging differ from flattened token-level averaging?
 

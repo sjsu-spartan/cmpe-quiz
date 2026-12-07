@@ -24,7 +24,7 @@ Presented in *"Gradient-based learning applied to document recognition"*, **LeNe
 Key innovations introduced or popularized by AlexNet:
 
 1. **ReLU Activation Function:** Replaced the slow saturating Tanh/Sigmoid functions of LeNet-5 with the non-saturating Rectified Linear Unit $\text{ReLU}(x) = \max(0, x)$, making training simpler and several times faster.
-2. **Dropout for Regularization:** Applied Dropout ($p = 0.5$) in the large fully-connected layers (`FC6` and `FC7`, each with 4,096 units) to prevent severe overfitting.
+2. **Dropout for Regularization:** Applied Dropout ($p = 0.5 $) in the large fully-connected layers (`FC6` and `FC7`, each with 4,096 units) to prevent severe overfitting.
 3. **Multi-GPU Training:** Trained across **two NVIDIA GTX 580 3GB GPUs** in parallel for 5 to 6 days, splitting feature maps across GPUs to overcome single-GPU memory limits.
 4. **Heavy Data Augmentation:** Employed image translations, horizontal reflections (flipping), random $224 \times 224$ patch extractions (cropping), jittering, and PCA color normalization to expand the effective training set.
 5. **Overlapping Pooling:** Used $3 \times 3$ max-pooling windows with stride $S = 2$ (so adjacent windows overlap by 1 pixel), which reduced top-1 error by $0.4\%$ and top-5 error by $0.3\%$ compared to non-overlapping $2 \times 2$, stride-2 pooling.
@@ -35,8 +35,8 @@ Key innovations introduced or popularized by AlexNet:
 **VGGNet** (Visual Geometry Group, Oxford; $7.3\%$ top-5 error in ILSVRC 2014) pushed CNN depth to **16 to 19 weight layers** (VGG16 and VGG19) by enforcing a strict, **uniform architecture**:
 
 1. **Small $3 \times 3$ Receptive Fields Throughout:** Replaced AlexNet's large $11 \times 11$ (stride 4) and $5 \times 5$ filters with exclusively **$3 \times 3$ convolutional filters** (stride 1, padding 1) paired with $2 \times 2$ max-pooling layers (stride 2).
-   - *Why two $3 \times 3$ convs beat one $5 \times 5$ conv:* A stack of two $3 \times 3$ conv layers has the exact same effective receptive field ($5 \times 5$) as a single $5 \times 5$ layer, and three $3 \times 3$ layers have the same effective receptive field ($7 \times 7$) as a single $7 \times 7$ layer, but the $3 \times 3$ stack inserts **more non-linear ReLU activations** (capturing more complex features) while requiring **fewer parameters** ($2 \times 3^2 C^2 = 18C^2$ vs. $5^2 C^2 = 25C^2$, and $3 \times 3^2 C^2 = 27C^2$ vs. $7^2 C^2 = 49C^2$).
-2. **Uniform Design:** Maintaining the exact same $3 \times 3$ filter size and $2 \times 2$ pooling configuration throughout made the network easy to understand, implement, and scale. Whenever a $2 \times 2$ pooling layer halves spatial dimensions, the number of channels is doubled ($64 \to 128 \to 256 \to 512$).
+   - *Why two $3 \times 3$ convs beat one $5 \times 5$ conv:* A stack of two $3 \times 3$ conv layers has the exact same effective receptive field ($5 \times 5 $) as a single $5 \times 5$ layer, and three $3 \times 3$ layers have the same effective receptive field ($7 \times 7 $) as a single $7 \times 7$ layer, but the $3 \times 3$ stack inserts **more non-linear ReLU activations** (capturing more complex features) while requiring **fewer parameters** ($2 \times 3^2 C^2 = 18C^2$ vs. $5^2 C^2 = 25C^2$, and $3 \times 3^2 C^2 = 27C^2$ vs. $7^2 C^2 = 49C^2$).
+2. **Uniform Design:** Maintaining the exact same $3 \times 3$ filter size and $2 \times 2$ pooling configuration throughout made the network easy to understand, implement, and scale. Whenever a $2 \times 2$ pooling layer halves spatial dimensions, the number of channels is doubled ($64 \to 128 \to 256 \to 512 $).
 3. **Dropping Local Response Normalization (LRN):** VGGNet explicitly dropped AlexNet's LRN because empirical tests showed LRN increased memory consumption and training time without improving accuracy.
 4. **Storage Footprint Bottleneck (>533 MB):** Despite using small $3 \times 3$ convolutional kernels, VGG16 contains roughly **138 million parameters** (over **533 MB** on disk in 32-bit float) because of its overall depth and, above all, its three massive Fully-Connected layers at the end ($7 \times 7 \times 512 = 25{,}088 \to 4{,}096 \to 4{,}096 \to 1{,}000$, where the first FC layer alone holds $25{,}088 \times 4{,}096 \approx 102.7\text{M}$ parameters).
 
@@ -48,8 +48,8 @@ Key innovations introduced or popularized by AlexNet:
 | **Filter Sizes** | $5 \times 5$ | $11 \times 11, 5 \times 5, 3 \times 3$ | Uniform $3 \times 3$ throughout |
 | **Activation** | Tanh / Sigmoid | ReLU | ReLU |
 | **Pooling** | $2 \times 2$ Average Pool (stride 2) | $3 \times 3$ Overlapping Max Pool (stride 2) | $2 \times 2$ Max Pool (stride 2) |
-| **Normalization / Reg.** | None | LRN + Dropout ($0.5$) + Data Aug | Dropout ($0.5$) + Data Aug (No LRN) |
-| **Approximate Parameters** | $\sim 60\text{K}$ | $\sim 60\text{ Million}$ | $\sim 138\text{ Million}$ ($>533\text{ MB}$) |
+| **Normalization / Reg.** | None | LRN + Dropout ($0.5 $) + Data Aug | Dropout ($0.5 $) + Data Aug (No LRN) |
+| **Approximate Parameters** | $\sim 60\text{K}$ | $\sim 60\text{ Million}$ | $\sim 138\text{ Million}$ ($>533\text{ MB} $) |
 | **Headline Contribution** | Pioneered Conv-Pool-FC pipeline | Started DL boom on ImageNet (2 GPUs) | Proved uniform small $3\times 3$ filters at depth |
 
 ### ELI5
@@ -71,9 +71,9 @@ Suppose a feature map has $C$ input channels and $C$ output channels at every la
 
 Using $RF_l = RF_{l-1} + (F_l - 1)$ for stride 1:
 
-- Layer 1 ($3 \times 3$): $RF_1 = 1 + (3 - 1) = 3 \implies 3 \times 3$
-- Layer 2 ($3 \times 3$): $RF_2 = 3 + (3 - 1) = 5 \implies 5 \times 5$
-- Layer 3 ($3 \times 3$): $RF_3 = 5 + (3 - 1) = 7 \implies 7 \times 7$
+- Layer 1 ($3 \times 3 $): $RF_1 = 1 + (3 - 1) = 3 \implies 3 \times 3$
+- Layer 2 ($3 \times 3 $): $RF_2 = 3 + (3 - 1) = 5 \implies 5 \times 5$
+- Layer 3 ($3 \times 3 $): $RF_3 = 5 + (3 - 1) = 7 \implies 7 \times 7$
 
 Thus, three stacked $3 \times 3$ layers cover the **exact same $7 \times 7$ spatial receptive field** as a single $7 \times 7$ layer, while applying **3 ReLU non-linearities** instead of 1.
 
@@ -92,15 +92,15 @@ Calculate the parameters in VGG16's first Fully-Connected layer (`FC6`) after th
 
    $$N_{\text{FC6}} = 25{,}088 \times 4{,}096 + 4{,}096 = 102{,}764{,}544 \approx \mathbf{102.8\text{M parameters}}$$
 
-3. Connect `FC6` ($4{,}096$) to `FC7` ($4{,}096$):
+3. Connect `FC6` ($4{,}096 $) to `FC7` ($4{,}096 $):
 
    $$N_{\text{FC7}} = 4{,}096 \times 4{,}096 + 4{,}096 = 16{,}781{,}312 \approx \mathbf{16.8\text{M parameters}}$$
 
-4. Connect `FC7` ($4{,}096$) to `FC8` ($1{,}000$ ImageNet classes):
+4. Connect `FC7` ($4{,}096 $) to `FC8` ($1{,}000$ ImageNet classes):
 
    $$N_{\text{FC8}} = 4{,}096 \times 1{,}000 + 1{,}000 = 4{,}097{,}000 \approx \mathbf{4.1\text{M parameters}}$$
 
-Total across the 3 FC layers: $102.8\text{M} + 16.8\text{M} + 4.1\text{M} \approx \mathbf{123.6\text{M parameters}}$ (nearly $90\%$ of VGG16's entire $138\text{M}$ parameters), whereas all 13 convolutional layers combined use only $\approx 14.7\text{M}$ parameters. Storing $138\text{M}$ 32-bit floats ($4\text{ bytes}$ each) requires $138 \times 10^6 \times 4 \approx \mathbf{552\text{ MB}}$ ($>533\text{ MB}$).
+Total across the 3 FC layers: $102.8\text{M} + 16.8\text{M} + 4.1\text{M} \approx \mathbf{123.6\text{M parameters}}$ (nearly $90\%$ of VGG16's entire $138\text{M}$ parameters), whereas all 13 convolutional layers combined use only $\approx 14.7\text{M}$ parameters. Storing $138\text{M}$ 32-bit floats ($4\text{ bytes}$ each) requires $138 \times 10^6 \times 4 \approx \mathbf{552\text{ MB}}$ ($>533\text{ MB} $).
 
 ## Practice Questions
 

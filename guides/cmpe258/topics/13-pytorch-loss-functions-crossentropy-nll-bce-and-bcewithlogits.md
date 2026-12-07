@@ -70,7 +70,7 @@ $$
 \frac{\partial \ell_n}{\partial z_n} = \sigma(z_n) - y_n = \hat{p}_n - y_n
 $$
 
-- **Positive Class Weighting (`pos_weight`):** Accepts `pos_weight` ($p_c$) to scale the positive target term $-p_c y_n \ln \sigma(z_n)$. Setting `pos_weight > 1` increases **recall** (penalizing false negatives more heavily), whereas setting `pos_weight < 1` increases **precision** (penalizing false positives more heavily).
+- **Positive Class Weighting (`pos_weight`):** Accepts `pos_weight` ($p_c $) to scale the positive target term $-p_c y_n \ln \sigma(z_n)$. Setting `pos_weight > 1` increases **recall** (penalizing false negatives more heavily), whereas setting `pos_weight < 1` increases **precision** (penalizing false positives more heavily).
 
 ### Summary Comparison Table
 
@@ -150,7 +150,7 @@ $$
 \frac{\partial \mathcal{L}}{\partial z} = 0.8176 - 1.0 = -0.1824
 $$
 
-If `pos_weight = 3.0` is used in `BCEWithLogitsLoss` on this positive example ($y = 1.0$), the loss on this positive sample is scaled by $3.0$: $\mathcal{L}_{\text{weighted}} = 3.0 \times 0.2014 = 0.6042$, increasing the gradient pushing the model to recall positive instances.
+If `pos_weight = 3.0` is used in `BCEWithLogitsLoss` on this positive example ($y = 1.0 $), the loss on this positive sample is scaled by $3.0$: $\mathcal{L}_{\text{weighted}} = 3.0 \times 0.2014 = 0.6042$, increasing the gradient pushing the model to recall positive instances.
 
 ## Practice Questions
 
@@ -168,16 +168,10 @@ If `pos_weight = 3.0` is used in `BCEWithLogitsLoss` on this positive example ($
 
 **Q4.** How do you handle class imbalance in `nn.CrossEntropyLoss` versus in `nn.BCEWithLogitsLoss`, and how does `pos_weight` affect precision and recall?
 
-> **Answer:** In `nn.CrossEntropyLoss` (and `nn.NLLLoss`), class imbalance is handled by passing a 1D tensor to the `weight` parameter assigning a scalar weight to each of the $C$ classes. In `nn.BCEWithLogitsLoss`, positive-vs-negative class imbalance is handled via the `pos_weight` ($p_c$) argument, which multiplies the loss of positive examples ($y = 1$). Setting `pos_weight > 1` penalizes false negatives more heavily and therefore **increases recall**, whereas setting `pos_weight < 1` penalizes false positives relatively more and **increases precision**.
+> **Answer:** In `nn.CrossEntropyLoss` (and `nn.NLLLoss`), class imbalance is handled by passing a 1D tensor to the `weight` parameter assigning a scalar weight to each of the $C$ classes. In `nn.BCEWithLogitsLoss`, positive-vs-negative class imbalance is handled via the `pos_weight` ($p_c $) argument, which multiplies the loss of positive examples ($y = 1 $). Setting `pos_weight > 1` penalizes false negatives more heavily and therefore **increases recall**, whereas setting `pos_weight < 1` penalizes false positives relatively more and **increases precision**.
 
-**Q5.** Given log-probabilities $\log \hat{p} = [-2.3, \; -0.2, \; -1.8]$ output by a `LogSoftmax` layer for a 3-class problem with ground-truth label $y = 1$, what is the output of `nn.NLLLoss()`? What approximate probability did the model assign to class 1?
+**Q5.** For `nn.BCEWithLogitsLoss` the gradient with respect to the logit is $\sigma(z) - y$. What does this say about the size of the correction for a confidently wrong prediction versus a confidently correct one?
 
-> **Answer:** `nn.NLLLoss()` simply selects the log-probability at index $y = 1$ and negates it:
->
-> $$
-> \mathcal{L} = -(-0.2) = 0.2
-> $$
->
-> Since $\ln(\hat{p}_1) = -0.2$, the probability assigned to the correct class 1 is $\hat{p}_1 = e^{-0.2} \approx 0.8187$ ($81.9\%$).
+> **Answer:** The gradient is the prediction error $\hat{p} - y$, so it is small when the prediction is close to the target and large when it is far. For a positive sample ($y = 1 $) with a very negative logit, $\sigma(z) \approx 0$ and the gradient is close to $-1$, which gives a strong corrective push on the logit. For a confidently correct prediction, $\sigma(z) \approx 1$ and the gradient is close to $0$, so the update is tiny. This is the same behavior that makes cross-entropy punish confident mistakes more than squared error does.
 
 ---

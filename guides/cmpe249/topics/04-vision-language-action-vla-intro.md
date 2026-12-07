@@ -28,11 +28,15 @@ Each of the three modalities plays a non-redundant role:
 - **Cross-embodiment transfer ("unifying the brain"):** One foundation model can generalize across tasks such as steering a vehicle and commanding a robotic arm via domain-agnostic reasoning, not via identical actuators or identical control frequencies.
 - **Modality necessity:** Removing Language reduces VLA to a Vision-Action (VA) policy unable to follow flexible text instructions; restricting outputs to text removes the Action capability needed for physical actuation.
 
+### ELI5
+
+A Vision-Language-Action model is like a helper who can see the room, read your note, and then move their hands, all with one brain. A normal robot software stack passes work between separate parts, such as a detector, a language parser, and a planner. A VLA does it in one pass. The model writes its movements as a sequence of small number codes (tokens), the same way a chatbot writes words. If it can only write text about what it sees, it is a vision-language model and cannot drive or grasp anything.
+
 ## Worked Examples
 
 ### Discretizing Continuous Control into Action Tokens
 
-Because autoregressive foundation models generate discrete tokens from a vocabulary, a VLA model commonly discretizes each continuous control dimension $a \in [a_{\min}, a_{\max}]$ into $K$ uniform action bins (indices $0, 1, \dots, K - 1$).
+Because autoregressive foundation models generate discrete tokens from a vocabulary, a VLA model commonly discretizes each continuous control dimension $a \in [a_{\min}, a_{\max}]$ into $K$ uniform action bins (indices $0, 1, \dots, K - 1 $).
 
 1. **Steering angle bin width:** Suppose a vehicle steering command lies in $[-30^\circ, +30^\circ]$ and uses $K = 256$ discrete action tokens. The angular step size between adjacent tokens is:
 
@@ -62,9 +66,9 @@ $$N_{\text{tokens}} = m \times H = 7 \times 8 = 56\text{ tokens}$$
 
 > **Answer:** Cross-embodiment transfer rests on domain-agnostic vision-plus-language-to-action reasoning learned inside the foundation model, not on identical actuators, kinematics, or control frequencies between cars and robotic arms.
 
-**Q4.** A VLA discretizes steering commands over $[-30^\circ, +30^\circ]$ into $K = 256$ uniform action tokens. Compute the step size $\Delta a$ between adjacent tokens and the maximum quantization error.
+**Q4.** Why does a VLA discretize continuous steering commands into uniform action tokens, and how does the number of bins affect step size and maximum quantization error?
 
-> **Answer:** The step size is $\Delta a = (30 - (-30)) / (256 - 1) = 60 / 255 \approx 0.235^\circ$. The maximum quantization rounding error is $\Delta a / 2 \approx 0.118^\circ$.
+> **Answer:** An autoregressive foundation model emits tokens from a discrete vocabulary, so each continuous control dimension is mapped to a bin index. The step size is the range divided by the number of intervals between bins, and the maximum rounding error is half a step. More bins shrink both, at the cost of a larger action vocabulary.
 
 **Q5.** What capability is lost if (a) the Language input is removed from a VLA, or (b) the output is restricted to natural-language text instead of tokenized actions?
 

@@ -27,25 +27,29 @@ Because each domain's dominant constraint differs, treating Autonomous Vehicles,
 - **Architectural shift:** Moving away from hand-coded reactive rulesets toward learned world dynamics that generalize across complex physical environments.
 - **Distinct bottlenecks:** Sharing a perceive-predict-act loop does not imply sharing the same dominant engineering challenge across all three domains.
 
+### ELI5
+
+A self-driving car, a humanoid robot, and a factory inspection camera all do the same basic thing: look, guess what happens next, and act. What differs is what makes each one hard. The car must stay safe at high speed around unpredictable traffic. The humanoid must move many joints gently around objects and people. The factory camera must react within a fraction of a millisecond. The shared loop makes them cousins, but each needs its own engineering focus.
+
 ## Worked Examples
 
 ### Comparing Latency, Precision, and Safety Envelopes Across Domains
 
 Quantitative timing and physical envelopes illustrate why the three domains face distinct dominant engineering constraints despite sharing the perceive-predict-act loop:
 
-1. **Industrial Autonomy (sub-millisecond edge inference):** Suppose an automated inspection line moves parts on a conveyor at $v = 2\text{ m/s}$ with a required positional inspection tolerance of $\Delta x = 1\text{ mm}$ ($0.001\text{ m}$). The maximum allowable sensing-to-actuation latency is:
+1. **Industrial Autonomy (sub-millisecond edge inference):** Suppose an automated inspection line moves parts on a conveyor at $v = 2\text{ m/s}$ with a required positional inspection tolerance of $\Delta x = 1\text{ mm}$ ($0.001\text{ m} $). The maximum allowable sensing-to-actuation latency is:
 
 $$T_{\max} = \frac{\Delta x}{v} = \frac{0.001\text{ m}}{2\text{ m/s}} = 0.0005\text{ s} = 0.5\text{ ms}$$
 
 This sub-millisecond deadline explains why low-latency edge inference and repeatable precision dominate industrial manufacturing.
 
-2. **Autonomous Vehicles (high-speed open-world safety):** Suppose a passenger vehicle travels at $v = 30\text{ m/s}$ ($108\text{ km/h}$) and brakes at deceleration $a = 6\text{ m/s}^2$. Even after a $100\text{ ms}$ perception-to-control delay (during which it travels $3.0\text{ m}$), its kinematic braking distance is:
+2. **Autonomous Vehicles (high-speed open-world safety):** Suppose a passenger vehicle travels at $v = 30\text{ m/s}$ ($108\text{ km/h} $) and brakes at deceleration $a = 6\text{ m/s}^2$. Even after a $100\text{ ms}$ perception-to-control delay (during which it travels $3.0\text{ m} $), its kinematic braking distance is:
 
 $$d_{\text{brake}} = \frac{v^2}{2a} = \frac{30^2}{2 \times 6} = 75\text{ m}$$
 
 Total stopping distance is $3.0 + 75.0 = 78.0\text{ m}$, making long-horizon multi-agent prediction and extreme safety margins in open traffic the defining constraint.
 
-3. **Humanoid Robotics (high-DoF unstructured manipulation):** A $30$-DoF humanoid performing contact-rich grasping in an unstructured indoor room moves at low speeds (under $1\text{ m/s}$), so highway braking distance is irrelevant. Instead, coordinating $30$ coupled joints safely around fragile objects and humans under uncertain contact physics is the dominant hurdle.
+3. **Humanoid Robotics (high-DoF unstructured manipulation):** A $30$-DoF humanoid performing contact-rich grasping in an unstructured indoor room moves at low speeds (under $1\text{ m/s} $), so highway braking distance is irrelevant. Instead, coordinating $30$ coupled joints safely around fragile objects and humans under uncertain contact physics is the dominant hurdle.
 
 ## Practice Questions
 
@@ -61,9 +65,9 @@ Total stopping distance is $3.0 + 75.0 = 78.0\text{ m}$, making long-horizon mul
 
 > **Answer:** A shared cognitive loop does not equalize physical operating envelopes. Industrial Autonomy operates in structured manufacturing settings where sub-millisecond inference and repetitive millimeter-scale precision dominate, whereas Autonomous Vehicles operate in high-speed, open multi-agent traffic where extreme safety criticality and behavioral prediction dominate.
 
-**Q4.** A factory conveyor moves at $v = 2\text{ m/s}$ and requires defect localization within $\Delta x = 1\text{ mm}$. Compute the maximum allowable end-to-end inference-to-actuation latency and connect it to Industrial Autonomy's defining constraint.
+**Q4.** On a factory conveyor with millimeter inspection tolerance, how do belt speed and tolerance together set the allowable inference-to-actuation latency, and how does this connect to Industrial Autonomy's defining constraint?
 
-> **Answer:** $T_{\max} = \Delta x / v = 0.001\text{ m} / (2\text{ m/s}) = 0.5\text{ ms}$. Because the system must react in under one millisecond to maintain millimeter precision, sub-millisecond edge inference is the defining constraint of Industrial Autonomy.
+> **Answer:** The allowable latency is the positional tolerance divided by belt speed, so a faster belt or a tighter tolerance leaves less time to react. With millimeter tolerances the budget falls below one millisecond, which is why sub-millisecond edge inference is the defining constraint of Industrial Autonomy.
 
 **Q5.** What architectural shift supports generalizing Physical AI across driving, humanoid manipulation, and industrial automation?
 

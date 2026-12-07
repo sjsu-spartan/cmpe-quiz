@@ -6,13 +6,13 @@
 
 The Vision Transformer (ViT, Dosovitskiy et al., 2020) treats an image as a sequence of fixed-size patches so that a standard Transformer encoder originally designed for text can be applied to vision with minimal architectural changes.
 
-**Input processing.** An image of height $H$, width $W$, and $C$ channels (e.g., $224 \times 224 \times 3$) is partitioned into non-overlapping $P \times P$ patches (e.g., $P = 16$). The number of patches $N$ and flattened patch dimension are:
+**Input processing.** An image of height $H$, width $W$, and $C$ channels (e.g., $224 \times 224 \times 3 $) is partitioned into non-overlapping $P \times P$ patches (e.g., $P = 16 $). The number of patches $N$ and flattened patch dimension are:
 
 $$
 N = \frac{H W}{P^2} = \frac{224 \times 224}{16^2} = 14 \times 14 = 196, \qquad P^2 C = 16 \times 16 \times 3 = 768
 $$
 
-Each patch is linearly projected into a $D$-dimensional embedding space (e.g., $D = 768$). In PyTorch, this patch extraction plus linear projection is implemented in one step via `nn.Conv2d(in_channels=3, out_channels=D, kernel_size=P, stride=P)`. A learnable `[CLS]` token is prepended to the $N$ patch embeddings, yielding $N + 1 = 197$ tokens. A learnable position embedding of shape $(N + 1) \times D$ is then added element-wise to inject spatial order.
+Each patch is linearly projected into a $D$-dimensional embedding space (e.g., $D = 768 $). In PyTorch, this patch extraction plus linear projection is implemented in one step via `nn.Conv2d(in_channels=3, out_channels=D, kernel_size=P, stride=P)`. A learnable `[CLS]` token is prepended to the $N$ patch embeddings, yielding $N + 1 = 197$ tokens. A learnable position embedding of shape $(N + 1) \times D$ is then added element-wise to inject spatial order.
 
 **Transformer encoder.** The $197$ tokens pass through $L$ stacked pre-norm Transformer encoder blocks, each applying Multi-Head Self-Attention (MSA) and an MLP with LayerNorm before each sublayer and residual connections after each sublayer:
 
@@ -26,10 +26,14 @@ $$
 
 ## Key Concepts
 
-- **Token count and scaling:** For $224 \times 224$ input with $P = 16$, ViT processes $N = 196$ patches plus $1$ `[CLS]` token ($197$ total tokens). Doubling patch size $P$ reduces sequence length $N$ by $4\times$ (cutting quadratic self-attention cost by $16\times$) while quadrupling raw patch size $P^2 C$.
+- **Token count and scaling:** For $224 \times 224$ input with $P = 16$, ViT processes $N = 196$ patches plus $1$ `[CLS]` token ($197$ total tokens). Doubling patch size $P$ reduces sequence length $N$ by $4\times$ (cutting quadratic self-attention cost by $16\times $) while quadrupling raw patch size $P^2 C$.
 - **Why position embeddings are mandatory:** Self-attention computes pairwise dot products purely from token content and is permutation-invariant. Without position embeddings, permuting all image patches leaves the set of attention outputs unchanged, erasing spatial structure.
 - **Equivalence of strided `Conv2d` to patch projection:** A `Conv2d` with `kernel_size = stride = P` slides non-overlapping $P \times P$ windows across the image and applies the same learned linear weights to each patch, matching manual patch flattening followed by `nn.Linear` in a single fused GPU kernel.
 - **Role of the `[CLS]` token:** Prepended at index $0$ (following BERT), the `[CLS]` token carries no fixed image patch of its own and aggregates a global image representation across layers via self-attention.
+
+### ELI5
+
+A Vision Transformer cuts the picture into a grid of small squares, like tiles in a mosaic, and treats each tile as a word in a sentence. Each tile is turned into a list of numbers, and a position tag is added so the model knows where it came from. Without those tags the tiles would be a shuffled bag. A special extra token collects what the model learned about the whole image and is used to pick the class. It needs a lot of training data because it has no built-in sense of nearby pixels.
 
 ## Worked Examples
 
@@ -47,12 +51,12 @@ $$
 N = \frac{224 \times 224}{32^2} = 7^2 = 49, \qquad \text{tokens} = 49 + 1 = 50, \qquad P^2 C = 32^2 \times 3 = 3{,}072
 $$
 
-Doubling $P$ divides $N$ by $4$ ($196 \to 49$) and multiplies flattened patch dimension by $4$ ($768 \to 3{,}072$).
+Doubling $P$ divides $N$ by $4$ ($196 \to 49 $) and multiplies flattened patch dimension by $4$ ($768 \to 3{,}072 $).
 
 ## Practice Questions
 
-**Q1.** For a $224 \times 224$ RGB image with patch size $P = 16$, what are the number of patches $N$, the flattened patch dimension, and the total encoder token count?
-> **Answer:** $N = (224/16)^2 = 196$ patches, flattened patch dimension $P^2 C = 16^2 \times 3 = 768$, and total tokens $N + 1 = 197$ after prepending the `[CLS]` token.
+**Q1.** What do the patch count $N$ and the encoder token count depend on, and why is the token count one larger than $N$?
+> **Answer:** $N = HW / P^2$ depends on the image size and the patch size, so a smaller patch gives more tokens. The encoder sees $N + 1$ tokens because a learnable `[CLS]` token is prepended to the patch embeddings.
 
 **Q2.** Why must ViT add position embeddings to patch tokens before entering the Transformer encoder?
 > **Answer:** Self-attention is permutation-invariant and operates on token content alone without built-in awareness of spatial layout. Adding a learnable $(N + 1) \times D$ position embedding injects patch location information.

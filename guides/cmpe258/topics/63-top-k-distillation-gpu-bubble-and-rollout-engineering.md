@@ -86,13 +86,13 @@ $$
 
 > **Answer:** Computing and transferring probabilities over 128,000+ vocabulary tokens at every sequence position consumes massive memory and interconnect bandwidth. Because LLM next-token distributions are spiky (over 99% of mass usually sits in the top 10 to 50 tokens), extracting only the Top-K probabilities (such as $K = 50$) and re-normalizing them cuts memory and transfer by orders of magnitude while preserving almost all distribution mass.
 
-**Q2.** Re-normalize the kept Top-3 probabilities $(0.60, 0.30, 0.05)$ and explain why re-normalization is required before computing KL divergence.
+**Q2.** Explain why the kept Top-K probabilities must be re-normalized before computing KL divergence.
 
-> **Answer:** The kept mass is $0.60 + 0.30 + 0.05 = 0.95$. Dividing each entry by $0.95$ yields $0.6316$, $0.3158$, and $0.0526$, which sum to $1.0000$. Re-normalization is required because truncating the tail leaves probabilities summing to less than $1$, and KL divergence is defined over valid probability distributions whose entries sum to $1$.
+> **Answer:** Truncating the tail leaves the kept probabilities summing to less than $1$, and KL divergence is defined over valid probability distributions whose entries sum to $1$. Dividing each kept probability by the kept sum restores a valid distribution. The result is still an approximation of full-vocabulary KL, because the discarded tail can carry calibration signal.
 
-**Q3.** Define the GPU bubble in synchronous on-policy RL and compute cluster utilization for equal-sized separate pools with a 60-minute rollout phase and a 20-minute training phase.
+**Q3.** Define the GPU bubble in synchronous on-policy RL, and explain which pool idles when and why overall cluster utilization drops.
 
-> **Answer:** The GPU bubble is idle hardware time caused by a strict sequential barrier: training GPUs wait for inference to finish an entire global batch, and inference GPUs then wait for training to finish updating weights. Over an 80-minute cycle, the training pool idles for $60/80 = 75\%$ of the time, the inference pool idles for $20/80 = 25\%$, and overall utilization across both pools is $(60 + 20) / (2 \times 80) = 50\%$.
+> **Answer:** The GPU bubble is idle hardware time caused by a strict sequential barrier. Training GPUs wait for inference to finish an entire global batch of rollouts, and inference GPUs then wait while training updates weights and broadcasts them back. Because rollout generation is usually much slower than the update pass, the training pool idles for most of each cycle, and overall cluster utilization across both pools drops sharply.
 
 **Q4.** Compare time-sharing colocation and asynchronous ring buffers in terms of target hardware scale, utilization, latency, and policy freshness.
 

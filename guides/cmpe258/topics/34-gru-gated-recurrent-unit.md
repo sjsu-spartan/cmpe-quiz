@@ -6,7 +6,7 @@
 
 Introduced by Cho et al. (2014), the **Gated Recurrent Unit (GRU)** is a streamlined gated recurrent architecture designed to capture long-range sequential dependencies like an LSTM while reducing architectural complexity, parameter count, and training time.
 
-Whereas an LSTM maintains two separate state vectors (the cell state $C_t$ and the hidden state $h_t$) governed by three sigmoid gates (forget, input, and output), a GRU **eliminates the separate cell state vector entirely** and **combines the forget and input gates into a single update gate ($z_t$)** paired with a **reset gate ($r_t$)**. Because it uses only two gates and three weight matrix projections instead of four, a GRU has $25\%$ fewer parameters than an LSTM of the same hidden dimension, trains faster, and is especially effective when compute or training data is limited.
+Whereas an LSTM maintains two separate state vectors (the cell state $C_t$ and the hidden state $h_t$) governed by three sigmoid gates (forget, input, and output), a GRU **eliminates the separate cell state vector entirely** and **combines the forget and input gates into a single update gate ($z_t $)** paired with a **reset gate ($r_t $)**. Because it uses only two gates and three weight matrix projections instead of four, a GRU has $25\%$ fewer parameters than an LSTM of the same hidden dimension, trains faster, and is especially effective when compute or training data is limited.
 
 ---
 
@@ -15,7 +15,7 @@ Whereas an LSTM maintains two separate state vectors (the cell state $C_t$ and t
 ### 1. Core Structural Simplifications Relative to LSTM
 
 1. **Single State Vector ($h_t$ only):** GRU eliminates the separate cell state $C_t$. The hidden state $h_t$ serves as both the persistent long-term memory and the exposed step output.
-2. **Coupled Update Gate ($z_t$):** Replaces the separate LSTM forget gate ($f_t$) and input gate ($i_t$) with a single sigmoid **update gate** $z_t \in (0, 1)$ that interpolates directly between keeping the old hidden state $h_{t-1}$ and writing the new candidate state $\tilde{h}_t$ using weights $(1 - z_t)$ and $z_t$ (or $z_t$ and $1 - z_t$, depending on sign convention). Because the two coefficients sum to $1$, the state cannot grow unboundedly as it would in an LSTM with $f_t = 1, i_t = 1$.
+2. **Coupled Update Gate ($z_t $):** Replaces the separate LSTM forget gate ($f_t $) and input gate ($i_t $) with a single sigmoid **update gate** $z_t \in (0, 1)$ that interpolates directly between keeping the old hidden state $h_{t-1}$ and writing the new candidate state $\tilde{h}_t$ using weights $(1 - z_t)$ and $z_t$ (or $z_t$ and $1 - z_t$, depending on sign convention). Because the two coefficients sum to $1$, the state cannot grow unboundedly as it would in an LSTM with $f_t = 1, i_t = 1$.
 3. **No Output Gate:** GRU exposes its full hidden state $h_t$ directly at each step without a separate sigmoid output gate $o_t$ or an extra $\tanh(C_t)$ wrapper.
 
 ### 2. The 4 GRU Equations
@@ -33,8 +33,8 @@ h_t &= (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t && \text{4. Final Hidden 
 
 ### 3. Role of Each Gate and How Gradient Flow Is Preserved
 
-- **Reset Gate ($r_t$):** Controls how much of the previous hidden state $h_{t-1}$ is consulted when proposing the new candidate state $\tilde{h}_t$. When $r_t \approx 0$, the candidate $\tilde{h}_t \approx \tanh(W_{hx} x_t + b_h)$ ignores past history and resets to represent only the current input $x_t$ (useful at sentence or topic boundaries).
-- **Update Gate ($z_t$):** Controls the balance between preserving long-term memory $h_{t-1}$ and overwriting it with new candidate content $\tilde{h}_t$.
+- **Reset Gate ($r_t $):** Controls how much of the previous hidden state $h_{t-1}$ is consulted when proposing the new candidate state $\tilde{h}_t$. When $r_t \approx 0$, the candidate $\tilde{h}_t \approx \tanh(W_{hx} x_t + b_h)$ ignores past history and resets to represent only the current input $x_t$ (useful at sentence or topic boundaries).
+- **Update Gate ($z_t $):** Controls the balance between preserving long-term memory $h_{t-1}$ and overwriting it with new candidate content $\tilde{h}_t$.
 - **Additive Gradient Highway:** Just like LSTM's cell state update, the GRU state update $h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t$ is **additive**. When $1 - z_t \approx 1$ (that is, $z_t \approx 0$ in the $(1 - z_t)$ retention convention), $h_t \approx h_{t-1}$, creating an identity shortcut through which gradients flow backward across many time steps without vanishing.
 
 ### 4. Comparison: Vanilla RNN vs. LSTM vs. GRU
@@ -42,19 +42,19 @@ h_t &= (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t && \text{4. Final Hidden 
 | Feature | Vanilla RNN | LSTM | GRU |
 | :--- | :--- | :--- | :--- |
 | **Number of Gates** | $0$ | $3$ (forget $f_t$, input $i_t$, output $o_t$) | $2$ (reset $r_t$, update $z_t$) |
-| **State Vectors** | $1$ ($h_t$) | $2$ (cell state $C_t$, hidden state $h_t$) | $1$ ($h_t$ only) |
-| **Weight Projections per Step** | $1$ ($W$) | $4$ ($W_f, W_i, W_C, W_o$) | $3$ ($W_r, W_z, W_h$) |
+| **State Vectors** | $1$ ($h_t $) | $2$ (cell state $C_t$, hidden state $h_t$) | $1$ ($h_t$ only) |
+| **Weight Projections per Step** | $1$ ($W $) | $4$ ($W_f, W_i, W_C, W_o $) | $3$ ($W_r, W_z, W_h $) |
 | **Relative Parameter Count** | $1\times$ | $4\times$ | $3\times$ ($25\%$ fewer than LSTM) |
-| **Additive State Highway?** | No (purely multiplicative $\tanh$) | Yes ($C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t$) | Yes ($h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t$) |
+| **Additive State Highway?** | No (purely multiplicative $\tanh$) | Yes ($C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t $) | Yes ($h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t $) |
 | **Empirical Performance** | Poor on long sequences (unstable, vanishing gradients) | Strong; **default choice** for general sequence problems | Similar to LSTM on many tasks (mixed results overall); faster training |
 | **Practical Use Case** | **Almost never** (unstable) | **Default choice** for sequence problems | **When low on compute or data** (lighter-weight alternative) |
 
 ### ELI5
 
-If an **LSTM** is a two-story warehouse with a conveyor belt upstairs ($C_t$), a loading dock downstairs ($h_t$), and three separate security guards ($f_t, i_t, o_t$), a **GRU** remodels the building into a single-floor studio ($h_t$ only) with just two guards:
+If an **LSTM** is a two-story warehouse with a conveyor belt upstairs ($C_t $), a loading dock downstairs ($h_t $), and three separate security guards ($f_t, i_t, o_t $), a **GRU** remodels the building into a single-floor studio ($h_t$ only) with just two guards:
 
-- **Guard 1 (Reset Gate $r_t$)** decides whether yesterday's notes are relevant when drafting today's new paragraph ($\tilde{h}_t$).
-- **Guard 2 (Update Gate $z_t$)** holds a single slider from $0\%$ to $100\%$: if the slider is set to $20\%$ new content ($z_t = 0.2$), it automatically keeps $80\%$ of yesterday's state ($1 - z_t = 0.8$). Because it uses one slider instead of two separate forget/input switches and drops the upstairs room, it is $25\%$ smaller and faster to train while doing nearly the same job.
+- **Guard 1 (Reset Gate $r_t$)** decides whether yesterday's notes are relevant when drafting today's new paragraph ($\tilde{h}_t $).
+- **Guard 2 (Update Gate $z_t$)** holds a single slider from $0\%$ to $100\%$: if the slider is set to $20\%$ new content ($z_t = 0.2 $), it automatically keeps $80\%$ of yesterday's state ($1 - z_t = 0.8 $). Because it uses one slider instead of two separate forget/input switches and drops the upstairs room, it is $25\%$ smaller and faster to train while doing nearly the same job.
 
 ---
 
@@ -64,7 +64,7 @@ If an **LSTM** is a two-story warehouse with a conveyor belt upstairs ($C_t$), a
 
 **Given:**
 
-- Scalar GRU ($d_h = 1, d_x = 1$) with previous hidden state $h_0 = [0.4]$ and current input $x_1 = [0.5]$
+- Scalar GRU ($d_h = 1, d_x = 1 $) with previous hidden state $h_0 = [0.4]$ and current input $x_1 = [0.5]$
 - Weights (all shape $[1, 2]$): $W_r = [0.5, 0.2]$, $W_z = [0.5, 0.6]$, $W_h = [1.0, 0.4]$
 - All biases $b_r = b_z = b_h = 0$
 
@@ -131,7 +131,7 @@ The GRU saves $60,200$ parameters (exactly $25\%$ fewer parameters than the LSTM
 **Q1.** What are the two main structural simplifications that a GRU makes relative to an LSTM?
 
 > **Answer:**
-> A GRU (1) **combines the forget and input gates into a single "update" gate ($z_t$)** and (2) **eliminates the separate cell state vector ($C_t$) entirely**, using only a single hidden state vector $h_t$.
+> A GRU (1) **combines the forget and input gates into a single "update" gate ($z_t $)** and (2) **eliminates the separate cell state vector ($C_t $) entirely**, using only a single hidden state vector $h_t$.
 
 **Q2.** Write the 4 mathematical equations of a GRU cell and explain the role of the reset gate $r_t$ versus the update gate $z_t$.
 
@@ -144,8 +144,8 @@ The GRU saves $60,200$ parameters (exactly $25\%$ fewer parameters than the LSTM
 > h_t &= (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t
 > \end{aligned}$$
 >
-> - **Reset gate ($r_t$):** Multiplies $h_{t-1}$ inside the candidate calculation ($r_t \odot h_{t-1}$), controlling how much of the past hidden state is used when proposing new candidate content $\tilde{h}_t$ (allowing the model to drop irrelevant past history when $r_t \approx 0$).
-> - **Update gate ($z_t$):** Acts as a coupled forget-and-input gate that interpolates between retaining the previous state $h_{t-1}$ (weighted by $1 - z_t$) and adopting the new candidate $\tilde{h}_t$ (weighted by $z_t$).
+> - **Reset gate ($r_t $):** Multiplies $h_{t-1}$ inside the candidate calculation ($r_t \odot h_{t-1} $), controlling how much of the past hidden state is used when proposing new candidate content $\tilde{h}_t$ (allowing the model to drop irrelevant past history when $r_t \approx 0$).
+> - **Update gate ($z_t $):** Acts as a coupled forget-and-input gate that interpolates between retaining the previous state $h_{t-1}$ (weighted by $1 - z_t$) and adopting the new candidate $\tilde{h}_t$ (weighted by $z_t$).
 
 **Q3.** How do a GRU's parameter count and training speed compare to an LSTM's, and why?
 

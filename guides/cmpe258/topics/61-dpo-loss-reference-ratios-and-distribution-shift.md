@@ -61,7 +61,7 @@ Because the policy already shifted probability upward on $y_w$ and downward on $
 
 ### Example 2: Loss at initialization (policy equal to reference)
 
-At the start of DPO training, the trainable policy equals the frozen reference policy ($\pi_\theta = \pi_{\text{ref}}$). Both log-ratios equal zero ($\Delta_w = 0, \Delta_l = 0$), so the margin is $m = 0$, $\sigma(0) = 0.5$, and:
+At the start of DPO training, the trainable policy equals the frozen reference policy ($\pi_\theta = \pi_{\text{ref}} $). Both log-ratios equal zero ($\Delta_w = 0, \Delta_l = 0 $), so the margin is $m = 0$, $\sigma(0) = 0.5$, and:
 
 $$
 \mathcal{L}_{\text{DPO}} = -\ln(0.5) = \ln 2 \approx 0.6931
@@ -71,7 +71,7 @@ This provides a useful sanity check when monitoring initial training loss.
 
 ### Example 3: Scaling the margin with a larger beta
 
-Keep the exact same shifts from Example 1 ($\Delta_w = +2.0, \Delta_l = -1.0$) and increase $\beta$ from $0.1$ to $0.5$:
+Keep the exact same shifts from Example 1 ($\Delta_w = +2.0, \Delta_l = -1.0 $) and increase $\beta$ from $0.1$ to $0.5$:
 
 1. Scaled margin: $m = 0.5 \times (2.0 - (-1.0)) = 1.50$.
 2. Sigmoid probability: $\sigma(1.50) = \frac{1}{1 + e^{-1.50}} = \frac{1}{1.2231} = 0.8176$.
@@ -89,9 +89,9 @@ At larger $\beta$, the same policy shift produces a much larger margin and a sma
 
 > **Answer:** For each pair $(x, y_w, y_l)$, DPO computes the log probability ratio $\log(\pi_\theta / \pi_{\text{ref}})$ for the chosen and rejected responses, takes their difference $\Delta_w - \Delta_l$, scales by $\beta$, applies the logistic sigmoid $\sigma$, and takes the negative log. Under the Bradley-Terry model, substituting the implicit reward $r_\theta(x, y) = \beta \log(\pi_\theta / \pi_{\text{ref}}) + \beta \log Z(x)$ into $r_\theta(x, y_w) - r_\theta(x, y_l)$ cancels the prompt-dependent partition function $\beta \log Z(x)$.
 
-**Q3.** Compute the DPO loss when $\beta = 0.1$, the chosen log-ratio shift is $+2.0$, and the rejected log-ratio shift is $-1.0$, and compare it to the initial loss at $\pi_\theta = \pi_{\text{ref}}$.
+**Q3.** Explain why the DPO loss equals $\ln 2$ at initialization and what a loss below $\ln 2$ signals about the policy compared with the reference.
 
-> **Answer:** The scaled margin is $0.1 \times (2.0 - (-1.0)) = 0.30$. Evaluating the sigmoid gives $\sigma(0.30) = (1 + e^{-0.30})^{-1} \approx 0.5744$, and the loss is $-\ln(0.5744) \approx 0.5544$. At initialization ($\pi_\theta = \pi_{\text{ref}}$), both shifts are $0$ and the loss is $\ln 2 \approx 0.6931$, so the policy has improved on this preference pair.
+> **Answer:** At initialization $\pi_\theta = \pi_{\text{ref}}$, so both log-ratio shifts are $0$, the scaled margin is $0$, $\sigma(0) = 0.5$, and the loss is $-\ln(0.5) = \ln 2 \approx 0.6931$. This is a useful sanity check on the first training step. A loss below $\ln 2$ means the margin $\beta(\Delta_w - \Delta_l)$ is positive, so the policy has raised the chosen response relative to the rejected response compared with the reference, which is the desired direction.
 
 **Q4.** What is off-policy distribution shift in DPO, and why does it make DPO less suitable for complex multi-step reasoning?
 

@@ -43,11 +43,11 @@ $$
 J_{\text{total}}(\theta) = J(\theta) + \lambda \|\theta\|_1 = J(\theta) + \lambda \sum_i \lvert \theta_i \rvert, \quad \nabla_\theta J_{\text{total}}(\theta) = \nabla_\theta J(\theta) + \lambda \, \text{sign}(\theta)
 $$
 
-- **Effect:** Applies a constant-magnitude pull ($\pm \lambda$) toward zero regardless of how small a weight becomes, driving many small weights to **exact zero** and promoting **sparsity** (automatic feature selection).
+- **Effect:** Applies a constant-magnitude pull ($\pm \lambda $) toward zero regardless of how small a weight becomes, driving many small weights to **exact zero** and promoting **sparsity** (automatic feature selection).
 
 ### 2. AdamW vs. Adam + L2 Regularization (Loshchilov & Hutter, 2019)
 
-In **Vanilla SGD**, adding an L2 penalty $\frac{\lambda}{2}\|\theta\|_2^2$ to the loss function is mathematically identical to decoupled weight decay ($\theta \leftarrow (1 - \eta\lambda)\theta$). **In adaptive optimizers like Adam, they are NOT equivalent.**
+In **Vanilla SGD**, adding an L2 penalty $\frac{\lambda}{2}\|\theta\|_2^2$ to the loss function is mathematically identical to decoupled weight decay ($\theta \leftarrow (1 - \eta\lambda)\theta $). **In adaptive optimizers like Adam, they are NOT equivalent.**
 
 #### Why Standard Adam + L2 Regularization Fails
 
@@ -105,7 +105,7 @@ $$
 
 ### ELI5
 
-- **Adam + L2 vs. AdamW:** Imagine putting speed limiters on cars (weights), where the penalty is supposed to slow every speeding car by $5\%$. In **Adam + L2**, the speed limiter signal is routed through the shock absorbers ($\sqrt{\hat{v}_t}$): the wildest trucks bouncing over huge bumps (large gradients) have the stiffest shock absorbers, which muffle the speed limiter so the wildest vehicles barely get slowed down. **AdamW** wires the $5\%$ speed limiter directly to the engine ($(1 - \eta\lambda)\theta$), bypassing the shock absorbers so every vehicle slows down uniformly.
+- **Adam + L2 vs. AdamW:** Imagine putting speed limiters on cars (weights), where the penalty is supposed to slow every speeding car by $5\%$. In **Adam + L2**, the speed limiter signal is routed through the shock absorbers ($\sqrt{\hat{v}_t} $): the wildest trucks bouncing over huge bumps (large gradients) have the stiffest shock absorbers, which muffle the speed limiter so the wildest vehicles barely get slowed down. **AdamW** wires the $5\%$ speed limiter directly to the engine ($(1 - \eta\lambda)\theta $), bypassing the shock absorbers so every vehicle slows down uniformly.
 - **Label Smoothing:** If a teacher tells a student that multiple-choice Option B is $100.000\%$ certain and every other option is $0.000\%$, the student keeps shouting Option B louder and louder forever (pushing logits to $\pm\infty$). If the teacher says "assign $90\%$ confidence to Option B and split the remaining $10\%$ among the other choices," the student stops shouting once it hits $90\%$ and learns better-calibrated features.
 
 ## Worked Examples
@@ -119,10 +119,10 @@ Suppose two weights share the same current value $\theta_A = \theta_B = 10.0$, l
 
 Focusing solely on the **weight decay shrinkage portion** of the update at this step:
 
-1. **Under Standard Adam + L2 ($\Delta \theta_{\text{reg}} = -\frac{\eta \lambda \theta}{\sqrt{\hat{v}}}$):**
+1. **Under Standard Adam + L2 ($\Delta \theta_{\text{reg}} = -\frac{\eta \lambda \theta}{\sqrt{\hat{v}}} $):**
    - Weight $A$ shrinkage: $-\frac{0.01 \times 0.1 \times 10.0}{0.1} = -\frac{0.01}{0.1} = -0.10$ (shrinks by $1.0\%$).
    - Weight $B$ shrinkage: $-\frac{0.01 \times 0.1 \times 10.0}{100.0} = -\frac{0.01}{100.0} = -0.0001$ (shrinks by $0.001\%$, which is **$1000\times$ less regularization** than Weight $A$ simply because its historical gradients were large).
-2. **Under AdamW ($\Delta \theta_{\text{reg}} = -\eta \lambda \theta$):**
+2. **Under AdamW ($\Delta \theta_{\text{reg}} = -\eta \lambda \theta $):**
    - Weight $A$ shrinkage: $-0.01 \times 0.1 \times 10.0 = -0.01$ (shrinks by $0.1\%$).
    - Weight $B$ shrinkage: $-0.01 \times 0.1 \times 10.0 = -0.01$ (shrinks by $0.1\%$).
    - Both weights receive the exact same proportional shrinkage $(1 - \eta\lambda) = 0.999$.
@@ -137,8 +137,8 @@ $$
 
 Applying label smoothing with $\epsilon = 0.15$:
 
-- Correct class ($c = 1$): $1 - \epsilon = 1 - 0.15 = 0.85$
-- Incorrect classes ($c \in \{0, 2, 3\}$): $\frac{\epsilon}{k - 1} = \frac{0.15}{4 - 1} = \frac{0.15}{3} = 0.05$
+- Correct class ($c = 1 $): $1 - \epsilon = 1 - 0.15 = 0.85$
+- Incorrect classes ($c \in \{0, 2, 3\} $): $\frac{\epsilon}{k - 1} = \frac{0.15}{4 - 1} = \frac{0.15}{3} = 0.05$
 - Resulting smoothed target vector:
 
 $$
@@ -151,7 +151,7 @@ The entries sum to $0.05 + 0.85 + 0.05 + 0.05 = 1.00$, and the model only needs 
 
 **Q1.** Why is adding an L2 penalty $\frac{\lambda}{2}\|\theta\|_2^2$ to the loss function equivalent to weight decay in vanilla SGD, but NOT equivalent to decoupled weight decay in Adam?
 
-> **Answer:** In vanilla SGD, adding $\frac{\lambda}{2}\|\theta\|_2^2$ adds $\lambda \theta$ to the gradient, yielding $\theta_t = \theta_{t-1} - \eta(g_t + \lambda\theta_{t-1}) = (1 - \eta\lambda)\theta_{t-1} - \eta g_t$, which is identical to multiplying $\theta_{t-1}$ by $(1 - \eta\lambda)$. In Adam, anything added to the loss gradient is accumulated into $m_t$ and $v_t$ and divided by the per-parameter adaptive scale $\sqrt{\hat{v}_t} + \epsilon$. Consequently, the L2 penalty $\lambda \theta_{t-1}$ gets divided by $\sqrt{\hat{v}_t}$, meaning weights with large historical gradients ($\hat{v}_t \gg 0$) receive almost no regularization shrinkage. AdamW fixes this by subtracting $\eta\lambda\theta_{t-1}$ directly from the weights outside the $\frac{1}{\sqrt{\hat{v}_t} + \epsilon}$ adaptive term.
+> **Answer:** In vanilla SGD, adding $\frac{\lambda}{2}\|\theta\|_2^2$ adds $\lambda \theta$ to the gradient, yielding $\theta_t = \theta_{t-1} - \eta(g_t + \lambda\theta_{t-1}) = (1 - \eta\lambda)\theta_{t-1} - \eta g_t$, which is identical to multiplying $\theta_{t-1}$ by $(1 - \eta\lambda)$. In Adam, anything added to the loss gradient is accumulated into $m_t$ and $v_t$ and divided by the per-parameter adaptive scale $\sqrt{\hat{v}_t} + \epsilon$. Consequently, the L2 penalty $\lambda \theta_{t-1}$ gets divided by $\sqrt{\hat{v}_t}$, meaning weights with large historical gradients ($\hat{v}_t \gg 0 $) receive almost no regularization shrinkage. AdamW fixes this by subtracting $\eta\lambda\theta_{t-1}$ directly from the weights outside the $\frac{1}{\sqrt{\hat{v}_t} + \epsilon}$ adaptive term.
 
 **Q2.** Compare the mathematical loss penalties, gradients, and resulting weight distributions of L1 versus L2 regularization.
 
@@ -160,9 +160,9 @@ The entries sum to $0.05 + 0.85 + 0.05 + 0.05 = 1.00$, and the model only needs 
 > - **L2 Regularization:** Adds $\frac{\lambda}{2}\|w\|_2^2$ to the loss; its gradient contribution is $\lambda w$ (proportional to the weight's magnitude). Large weights are penalized strongly while tiny weights receive negligible pull, producing dense networks with small, smoothly distributed weights.
 > - **L1 Regularization:** Adds $\lambda \|w\|_1$ to the loss; its gradient contribution is $\lambda \, \text{sign}(w) = \pm \lambda$ (constant magnitude regardless of weight size). Because small weights continue to be pushed toward zero at constant force $\lambda$, many weights reach exact $0$, producing **sparse** weight matrices.
 
-**Q3.** Explain why hard $0/1$ targets cause overconfidence and non-convergence under softmax cross-entropy loss, and show how label smoothing solves this for $k = 5$ classes with $\epsilon = 0.1$ when the true class is index $0$.
+**Q3.** Explain why hard $0/1$ targets cause overconfidence and non-convergence under softmax cross-entropy loss, and how label smoothing solves this.
 
-> **Answer:** Softmax computes $\hat{p}_c = \frac{e^{z_c}}{\sum_j e^{z_j}}$, which is strictly in $(0, 1)$ for any finite logits $z$. To match a hard target of $1$ on class $0$ and $0$ on all other classes, cross-entropy continually pushes $z_0 \to +\infty$ and $z_{c \neq 0} \to -\infty$, preventing the logit magnitudes from converging and promoting overfitting. Label smoothing replaces hard $0/1$ targets with finite probabilities inside $(0, 1)$: for $k = 5$ and $\epsilon = 0.1$, the correct class $0$ gets $1 - 0.1 = 0.90$, and each of the $k - 1 = 4$ incorrect classes gets $\frac{0.1}{5 - 1} = 0.025$, giving the target vector $[0.90, \; 0.025, \; 0.025, \; 0.025, \; 0.025]$.
+> **Answer:** Softmax computes $\hat{p}_c = \frac{e^{z_c}}{\sum_j e^{z_j}}$, which is strictly in $(0, 1)$ for any finite logits $z$. To match a hard target of $1$ on the true class and $0$ on all others, cross-entropy keeps pushing the true-class logit toward $+\infty$ and the other logits toward $-\infty$, so the logit magnitudes never converge and the model becomes overconfident and overfits. Label smoothing replaces the hard targets with finite probabilities inside $(0, 1)$: the true class gets $1 - \epsilon$ and each of the $k - 1$ other classes gets $\frac{\epsilon}{k - 1}$, so the target still sums to $1$. Cross-entropy then reaches its minimum at a finite logit gap, and the optimizer stops inflating the logits.
 
 **Q4.** Contrast the intervention point of **weight decay (L2)** with that of **label smoothing**, and identify which broader regularization family label smoothing belongs to.
 

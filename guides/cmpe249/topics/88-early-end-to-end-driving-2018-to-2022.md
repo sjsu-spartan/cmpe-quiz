@@ -76,8 +76,8 @@ Early end-to-end systems tried four clever tricks to help a single neural networ
 
 > **Answer:** All four use monolithic neural networks paired with auxiliary supervision heads, where the planning head is formulated as a direct waypoint regressor, a spatial heatmap decoder, or a sampled-trajectory cost scorer.
 
-**Q5.** Given ST-P3's reported nuScenes collision rates of 0.23%, 0.62%, and 1.27%, compute the three-horizon average collision rate and explain why collision rates rise monotonically across horizons.
+**Q5.** Given ST-P3's reported nuScenes collision rates of 0.23%, 0.62%, and 1.27%, what trend do they show and why do collision rates rise across horizons?
 
-> **Answer:** The three-horizon average is $(0.23 + 0.62 + 1.27) / 3 = 2.12 / 3 \approx 0.71\%$. Collision rates grow at longer prediction horizons because small heading errors compound spatially over time and surrounding agents' future motion becomes increasingly uncertain.
+> **Answer:** The rates increase with the prediction horizon. Collision rates grow at longer horizons because small heading errors compound spatially over time and surrounding agents' future motion becomes increasingly uncertain.
 
 ---

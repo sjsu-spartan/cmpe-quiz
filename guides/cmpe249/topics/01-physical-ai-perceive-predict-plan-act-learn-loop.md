@@ -33,11 +33,15 @@ This five-stage loop also explains the distinction between Autonomous Driving an
 - **Stage-ablation effects:** A system with only Perception and Control is purely reactive because it cannot forecast agent intent (Prediction) or weigh goals, constraints, and risk (Planning).
 - **Autonomous Driving vs. Intelligent Autonomous Systems:** Intelligent Autonomous Systems generalizes the same five-stage loop beyond cars to diverse embodied physical domains.
 
+### ELI5
+
+Think of a delivery driver. They look around (perception), guess what the other drivers will do (prediction), pick a route and speed (planning), and work the wheel and pedals (control). After the shift they review what went wrong and adjust (the learning loop). A system that does all five steps and feeds results back into training is Physical AI. Having a camera or running on a small onboard chip is not enough by itself. Take away prediction and the driver can only react to what is right in front of them.
+
 ## Worked Examples
 
 ### Real-Time Loop Latency Budget vs. Offline Learning Loop
 
-Consider an autonomous vehicle traveling at $v = 25\text{ m/s}$ ($90\text{ km/h}$) whose online autonomy stack runs at $f = 10\text{ Hz}$.
+Consider an autonomous vehicle traveling at $v = 25\text{ m/s}$ ($90\text{ km/h} $) whose online autonomy stack runs at $f = 10\text{ Hz}$.
 
 1. **Online cycle period:** Running at $10\text{ Hz}$ gives a per-cycle real-time budget of:
 
@@ -67,9 +71,9 @@ $$d = v \cdot T_{\text{online}} = 25\text{ m/s} \times 0.095\text{ s} = 2.375\te
 
 > **Answer:** The system can still sense the environment (Perception) and forecast how surrounding agents might move (Prediction), but it loses the ability to translate goals, constraints, and safety risk into a deliberate trajectory. Control is left without a reasoned, goal-directed path to track.
 
-**Q4.** An online autonomy stack runs at $f = 10\text{ Hz}$ on a vehicle moving at $v = 25\text{ m/s}$, with stage latencies of $45\text{ ms}$ (Perception), $20\text{ ms}$ (Prediction), $25\text{ ms}$ (Planning), and $5\text{ ms}$ (Control). Does it meet its cycle budget, and how far does the vehicle travel during one sense-to-act cycle?
+**Q4.** Why must the combined latency of the online stages fit inside one cycle period, why is the Learning loop left out of that budget, and why does vehicle speed make an overrun more costly?
 
-> **Answer:** The cycle budget is $T_{\text{cycle}} = 1 / 10\text{ Hz} = 100\text{ ms}$. Total online latency is $45 + 20 + 25 + 5 = 95\text{ ms}$, which fits within the $100\text{ ms}$ deadline with $5\text{ ms}$ of margin. During those $95\text{ ms}$, the vehicle travels $d = 25 \times 0.095 = 2.375\text{ m}$.
+> **Answer:** Perception, Prediction, Planning, and Control run in sequence on each frame, so their summed latency must stay below the cycle period set by the loop frequency. The Learning loop runs asynchronously outside this budget and closes the outer improvement cycle across driving sessions. Distance traveled during one latency window is speed times latency, so a faster vehicle covers more distance before its action takes effect.
 
 **Q5.** How does Intelligent Autonomous Systems relate to Autonomous Driving under this five-stage architecture?
 

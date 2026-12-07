@@ -44,7 +44,7 @@ A central goal in modern NLP is training a single pretrained model that handles 
 | **Pretraining Objective** | Denoising autoencoder (reconstruct full original text from 5 corruption types) | Span corruption (decode only removed spans marked by unique sentinels) |
 | **Decoder Target Length** | Full document length $T$ | Short target length $M \ll T$ (removed spans plus sentinels) |
 | **Multi-Task Interface** | Standard task finetuning (full seq2seq for generation, encoder-only option for classification) | Unified text-to-text with natural-language task prefixes |
-| **Key Downstream Strengths** | Strong on reconstruction-style tasks (summarization, infilling, dialogue) and robust to noisy inputs | Broad multi-task generality across classification, regression, QA, and generation (extended by Flan-T5) |
+| **Key Downstream Strengths** | Strong on reconstruction-style tasks (summarization, infilling, dialogue) and tolerant of noisy inputs | Broad multi-task generality across classification, regression, QA, and generation (extended by Flan-T5) |
 
 ### Common Pitfalls
 
@@ -65,8 +65,8 @@ Original text: `Thank you for inviting me to your party last week.`
 
 Suppose two spans are selected for corruption: `for inviting` (2 words) and `to your party` (3 words). Each span is replaced by a unique sentinel token:
 
-- **Encoder input ($\tilde{x}$):** `Thank you <X> me <Y> last week.`
-- **Decoder target ($y$):** `<X> for inviting <Y> to your party <Z>`
+- **Encoder input ($\tilde{x} $):** `Thank you <X> me <Y> last week.`
+- **Decoder target ($y $):** `<X> for inviting <Y> to your party <Z>`
 
 Notice two properties:
 1. The unique sentinels `<X>` and `<Y>` align each generated span unambiguously to its slot in the input, while `<Z>` signals the end of the corrupted-span target.
@@ -102,7 +102,7 @@ Because `facebook/bart-large-cnn` is finetuned on CNN/Daily Mail news articles, 
 
 **Q1.** Both BART and T5 use an Encoder-Decoder Transformer architecture. Describe the key difference in their pretraining objectives and explain how this difference affects pretraining efficiency and downstream strengths.
 
-> **Answer:** BART is pretrained as a denoising autoencoder across five corruption types (token masking, token deletion, text infilling, sentence permutation, and document rotation) and trains the decoder to reconstruct the *entire* original text. This multi-corruption objective makes BART strong on reconstruction-style tasks (summarization, infilling, dialogue) and robust to noisy inputs. T5 is pretrained with span corruption, replacing variable-length spans with unique sentinel tokens and decoding *only* the removed spans delimited by those sentinels. Because the target is much shorter than the full document, T5 pretraining is computationally faster per step, and combining it with text-to-text task prefixes makes T5 broadly general-purpose across classification, regression, QA, and generation.
+> **Answer:** BART is pretrained as a denoising autoencoder across five corruption types (token masking, token deletion, text infilling, sentence permutation, and document rotation) and trains the decoder to reconstruct the *entire* original text. This multi-corruption objective makes BART strong on reconstruction-style tasks (summarization, infilling, dialogue) and tolerant of noisy inputs. T5 is pretrained with span corruption, replacing variable-length spans with unique sentinel tokens and decoding *only* the removed spans delimited by those sentinels. Because the target is much shorter than the full document, T5 pretraining is computationally faster per step, and combining it with text-to-text task prefixes makes T5 broadly general-purpose across classification, regression, QA, and generation.
 
 **Q2.** Explain how T5's text-to-text framework enables one set of model weights to handle sentiment classification, machine translation, and STS-B similarity regression simultaneously, and identify what selects the active task.
 

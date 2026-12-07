@@ -6,7 +6,7 @@
 
 Deformable DETR (Zhu et al., 2021) directly solves the two main engineering bottlenecks of original DETR (slow $500$-epoch convergence and weak small-object detection) while keeping set prediction and Hungarian bipartite matching intact. Both bottlenecks stem from the cost of running dense global self-attention over high-resolution feature maps.
 
-**Core innovation: multi-scale deformable attention.** Instead of attending to every spatial location across the feature map, each query attends only to a small, fixed number $K$ of learned sampling points (typically $K = 4$) per attention head and per feature-pyramid level $l \in \{1, \dots, L\}$ (typically $L = 4$ scales at strides $8, 16, 32, 64$). Each sampling location is computed by adding a learned query-conditioned offset to a base reference point:
+**Core innovation: multi-scale deformable attention.** Instead of attending to every spatial location across the feature map, each query attends only to a small, fixed number $K$ of learned sampling points (typically $K = 4 $) per attention head and per feature-pyramid level $l \in \{1, \dots, L\}$ (typically $L = 4$ scales at strides $8, 16, 32, 64 $). Each sampling location is computed by adding a learned query-conditioned offset to a base reference point:
 
 $$
 p_{lqhk} = p_{lqh}^{\text{ref}} + \Delta p_{lqhk}
@@ -35,6 +35,10 @@ where $q$ indexes the query, $h \in \{1, \dots, M\}$ indexes the attention head,
 
 A frequent misconception is that sparse attention reduces how many objects the detector can output. In practice, every decoder query still predicts a class and bounding box across all pyramid scales. What becomes sparse is where each query looks: instead of computing dot products against tens of thousands of background pixels, each query checks $K = 4$ learned points around its reference anchor at each scale. Output capacity is unchanged while attention compute drops dramatically.
 
+### ELI5
+
+Regular attention makes every pixel look at every other pixel, which is expensive at high resolution. Deformable DETR lets each query look at only a handful of spots (4 per scale), and it learns where those spots should be by shifting them away from a reference point. Because it samples from several image scales at once, small objects are covered too. The model still outputs the same number of boxes, so only the looking is sparse. The cost then grows in proportion to the number of tokens instead of their square, and training takes about a tenth as many epochs.
+
 ## Worked Examples
 
 **Comparing attention operations per head on a stride-$8$ feature map ($100 \times 160 = 16{,}000$ tokens):**
@@ -62,7 +66,7 @@ For that stride-$8$ level, deformable attention performs $1{,}000\times$ fewer a
 > **Answer:** No. Deformable DETR preserves the full set of $N$ decoder object queries and outputs a class and box for every query. Sparsity applies strictly to the internal attention sampling ($K$ learned points per scale instead of all feature pixels).
 
 **Q3.** How does Deformable DETR achieve multi-scale aggregation without a separate FPN?
-> **Answer:** Each query's deformable attention layer directly samples $K$ points from every backbone feature level $l \in \{1, \dots, L\}$ (e.g., strides $8, 16, 32, 64$) in one unified operation, aggregating multi-scale features directly inside attention.
+> **Answer:** Each query's deformable attention layer directly samples $K$ points from every backbone feature level $l \in \{1, \dots, L\}$ (e.g., strides $8, 16, 32, 64 $) in one unified operation, aggregating multi-scale features directly inside attention.
 
 **Q4.** How do Deformable DETR's training schedule and small-object accuracy compare to vanilla DETR?
 > **Answer:** Deformable DETR converges in roughly $50$ epochs instead of vanilla DETR's roughly $500$ epochs (a $10\times$ reduction) while achieving higher COCO AP, especially on small objects.

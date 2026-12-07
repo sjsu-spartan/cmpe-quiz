@@ -21,7 +21,7 @@ $$
 \text{IoU}_c = \frac{\text{TP}_c}{\text{TP}_c + \text{FP}_c + \text{FN}_c}
 $$
 
-  Mean IoU ($\text{mIoU}$) averages $\text{IoU}_c$ equally across all occupied semantic classes, answering whether the predicted dense 3D volume overlaps the ground-truth volume.
+  Mean IoU ($\text{mIoU} $) averages $\text{IoU}_c$ equally across all occupied semantic classes, answering whether the predicted dense 3D volume overlaps the ground-truth volume.
 - **Strengths and weaknesses of voxel mIoU.**
   - *Strength:* Evaluates the entire visible 3D volume and checks full semantic occupancy agreement.
   - *Class frequency imbalance:* Large static classes (such as buildings or roads with thousands of voxels) vastly outnumber small actors (such as pedestrians with tens of voxels) in pooled voxel counts and unweighted training losses. Although class-averaged mIoU weights every class equally, extreme voxel imbalance still degrades rare-class learning and increases per-class IoU variance.
@@ -81,7 +81,7 @@ $$
 \text{IoU}_{\text{pooled}} = \frac{9{,}002}{9{,}002 + 503 + 1{,}008} = \frac{9{,}002}{10{,}513} \approx 0.856
 $$
 
-The pooled score closely tracks the building ($0.856$ vs. $0.857$) because the pedestrian contributes almost no voxels, while class-averaged mIoU drops to $0.506$ because both classes carry equal weight.
+The pooled score closely tracks the building ($0.856$ vs. $0.857 $) because the pedestrian contributes almost no voxels, while class-averaged mIoU drops to $0.506$ because both classes carry equal weight.
 
 **3. RayIoU across three simulated rays.** Evaluate over distance thresholds $\delta \in \{1, 2, 4\}\text{ m}$:
 
@@ -93,7 +93,7 @@ $$
 \text{RayIoU} = \frac{\frac{2}{3} + 0 + 1}{3} = \frac{5}{9} \approx 0.556
 $$
 
-**4. Boundary shift sensitivity.** Consider a thin object $2$ voxels wide whose prediction is shifted sideways by $1$ voxel. Along one row, only $1$ voxel overlaps out of a union of $3$ voxels, giving $\text{IoU} = \frac{1}{3} \approx 0.333$. If the voxel resolution is smaller than $1\text{ m}$ (for example $0.4\text{ m}$), a ray hitting the shifted surface still has depth error well under $1\text{ m}$ and passes the tightest RayIoU threshold.
+**4. Boundary shift sensitivity.** Consider a thin object $2$ voxels wide whose prediction is shifted sideways by $1$ voxel. Along one row, only $1$ voxel overlaps out of a union of $3$ voxels, giving $\text{IoU} = \frac{1}{3} \approx 0.333$. If the voxel resolution is smaller than $1\text{ m}$ (for example $0.4\text{ m} $), a ray hitting the shifted surface still has depth error well under $1\text{ m}$ and passes the tightest RayIoU threshold.
 
 ## Practice Questions
 
@@ -105,13 +105,13 @@ $$
 
 > **Answer:** $\text{RayIoU} = \mathbb{E}_{r,\delta}[\mathbb{I}(c_r = c_r^* \land \lvert d_r - d_r^* \rvert \le \delta)]$ with $\delta \in \{1, 2, 4\}\text{ m}$. The first condition requires the predicted semantic class $c_r$ at the first hit surface to match the ground-truth class $c_r^*$. The second requires the absolute depth error $\lvert d_r - d_r^* \rvert$ along the ray to be at most $\delta$. Both must hold simultaneously.
 
-**Q3.** Compute class IoU for a pedestrian with $\text{TP} = 2$, $\text{FP} = 3$, $\text{FN} = 8$, and compute class-averaged mIoU when combined with a building whose IoU is $0.857$.
+**Q3.** Why does a rare class such as a pedestrian with very few voxels pull class-averaged mIoU down strongly, and how does this differ from pooled IoU?
 
-> **Answer:** Pedestrian IoU is $\frac{2}{2 + 3 + 8} = \frac{2}{13} \approx 0.154$. Class-averaged mIoU is $\frac{0.857 + 0.154}{2} \approx 0.506$. Even though the pedestrian has very few voxels, its low class IoU pulls the equal-weighted mIoU down strongly.
+> **Answer:** Class-averaged mIoU takes an unweighted mean of per-class IoU, so a low pedestrian IoU counts as much as a high building IoU despite the small voxel count. Pooled IoU sums counts across classes first, so the few pedestrian voxels barely change the result and the score tracks the large classes.
 
-**Q4.** Three rays achieve RayIoU scores of $\frac{2}{3}$, $0$, and $1$. Compute the mean RayIoU and explain what aspect of 3D geometry RayIoU cannot evaluate.
+**Q4.** Why does mean RayIoU over rays that score full, partial, and zero credit still say nothing about hidden volume, and what aspect of 3D geometry can RayIoU not evaluate?
 
-> **Answer:** The mean RayIoU is $\frac{2/3 + 0 + 1}{3} = \frac{5}{9} \approx 0.556$. RayIoU cannot evaluate hidden or occluded volume because each simulated ray stops at the first visible surface, leaving the interior of vehicles and space behind walls untested.
+> **Answer:** Each ray scores by whether its first hit surface has the right class and a depth error within the thresholds, then scores are averaged over rays. Because each simulated ray stops at the first visible surface, RayIoU cannot evaluate hidden or occluded volume, leaving the interior of vehicles and space behind walls untested.
 
 **Q5.** When should Tail-IoU be reported alongside voxel mIoU, and what is its main statistical drawback?
 

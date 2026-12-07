@@ -48,7 +48,7 @@ v^T J = \begin{bmatrix} \frac{\partial \mathcal{L}}{\partial y_1} & \cdots & \fr
 = \left(\frac{\partial \mathcal{L}}{\partial x}\right)^T
 $$
 
-When `loss` is a scalar ($m = 1$), calling `loss.backward()` implicitly passes $v = [1.0]$. When calling `.backward(gradient=v)` on a non-scalar tensor, the vector `v` of matching shape must be supplied explicitly.
+When `loss` is a scalar ($m = 1 $), calling `loss.backward()` implicitly passes $v = [1.0]$. When calling `.backward(gradient=v)` on a non-scalar tensor, the vector `v` of matching shape must be supplied explicitly.
 
 ### Gradient Accumulation and the 5-Step Training Loop
 

@@ -6,7 +6,7 @@
 
 Camera-based 3D semantic occupancy evolved in two clear steps: first proving that dense 3D semantic scenes can be inferred from 2D images without LiDAR priors, and then compressing the 3D representation to overcome the cubic memory bottleneck of dense voxel grids.
 
-MonoScene (CVPR 2022) demonstrated monocular 3D semantic scene completion (SSC) from a single RGB image using Feature Line of Sight Projection (FLoSP), 3D spatial context reasoning, and a multi-objective affinity loss. However, applying 3D convolutions or attention directly over a dense voxel grid scales poorly in memory. TPVFormer (CVPR 2023) addresses this bottleneck by factorizing 3D space onto three orthogonal 2D planes ($XY$, $XZ$, and $YZ$), reducing spatial feature storage from $O(XYZ)$ to $O(XY + XZ + YZ)$ while reconstructing any 3D point feature by summing the three plane lookups.
+MonoScene (CVPR 2022) demonstrated monocular 3D semantic scene completion (SSC) from a single RGB image using Feature Line of Sight Projection (FLoSP), 3D spatial context reasoning, and a multi-objective affinity loss. However, applying 3D convolutions or attention directly over a dense voxel grid scales poorly in memory. TPVFormer (CVPR 2023) addresses this bottleneck by factorizing 3D space onto three orthogonal 2D planes ($XY$, $XZ$, and $YZ $), reducing spatial feature storage from $O(XYZ)$ to $O(XY + XZ + YZ)$ while reconstructing any 3D point feature by summing the three plane lookups.
 
 ## Key Concepts
 
@@ -23,15 +23,15 @@ $$F_{\text{3D}}(\mathbf{x}_i) = \sum_{s} F_{\text{2D}, s}\!\left(\pi_s(\mathbf{x
 - **3D Context Relation Prior (CRP) and occlusion reasoning:** Because ray-aligned voxels share the same lifted 2D feature, MonoScene adds a 3D context relation module (the 3D Context Relation Prior with spatial context reasoning) inside the 3D network to model relationships across spatial regions and infer which voxel along a ray holds the visible surface versus empty or occluded space behind it. A completion head then predicts a per-voxel probability distribution over semantic classes (including free space).
 - **Multi-objective loss (Semantic SCAL and Geometric SCAL):** MonoScene trains with a five-term composite loss rather than plain per-voxel cross-entropy alone. Key components include **Semantic SCAL** (Scene-Class Affinity Loss), which optimizes class-wise precision, recall, and specificity across semantic categories, and **Geometric SCAL**, which separates binary geometric occupancy (where physical matter exists) from semantic identity (what class it belongs to).
 - **Cubic memory bottleneck of dense voxel grids:** Operating with 3D convolutions or attention across a dense volume of size $N \times N \times N$ scales as $O(N^3)$, and even rectangular driving grids such as $200 \times 200 \times 16$ contain $640{,}000$ voxel locations, making full-volume processing expensive in memory and compute.
-- **TPVFormer (CVPR 2023) tri-perspective factorization:** TPVFormer projects 3D space onto three orthogonal 2D planes: top ($XY$), side ($XZ$), and front ($YZ$), maintaining three query grids $Q_{xy}$, $Q_{xz}$, and $Q_{yz}$. To reconstruct the feature vector at any 3D point $p = (x, y, z)$, it samples each plane at the corresponding coordinate pair and sums the three vectors:
+- **TPVFormer (CVPR 2023) tri-perspective factorization:** TPVFormer projects 3D space onto three orthogonal 2D planes: top ($XY $), side ($XZ $), and front ($YZ $), maintaining three query grids $Q_{xy}$, $Q_{xz}$, and $Q_{yz}$. To reconstruct the feature vector at any 3D point $p = (x, y, z)$, it samples each plane at the corresponding coordinate pair and sums the three vectors:
 
 $$f_{\text{3D}}(x, y, z) = F_{xy}(x, y) + F_{xz}(x, z) + F_{yz}(y, z)$$
 
 - **Deformable cross-attention lifting into TPV planes:** Each query on a TPV plane samples a pillar of 3D reference points along the collapsed orthogonal axis, projects those 3D points into each camera view $c$, and aggregates image features via deformable attention. For a query $q_{xy}$ on the $XY$ plane, lifting samples a vertical pillar along $z$:
 
-$$q'_{xy} = \sum_{c} \sum_{z} \operatorname{DeformAttn}\!\left(q_{xy},\, \pi_c(x, y, z),\, F_c\right)$$
+$$q'_{xy} = \sum_{c} \sum_{z} \mathrm{DeformAttn}\!\left(q_{xy},\, \pi_c(x, y, z),\, F_c\right)$$
 
-- **Memory complexity and aspect-ratio sensitivity:** Replacing a dense 3D tensor with three 2D planes reduces spatial feature locations from $O(XYZ)$ to $O(XY + XZ + YZ)$. Assuming equal channel width, the exact reduction factor depends strongly on the vertical dimension $Z$: a cubic $200 \times 200 \times 200$ grid drops by $66.7\times$ (roughly $67\times$), whereas a flattened driving grid of $200 \times 200 \times 16$ drops by $13.8\times$. Total network memory savings also depend on the 2D image backbone, cross-attention layers, and decoder heads.
+- **Memory complexity and aspect-ratio sensitivity:** Replacing a dense 3D tensor with three 2D planes reduces spatial feature locations from $O(XYZ)$ to $O(XY + XZ + YZ)$. Assuming equal channel width, the exact reduction factor depends strongly on the vertical dimension $Z$: a cubic $200 \times 200 \times 200$ grid drops by $66.7\times$ (roughly $67\times $), whereas a flattened driving grid of $200 \times 200 \times 16$ drops by $13.8\times$. Total network memory savings also depend on the 2D image backbone, cross-attention layers, and decoder heads.
 
 ### Common Pitfalls
 
@@ -68,7 +68,7 @@ $$f_{\text{3D}}(x, y, z) = 1.0 + 0.5 + 0.25 = 1.75$$
 
 **3. TPV feature-location savings on $200 \times 200 \times 16$ vs. $200 \times 200 \times 200$.**
 
-- **Driving grid ($200 \times 200 \times 16$):**
+- **Driving grid ($200 \times 200 \times 16 $):**
 
 $$N_{\text{dense}} = 200 \times 200 \times 16 = 640{,}000$$
 
@@ -76,7 +76,7 @@ $$N_{\text{TPV}} = (200 \times 200) + (200 \times 16) + (200 \times 16) = 40{,}0
 
 $$\text{Ratio} = \frac{640{,}000}{46{,}400} \approx 13.8\times$$
 
-- **Cubic grid ($200 \times 200 \times 200$):**
+- **Cubic grid ($200 \times 200 \times 200 $):**
 
 $$N_{\text{dense}} = 200^3 = 8{,}000{,}000$$
 
@@ -92,17 +92,17 @@ This comparison shows that the commonly cited $\approx 67\times$ reduction corre
 
 > **Answer:** For each voxel center $(x, y, z)$ in a dense 3D grid, FLoSP projects the 3D coordinate onto the 2D image plane using camera intrinsics $K$ and samples the 2D feature map: $f_{\text{3D}}(x, y, z) = F_{\text{2D}}(\pi_K(x, y, z))$ (summed across feature scales). FLoSP does not estimate depth, so every voxel along the same viewing ray projects to the same pixel and receives identical image features; downstream 3D context reasoning must resolve which voxel is actually occupied.
 
-**Q2.** Given pinhole intrinsics $f_x = f_y = 1000$, $c_x = 800$, $c_y = 450$, verify that voxels $(2, 1, 10)$ and $(4, 2, 20)$ receive the same FLoSP feature.
+**Q2.** Why do voxels at $(2, 1, 10)$ and $(4, 2, 20)$ receive the same FLoSP feature under a pinhole camera?
 
-> **Answer:** For $(2, 1, 10)$, $u = 1000(2/10) + 800 = 1000$ and $v = 1000(1/10) + 450 = 550$. For $(4, 2, 20)$, $u = 1000(4/20) + 800 = 1000$ and $v = 1000(2/20) + 450 = 550$. Because $(4, 2, 20) = 2 \cdot (2, 1, 10)$, both points lie on the same camera ray and sample pixel $(1000, 550)$.
+> **Answer:** Pinhole projection depends only on the ratios $X/Z$ and $Y/Z$. Because $(4, 2, 20) = 2 \cdot (2, 1, 10)$, both points lie on the same camera ray and project to the same pixel, so they sample identical image features.
 
 **Q3.** Write TPVFormer's 3D feature reconstruction rule and compare its spatial memory complexity against a dense voxel grid.
 
 > **Answer:** TPVFormer reconstructs the feature at $(x, y, z)$ by summing lookups from three orthogonal planes: $f_{\text{3D}}(x, y, z) = F_{xy}(x, y) + F_{xz}(x, z) + F_{yz}(y, z)$. Spatial feature storage drops from $O(XYZ)$ for a dense 3D grid to $O(XY + XZ + YZ)$ for the three 2D planes.
 
-**Q4.** Compute the ratio of dense voxel locations to TPV plane locations for $200 \times 200 \times 16$ and for $200 \times 200 \times 200$, and explain why the two ratios differ.
+**Q4.** Why does the TPV saving over a dense voxel grid differ between a $200 \times 200 \times 16$ driving grid and a $200 \times 200 \times 200$ cubic grid?
 
-> **Answer:** For $200 \times 200 \times 16$, the dense grid has $640{,}000$ locations and the three planes have $40{,}000 + 3{,}200 + 3{,}200 = 46{,}400$ locations, a ratio of $13.8\times$. For $200 \times 200 \times 200$, the dense grid has $8{,}000{,}000$ locations and the planes have $120{,}000$, a ratio of $66.7\times$. Because TPV compresses along the third axis, the savings factor grows with the smallest dimension $Z$; when $Z = 16$ is shallow, the $XY$ plane alone already represents $1/16$ of the dense volume.
+> **Answer:** Dense storage grows as $XYZ$ and TPV storage as $XY + XZ + YZ$. On the cubic grid the three planes are a small fraction of the volume, giving the commonly cited $\approx 67\times$ saving. On the driving grid the shallow $Z = 16$ means the $XY$ plane alone is already $1/16$ of the dense volume, so the saving is only about $13.8\times$.
 
 **Q5.** Why does MonoScene combine Semantic SCAL and Geometric SCAL inside a five-term composite loss instead of training with voxel-wise cross-entropy alone?
 

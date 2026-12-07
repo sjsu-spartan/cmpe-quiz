@@ -37,7 +37,7 @@ A standard convolution filters spatial neighborhoods and combines channels in a 
 
 $$\frac{\text{Cost}_{\text{DWS}}}{\text{Cost}_{\text{std}}} = \frac{D_K^2 \cdot M \cdot D_F^2 + M \cdot N \cdot D_F^2}{D_K^2 \cdot M \cdot N \cdot D_F^2} = \frac{1}{N} + \frac{1}{D_K^2}$$
 
-For $3 \times 3$ kernels ($D_K = 3$) and large channel counts ($N \gg 9$), depthwise separable convolution uses approximately $8\times$ to $9\times$ fewer parameters and multiply-adds than a standard convolution.
+For $3 \times 3$ kernels ($D_K = 3 $) and large channel counts ($N \gg 9 $), depthwise separable convolution uses approximately $8\times$ to $9\times$ fewer parameters and multiply-adds than a standard convolution.
 
 ### 2. MobileNetV2: Inverted Residual Blocks
 
@@ -55,7 +55,7 @@ MobileNetV2 reverses this into a **narrow $\to$ wide $\to$ narrow** pattern call
 
 ### 3. Linear Bottlenecks and Failure Modes of ReLU in Narrow Layers
 
-A critical failure mode occurs when applying a non-linear activation like ReLU ($\max(0, x)$) to a low-dimensional (narrow/squeezed) tensor:
+A critical failure mode occurs when applying a non-linear activation like ReLU ($\max(0, x) $) to a low-dimensional (narrow/squeezed) tensor:
 
 - ReLU zeroes out all negative values, discarding information.
 - In wide layers with many channels, redundant channels can preserve the feature manifold even when negative activations are zeroed out.
@@ -68,7 +68,7 @@ Instead of standard unbounded ReLU, MobileNetV2 uses **ReLU6** on the expansion 
 
 $$\text{ReLU6}(x) = \min(\max(0, x), 6)$$
 
-By capping activations at a maximum value of $6$, the dynamic range left of the binary point is bounded within $[0, 6]$, which requires only $3$ bits ($2^3 = 8 > 6$). In low-precision fixed-point (e.g., 8-bit integer) inference on mobile hardware, capping the integer part guarantees that the remaining bits remain available for fractional precision right of the decimal point.
+By capping activations at a maximum value of $6$, the dynamic range left of the binary point is bounded within $[0, 6]$, which requires only $3$ bits ($2^3 = 8 > 6 $). In low-precision fixed-point (e.g., 8-bit integer) inference on mobile hardware, capping the integer part guarantees that the remaining bits remain available for fractional precision right of the decimal point.
 
 ### ELI5
 
@@ -143,7 +143,7 @@ Depthwise separable convolution reduces both parameter count and multiply-adds b
    - Output shape: $[28, 28, 24]$.
    - Parameters (conv weights only): $1 \times 1 \times 144 \times 24 = 3{,}456$.
 4. **Shortcut Addition:**
-   - Add original input $X$ ($[28, 28, 24]$) to the linear bottleneck output ($[28, 28, 24]$).
+   - Add original input $X$ ($[28, 28, 24] $) to the linear bottleneck output ($[28, 28, 24] $).
    - Final block output shape: $[28, 28, 24]$.
 
 ---
@@ -153,7 +153,7 @@ Depthwise separable convolution reduces both parameter count and multiply-adds b
 **Q1.** Explain how Depthwise Separable Convolution decomposes a standard convolution and state the two main efficiency benefits it provides in MobileNetV1.
 
 > **Answer:**
-> Depthwise Separable Convolution factors a standard convolution into two separate stages: (1) a **depthwise convolution** that applies a single spatial filter (e.g., $3 \times 3$) independently to each input channel without mixing channels, and (2) a **pointwise ($1 \times 1$) convolution** that linearly combines the depthwise outputs across all channels to create new feature maps. The two core benefits are a **smaller model size** (drastically fewer trainable parameters, e.g., $\sim 3.3\text{M}$ in MobileNetV1 vs. $\sim 60\text{M}$ in ResNet-152) and **smaller computational complexity** (fewer Multiplications and Additions / Multi-Adds).
+> Depthwise Separable Convolution factors a standard convolution into two separate stages: (1) a **depthwise convolution** that applies a single spatial filter (e.g., $3 \times 3$) independently to each input channel without mixing channels, and (2) a **pointwise ($1 \times 1 $) convolution** that linearly combines the depthwise outputs across all channels to create new feature maps. The two core benefits are a **smaller model size** (drastically fewer trainable parameters, e.g., $\sim 3.3\text{M}$ in MobileNetV1 vs. $\sim 60\text{M}$ in ResNet-152) and **smaller computational complexity** (fewer Multiplications and Additions / Multi-Adds).
 
 **Q2.** Contrast the channel-width progression of a standard ResNet bottleneck block with that of a MobileNetV2 inverted residual block. Why can MobileNetV2 afford to widen channels before the $3 \times 3$ spatial convolution?
 

@@ -10,7 +10,7 @@ How do neural networks turn unbounded real-valued layer outputs (logits) into ca
 
 ### 1. Odds, Log-Odds (Logits), and the Logistic Function
 
-- **Probability $p \in (0, 1)$:** The probability of the positive class ($y = 1$).
+- **Probability $p \in (0, 1)$:** The probability of the positive class ($y = 1 $).
 - **Odds:** The ratio of the probability that the event occurs to the probability that it does not occur:
 
 $$
@@ -29,7 +29,7 @@ $$
 \frac{p}{1 - p} = e^z \implies p = e^z(1 - p) \implies p(1 + e^z) = e^z \implies p = \frac{e^z}{1 + e^z} = \frac{1}{1 + e^{-z}} = \sigma(z)
 $$
 
-- **Logistic Regression as a Generalized Linear Model (GLM):** Logistic regression is a Generalized Linear Model because it applies a **non-linear link/transformation** (the logistic sigmoid $\sigma(\cdot)$) on top of an underlying **linear combination of inputs** ($z = w^T x + b$).
+- **Logistic Regression as a Generalized Linear Model (GLM):** Logistic regression is a Generalized Linear Model because it applies a **non-linear link/transformation** (the logistic sigmoid $\sigma(\cdot) $) on top of an underlying **linear combination of inputs** ($z = w^T x + b $).
 
 ### 2. Bernoulli Coin-Toss MLE and Binary Cross-Entropy (BCE)
 
@@ -52,7 +52,7 @@ When classifying across $K > 2$ classes, two strategies exist:
 
 | Strategy | Mechanism | Characteristics |
 | :--- | :--- | :--- |
-| **One-vs-All (One-vs-Rest)** | Trains **$K$ separate binary classifiers**, one per class $k$, where classifier $k$ treats class $k$ as positive ($1$) and "all other classes" combined as negative ($0$). | Outputs are independent sigmoid scores that do not automatically sum to $1.0$; class imbalance per binary sub-problem. |
+| **One-vs-All (One-vs-Rest)** | Trains **$K$ separate binary classifiers**, one per class $k$, where classifier $k$ treats class $k$ as positive ($1 $) and "all other classes" combined as negative ($0 $). | Outputs are independent sigmoid scores that do not automatically sum to $1.0$; class imbalance per binary sub-problem. |
 | **Softmax (Joint Multi-Class)** | Single network outputs a vector of $K$ raw logits $z = [z_1, \dots, z_K]^T$ and applies the **Softmax** function to produce a joint probability distribution over all $K$ classes simultaneously. | Generalizes sigmoid to $K$ classes: $\hat{p}_k > 0$ and $\sum_{k=1}^K \hat{p}_k = 1.0$. |
 
 **Softmax Formula:**
@@ -85,7 +85,7 @@ $$
 H(P, Q) = -\sum_{k=1}^K P(k) \log Q(k)
 $$
 
-- **When Cross-Entropy is Minimized ($Q = P$):** By Gibbs' inequality (since $H(P, Q) = H(P) + D_{\text{KL}}(P \parallel Q)$ and $D_{\text{KL}}(P \parallel Q) \ge 0$), cross-entropy satisfies:
+- **When Cross-Entropy is Minimized ($Q = P $):** By Gibbs' inequality (since $H(P, Q) = H(P) + D_{\text{KL}}(P \parallel Q)$ and $D_{\text{KL}}(P \parallel Q) \ge 0$), cross-entropy satisfies:
 
 $$
 H(P, Q) \ge H(P)
@@ -95,8 +95,8 @@ $$
 
 ### ELI5
 
-- **Odds vs. Log-Odds vs. Sigmoid:** If a team has an $80\%$ chance of winning ($p = 0.8$) and a $20\%$ chance of losing ($1 - p = 0.2$), their **odds** are $\frac{0.8}{0.2} = 4\text{ to }1$. Taking the logarithm of the odds ($\ln 4 \approx +1.386$) stretches the $(0, 1)$ probability scale out to $(-\infty, +\infty)$ so a straight line $w^T x + b$ can predict it without ever going below $0\%$ or above $100\%$. The **sigmoid** function reverses that math to turn the straight line back into a probability.
-- **Why MSE Fails with Sigmoid:** Imagine a student who is $99.99\%$ sure the answer is "A" when the true answer is "B." With **MSE**, the sigmoid curve is nearly flat at $99.99\%$, so the gradient is practically zero and the model barely updates despite being completely wrong. With **Cross-Entropy** ($-\ln(0.0001)$), being confidently wrong produces a large penalty and a clean gradient ($\hat{p} - y = -0.9999$) that immediately corrects the weights.
+- **Odds vs. Log-Odds vs. Sigmoid:** If a team has an $80\%$ chance of winning ($p = 0.8 $) and a $20\%$ chance of losing ($1 - p = 0.2 $), their **odds** are $\frac{0.8}{0.2} = 4\text{ to }1$. Taking the logarithm of the odds ($\ln 4 \approx +1.386 $) stretches the $(0, 1)$ probability scale out to $(-\infty, +\infty)$ so a straight line $w^T x + b$ can predict it without ever going below $0\%$ or above $100\%$. The **sigmoid** function reverses that math to turn the straight line back into a probability.
+- **Why MSE Fails with Sigmoid:** Imagine a student who is $99.99\%$ sure the answer is "A" when the true answer is "B." With **MSE**, the sigmoid curve is nearly flat at $99.99\%$, so the gradient is practically zero and the model barely updates despite being completely wrong. With **Cross-Entropy** ($-\ln(0.0001) $), being confidently wrong produces a large penalty and a clean gradient ($\hat{p} - y = -0.9999 $) that immediately corrects the weights.
 - **Entropy:** A fair 6-sided die where every side is equally likely has **high entropy** (maximum surprise/unpredictability). A loaded die that lands on 6 ninety-nine percent of the time has **low entropy** (highly predictable).
 
 ## Worked Examples
@@ -111,7 +111,7 @@ $$
 z = w^T x + b = (0.5)(1.0) + (0.5)(2.0) - 0.5 = 0.5 + 1.0 - 0.5 = 1.0
 $$
 
-2. **Compute Odds ($e^z$) and Probability ($\hat{p} = \sigma(z)$):**
+2. **Compute Odds ($e^z $) and Probability ($\hat{p} = \sigma(z) $):**
 
 $$
 \begin{aligned}
@@ -163,7 +163,7 @@ $$
 
 **Q1.** Explain why a single neural network classification unit with a sigmoid output and cross-entropy loss is mathematically equivalent to logistic regression, and state why logistic regression is called a Generalized Linear Model (GLM).
 
-> **Answer:** In logistic regression, the probability of the positive class is modeled as $\hat{p} = \sigma(w^T x + b)$, and parameters are estimated by maximizing the Bernoulli log-likelihood, which is identical to minimizing the negative log-likelihood (Binary Cross-Entropy loss). Therefore, a neural unit with sigmoid activation and BCE loss computes the exact same function and optimizes the exact same objective. It is called a Generalized Linear Model because it applies a non-linear link transformation (the logistic/sigmoid function) on top of an underlying linear combination of the inputs ($w^T x + b$).
+> **Answer:** In logistic regression, the probability of the positive class is modeled as $\hat{p} = \sigma(w^T x + b)$, and parameters are estimated by maximizing the Bernoulli log-likelihood, which is identical to minimizing the negative log-likelihood (Binary Cross-Entropy loss). Therefore, a neural unit with sigmoid activation and BCE loss computes the exact same function and optimizes the exact same objective. It is called a Generalized Linear Model because it applies a non-linear link transformation (the logistic/sigmoid function) on top of an underlying linear combination of the inputs ($w^T x + b $).
 
 **Q2.** Show how the logistic (sigmoid) function $\sigma(z) = \frac{1}{1 + e^{-z}}$ is derived starting from the definition of odds and log-odds.
 
@@ -175,7 +175,7 @@ $$
 
 **Q4.** Why is Mean Squared Error (MSE) avoided in favor of Cross-Entropy loss when training a logistic regression or softmax classifier?
 
-> **Answer:** Combining a nonlinear sigmoid or softmax output with MSE produces a **non-convex loss surface** with flat saturation regions where gradients vanish ($\sigma'(z) \approx 0$) even when the prediction is completely wrong. Using Cross-Entropy (negative log-likelihood) yields a **convex** loss landscape for logistic regression and cancels the sigmoid derivative term in the backward pass, giving a clean, non-saturating gradient $(\hat{p} - y)$.
+> **Answer:** Combining a nonlinear sigmoid or softmax output with MSE produces a **non-convex loss surface** with flat saturation regions where gradients vanish ($\sigma'(z) \approx 0 $) even when the prediction is completely wrong. Using Cross-Entropy (negative log-likelihood) yields a **convex** loss landscape for logistic regression and cancels the sigmoid derivative term in the backward pass, giving a clean, non-saturating gradient $(\hat{p} - y)$.
 
 **Q5.** What does Shannon entropy $H(P)$ measure in information theory, and under what exact condition is the cross-entropy $H(P, Q)$ between a true distribution $P$ and predicted distribution $Q$ minimized?
 

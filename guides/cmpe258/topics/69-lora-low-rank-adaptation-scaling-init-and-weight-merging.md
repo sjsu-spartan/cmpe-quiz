@@ -17,7 +17,7 @@ This topic covers **Low-Rank Adaptation (LoRA)**, a parameter-efficient fine-tun
 
 $$\Delta W = B A, \qquad A \in \mathbb{R}^{r \times k}, \qquad B \in \mathbb{R}^{d \times r}$$
 
-  - Here **$r$ is the rank**, chosen strictly smaller than the layer dimensions ($r \ll \min(d, k)$); common values are **$r \in \{8, 16, 32, 64\}$**.
+  - Here **$r$ is the rank**, chosen strictly smaller than the layer dimensions ($r \ll \min(d, k) $); common values are **$r \in \{8, 16, 32, 64\}$**.
   - Trainable parameters drop from $d \cdot k$ to **$r(d + k)$** per adapted layer.
 - **Forward Pass and Scaling Factor $\frac{\alpha}{r}$:**
   - Without explicit scaling, the forward pass sums the frozen base projection and adapter projection: $h = W_0 x + \Delta W x = W_0 x + BAx$.
@@ -46,7 +46,7 @@ $$W_{\text{merged}} = W_0 + \frac{\alpha}{r} B A$$
 
 ### ELI5
 
-Imagine a massive printed encyclopedia ($W_0$) that is way too expensive to reprint from scratch for every new subject (full fine-tuning). LoRA freezes the encyclopedia untouched and clips on two tiny sticky-note pads ($A$ and $B$) that multiply together to capture just the new edits you need. Pad $B$ starts completely blank (zeros) so on Day 1 the book reads identically to the original. Once you finish studying, you simply add the sticky-note edits straight onto the page numbers ($W_{\text{merged}}$), so reading the book afterward takes zero extra time, and you can swap sticky-note sets for different subjects in seconds.
+Imagine a massive printed encyclopedia ($W_0 $) that is way too expensive to reprint from scratch for every new subject (full fine-tuning). LoRA freezes the encyclopedia untouched and clips on two tiny sticky-note pads ($A$ and $B$) that multiply together to capture just the new edits you need. Pad $B$ starts completely blank (zeros) so on Day 1 the book reads identically to the original. Once you finish studying, you simply add the sticky-note edits straight onto the pages ($W_{\text{merged}} $), so reading the book afterward takes zero extra time, and you can swap sticky-note sets for different subjects in seconds.
 
 ## Worked Examples
 
@@ -75,7 +75,7 @@ Let $d = 2, k = 3, r = 1, \alpha = 4$, input $x = [1, 2, -1]^T$, base output $W_
 1. **Step 0 (initial $B = [0, 0]^T$):**
    - $A x = 0.5(1) + 0.25(2) + 0(-1) = 1.0$.
    - $h_0 = W_0 x + \frac{4}{1} [0, 0]^T (1.0) = [2.0, -1.0]^T = W_0 x$ (exact zero impact).
-2. **After training ($B = [1.0, -0.5]^T$):**
+2. **After training ($B = [1.0, -0.5]^T $):**
    - Scaling factor: $\frac{\alpha}{r} = \frac{4}{1} = 4$.
    - Adapter product: $B(Ax) = [1.0, -0.5]^T (1.0) = [1.0, -0.5]^T$.
    - Full output: $h = [2.0, -1.0]^T + 4 [1.0, -0.5]^T = [6.0, -3.0]^T$.
@@ -87,11 +87,11 @@ Let $d = 2, k = 3, r = 1, \alpha = 4$, input $x = [1, 2, -1]^T$, base output $W_
 
 **Q1.** Why does full fine-tuning of LLMs cause GPU VRAM exhaustion, and how does LoRA avoid it?
 
-> **Answer:** In full fine-tuning, $\Delta W$ has the exact same dimensions as $W_0 \in \mathbb{R}^{d \times k}$, so the GPU must compute and store optimizer states (such as Adam's momentum and variance) for every parameter in the model. LoRA freezes $W_0$ and learns only tiny rank-decomposition matrices $A \in \mathbb{R}^{r \times k}$ and $B \in \mathbb{R}^{d \times r}$ ($r \ll \min(d, k)$), dramatically shrinking trainable parameters and optimizer states.
+> **Answer:** In full fine-tuning, $\Delta W$ has the exact same dimensions as $W_0 \in \mathbb{R}^{d \times k}$, so the GPU must compute and store optimizer states (such as Adam's momentum and variance) for every parameter in the model. LoRA freezes $W_0$ and learns only tiny rank-decomposition matrices $A \in \mathbb{R}^{r \times k}$ and $B \in \mathbb{R}^{d \times r}$ ($r \ll \min(d, k) $), dramatically shrinking trainable parameters and optimizer states.
 
-**Q2.** State the exact dimensions of $W_0$, $A$, $B$, and $\Delta W = BA$, and compute the parameter reduction for a $4096 \times 4096$ layer using rank $r = 16$.
+**Q2.** State the exact dimensions of $W_0$, $A$, $B$, and $\Delta W = BA$, and explain why this reduces the number of trainable parameters.
 
-> **Answer:** $W_0 \in \mathbb{R}^{d \times k}$, $A \in \mathbb{R}^{r \times k}$, $B \in \mathbb{R}^{d \times r}$, and $\Delta W = BA \in \mathbb{R}^{d \times k}$. For $d = k = 4096$ and $r = 16$, full fine-tuning trains $16{,}777{,}216$ parameters whereas LoRA trains $16(4096 + 4096) = 131{,}072$ parameters, a $128\times$ reduction (`0.78125%`).
+> **Answer:** $W_0 \in \mathbb{R}^{d \times k}$, $A \in \mathbb{R}^{r \times k}$, $B \in \mathbb{R}^{d \times r}$, and $\Delta W = BA \in \mathbb{R}^{d \times k}$. Full fine-tuning trains $dk$ parameters, whereas LoRA trains only $r(d + k)$. Because $r \ll \min(d, k)$, this is a large reduction (about $128\times$ fewer for a square $4096 \times 4096$ layer at $r = 16$, as in the worked example).
 
 **Q3.** What is the purpose of the scaling factor $\frac{\alpha}{r}$ in the LoRA forward pass $h = W_0 x + \frac{\alpha}{r} BAx$?
 
@@ -103,6 +103,6 @@ Let $d = 2, k = 3, r = 1, \alpha = 4$, input $x = [1, 2, -1]^T$, base output $W_
 
 **Q5.** Explain why LoRA introduces zero extra inference latency in deployment and how it still supports multi-task serving.
 
-> **Answer:** Because matrix addition is linear, after training $B$ and $A$ are multiplied offline and added directly into the frozen base matrix ($W_{\text{merged}} = W_0 + \frac{\alpha}{r}BA$), deploying as a single unified weight matrix at the exact same speed as the foundation model. At the same time, keeping task-specific $(A, B)$ adapters small allows fast swapping between tasks.
+> **Answer:** Because matrix addition is linear, after training $B$ and $A$ are multiplied offline and added directly into the frozen base matrix ($W_{\text{merged}} = W_0 + \frac{\alpha}{r}BA $), deploying as a single unified weight matrix at the exact same speed as the foundation model. At the same time, keeping task-specific $(A, B)$ adapters small allows fast swapping between tasks.
 
 ---

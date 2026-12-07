@@ -8,7 +8,7 @@ By 2016, real-time object detection and semantic segmentation had matured enough
 
 Two-stage detectors, exemplified by the R-CNN lineage (R-CNN, Fast R-CNN, Faster R-CNN), prioritize high localization and classification accuracy by first generating candidate region proposals and then classifying and refining each region. They became standard choices for safety-critical road classes such as vehicles, pedestrians, and traffic signs. One-stage detectors, including YOLO, SSD, and RetinaNet, eliminate the separate region-proposal stage and predict class probabilities and bounding boxes directly from dense feature maps. Because real-time latency is their primary design objective, one-stage detectors fit embedded automotive compute budgets more naturally than heavier two-stage pipelines.
 
-Despite steady accuracy gains, both families share a structural limitation: 2D CNN detectors operate in, and output predictions within, the 2D image plane. Image-plane boxes lack direct metric depth, physical dimensions, and road-plane coordinates needed by downstream planning. Furthermore, when a vehicle mounts multiple cameras, running an independent 2D detector per camera and fusing boxes afterward is brittle because there is no shared 3D coordinate frame to reconcile occlusions, perspective distortion, or overlapping detections across camera seams.
+Despite steady accuracy gains, both families share a structural limitation: 2D CNN detectors operate in, and output predictions within, the 2D image plane. Image-plane boxes lack direct metric depth, physical dimensions, and road-plane coordinates needed by downstream planning. In addition, when a vehicle mounts multiple cameras, running an independent 2D detector per camera and fusing boxes afterward is brittle because there is no shared 3D coordinate frame to reconcile occlusions, perspective distortion, or overlapping detections across camera seams.
 
 The core engineering takeaway from the CNN detector era is that accurate 2D perception is necessary but not sufficient for autonomous driving. Safe driving decisions also require metric 3D spatial reasoning, temporal consistency across consecutive frames (tracking identity and motion over time), and multi-agent interaction reasoning. Recognizing these gaps drove the field toward bird's-eye-view (BEV) representations, 3D object detection, and unified multi-camera perception architectures.
 
@@ -19,8 +19,12 @@ The core engineering takeaway from the CNN detector era is that accurate 2D perc
 - **One-stage detectors:** Architectures such as YOLO, SSD, and RetinaNet skip explicit region proposals and predict boxes densely in one pass, prioritizing real-time throughput for embedded autonomy.
 - **Semantic segmentation:** Pixel-level CNN classifiers complement box detectors by labeling drivable road surfaces, lane markings, curbs, and amorphous obstacles that bounding boxes represent poorly.
 - **Image-plane limitation:** 2D bounding boxes live in pixel coordinates $(u, v, w, h)$ rather than metric 3D coordinates $(x, y, z)$, making distance, physical extent, and clearance hard to infer reliably.
-- **Brittle per-camera fusion:** Detecting independently in each 2D camera view and merging boxes post hoc fails cleanly at camera boundaries, under partial occlusion, or when projection errors cause duplicate or dropped tracks.
+- **Brittle per-camera fusion:** Detecting independently in each 2D camera view and merging boxes post hoc fails at camera boundaries, under partial occlusion, or when projection errors cause duplicate or dropped tracks.
 - **Necessary but not sufficient:** High 2D detection accuracy alone cannot support driving decisions; planning also depends on metric 3D geometry, temporal consistency across frames, and interaction reasoning among road agents.
+
+### ELI5
+
+Before 2016, a camera could not reliably spot cars and people fast enough for a real vehicle. By 2016, neural detectors could. Two-stage detectors first propose regions and then check each one, which is accurate. One-stage detectors, like YOLO, look at the whole image in one pass, which is faster. Both draw boxes on a flat photo, so they do not know how far away something is. A small car nearby and a big van far away can give the same box height. Driving also needs real 3D distances, tracking over time, and how other road users interact.
 
 ## Worked Examples
 
@@ -30,7 +34,7 @@ $$
 h = \frac{f H}{Z}
 $$
 
-Compare a compact car ($H_1 = 1.5\text{ m}$) at $Z_1 = 30\text{ m}$ and a delivery van ($H_2 = 3.0\text{ m}$) at $Z_2 = 60\text{ m}$:
+Compare a compact car ($H_1 = 1.5\text{ m} $) at $Z_1 = 30\text{ m}$ and a delivery van ($H_2 = 3.0\text{ m} $) at $Z_2 = 60\text{ m}$:
 
 $$
 h_1 = \frac{1000 \times 1.5}{30} = 50\text{ px}, \qquad h_2 = \frac{1000 \times 3.0}{60} = 50\text{ px}

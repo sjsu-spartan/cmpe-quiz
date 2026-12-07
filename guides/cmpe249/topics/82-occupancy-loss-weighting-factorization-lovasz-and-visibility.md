@@ -20,7 +20,7 @@ L_{\text{occ}} = -\sum_{v} w_v \log p(y_v \mid I)
 $$
 
   Because empty air accounts for over $90\%$ of voxels, an unweighted loss is easily minimized by predicting free everywhere. Per-voxel weights down-weight free space, penalize missed rare classes (such as pedestrians and bicycles), and can incorporate teacher confidence. Occupied and free loss contributions should be normalized separately so free voxels do not dominate gradients purely by count.
-- **Factorized geometry and semantics loss.** Splits occupancy prediction into two distinct questions: *is something there?* ($L_{\text{geo}}$) and *if occupied, what class is it?* ($L_{\text{sem}}$):
+- **Factorized geometry and semantics loss.** Splits occupancy prediction into two distinct questions: *is something there?* ($L_{\text{geo}} $) and *if occupied, what class is it?* ($L_{\text{sem}} $):
 
 $$
 L = L_{\text{geo}}(1 - p_{\text{free}},\, o_v) + \lambda L_{\text{sem}}(p_{c \mid \text{occ}},\, q_v)
@@ -34,7 +34,8 @@ $$
 w_v =
 \begin{cases}
 0 & \text{if voxel } v \text{ is unknown (occluded or unobserved)} \\
-w_{\text{free}} & \text{if voxel } v \text{ is ray-verified free}
+w_{\text{free}} & \text{if voxel } v \text{ is ray-verified free} \\
+w_{\text{occ}} & \text{if voxel } v \text{ is observed occupied}
 \end{cases}
 $$
 
@@ -109,15 +110,15 @@ Lovasz-Softmax provides a smooth, differentiable surrogate approximating $1 - \t
 
 **Q1.** Why does an unweighted loss collapse on a 3D occupancy grid, and how does weighted cross-entropy fix it?
 
-> **Answer:** Because more than $90\%$ of voxels are empty air, predicting free everywhere achieves low unweighted loss and high voxel accuracy (for example, $92\%$ accuracy on $920$ free and $80$ occupied voxels) without detecting a single obstacle. Weighted cross-entropy assigns smaller weights to free voxels and larger penalties to rare occupied classes (and normalizes free and occupied contributions), lowering the free-space share of total weight (from $0.92$ to $0.535$ when $w_{\text{free}} = 0.1$ and $w_{\text{occ}} = 1$).
+> **Answer:** Because more than $90\%$ of voxels are empty air, predicting free everywhere achieves low unweighted loss and high voxel accuracy (for example, $92\%$ accuracy on $920$ free and $80$ occupied voxels) without detecting a single obstacle. Weighted cross-entropy assigns smaller weights to free voxels and larger penalties to rare occupied classes (and normalizes free and occupied contributions), lowering the free-space share of total weight (from $0.92$ to $0.535$ when $w_{\text{free}} = 0.1$ and $w_{\text{occ}} = 1 $).
 
 **Q2.** Write the factorized occupancy loss and explain its motivation.
 
 > **Answer:** $L = L_{\text{geo}}(1 - p_{\text{free}}, o_v) + \lambda L_{\text{sem}}(p_{c \mid \text{occ}}, q_v)$. $L_{\text{geo}}$ scores binary obstacle presence, and $L_{\text{sem}}$ scores semantic class given occupancy (with soft semantic distributions normalized over occupied classes only). Separating the terms prevents semantic uncertainty (such as $50/50$ car vs. truck) from pushing the network to predict free space when geometry is confident.
 
-**Q3.** Compute the factorized loss for a car voxel with $p_{\text{free}} = 0.02$, $p(\text{car} \mid \text{occ}) = 0.5$, and $\lambda = 1$, and compare it with joint cross-entropy.
+**Q3.** For hard labels and $\lambda = 1$, how does the factorized occupancy loss compare with joint cross-entropy, and when do they diverge?
 
-> **Answer:** $L_{\text{geo}} = -\ln(0.98) \approx 0.0202$ and $L_{\text{sem}} = -\ln(0.5) \approx 0.6931$, giving $L \approx 0.713$. Joint cross-entropy is $-\ln(0.98 \times 0.5) = -\ln(0.49) \approx 0.713$. For hard labels and $\lambda = 1$, the two are identical; factorization diverges when $\lambda \neq 1$, when terms are masked separately, or when semantic distributions are normalized over occupied classes only.
+> **Answer:** The factorized terms $-\ln(1 - p_{\text{free}})$ and $-\ln(p_{c \mid \text{occ}})$ sum to $-\ln((1 - p_{\text{free}}) p_{c \mid \text{occ}})$, which equals joint cross-entropy for hard labels at $\lambda = 1$. They diverge when $\lambda \neq 1$, when terms are masked separately, or when semantic distributions are normalized over occupied classes only.
 
 **Q4.** What does the Lovasz-Softmax loss optimize, and why is it paired with cross-entropy?
 

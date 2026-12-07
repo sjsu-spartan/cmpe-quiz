@@ -4,7 +4,7 @@ Covers Parts 31 to 37 (Weeks 7 to 8).
 
 ### Recurrent Networks and Gated Memory
 
-- **Vanilla RNN & BPTT:** Shares $W_h$ across timesteps ($h_t = \tanh(W_h h_{t-1} + W_x x_t + b)$). Backpropagation Through Time (BPTT) multiplies Jacobians repeatedly across $T$ steps, causing **vanishing** (spectral norm `< 1`) or **exploding** (`> 1`, mitigated by gradient clipping) gradients.
+- **Vanilla RNN & BPTT:** Shares $W_h$ across timesteps ($h_t = \tanh(W_h h_{t-1} + W_x x_t + b $). Backpropagation Through Time (BPTT) multiplies Jacobians repeatedly across $T$ steps, causing **vanishing** (spectral norm `< 1`) or **exploding** (`> 1`, mitigated by gradient clipping) gradients.
 - **LSTM:** Solves vanishing gradients via an **additive cell-state highway** $C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t$ controlled by Forget ($f_t$), Input ($i_t$), and Output ($o_t$) gates, with $h_t = o_t \odot \tanh(C_t)$.
 - **GRU:** Simplifies LSTM to two gates (**Reset** and **Update**) and merges cell and hidden state, cutting parameters by ~25% per unit.
 

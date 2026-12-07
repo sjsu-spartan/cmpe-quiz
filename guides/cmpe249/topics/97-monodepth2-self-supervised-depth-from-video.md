@@ -96,8 +96,8 @@ Suppose source $t+1$ gives $pe = 0.060$ (the pixel is visible there). Then $L_p 
 
 **4. Edge-aware smoothness and normalization.** Take three neighbouring inverse-depth values $d = (0.05,\ 0.10,\ 0.15)$. The mean is $0.10$, so $d^* = (0.5,\ 1.0,\ 1.5)$ and each horizontal step has $\lvert \partial_x d^* \rvert = 0.5$.
 
-- On a flat image region ($\lvert \partial_x I \rvert = 0$): penalty $= 0.5 \times e^{0} = 0.5$.
-- At a strong image edge ($\lvert \partial_x I \rvert = 1$): penalty $= 0.5 \times e^{-1} = 0.5 \times 0.368 = 0.184$.
+- On a flat image region ($\lvert \partial_x I \rvert = 0 $): penalty $= 0.5 \times e^{0} = 0.5$.
+- At a strong image edge ($\lvert \partial_x I \rvert = 1 $): penalty $= 0.5 \times e^{-1} = 0.5 \times 0.368 = 0.184$.
 - Multiply every $d$ by 3: $d = (0.15,\ 0.30,\ 0.45)$, mean $0.30$, so $d^*$ is unchanged and $L_s$ is unchanged. Normalization makes $L_s$ independent of the global depth scale.
 - Total for a moving-camera pixel with $\mu = 1$, $L_p = 0.060$ and a smoothness value of $0.5$: $L = 0.060 + 0.001 \times 0.5 = 0.0605$. With $\lambda = 0.001$ the photometric term dominates.
 
@@ -130,9 +130,9 @@ The shape is nearly right and only the ruler was wrong. Median scaling uses grou
 
 > **Answer:** $\mu = 1$ only if the minimum warped error is strictly lower than the minimum unwarped error. It sets $\mu = 0$ when the camera is static (warping changes nothing, so errors tie) and for objects moving at the same speed as the camera (they look unchanged between frames, so the unwarped source already matches). Those pixels would otherwise give meaningless or harmful depth gradients.
 
-**Q4.** Compute $pe$ for $\text{SSIM} = 0.8$, $\text{L1} = 0.10$, $\alpha = 0.85$, and explain why the SSIM term has the larger weight.
+**Q4.** Write the photometric error $pe$ and say which term carries more weight at $\alpha = 0.85$. What does the deck say about the weighting, and what does it leave unexplained?
 
-> **Answer:** $pe = 0.425 \times 0.2 + 0.15 \times 0.10 = 0.085 + 0.015 = 0.100$. The deck only says the combination "heavily favors" SSIM at $\alpha = 0.85$ and gives no reason. Background, not on the slides: SSIM compares local structure and is less sensitive to brightness and contrast shifts between frames than raw L1, while L1 keeps a direct per-pixel color anchor.
+> **Answer:** $pe = \tfrac{\alpha}{2}(1 - \text{SSIM}) + (1 - \alpha)\lVert I_a - I_b \rVert_1$, so the SSIM term has weight $0.425$ and the L1 term has weight $0.15$. The deck only says the combination "heavily favors" SSIM and gives no reason for the value. Background, not on the slides: SSIM compares local structure and is less sensitive to brightness and contrast shifts between frames than raw L1, while L1 keeps a direct per-pixel color anchor.
 
 **Q5.** Why is the self-supervised depth correct only up to a global scale, and what does median scaling do at evaluation?
 

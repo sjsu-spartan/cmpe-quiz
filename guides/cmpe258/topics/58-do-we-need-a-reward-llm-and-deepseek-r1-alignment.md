@@ -54,22 +54,22 @@ Compute the group advantages for $r = (1, 0, 0, 1)$:
 
 1. **Group mean:** $\mu = (1 + 0 + 0 + 1) / 4 = 0.5$.
 2. **Deviations:** $+0.5,\; -0.5,\; -0.5,\; +0.5$.
-3. **Population standard deviation ($\div 4$):** $\sigma = \sqrt{(4 \times 0.25) / 4} = 0.5$.
+3. **Population standard deviation ($\div 4 $):** $\sigma = \sqrt{(4 \times 0.25) / 4} = 0.5$.
 4. **Advantages (population):** $A = (+1,\; -1,\; -1,\; +1)$.
-5. **Sample standard deviation ($\div 3$):** $s = \sqrt{1 / 3} \approx 0.5774$, giving $A \approx (+0.8660, -0.8660, -0.8660, +0.8660)$.
+5. **Sample standard deviation ($\div 3 $):** $s = \sqrt{1 / 3} \approx 0.5774$, giving $A \approx (+0.8660, -0.8660, -0.8660, +0.8660)$.
 
 Notice that $o_1$ earns $r_1 = 1$ despite its flawed opening guess because the verifier checks the final answer, whereas $o_2$ earns $0$ for retaining $x = 4$ and $o_3$ earns $0$ for omitting the required format tag.
 
 ### Example 2: Additive format and accuracy rewards
 
-Suppose a verifier instead separates format ($+0.2$) and accuracy ($+1.0$), giving rewards $r = (1.2, 0.2, 1.0, 1.2)$ for the same four rollouts above ($o_1$ and $o_4$ get both, $o_2$ gets format only, $o_3$ gets accuracy only):
+Suppose a verifier instead separates format ($+0.2 $) and accuracy ($+1.0 $), giving rewards $r = (1.2, 0.2, 1.0, 1.2)$ for the same four rollouts above ($o_1$ and $o_4$ get both, $o_2$ gets format only, $o_3$ gets accuracy only):
 
 1. **Group mean:** $\mu = (1.2 + 0.2 + 1.0 + 1.2) / 4 = 3.6 / 4 = 0.9$.
 2. **Deviations:** $+0.3,\; -0.7,\; +0.1,\; +0.3$.
 3. **Population variance:** $(0.09 + 0.49 + 0.01 + 0.09) / 4 = 0.68 / 4 = 0.17$, so $\sigma = \sqrt{0.17} \approx 0.4123$.
 4. **Advantages:** $A \approx (+0.7276,\; -1.6977,\; +0.2425,\; +0.7276)$.
 
-Separating accuracy and format gives $o_3$ (correct answer, missing tag) a small positive advantage ($+0.2425$) while strongly penalizing $o_2$ (wrong answer, valid tag, $-1.6977$), preventing format compliance from outweighing mathematical correctness.
+Separating accuracy and format gives $o_3$ (correct answer, missing tag) a small positive advantage ($+0.2425 $) while strongly penalizing $o_2$ (wrong answer, valid tag, $-1.6977$), preventing format compliance from outweighing mathematical correctness.
 
 ## Practice Questions
 

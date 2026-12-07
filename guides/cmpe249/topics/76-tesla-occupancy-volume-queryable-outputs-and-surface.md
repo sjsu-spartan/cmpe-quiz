@@ -64,7 +64,7 @@ Suppose a continuous query coordinate lies at $u = 0.25$ between two adjacent vo
 
 $$f(0.25) = 2.0 \times (1 - 0.25) + 4.0 \times 0.25 = 2.0 \times 0.75 + 4.0 \times 0.25 = 1.5 + 1.0 = 2.5$$
 
-Trilinear interpolation repeats this weighted averaging across all three axes ($x$, $y$, $z$) to produce the continuous feature vector fed into the query MLP.
+Trilinear interpolation repeats this weighted averaging across all three axes ($x$, $y$, $z $) to produce the continuous feature vector fed into the query MLP.
 
 **3. Amortizing deconvolution latency across planner queries.**
 
@@ -88,7 +88,7 @@ $$1{,}000 \times 15\text{ ms} = 15{,}000\text{ ms} = 15\text{ s}$$
 
 **Q3.** Why does the architecture run the 3D deconvolution once per frame and the query MLP thousands of times?
 
-> **Answer:** Building the high-resolution volume via deconvolution is relatively slow ($10\text{ to }20\text{ ms}$), whereas a single lookup, interpolation, and MLP evaluation takes microseconds. Because the planner checks hundreds or thousands of candidate trajectory points per frame, computing the volume once and querying it repeatedly keeps total latency near $15\text{ to }20\text{ ms}$ instead of scaling linearly with the number of queries.
+> **Answer:** Building the high-resolution volume via deconvolution is relatively slow ($10\text{ to }20\text{ ms} $), whereas a single lookup, interpolation, and MLP evaluation takes microseconds. Because the planner checks hundreds or thousands of candidate trajectory points per frame, computing the volume once and querying it repeatedly keeps total latency near $15\text{ to }20\text{ ms}$ instead of scaling linearly with the number of queries.
 
 **Q4.** Compare storing an explicitly upsampled $16X \times 16Y \times 16Z$ volume in memory against storing a coarse 3D feature grid queried by a coordinate MLP.
 

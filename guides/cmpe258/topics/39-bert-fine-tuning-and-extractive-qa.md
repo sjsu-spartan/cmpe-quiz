@@ -96,7 +96,7 @@ Because `BERT` has `max_position_embeddings = 512`, long `(question, context)` i
 - **Forgetting `-100` masking in token classification**: Passing class label `0` for `[CLS]` or `[SEP]` corrupts gradients and trains the model to predict a real entity label on special tokens.
 - **Off-by-one slicing in QA decoding**: `input_ids[start_idx : end_idx]` drops the final answer token; always slice `input_ids[start_idx : end_idx + 1]`.
 - **Using `truncation="only_first"` in QA**: In `tokenizer(question, context, ...)`, the question is sequence 1 and the context is sequence 2. Truncating the first sequence cuts off the question instead of the passage.
-- **Ignoring invalid spans ($j < i$) at QA inference**: Independent `argmax` over `start_logits` and `end_logits` can occasionally yield `end_idx < start_idx`; production decoding constrains $i \le j$ within the context segment.
+- **Ignoring invalid spans ($j < i $) at QA inference**: Independent `argmax` over `start_logits` and `end_logits` can occasionally yield `end_idx < start_idx`; production decoding constrains $i \le j$ within the context segment.
 
 ### ELI5
 

@@ -7,7 +7,7 @@
 R-CNN (Girshick et al., CVPR 2014) demonstrated that deep convolutional features dramatically outperform hand-crafted descriptors (such as HOG) for object detection. Its pipeline executes in four strictly sequential stages:
 
 1. **Input Image and Region Proposal.** Selective Search runs on the raw image on CPU (roughly $1.5$ to $2\text{ s}$ per frame) and outputs approximately $2{,}000$ class-agnostic region-of-interest (RoI) bounding boxes ranked by objectness likelihood.
-2. **Warp and CNN Feature Extraction.** Because each proposal has arbitrary aspect ratio and size while an AlexNet-style CNN requires a fixed spatial input ($227 \times 227$), every proposal is cropped, warped to $227 \times 227$, and passed independently through the CNN backbone. Each pass produces a $4{,}096$-dimensional feature vector from the final fully connected hidden layer. At roughly $0.02\text{ s}$ per GPU pass across $2{,}000$ proposals, this stage accounts for roughly $40\text{ s}$ and dominates total runtime.
+2. **Warp and CNN Feature Extraction.** Because each proposal has arbitrary aspect ratio and size while an AlexNet-style CNN requires a fixed spatial input ($227 \times 227 $), every proposal is cropped, warped to $227 \times 227$, and passed independently through the CNN backbone. Each pass produces a $4{,}096$-dimensional feature vector from the final fully connected hidden layer. At roughly $0.02\text{ s}$ per GPU pass across $2{,}000$ proposals, this stage accounts for roughly $40\text{ s}$ and dominates total runtime.
 3. **Per-Class SVM Classification.** An independent binary linear SVM is trained for each object category on the cached $4{,}096$-dimensional CNN features. At inference time, each region's feature vector is scored across all $K$ class SVMs to assign category scores (followed by per-class Non-Maximum Suppression).
 4. **Bounding-Box Regression.** A linear ridge regressor takes the same cached CNN features and predicts four continuous coordinate refinements $(\Delta x, \Delta y, \Delta w, \Delta h)$ that adjust the proposed box's location and size $(x_0, y_0, w, h)$. Unlike classification, which outputs a discrete category label, regression outputs continuous numerical coordinates.
 
@@ -36,7 +36,7 @@ Because many of those $2{,}000$ boxes overlap heavily on the same car or pedestr
 
 ## Worked Examples
 
-**Runtime breakdown on an $800 \times 600$ image with $2{,}000$ proposals.** Assume Selective Search takes $1.5\text{ s}$ on CPU, each warped CNN forward pass takes $0.02\text{ s}$ ($20\text{ ms}$), and post-processing (SVM scoring, box regression, and NMS) takes $0.5\text{ s}$ total:
+**Runtime breakdown on an $800 \times 600$ image with $2{,}000$ proposals.** Assume Selective Search takes $1.5\text{ s}$ on CPU, each warped CNN forward pass takes $0.02\text{ s}$ ($20\text{ ms} $), and post-processing (SVM scoring, box regression, and NMS) takes $0.5\text{ s}$ total:
 
 $$
 T_{\text{CNN}} = 2{,}000 \times 0.02\text{ s} = 40.0\text{ s}
@@ -74,12 +74,12 @@ Multiplying $20\text{ ms}$ by $2{,}000$ proposals recovers the $40\text{ s}$ CNN
 
 > **Answer:** R-CNN caches frozen CNN features to disk and fits its SVMs and linear box regressors in separate offline stages (while Selective Search is non-differentiable), so classification and regression gradients never flow back into the CNN backbone. Replacing offline SVMs and separate regressors with differentiable softmax and Smooth L1 heads on a shared feature map (as in Fast R-CNN) enables joint backpropagation through the backbone.
 
-**Q4.** Compute R-CNN's total runtime and CNN percentage on an image with $2{,}000$ proposals if Selective Search takes $1.5\text{ s}$, each CNN pass takes $0.02\text{ s}$, and SVM + regression post-processing takes $0.5\text{ s}$.
+**Q4.** Why does replacing Selective Search with a faster proposal method not fix R-CNN's speed problem?
 
-> **Answer:** CNN passes cost $2{,}000 \times 0.02\text{ s} = 40.0\text{ s}$. Total runtime is $1.5 + 40.0 + 0.5 = 42.0\text{ s}$, with CNN feature extraction accounting for $40.0 / 42.0 \approx 95.2\%$ of total time.
+> **Answer:** The dominant cost is running the CNN separately on each of the $\approx 2{,}000$ overlapping proposals, which takes roughly $95\%$ of the runtime. A faster proposal stage leaves that repeated per-crop computation in place, so only sharing convolutional features across proposals, as Fast R-CNN does, removes the bottleneck.
 
-**Q5.** Why does R-CNN warp every region proposal to a fixed size (such as $227 \times 227$) prior to CNN feature extraction?
+**Q5.** Why does R-CNN warp every region proposal to a fixed size (such as $227 \times 227 $) prior to CNN feature extraction?
 
-> **Answer:** Selective Search outputs proposals with arbitrary widths, heights, and aspect ratios, whereas AlexNet's fixed-size fully connected layers require a uniform spatial input dimension ($227 \times 227$) for every forward pass.
+> **Answer:** Selective Search outputs proposals with arbitrary widths, heights, and aspect ratios, whereas AlexNet's fixed-size fully connected layers require a uniform spatial input dimension ($227 \times 227 $) for every forward pass.
 
 ---

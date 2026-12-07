@@ -32,19 +32,23 @@ Since $2\sigma(t_w) \in (0, 2)$, squaring maps the multiplier into $(0, 4)$, bou
 
 **Multi-cell positive assignment.** Because center offsets span $(-0.5, 1.5)$, each ground-truth object is assigned not only to its center cell $(c_x, c_y)$ but also to up to two nearest neighboring cells along the closer horizontal and vertical edges (up to $3$ cells per matched anchor), roughly tripling positive training samples per object.
 
-**Scale-aware objectness loss weighting.** PyTorch averages binary cross-entropy over all cells at each scale. Because P3 ($80 \times 80$) has $16 \times$ more cells than P5 ($20 \times 20$), each positive small object's objectness gradient at P3 is diluted across many more negative background cells. YOLOv5 applies balance weights of $4.0$ to P3, $1.0$ to P4, and $0.4$ to P5 so fine-scale small-object gradients are not drowned out by coarse scales.
+**Scale-aware objectness loss weighting.** PyTorch averages binary cross-entropy over all cells at each scale. Because P3 ($80 \times 80 $) has $16 \times$ more cells than P5 ($20 \times 20 $), each positive small object's objectness gradient at P3 is diluted across many more negative background cells. YOLOv5 applies balance weights of $4.0$ to P3, $1.0$ to P4, and $0.4$ to P5 so fine-scale small-object gradients are not drowned out by coarse scales.
 
 ## Key Concepts
 
-- **Focus vs. ordinary Conv stem:** Early YOLOv5 used a Focus layer that slices pixels spatially (e.g., mapping $640 \times 640 \times 3$ into $320 \times 320 \times 12$) followed by a convolution to cut early FLOPs. Later versions replaced Focus with a single stride-$2$ $6 \times 6$ Conv layer for simpler ONNX and TensorRT deployment.
+- **Focus vs. ordinary Conv stem:** Early YOLOv5 used a Focus layer that slices pixels spatially (e.g., mapping $640 \times 640 \times 3$ into $320 \times 320 \times 12 $) followed by a convolution to cut early FLOPs. Later versions replaced Focus with a single stride-$2$ $6 \times 6$ Conv layer for simpler ONNX and TensorRT deployment.
 - **C3 block (CSP Bottleneck with 3 convolutions):** Splits the input into a bottleneck stack path (`cv1`) and a parallel shortcut path (`cv2`), then concatenates both and projects with `cv3`, maintaining gradient diversity at lower compute.
-- **SPP vs. SPPF (Spatial Pyramid Pooling Fast):** SPP runs parallel max-pooling branches ($5 \times 5$, $9 \times 9$, $13 \times 13$) to enlarge the receptive field. SPPF achieves an equivalent receptive field by chaining three sequential $5 \times 5$ max-pooling layers (two chained $5 \times 5$ pools equal $9 \times 9$; three equal $13 \times 13$), running faster at inference.
-- **Matching consistency with box bounds:** The anchor ratio cutoff ($< 4.0$) and squared-sigmoid box ceiling ($4 p_w$) are coupled by design so training targets lie strictly within the decoder's reachable range.
+- **SPP vs. SPPF (Spatial Pyramid Pooling Fast):** SPP runs parallel max-pooling branches ($5 \times 5$, $9 \times 9$, $13 \times 13 $) to enlarge the receptive field. SPPF achieves an equivalent receptive field by chaining three sequential $5 \times 5$ max-pooling layers (two chained $5 \times 5$ pools equal $9 \times 9$; three equal $13 \times 13 $), running faster at inference.
+- **Matching consistency with box bounds:** The anchor ratio cutoff ($< 4.0 $) and squared-sigmoid box ceiling ($4 p_w $) are coupled by design so training targets lie strictly within the decoder's reachable range.
 - **Deployment workflow:** Practical YOLOv5 deployment pairs ONNX/TensorRT export with pruning or INT8/FP16 quantization and operating-point tuning of confidence and NMS thresholds.
 
 ### Intuition: Why Grid Sensitivity Matters in Practice
 
 When an object's true center sits on the border between two cells, the old formula $\sigma(t_x) + c_x \in (c_x, c_x + 1)$ forces $t_x \to \pm \infty$ to reach the border, where sigmoid gradients vanish. Expanding the range to $(c_x - 0.5, c_x + 1.5)$ places the cell edges well inside the active linear region of the sigmoid, letting the network predict boundary centers cleanly and enabling adjacent cells to share positive supervision.
+
+### ELI5
+
+YOLOv5 keeps YOLOv3's anchors and three grids but fixes two math problems. The old box-center formula could not reach the edge of a cell without extreme values, so the new one lets the center range from half a cell before the cell to half a cell after it. The old width and height formula could blow up, so the new one caps a box at four times its anchor size. Anchors are matched to objects by size ratio, and the cap of four is the same limit the decoder can reach. Weights on the three grids keep small objects from being drowned out.
 
 ## Worked Examples
 
@@ -83,6 +87,6 @@ Adding grid cell index $c_x$ yields $b_x \in (c_x - 0.5, c_x + 1.5)$, extending 
 > **Answer:** Instead of running parallel $5 \times 5$, $9 \times 9$, and $13 \times 13$ max-pooling layers, SPPF applies three sequential $5 \times 5$ max-pooling layers and concatenates the input with each stage's output. Two chained $5 \times 5$ pools produce an effective $9 \times 9$ receptive field and three produce $13 \times 13$, with lower compute overhead.
 
 **Q5.** Why does YOLOv5 apply objectness loss weights of $4.0$ (P3), $1.0$ (P4), and $0.4$ (P5)?
-> **Answer:** Objectness BCE loss is averaged over all cells in each feature map. Because P3 ($80 \times 80$) has $16 \times$ more cells than P5 ($20 \times 20$), most P3 cells are easy background negatives, diluting the mean gradient contributed by positive small objects. Up-weighting P3 ($4.0\times$) and down-weighting P5 ($0.4\times$) balances objectness supervision across object scales.
+> **Answer:** Objectness BCE loss is averaged over all cells in each feature map. Because P3 ($80 \times 80 $) has $16 \times$ more cells than P5 ($20 \times 20 $), most P3 cells are easy background negatives, diluting the mean gradient contributed by positive small objects. Up-weighting P3 ($4.0\times $) and down-weighting P5 ($0.4\times $) balances objectness supervision across object scales.
 
 ---

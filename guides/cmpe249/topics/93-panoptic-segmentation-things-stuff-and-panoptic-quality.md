@@ -85,6 +85,6 @@ Even though every match is tight (high SQ), missing and invented segments halve 
 
 > **Answer:** Panoptic segments do not overlap, so an IoU above $0.5$ guarantees that each ground-truth segment has at most one matching predicted segment and the reverse. The matching is therefore unique and trivial to compute, and greedy and optimal matching give the same result, so no complex matching problem needs solving.
 
-**Q5.** A class has three matched pairs with IoUs $0.9$, $0.8$, $0.7$, one false positive, and two false negatives. Compute SQ, RQ, and PQ.
+**Q5.** A model draws very tight outlines for the segments it matches, but misses many objects and invents many extra ones. Explain what this does to SQ, RQ, and PQ.
 
-> **Answer:** $\text{SQ} = (0.9 + 0.8 + 0.7)/3 = 0.80$. $\text{RQ} = 3/(3 + 0.5 + 1.0) = 3/4.5 \approx 0.667$. $\text{PQ} = 0.80 \times 0.667 \approx 0.533$.
+> **Answer:** SQ is the mean IoU over matched segments only, so tight matches keep it high. Missed objects ($FN$) and invented segments ($FP$) enlarge the denominator of RQ, so RQ is low. PQ is $\text{SQ} \times \text{RQ}$, so the low RQ pulls PQ down even though every match is tight.

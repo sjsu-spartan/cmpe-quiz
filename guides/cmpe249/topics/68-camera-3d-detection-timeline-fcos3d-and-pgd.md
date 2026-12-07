@@ -28,7 +28,7 @@ A monocular 3D detector guesses how far away a car is from one flat photo, relyi
 
 ## Worked Examples
 
-**Example 1: Linear growth of absolute depth error.** Assume a monocular depth head has a constant relative depth error of $e = 10\%$ ($0.10$). The absolute depth error is:
+**Example 1: Linear growth of absolute depth error.** Assume a monocular depth head has a constant relative depth error of $e = 10\%$ ($0.10 $). The absolute depth error is:
 
 $$\Delta D = e \cdot D = 0.10 \cdot D$$
 
@@ -43,9 +43,9 @@ Even though the relative error stays fixed at $10\%$, the localization error in 
 
 $$D_{\max} = \frac{\Delta D_{\max}}{e} = \frac{2.0\text{ m}}{e}$$
 
-- For $e = 10\%$ ($0.10$): $D_{\max} = 2.0 / 0.10 = 20\text{ m}$.
-- For $e = 5\%$ ($0.05$): $D_{\max} = 2.0 / 0.05 = 40\text{ m}$.
-- For $e = 20\%$ ($0.20$): $D_{\max} = 2.0 / 0.20 = 10\text{ m}$.
+- For $e = 10\%$ ($0.10 $): $D_{\max} = 2.0 / 0.10 = 20\text{ m}$.
+- For $e = 5\%$ ($0.05 $): $D_{\max} = 2.0 / 0.05 = 40\text{ m}$.
+- For $e = 20\%$ ($0.20 $): $D_{\max} = 2.0 / 0.20 = 10\text{ m}$.
 
 With a $10\%$ relative depth error, a monocular detector stays within a $2.0\text{ m}$ center-distance match only up to $20\text{ m}$, even if lateral localization, size, and heading are exact.
 
@@ -61,11 +61,11 @@ The spread of probabilities across bins also yields a depth uncertainty score, w
 
 **Q1.** Explain why a monocular 3D detector's depth error degrades long-range detection far more severely than near-range detection, using a quantitative example.
 
-> **Answer:** Because absolute depth error scales linearly with true distance ($\Delta D = e \cdot D$) for a fixed relative error $e$, the same percentage error translates into a much larger metric displacement at long range. At $e = 10\%$, an object at $10\text{ m}$ is displaced by $1.0\text{ m}$, which stays inside a $2.0\text{ m}$ center-distance matching threshold. At $30\text{ m}$, the same $10\%$ error becomes $3.0\text{ m}$, exceeding the $2.0\text{ m}$ threshold and turning the prediction into a false positive and a missed detection.
+> **Answer:** Because absolute depth error scales linearly with true distance ($\Delta D = e \cdot D $) for a fixed relative error $e$, the same percentage error translates into a much larger metric displacement at long range. At $e = 10\%$, an object at $10\text{ m}$ is displaced by $1.0\text{ m}$, which stays inside a $2.0\text{ m}$ center-distance matching threshold. At $30\text{ m}$, the same $10\%$ error becomes $3.0\text{ m}$, exceeding the $2.0\text{ m}$ threshold and turning the prediction into a false positive and a missed detection.
 
-**Q2.** At what distance does a $5\%$ relative depth error reach a $2.0\text{ m}$ matching threshold? Show the calculation and state the key modeling assumption.
+**Q2.** If a monocular detector's relative depth error is reduced, how does the range at which it exceeds a fixed matching threshold change, and what modeling assumption does that reasoning make?
 
-> **Answer:** Solving $0.05 \cdot D_{\max} = 2.0\text{ m}$ gives $D_{\max} = 2.0 / 0.05 = 40\text{ m}$. The calculation assumes that the relative depth error $e$ remains constant across range. In practice, distant objects occupy fewer pixels and suffer stronger foreshortening, so relative depth error often increases with distance, making the true usable range even shorter.
+> **Answer:** The error reaches the threshold at $D_{\max} = \Delta D_{\max} / e$, so a smaller relative error $e$ pushes the usable range farther out. The reasoning assumes that the relative depth error stays constant across range. In practice, distant objects occupy fewer pixels and suffer stronger foreshortening, so relative depth error often increases with distance, making the true usable range even shorter.
 
 **Q3.** FCOS3D assigns 3D box training targets using the 2D projection of each object's center. How does this assignment work, and what failure mode does it introduce near image borders?
 

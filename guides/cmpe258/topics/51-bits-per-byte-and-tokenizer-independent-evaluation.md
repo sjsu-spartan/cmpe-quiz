@@ -45,7 +45,7 @@ Per-token perplexity measures how surprised a model is per puzzle piece, where e
 
 Consider two models evaluated on the same $166$-byte English sentence, illustrating how per-token metrics and byte-normalized metrics relate:
 
-| Model | Tokens ($N_{\text{tokens}}$) | Bytes ($N_{\text{bytes}}$) | $\text{CE}$ (nats/tok) | Bits/tok | Per-token PPL | BPB |
+| Model | Tokens ($N_{\text{tokens}} $) | Bytes ($N_{\text{bytes}} $) | $\text{CE}$ (nats/tok) | Bits/tok | Per-token PPL | BPB |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | GPT-2 (124M) | 36 | 166 | 4.634 | 6.685 | 102.9 | 1.45 |
 | Qwen2.5-1.5B | 35 | 166 | 3.466 | 5.000 | 32.0 | 1.05 |
@@ -70,7 +70,7 @@ Using the Qwen2.5-1.5B row ($\text{CE}_{\text{nats}} = 3.466\text{ nats/token}$,
 
 ### Example 3: Why Perplexity Gaps Look Larger Than BPB Gaps
 
-In Example 1, per-token perplexity drops from $102.9$ to $32.0$, a ratio of $102.9 / 32.0 \approx 3.22$, whereas BPB drops from $1.45$ to $1.05$, a ratio of $1.45 / 1.05 \approx 1.38$. Because perplexity exponentiates per-token cross-entropy, a $1.168\text{-nat}$ reduction ($4.634 - 3.466$) becomes a multiplicative factor of $e^{1.168} \approx 3.22$. BPB remains on a linear log-likelihood scale (bits) normalized by bytes, so improvements appear linear rather than exponential.
+In Example 1, per-token perplexity drops from $102.9$ to $32.0$, a ratio of $102.9 / 32.0 \approx 3.22$, whereas BPB drops from $1.45$ to $1.05$, a ratio of $1.45 / 1.05 \approx 1.38$. Because perplexity exponentiates per-token cross-entropy, a $1.168\text{-nat}$ reduction ($4.634 - 3.466 $) becomes a multiplicative factor of $e^{1.168} \approx 3.22$. BPB remains on a linear log-likelihood scale (bits) normalized by bytes, so improvements appear linear rather than exponential.
 
 ### Example 4: General Conversion Exercise
 
@@ -86,9 +86,9 @@ Suppose a model achieves $\text{CE}_{\text{nats}} = 2.0\text{ nats/token}$ over 
 
 > **Answer:** Every tokenizer encodes the exact same raw byte stream for a given test corpus, so $N_{\text{bytes}}$ is fixed across all models. Dividing total code length in bits by $N_{\text{bytes}}$ compares every model against the same denominator. By contrast, per-token perplexity divides by $N_{\text{tokens}}$, which varies with the tokenizer and distorts cross-model comparisons.
 
-**Q2.** A language model achieves a mean cross-entropy of $2.0\text{ nats/token}$ over $50$ tokens covering $200$ bytes. Compute its bits per byte, showing both conversion steps explicitly.
+**Q2.** Name the two conversion steps that turn a framework's mean cross-entropy in nats per token into bits per byte, and say what goes wrong if you skip each one.
 
-> **Answer:** First, convert nats per token to bits per token by dividing by $\ln 2$: $2.0 / 0.69315 \approx 2.8854\text{ bits/token}$. Second, scale by the token-to-byte ratio ($50 / 200 = 0.25$): $2.8854 \times 0.25 \approx 0.721\text{ BPB}$.
+> **Answer:** First, divide by $\ln 2$ to change the logarithm base from $e$ to $2$. Skipping it leaves nats per byte, which understates BPB by a factor of $\ln 2$. Second, multiply by $N_{\text{tokens}} / N_{\text{bytes}}$ to change the denominator from tokens to bytes. Skipping it leaves bits per token, which still depends on the tokenizer and cannot compare models with different vocabularies.
 
 **Q3.** Why is a $166$-byte single-sentence comparison (such as $1.45$ vs $1.05\text{ BPB}$) insufficient to establish that one model is generally superior, and what evaluation protocol is required instead?
 

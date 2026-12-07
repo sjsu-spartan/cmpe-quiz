@@ -15,10 +15,10 @@ Camera-based 3D occupancy models face a sharp memory and compute trade-off becau
 
 - **Lift-Splat Occupancy (BEVDepth-style).** Combines an image encoder (such as ResNet-18 or frozen DINOv2) with a DepthNet that outputs a $D$-bin depth distribution (for example $D = 112$ bins) and a $C$-channel context vector per pixel.
   - *Lift:* Computes the outer product of the context vector and depth probabilities at every pixel, placing weighted features along the camera frustum.
-  - *Splat:* Projects frustum points into ego coordinates using camera calibration and aggregates features into a voxel grid (such as $200 \times 200 \times 16$) via `index_add`, followed by a 3D CNN decoder predicting semantic logits (for example $18$ classes).
-  - *Auxiliary depth supervision (BEVDepth trick):* Projects LiDAR points into each camera to compute an auxiliary depth cross-entropy loss. Even though one LiDAR sweep covers only about $4\%$ to $5\%$ of raw image pixels, it covers roughly $69\%$ of cells on a downsampled $18 \times 50$ feature grid, sharpening depth distributions and substantially improving camera occupancy mIoU.
+  - *Splat:* Projects frustum points into ego coordinates using camera calibration and aggregates features into a voxel grid (such as $200 \times 200 \times 16 $) via `index_add`, followed by a 3D CNN decoder predicting semantic logits (for example $18$ classes).
+  - *Auxiliary depth supervision (BEVDepth trick):* Projects LiDAR points into each camera to compute an auxiliary depth cross-entropy loss. Lecture 20 gives about $4\%$ to $5\%$ of image pixels receiving LiDAR depth in the KITTI setting. The deck does not give a coverage figure for a downsampled feature grid, so the $69\%$ used in the examples below is an assumed value. The auxiliary loss sharpens depth distributions; the deck does not report a measured mIoU change.
 - **BEVDet-Occ.** Retrofits occupancy prediction onto an existing 2D BEV detection pipeline without heavy 3D backbones.
-  - *Pipeline:* Image backbone (ResNet-50 or Swin) $\rightarrow$ neck outputting image features $N \times 64 \times \frac{H}{16} \times \frac{W}{16}$ and depth distributions $N \times D \times \frac{H}{16} \times \frac{W}{16}$ $\rightarrow$ depth lift via outer product $\rightarrow$ BEVPool splat (collapsing vertical pillars along $Z$ into a 2D BEV grid, e.g., $64 \times 128 \times 128$) $\rightarrow$ 2D BEV encoder (downsampling to $512 \times 32 \times 32$ and upsampling back to $256 \times 128 \times 128$) $\rightarrow$ channel-to-height decode and head producing an $X \times Y \times Z \times C$ semantic grid.
+  - *Pipeline:* Image backbone (ResNet-50 or Swin) $\rightarrow$ neck outputting image features $N \times 64 \times \frac{H}{16} \times \frac{W}{16}$ and depth distributions $N \times D \times \frac{H}{16} \times \frac{W}{16}$ $\rightarrow$ depth lift via outer product $\rightarrow$ BEVPool splat (collapsing vertical pillars along $Z$ into a 2D BEV grid, e.g., $64 \times 128 \times 128 $) $\rightarrow$ 2D BEV encoder (downsampling to $512 \times 32 \times 32$ and upsampling back to $256 \times 128 \times 128 $) $\rightarrow$ channel-to-height decode and head producing an $X \times Y \times Z \times C$ semantic grid.
   - *Shared infrastructure and pretraining guardrail:* 3D detection and occupancy share the same camera-to-BEV trunk. Public checkpoints pretrained with supervised Occ3D labels serve as an expensive-label upper bound, but they must never be used to initialize a method claiming to train without 3D labels, as doing so leaks 3D supervision into the proposed arm.
 - **FlashOcc.** Replaces heavy 3D convolutions with 2D convolutions in the BEV encoder and substitutes a 3D occupancy head with a **channel-to-height** operator. The final 2D layer produces $C \cdot Z$ channels, and a zero-parameter tensor reshape restores height:
 
@@ -59,9 +59,9 @@ $$
 6{,}451{,}200 \times 4\text{ bytes} = 25{,}804{,}800\text{ bytes} \approx 25.8\text{ MB}
 $$
 
-- Across a $6$-camera surround rig: $6 \times 25.8\text{ MB} \approx 154.8\text{ MB}$ ($\approx 155\text{ MB}$) for the lifted frustums alone.
+- Across a $6$-camera surround rig: $6 \times 25.8\text{ MB} \approx 154.8\text{ MB}$ ($\approx 155\text{ MB} $) for the lifted frustums alone.
 
-**2. Feature cells covered by one LiDAR sweep.** On an $18 \times 50 = 900$-cell feature grid with $69\%$ sweep coverage:
+**2. Feature cells covered by one LiDAR sweep (assumed coverage).** On an $18 \times 50 = 900$-cell feature grid with an assumed $69\%$ sweep coverage:
 
 $$
 0.69 \times 900 = 621\text{ supervised cells}, \qquad 900 - 621 = 279\text{ unsupervised cells}
@@ -70,7 +70,7 @@ $$
 **3. Channel-to-height tensor size versus a single 3D convolution.** With $C = 16$ classes and $Z = 16$ height bins on a $128 \times 128$ BEV grid, the final 2D layer outputs $16 \times 16 = 256$ channels:
 
 - Element count before reshape: $256 \times 128 \times 128 = 4{,}194{,}304$.
-- Element count after reshape ($C \times X \times Y \times Z$): $16 \times 128 \times 128 \times 16 = 4{,}194{,}304$.
+- Element count after reshape ($C \times X \times Y \times Z $): $16 \times 128 \times 128 \times 16 = 4{,}194{,}304$.
 - Added parameters for reshape: $0$.
 - By contrast, a single $3 \times 3 \times 3$ convolution with $16$ input and $16$ output channels requires:
 
@@ -92,11 +92,11 @@ Because $d_1 < d_2$, the parameter-free assignment block assigns the voxel to in
 
 **Q1.** Describe the lift and splat steps in BEVDet-Occ, and explain what geometric dimension is collapsed during the splat.
 
-> **Answer:** The lift computes an outer product between per-pixel image features ($N \times 64 \times \frac{H}{16} \times \frac{W}{16}$) and predicted depth probabilities ($N \times D \times \frac{H}{16} \times \frac{W}{16}$), forming a 3D feature frustum per camera mapped into ego coordinates via calibration. The splat (BEVPool) aggregates features falling into the same vertical pillar into a 2D BEV grid, collapsing the $Z$ (height) axis so height must be recovered later via channel-to-height decoding.
+> **Answer:** The lift computes an outer product between per-pixel image features ($N \times 64 \times \frac{H}{16} \times \frac{W}{16} $) and predicted depth probabilities ($N \times D \times \frac{H}{16} \times \frac{W}{16} $), forming a 3D feature frustum per camera mapped into ego coordinates via calibration. The splat (BEVPool) aggregates features falling into the same vertical pillar into a 2D BEV grid, collapsing the $Z$ (height) axis so height must be recovered later via channel-to-height decoding.
 
 **Q2.** Explain the channel-to-height operator and why it reduces computation and parameter count.
 
-> **Answer:** The 2D BEV encoder outputs $C \cdot Z$ channels, and a zero-parameter reshape transforms $F_{2\text{D}} \in \mathbb{R}^{(C \cdot Z) \times X \times Y}$ into $F_{3\text{D}} \in \mathbb{R}^{C \times X \times Y \times Z}$. Because it is purely a reshape, it adds zero parameters and replaces expensive 3D convolutions and 3D deconvolutions while preserving total element count (e.g., $256 \times 128 \times 128 = 16 \times 128 \times 128 \times 16 = 4{,}194{,}304$).
+> **Answer:** The 2D BEV encoder outputs $C \cdot Z$ channels, and a zero-parameter reshape transforms $F_{2\text{D}} \in \mathbb{R}^{(C \cdot Z) \times X \times Y}$ into $F_{3\text{D}} \in \mathbb{R}^{C \times X \times Y \times Z}$. Because it is purely a reshape, it adds zero parameters and replaces expensive 3D convolutions and 3D deconvolutions while preserving total element count (e.g., $256 \times 128 \times 128 = 16 \times 128 \times 128 \times 16 = 4{,}194{,}304 $).
 
 **Q3.** Contrast FlashOcc and PanoOcc in how they handle 3D computation and representation.
 

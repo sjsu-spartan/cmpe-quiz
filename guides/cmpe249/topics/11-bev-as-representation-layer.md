@@ -38,6 +38,10 @@ This representation layer also motivates moving "Beyond Boxes." Traditional 3D b
 - **Beyond Boxes (four scene categories):** Object boxes, vector maps, 3D occupancy (occupied/free/unknown cells), and flow or future occupancy.
 - **Why occupancy complements boxes:** Representing unknown vs. free space lets planners account for occluded regions and arbitrary non-box hazards (debris, overhangs, construction barriers), while flow/future occupancy captures scene dynamics.
 
+### ELI5
+
+There are five ways to turn camera views into a top-down map, and each one trades something away. The fast shortcut (IPM) assumes the ground is flat, so it works in a warehouse and fails on a hill. Depth-based lifting guesses depth for each pixel. Transformer queries let each map cell look up what it needs, at a high compute cost. Fusion adds LiDAR but needs careful calibration. Occupancy grids mark space as occupied, free, or unknown, but use a lot of memory. A good scene description also goes beyond boxes, adding lane maps, occupancy, and motion.
+
 ## Worked Examples
 
 ### Matching BEV Representations to Operating Constraints

@@ -17,7 +17,7 @@ When optimizing a loss surface where one parameter axis $w_1$ has a gentle slope
 
 ### 1. Adagrad (Adaptive Gradient - Duchi et al., 2011)
 
-Adagrad maintains a cumulative sum $G_t$ of historical squared gradients for each parameter since the start of training ($G_0 = 0$):
+Adagrad maintains a cumulative sum $G_t$ of historical squared gradients for each parameter since the start of training ($G_0 = 0 $):
 
 $$
 \begin{aligned}
@@ -32,7 +32,7 @@ Here $\epsilon \approx 10^{-8}$ is a small constant added inside the denominator
   - Parameters with **frequent or large gradients** accumulate a large $G_t$, making their effective learning rate $\frac{\eta}{\sqrt{G_t + \epsilon}}$ small.
   - Parameters with **rare or small gradients** (sparse features) keep a small $G_t$, preserving a relatively large effective learning rate $\frac{\eta}{\sqrt{G_t + \epsilon}}$.
 - **Best Use Case:** **Sparse data**, such as **NLP word embedding layers**, where rare words need substantial updates on the few mini-batches where they appear.
-- **Primary Weakness (Stalling):** Because $g_t^2 \ge 0$ is always non-negative, the cumulative sum $G_t$ **grows monotonically without bound** as training progresses ($G_t \to \infty$). Consequently, the effective learning rate $\frac{\eta}{\sqrt{G_t + \epsilon}}$ shrinks monotonically toward $0$, causing training to **stall prematurely** on long, dense deep-learning runs.
+- **Primary Weakness (Stalling):** Because $g_t^2 \ge 0$ is always non-negative, the cumulative sum $G_t$ **grows monotonically without bound** as training progresses ($G_t \to \infty $). Consequently, the effective learning rate $\frac{\eta}{\sqrt{G_t + \epsilon}}$ shrinks monotonically toward $0$, causing training to **stall prematurely** on long, dense deep-learning runs.
 
 ### 2. RMSprop (Root Mean Square Propagation - Hinton, 2012)
 
@@ -60,13 +60,13 @@ Comparing adaptive-rate optimizers against fixed-rate optimizers on complex loss
 | Optimizer | Squared-Gradient Accumulator | Key Strength | Primary Weakness / Best Use Case |
 | :--- | :--- | :--- | :--- |
 | **Adagrad** | Cumulative sum: $G_t = G_{t-1} + g_t^2$ | Boosts rare features, slows frequent features | $G_t$ grows monotonically so LR shrinks to $0$ (stalls). **Best for:** Sparse data (NLP embeddings). |
-| **RMSprop** | Leaky EMA: $v_t = \alpha v_{t-1} + (1 - \alpha) g_t^2$ | Forgets distant past; prevents LR from dying to $0$ | Lacks first-moment momentum ($m_t$). **Best for:** RNNs, non-stationary problems. |
+| **RMSprop** | Leaky EMA: $v_t = \alpha v_{t-1} + (1 - \alpha) g_t^2$ | Forgets distant past; prevents LR from dying to $0$ | Lacks first-moment momentum ($m_t $). **Best for:** RNNs, non-stationary problems. |
 
 ### ELI5
 
 - **The Problem:** Imagine teaching two students: Student A comes to class every day (dense feature), while Student B only shows up once a month (sparse feature). Giving both the same tiny 1-minute lesson each time they attend (fixed learning rate $\eta$) means Student B learns almost nothing all semester.
-- **Adagrad** keeps a lifetime tally of how many total hours each student has spent in class ($G_t$) and divides today's lesson time by that lifetime total. Student B gets a big lesson when they show up, but because the lifetime tally never resets, Student A's tally eventually grows so large that their daily lesson shrinks near zero and they stall.
-- **RMSprop** replaces the lifetime tally with a **7-day rolling average** ($v_t$): it still gives rare visitors longer lessons and frequent visitors shorter lessons based on recent attendance, but old attendance fades out so nobody's lesson time permanently shrinks to zero.
+- **Adagrad** keeps a lifetime tally of how many total hours each student has spent in class ($G_t $) and divides today's lesson time by that lifetime total. Student B gets a big lesson when they show up, but because the lifetime tally never resets, Student A's tally eventually grows so large that their daily lesson shrinks near zero and they stall.
+- **RMSprop** replaces the lifetime tally with a **7-day rolling average** ($v_t $): it still gives rare visitors longer lessons and frequent visitors shorter lessons based on recent attendance, but old attendance fades out so nobody's lesson time permanently shrinks to zero.
 
 ## Worked Examples
 
@@ -85,8 +85,8 @@ Update rule: $G_t = G_{t-1} + g_t^2$.
 
 - **Step 1:** $G_1 = 0 + 10^2 = 100 \implies \text{effective LR} = \frac{0.1}{\sqrt{100}} = 0.01 \implies \Delta \theta_1 = -0.01(10) = -0.10$.
 - **Step 2:** $G_2 = 100 + 10^2 = 200 \implies \text{effective LR} = \frac{0.1}{\sqrt{200}} \approx 0.00707 \implies \Delta \theta_2 = -0.0707$.
-- **Step 3 ($g_3 = 1.0$):** $G_3 = 200 + 1^2 = 201 \implies \text{effective LR} = \frac{0.1}{\sqrt{201}} \approx 0.00705$.
-- **Step 20 ($g_t = 1.0$):** $G_{20} = 200 + 18(1^2) = 218 \implies \text{effective LR} = \frac{0.1}{\sqrt{218}} \approx 0.00677$. $G_t$ **never recovers** from the two large early gradients; it only grows ($200 \to 201 \to \dots \to 218$), permanently suppressing the learning rate.
+- **Step 3 ($g_3 = 1.0 $):** $G_3 = 200 + 1^2 = 201 \implies \text{effective LR} = \frac{0.1}{\sqrt{201}} \approx 0.00705$.
+- **Step 20 ($g_t = 1.0 $):** $G_{20} = 200 + 18(1^2) = 218 \implies \text{effective LR} = \frac{0.1}{\sqrt{218}} \approx 0.00677$. $G_t$ **never recovers** from the two large early gradients; it only grows ($200 \to 201 \to \dots \to 218 $), permanently suppressing the learning rate.
 
 #### 2. RMSprop
 
@@ -94,8 +94,8 @@ Update rule: $v_t = 0.9 v_{t-1} + 0.1 g_t^2$.
 
 - **Step 1:** $v_1 = 0.9(0) + 0.1(10^2) = 10.0 \implies \text{effective LR} = \frac{0.1}{\sqrt{10.0}} \approx 0.0316$.
 - **Step 2:** $v_2 = 0.9(10.0) + 0.1(10^2) = 19.0 \implies \text{effective LR} = \frac{0.1}{\sqrt{19.0}} \approx 0.0229$.
-- **Step 3 ($g_3 = 1.0$):** $v_3 = 0.9(19.0) + 0.1(1^2) = 17.1 + 0.1 = 17.2 \implies \text{effective LR} = \frac{0.1}{\sqrt{17.2}} \approx 0.0241$ (the denominator **decreases** from $19.0$ to $17.2$, so the effective learning rate begins recovering immediately).
-- **Step 20 ($g_t = 1.0$):** After 18 steps at $g_t = 1.0$, $v_{20} = 0.9^{18}(19.0 - 1.0) + 1.0 \approx 3.702 \implies \text{effective LR} = \frac{0.1}{\sqrt{3.702}} \approx 0.0520$ (nearly $8\times$ larger than Adagrad's $0.00677$). As training continues with $g_t = 1.0$, $v_t \to 1.0$ and the effective learning rate recovers all the way to $\frac{0.1}{\sqrt{1.0}} = 0.10$.
+- **Step 3 ($g_3 = 1.0 $):** $v_3 = 0.9(19.0) + 0.1(1^2) = 17.1 + 0.1 = 17.2 \implies \text{effective LR} = \frac{0.1}{\sqrt{17.2}} \approx 0.0241$ (the denominator **decreases** from $19.0$ to $17.2$, so the effective learning rate begins recovering immediately).
+- **Step 20 ($g_t = 1.0 $):** After 18 steps at $g_t = 1.0$, $v_{20} = 0.9^{18}(19.0 - 1.0) + 1.0 \approx 3.702 \implies \text{effective LR} = \frac{0.1}{\sqrt{3.702}} \approx 0.0520$ (nearly $8\times$ larger than Adagrad's $0.00677$). As training continues with $g_t = 1.0$, $v_t \to 1.0$ and the effective learning rate recovers all the way to $\frac{0.1}{\sqrt{1.0}} = 0.10$.
 
 ## Practice Questions
 
@@ -118,15 +118,8 @@ Update rule: $v_t = 0.9 v_{t-1} + 0.1 g_t^2$.
 > - **Adagrad Best Use Case:** Sparse data, specifically NLP embedding layers, where rare words benefit from large updates and infrequent gradient accumulation prevents rapid stalling.
 > - **RMSprop Best Use Case:** Recurrent Neural Networks (RNNs) and non-stationary objectives, where gradient statistics shift over time and the decaying moving average adapts to recent gradient scale.
 
-**Q5.** Given two parameters $\theta_A$ and $\theta_B$ with initial accumulators $v_0 = [0, 0]^T$, $\alpha = 0.9$, $\eta = 0.01$, and $\epsilon = 0$, suppose on step 1 the gradients are $g_{1,A} = 0.05$ (weak gradient axis) and $g_{1,B} = 5.0$ (steep gradient axis). Compute one step of RMSprop and compare the resulting step sizes $\lvert \Delta \theta_A \rvert$ and $\lvert \Delta \theta_B \rvert$.
+**Q5.** Two parameters are trained with RMSprop. One sees consistently weak gradients (a gentle axis) and the other sees consistently steep gradients. Compare their effective step sizes and explain what this does to the adaptive learning rate problem.
 
-> **Answer:**
->
-> - For $\theta_A$: $v_{1,A} = 0.9(0) + 0.1(0.05)^2 = 0.00025 \implies \sqrt{v_{1,A}} \approx 0.01581$.
->   - $\Delta \theta_A = -\frac{0.01}{0.01581}(0.05) \approx -0.03162$.
-> - For $\theta_B$: $v_{1,B} = 0.9(0) + 0.1(5.0)^2 = 2.5 \implies \sqrt{v_{1,B}} \approx 1.5811$.
->   - $\Delta \theta_B = -\frac{0.01}{1.5811}(5.0) \approx -0.03162$.
->
-> Even though $g_{1,B}$ was $100\times$ larger than $g_{1,A}$, dividing by $\sqrt{v_1}$ normalized the effective step sizes so both parameters moved by the exact same magnitude ($0.03162$), speeding up the weak-gradient axis relative to the steep-gradient axis.
+> **Answer:** RMSprop divides each parameter's update by $\sqrt{v_t + \epsilon}$, which tracks the recent size of that parameter's own gradients. The steep-gradient parameter has a large $v_t$, so its step is scaled down and it oscillates less across the steep wall. The weak-gradient parameter has a small $v_t$, so its step is scaled up and it moves faster along the gentle axis. The effective step sizes become comparable even though the raw gradients differ greatly in scale, which is what a single global learning rate $\eta$ cannot achieve.
 
 ---

@@ -18,7 +18,7 @@ This note covers:
 
 ### 1. Word vs. Character vs. Subword Tokenization
 
-| Granularity | Mechanism | Key Trade-offs |
+| Unit | Mechanism | Key Trade-offs |
 | :--- | :--- | :--- |
 | **Word-based** | Split on whitespace and punctuation (`"Don't"` or `"let's"` need dedicated entries) | **OOV collapse**: Unseen words or morphological variants collapse to `<UNK>`. **Vocabulary explosion**: Storing every inflection (`run`, `runs`, `running`, `ran`) creates a massive embedding table. |
 | **Character-based** | Treat every individual character (`"a"`, `"b"`) as a token | **Weak per-token semantics**: Single characters carry minimal meaning on their own. **High compute cost**: Sequences become 5x to 10x longer, sharply inflating $O(n^2)$ self-attention cost. |

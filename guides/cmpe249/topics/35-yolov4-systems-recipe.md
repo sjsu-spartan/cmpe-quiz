@@ -27,13 +27,17 @@ $$
 - **Mosaic augmentation for small objects:** Combining four images into one composite frame exposes the detector to smaller apparent object scales and varied backgrounds within a single mini-batch image, improving small-object recall and BatchNorm statistics without larger batch sizes.
 - **IoU loss progression (IoU to GIoU to DIoU to CIoU):** Plain IoU loss gives zero gradient when two boxes do not overlap. GIoU adds an enclosing-box penalty so gradients exist at zero overlap. DIoU directly penalizes normalized center distance $\rho^2 / c^2$ for faster convergence. CIoU adds an aspect-ratio consistency penalty on top of overlap and center distance.
 
+### ELI5
+
+YOLOv4 is a well-tested recipe, not one new trick. It combines a backbone that splits channels so less work is repeated, a neck that mixes fine and coarse maps, and a YOLOv3-style head. Some improvements are "freebies" that only change training, such as mixing four images into one (Mosaic) or a better box loss, so they cost nothing when the model runs. Others are "specials" that add a little run-time cost for a bigger accuracy gain, such as the Mish activation and the extra pooling module. Picking between them is a speed versus accuracy decision.
+
 ## Worked Examples
 
 **Classifying components into BoF vs. BoS by deployment cost:**
 
 Consider modifying a YOLOv4 pipeline with five changes: (1) adding Mosaic augmentation, (2) switching Smooth L1 box loss to CIoU loss, (3) adding DropBlock in the backbone during training, (4) inserting an SPP block with $5 \times 5$, $9 \times 9$, and $13 \times 13$ pooling kernels in the neck, and (5) replacing Hard NMS with DIoU-NMS.
 
-- Changes (1), (2), and (3) are **Bag of Freebies**: none of them execute during forward inference, so deployment latency is unchanged ($+0\text{ ms}$).
+- Changes (1), (2), and (3) are **Bag of Freebies**: none of them execute during forward inference, so deployment latency is unchanged ($+0\text{ ms} $).
 - Changes (4) and (5) are **Bag of Specials**: SPP executes three pooling branches on every inference frame, and DIoU-NMS computes box center distances and enclosing diagonals during post-processing, adding small inference overhead for better receptive-field coverage and crowded-scene recall.
 
 **Evaluating Mish vs. ReLU at $x = -1$ and $x = 0$:**
@@ -47,7 +51,7 @@ Unlike ReLU, which outputs exact zero with zero gradient for all $x < 0$, Mish i
 ## Practice Questions
 
 **Q1.** What is the core structural idea behind CSPDarknet53's Cross-Stage Partial connections, and what two benefits does it provide?
-> **Answer:** CSP connections split the input feature map into two parts so only one part passes through the residual/dense computational block while the other bypasses it and merges back across the stage. This reduces FLOPs (by roughly $20\%$) and increases gradient-path diversity across channels, improving optimization in deep backbones.
+> **Answer:** CSP connections split the input feature map into two parts so only one part passes through the residual/dense computational block while the other bypasses it and merges back across the stage. This reduces FLOPs (by roughly $20\% $) and increases gradient-path diversity across channels, improving optimization in deep backbones.
 
 **Q2.** Distinguish Bag of Freebies from Bag of Specials, and give two examples of each.
 > **Answer:** Bag of Freebies (BoF) techniques act only during training and add zero inference cost; examples include Mosaic augmentation, DropBlock, and CIoU loss. Bag of Specials (BoS) techniques remain active at inference with a modest compute cost for a larger accuracy gain; examples include Mish activation, SPP, PANet, and DIoU-NMS.

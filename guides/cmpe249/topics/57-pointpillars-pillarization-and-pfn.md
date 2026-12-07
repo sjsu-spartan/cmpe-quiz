@@ -10,7 +10,7 @@ From that pseudo-image onward, a standard 2D convolutional backbone and detectio
 
 ## Key Concepts
 
-- **Grid discretization.** Each 3D point $(x, y, z)$ inside the detection bounds is mapped to a 2D cell index by $i_x = \lfloor (x - x_{\min}) / v_x \rfloor$ and $i_y = \lfloor (y - y_{\min}) / v_y \rfloor$. A standard KITTI configuration uses $v_x = v_y = 0.16\text{ m}$, $x \in [0, 69.12]\text{ m}$, and $y \in [-39.68, 39.68]\text{ m}$, with a single vertical bin $z \in [-3, 1]\text{ m}$ ($v_z = 4\text{ m}$).
+- **Grid discretization.** Each 3D point $(x, y, z)$ inside the detection bounds is mapped to a 2D cell index by $i_x = \lfloor (x - x_{\min}) / v_x \rfloor$ and $i_y = \lfloor (y - y_{\min}) / v_y \rfloor$. A standard KITTI configuration uses $v_x = v_y = 0.16\text{ m}$, $x \in [0, 69.12]\text{ m}$, and $y \in [-39.68, 39.68]\text{ m}$, with a single vertical bin $z \in [-3, 1]\text{ m}$ ($v_z = 4\text{ m} $).
 - **Range masking.** Points outside the configured $(x, y, z)$ bounds are discarded before pillar assignment so that every retained point produces a valid grid index inside the BEV canvas.
 - **Why one vertical bin.** Height is not discretized into stacked 3D voxels. Instead, each grid cell forms one full-height column, and the network learns height cues from per-point vertical offsets inside each pillar.
 - **Sparsity caps and dense tensor packing.** Only non-empty pillars are encoded. A frame is capped at $P$ non-empty pillars and $N$ points per pillar, producing a fixed-size padded tensor of shape $(D, P, N)$ (or $[P, N, D]$ in channel-last implementations). Common settings include $P = 12,000, N = 100$ in the original paper and $P = 16,000, N = 32$ in OpenPCDet KITTI training configurations.
@@ -32,7 +32,7 @@ $$
 N_x = \frac{69.12}{0.16} = 432
 $$
 
-For $y \in [-39.68, 39.68]\text{ m}$ (span $79.36\text{ m}$) and $v_y = 0.16\text{ m}$:
+For $y \in [-39.68, 39.68]\text{ m}$ (span $79.36\text{ m} $) and $v_y = 0.16\text{ m}$:
 
 $$
 N_y = \frac{79.36}{0.16} = 496
@@ -62,25 +62,25 @@ $$
 \text{index} = 100 + 200 \times 432 + 0 = 86,500
 $$
 
-**PFN tensor sizes.** For $M = 14,290$ pillars, $N = 32$ points per pillar, and $4$ raw features, the raw voxel tensor holds $14,290 \times 32 \times 4 = 1,829,120$ values. After augmenting to $D = 10$ features, the PFN input holds $14,290 \times 32 \times 10 = 4,572,800$ values. After the shared MLP ($10 \to 64$) and max pooling over the $32$-point axis, the PFN output has shape $[14,290, 64]$.
+**PFN tensor sizes.** For $M = 14,290$ pillars, $N = 32$ points per pillar, and $4$ raw features, the raw voxel tensor holds $14,290 \times 32 \times 4 = 1,829,120$ values. After augmenting to $D = 10$ features, the PFN input holds $14,290 \times 32 \times 10 = 4,572,800$ values. After the shared MLP ($10 \to 64 $) and max pooling over the $32$-point axis, the PFN output has shape $[14,290, 64]$.
 
 ## Practice Questions
 
 **Q1.** Why does PointPillars use a single $z$-bin per grid cell, and what does the representation give up in exchange?
 
-> **Answer:** A single $z$-bin turns every grid cell into a full-height vertical column, so scattering pillar features produces a 2D BEV pseudo-image that a fast 2D CNN can process without 3D convolutions. In exchange, the representation gives up explicit vertical discretization. Height cues survive only through the per-point vertical offsets ($z_c, z_p$) learned before max pooling, so vertical structure is compressed in tall or multi-layered scenes.
+> **Answer:** A single $z$-bin turns every grid cell into a full-height vertical column, so scattering pillar features produces a 2D BEV pseudo-image that a fast 2D CNN can process without 3D convolutions. In exchange, the representation gives up explicit vertical discretization. Height cues survive only through the per-point vertical offsets ($z_c, z_p $) learned before max pooling, so vertical structure is compressed in tall or multi-layered scenes.
 
-**Q2.** Given $x \in [0, 69.12]\text{ m}$ and $v_x = 0.16\text{ m}$, compute $N_x$. Then compute the flat scatter index of a pillar at $i_x = 3, i_y = 2, i_z = 0$.
+**Q2.** What determines the number of cells along each BEV axis, and what does the flat scatter index do with $i_y$?
 
-> **Answer:** The number of $x$-cells is $N_x = 69.12 / 0.16 = 432$. The flat scatter index is $i_x + i_y N_x + i_z N_x N_y = 3 + 2 \times 432 + 0 = 867$.
+> **Answer:** The cell count along an axis is the detection range along that axis divided by the pillar size (for example $N_x = 69.12 / 0.16$ on the KITTI configuration). The flat scatter index $i_x + i_y N_x + i_z N_x N_y$ multiplies $i_y$ by $N_x$ because each step in $y$ skips one whole row of $N_x$ cells in the flattened grid. The $i_z$ term vanishes with a single $z$-bin.
 
 **Q3.** A colleague claims that PointPillars must use max pooling inside the PFN because sum pooling is not permutation invariant. Evaluate this claim.
 
 > **Answer:** The claim is incorrect. Sum pooling and mean pooling are also symmetric functions and therefore permutation invariant. Symmetry alone does not force the choice of max pooling; max pooling is a specific PointNet design choice that selects the strongest per-channel point response inside each pillar.
 
-**Q4.** A LiDAR scan starts with $113,898$ points and $61,340$ remain after range masking. What percentage of points is removed, and why is range masking necessary before scatter?
+**Q4.** Why is range masking necessary before pillar assignment and scatter?
 
-> **Answer:** $(113,898 - 61,340) / 113,898 = 52,558 / 113,898 \approx 46.1\%$ of points are removed. Range masking is necessary because only points within $[x_{\min}, x_{\max}] \times [y_{\min}, y_{\max}] \times [z_{\min}, z_{\max}]$ map to valid cell indices on the fixed BEV canvas; out-of-range points would produce out-of-bounds indices or consume pillar slots outside the detection region.
+> **Answer:** Only points within $[x_{\min}, x_{\max}] \times [y_{\min}, y_{\max}] \times [z_{\min}, z_{\max}]$ map to valid cell indices on the fixed BEV canvas. Out-of-range points would produce out-of-bounds indices or consume pillar slots outside the detection region, so they are discarded first.
 
 **Q5.** A tall pedestrian stands next to an overhang inside the same BEV pillar cell, while a nearby parked car occupies cells with points concentrated near one height band. Which object suffers more from pillar compression, and why?
 

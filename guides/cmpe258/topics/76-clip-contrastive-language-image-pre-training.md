@@ -11,7 +11,7 @@ CLIP (OpenAI, 2021) learns images and text in one shared space using nothing but
 - **The idea** (deck, OpenAI blog and paper arXiv 2103.00020). Jointly train an image encoder and a text encoder to predict the correct pairings in a batch of (image, text) examples.
   - Standard vision systems predict a fixed set of predetermined categories. CLIP instead learns from natural-language supervision that is abundant on the internet.
   - After pre-training, natural language references the learned visual concepts, which enables zero-shot transfer to downstream tasks.
-  - The deck quotes the claim that it closes the "robustness gap" by up to 75 percent while matching the original ResNet-50 on ImageNet zero-shot, without using any of the 1.28 million labeled examples.
+  - The deck quotes the claim that it closes up to 75 percent of the accuracy gap that standard ImageNet models show on shifted test sets while matching the original ResNet-50 on ImageNet zero-shot, without using any of the 1.28 million labeled examples.
 - **Applications** (deck). Image classification without task-specific training data, image search (retrieve images from text and the reverse), and content creation that needs both modalities.
 - **Contrastive learning.** The model learns by distinguishing correct from incorrect (image, text) pairs. Each image has one correct caption and the other captions in the batch serve as negatives.
 - **Shared embedding space.** An image encoder $f_\theta(I)$ and a text encoder $g_\phi(T)$ produce embeddings, which are L2-normalized:

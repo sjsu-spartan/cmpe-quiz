@@ -59,7 +59,7 @@ In a standard convolutional layer, every output channel is produced by summing a
 
    $$\tilde{x}_c = F_{\text{scale}}(u_c, s_c) = s_c \cdot u_c, \qquad \tilde{X} \in \mathbb{R}^{H \times W \times C}$$
 
-   Channels useful for the current input image are excited ($s_c \approx 1$), while irrelevant channels are suppressed ($s_c \approx 0$).
+   Channels useful for the current input image are excited ($s_c \approx 1 $), while irrelevant channels are suppressed ($s_c \approx 0 $).
 
 ### 4. Historical ILSVRC Top-5 Error Progression (2012 to 2017)
 
@@ -68,12 +68,12 @@ Across the ImageNet ILSVRC classification competitions from 2012 to 2017, top-5 
 - **AlexNet (2012, 8 layers):** $15.3\%$ (or $16.4\%$ single-model) top-5 error
 - **VGG (2014, 19 layers):** $7.3\%$ top-5 error
 - **GoogLeNet (2014, 22 layers):** $6.7\%$ top-5 error
-- **ResNet (2015, 152 layers):** $3.57\%$ ($\approx 3.6\%$) top-5 error
+- **ResNet (2015, 152 layers):** $3.57\%$ ($\approx 3.6\% $) top-5 error
 - **SE-Net (Hu et al., 2017):** **$2.3\%$ top-5 error** (winning the final ILSVRC ImageNet classification competition).
 
 ### ELI5
 
-- **SqueezeNet Fire Module:** Imagine moving a crowd of people from one wide hall to another. Instead of building 9-lane highways ($3 \times 3$ filters) everywhere, you funnel everyone through a narrow single-file doorway (**$1 \times 1$ Squeeze layer**, $s_{1\times 1}$) and then let them spread out into two rooms: a lightweight $1 \times 1$ room ($e_{1\times 1}$) and a $3 \times 3$ room ($e_{3\times 3}$) (**Expand layer**). You get the same crowd capacity as AlexNet in a building $50\times$ smaller ($<0.5\text{ MB}$).
+- **SqueezeNet Fire Module:** Imagine moving a crowd of people from one wide hall to another. Instead of building 9-lane highways ($3 \times 3$ filters) everywhere, you funnel everyone through a narrow single-file doorway (**$1 \times 1$ Squeeze layer**, $s_{1\times 1}$) and then let them spread out into two rooms: a lightweight $1 \times 1$ room ($e_{1\times 1} $) and a $3 \times 3$ room ($e_{3\times 3} $) (**Expand layer**). You get the same crowd capacity as AlexNet in a building $50\times$ smaller ($<0.5\text{ MB} $).
 - **SE-Net (Squeeze-and-Excitation):** Imagine a recording studio mixing desk with $C = 64$ audio tracks (channels). A normal CNN plays all 64 tracks at fixed volume. An **SE block** listens to the average volume of each track across the whole song (**Squeeze** to $1 \times 1 \times C$), runs those 64 summary numbers through a tiny 2-layer brain (**Excitation**) to decide which instruments matter for this specific song (e.g., boost vocals and guitar, mute sleigh bells), and adjusts the 64 volume sliders (**Scale**) accordingly.
 
 ## Worked Examples
@@ -82,7 +82,7 @@ Across the ImageNet ILSVRC classification competitions from 2012 to 2017, top-5 
 
 Suppose an input feature map has $C_{\text{in}} = 128$ channels, and we want an output feature map with $C_{\text{out}} = 128$ channels.
 
-1. **Standard $3 \times 3$ Convolutional Layer ($128 \to 128$):**
+1. **Standard $3 \times 3$ Convolutional Layer ($128 \to 128 $):**
 
    $$N_{\text{std}} = 3 \times 3 \times 128 \times 128 = \mathbf{147{,}456\text{ weights}}$$
 
@@ -132,7 +132,7 @@ Suppose a convolutional residual block produces a feature map $U$ of shape **$[H
 > 2. **Strategy 2:** Decrease the number of input channels to $3 \times 3$ filters using $1 \times 1$ squeeze layers.
 > 3. **Strategy 3:** Downsample **late** in the network so that convolutional layers operate on large spatial activation maps, which preserves spatial information and improves accuracy.
 
-**Q2.** Describe the internal structure of SqueezeNet's "Fire Module," define its three tunable hyperparameters ($s_{1\times 1}, e_{1\times 1}, e_{3\times 3}$), and state the inequality relationship maintained between them.
+**Q2.** Describe the internal structure of SqueezeNet's "Fire Module," define its three tunable hyperparameters ($s_{1\times 1}, e_{1\times 1}, e_{3\times 3} $), and state the inequality relationship maintained between them.
 
 > **Answer:** A Fire Module consists of a **squeeze** convolutional layer containing only $1 \times 1$ filters, which feeds into an **expand** layer containing a parallel mix of $1 \times 1$ and $3 \times 3$ convolutional filters (whose outputs are concatenated along the channel dimension). Its three tunable hyperparameters are:
 >
@@ -142,20 +142,20 @@ Suppose a convolutional residual block produces a feature map $U$ of shape **$[H
 >
 > To limit the number of input channels reaching the $3 \times 3$ filters (Strategy 2), SqueezeNet sets $s_{1\times 1} < (e_{1\times 1} + e_{3\times 3})$.
 
-**Q3.** Explain the three sequential operations ($F_{\text{sq}}, F_{\text{ex}}, F_{\text{scale}}$) of a Squeeze-and-Excitation (SE-Net) block on an input feature map $U \in \mathbb{R}^{H \times W \times C}$, including the tensor shape after each operation.
+**Q3.** Explain the three sequential operations ($F_{\text{sq}}, F_{\text{ex}}, F_{\text{scale}} $) of a Squeeze-and-Excitation (SE-Net) block on an input feature map $U \in \mathbb{R}^{H \times W \times C}$, including the tensor shape after each operation.
 
 > **Answer:**
 >
-> 1. **Squeeze ($F_{\text{sq}}$):** Aggregates global spatial information across each channel's $H \times W$ grid into a single scalar per channel via Global Average Pooling, changing the tensor shape from $H \times W \times C$ to **$1 \times 1 \times C$**.
-> 2. **Excitation ($F_{\text{ex}}$):** Passes the $1 \times 1 \times C$ descriptor vector through a small two-layer bottleneck neural network ($C \to C/r$ with ReLU $\to C$ with Sigmoid) to learn adaptive per-channel importance weights, outputting a scaling vector of shape **$1 \times 1 \times C$**.
-> 3. **Scale ($F_{\text{scale}}$):** Multiplies each channel of the original feature map $U$ ($H \times W \times C$) by its corresponding learned scalar weight from the $1 \times 1 \times C$ excitation vector, producing a re-weighted output feature map of shape **$H \times W \times C$**.
+> 1. **Squeeze ($F_{\text{sq}} $):** Aggregates global spatial information across each channel's $H \times W$ grid into a single scalar per channel via Global Average Pooling, changing the tensor shape from $H \times W \times C$ to **$1 \times 1 \times C$**.
+> 2. **Excitation ($F_{\text{ex}} $):** Passes the $1 \times 1 \times C$ descriptor vector through a small two-layer bottleneck neural network ($C \to C/r$ with ReLU $\to C$ with Sigmoid) to learn adaptive per-channel importance weights, outputting a scaling vector of shape **$1 \times 1 \times C$**.
+> 3. **Scale ($F_{\text{scale}} $):** Multiplies each channel of the original feature map $U$ ($H \times W \times C $) by its corresponding learned scalar weight from the $1 \times 1 \times C$ excitation vector, producing a re-weighted output feature map of shape **$H \times W \times C$**.
 
 **Q4.** Do not confuse the names: explain the fundamental difference between the "squeeze" in **SqueezeNet** and the "squeeze" in **Squeeze-and-Excitation (SE-Net)**.
 
 > **Answer:**
 >
-> - In **SqueezeNet**, the "squeeze" layer is a **$1 \times 1$ convolutional layer** inside a Fire Module that reduces the **channel dimension** ($H \times W \times C_{\text{in}} \to H \times W \times s_{1\times 1}$) while preserving spatial dimensions $H \times W$, in order to reduce the parameter count of the subsequent expand layer.
-> - In **SE-Net**, the "squeeze" operation ($F_{\text{sq}}$) is a **global spatial pooling operation** that collapses the **spatial dimensions** ($H \times W \times C \to 1 \times 1 \times C$) while preserving the channel count $C$, in order to compute a global per-channel summary statistic for channel-wise attention re-weighting.
+> - In **SqueezeNet**, the "squeeze" layer is a **$1 \times 1$ convolutional layer** inside a Fire Module that reduces the **channel dimension** ($H \times W \times C_{\text{in}} \to H \times W \times s_{1\times 1} $) while preserving spatial dimensions $H \times W$, in order to reduce the parameter count of the subsequent expand layer.
+> - In **SE-Net**, the "squeeze" operation ($F_{\text{sq}} $) is a **global spatial pooling operation** that collapses the **spatial dimensions** ($H \times W \times C \to 1 \times 1 \times C $) while preserving the channel count $C$, in order to compute a global per-channel summary statistic for channel-wise attention re-weighting.
 
 **Q5.** How did SE-Net perform in the ILSVRC 2017 ImageNet competition compared to earlier winners (AlexNet, VGG, GoogLeNet, and ResNet), and what inspired the bypass variants of SqueezeNet?
 

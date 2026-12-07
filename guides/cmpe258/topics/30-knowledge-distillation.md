@@ -22,12 +22,12 @@ A trained **teacher** model produces a full softmax probability distribution ove
 
 ### 2. Temperature-Scaled Softmax
 
-When a high-capacity teacher is well-trained, its standard softmax output ($T = 1$) is often very peaked (near one-hot), hiding the relative ratios among the smaller class probabilities. To expose this "dark knowledge", Hinton et al. divide the logits $z_i$ by a **temperature** parameter $T > 0$:
+When a high-capacity teacher is well-trained, its standard softmax output ($T = 1 $) is often very peaked (near one-hot), hiding the relative ratios among the smaller class probabilities. To expose this "dark knowledge", Hinton et al. divide the logits $z_i$ by a **temperature** parameter $T > 0$:
 
 $$q_i = \frac{\exp(z_i / T)}{\sum_{j} \exp(z_j / T)}$$
 
 - **$T = 1$:** Standard softmax distribution.
-- **Increasing $T$ ($T > 1$):** Makes the probability distribution **smoother (less peaked)**, raising the relative weight of smaller logits and revealing the teacher's class-similarity structure.
+- **Increasing $T$ ($T > 1 $):** Makes the probability distribution **smoother (less peaked)**, raising the relative weight of smaller logits and revealing the teacher's class-similarity structure.
 - **$T \to \infty$:** Approaches a uniform distribution across all classes.
 - **$T \to 0^+$:** Approaches a hard one-hot `argmax` distribution.
 
@@ -37,8 +37,8 @@ During distillation, the student is trained using a weighted combination of two 
 
 $$\mathcal{L}_{\text{KD}} = (1 - \alpha)\, \mathcal{L}_{\text{hard}}\!\left(y, p_{\text{student}}^{(T=1)}\right) + \alpha \, T^2 \, \mathcal{L}_{\text{soft}}\!\left(q_{\text{teacher}}^{(T)}, q_{\text{student}}^{(T)}\right)$$
 
-1. **Hard Loss ($\mathcal{L}_{\text{hard}}$):** Standard Cross-Entropy loss between the true ground-truth hard labels $y$ and the student's unscaled ($T=1$) softmax predictions. Forces the student to respect true labels.
-2. **Soft Loss ($\mathcal{L}_{\text{soft}}$):** Kullback-Leibler (KL) divergence $\text{KL}\!\left(q_{\text{teacher}}^{(T)} \parallel q_{\text{student}}^{(T)}\right)$ between the teacher's softened distribution at temperature $T$ and the student's softened distribution at the same temperature $T$. Preserves dark knowledge.
+1. **Hard Loss ($\mathcal{L}_{\text{hard}} $):** Standard Cross-Entropy loss between the true ground-truth hard labels $y$ and the student's unscaled ($T=1 $) softmax predictions. Forces the student to respect true labels.
+2. **Soft Loss ($\mathcal{L}_{\text{soft}} $):** Kullback-Leibler (KL) divergence $\text{KL}\!\left(q_{\text{teacher}}^{(T)} \parallel q_{\text{student}}^{(T)}\right)$ between the teacher's softened distribution at temperature $T$ and the student's softened distribution at the same temperature $T$. Preserves dark knowledge.
 3. **Why multiply by $T^2$?** Dividing logits by $T$ inside the softmax scales the gradients of the soft loss with respect to the logits by a factor of $1/T^2$ (since $\frac{\partial \mathcal{L}_{\text{soft}}}{\partial z_i} \propto \frac{1}{T^2} (q_{\text{student}, i} - q_{\text{teacher}, i})$ for large $T$). Multiplying the soft loss term by $T^2$ **compensates for this gradient scaling**, ensuring that the relative gradient contribution of the soft targets remains balanced with the hard loss when $T$ is changed.
 
 ### 4. Pseudo-Labeling, Confirmation Bias, Noisy Student, and Meta Pseudo Labels
@@ -69,7 +69,7 @@ Imagine learning to identify dog breeds from a master veterinarian (the **Teache
 **Given:**
 A 3-class teacher model produces raw logits $z = [4.0, 2.0, 0.0]$ for classes (Cat, Dog, Car).
 
-**Case 1: Standard Softmax ($T = 1$)**
+**Case 1: Standard Softmax ($T = 1 $)**
 
 $$\begin{aligned}
 z / 1 &= [4.0, 2.0, 0.0] \\
@@ -79,7 +79,7 @@ q^{(T=1)} &= \left[\frac{54.60}{62.99}, \frac{7.39}{62.99}, \frac{1.00}{62.99}\r
 
 Here, class 3 ("Car") receives only $1.6\%$ probability, and the distribution is strongly peaked on class 1.
 
-**Case 2: Softened Softmax ($T = 2$)**
+**Case 2: Softened Softmax ($T = 2 $)**
 
 $$\begin{aligned}
 z / 2 &= [2.0, 1.0, 0.0] \\
@@ -87,7 +87,7 @@ z / 2 &= [2.0, 1.0, 0.0] \\
 q^{(T=2)} &= \left[\frac{7.39}{11.11}, \frac{2.72}{11.11}, \frac{1.00}{11.11}\right] \approx [0.665, 0.245, 0.090]
 \end{aligned}$$
 
-Notice that increasing $T$ from $1 \to 2$ makes the distribution **smoother (less peaked)**, increasing the visibility of the relative probability ratio between Dog ($0.245$) and Car ($0.090$).
+Notice that increasing $T$ from $1 \to 2$ makes the distribution **smoother (less peaked)**, increasing the visibility of the relative probability ratio between Dog ($0.245 $) and Car ($0.090 $).
 
 ---
 
@@ -125,9 +125,9 @@ Without the $T^2 = 16$ scaling factor, the soft loss term would contribute only 
 >
 > $$\mathcal{L}_{\text{KD}} = (1 - \alpha)\, \mathcal{L}_{\text{CE}}(y, p_{\text{student}}) + \alpha \, T^2 \, \text{KL}\!\left(q_{\text{teacher}}^{(T)} \parallel q_{\text{student}}^{(T)}\right)$$
 >
-> - **Hard loss ($\mathcal{L}_{\text{CE}}$):** Cross-entropy against the ground-truth labels $y$, forcing the student to match true target classes.
+> - **Hard loss ($\mathcal{L}_{\text{CE}} $):** Cross-entropy against the ground-truth labels $y$, forcing the student to match true target classes.
 > - **Soft loss ($\text{KL}$ divergence):** Forces the student to match the teacher's softened probability distribution, preserving dark knowledge.
-> - **Temperature $T$:** Increasing $T$ divides the logits before softmax ($\exp(z_i/T)$), making the probability distribution smoother (less peaked) to expose relative class similarities.
+> - **Temperature $T$:** Increasing $T$ divides the logits before softmax ($\exp(z_i/T) $), making the probability distribution smoother (less peaked) to expose relative class similarities.
 > - **$T^2$ factor:** Dividing logits by $T$ scales the soft-loss gradients down by $1/T^2$; multiplying the soft loss by $T^2$ compensates for this gradient scaling so the soft-target gradients maintain their proper magnitude relative to the hard loss.
 
 **Q3.** What is "confirmation bias" in basic pseudo-labeling (self-training), and why does it limit student accuracy?

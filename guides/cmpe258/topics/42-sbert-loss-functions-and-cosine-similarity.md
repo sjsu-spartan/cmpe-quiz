@@ -8,7 +8,7 @@ Training a Sentence-BERT (SBERT) bi-encoder to produce useful semantic vectors r
 
 1. **Softmax Classification Loss (NLI-Style):** Used as an initial warm-up pretraining stage on 3-class Natural Language Inference datasets (SNLI and MultiNLI: `entailment`, `neutral`, `contradiction`).
 2. **Cosine Similarity + MSE Loss:** Used for regression tasks with continuous similarity labels (such as the STS Benchmark, where human scores in $[0, 5]$ are normalized to $y \in [0, 1]$).
-3. **Contrastive Loss:** Used for binary text-matching or duplicate-detection pairs ($y \in \{0, 1\}$) with a fixed Euclidean distance margin $m$.
+3. **Contrastive Loss:** Used for binary text-matching or duplicate-detection pairs ($y \in \{0, 1\} $) with a fixed Euclidean distance margin $m$.
 4. **Triplet Loss:** Used for triplets `(Anchor, Positive, Negative)` to enforce a relative margin $\alpha$ between the anchor-positive distance and the anchor-negative distance.
 
 Alongside these objectives, high-dimensional NLP embedding spaces ($d = 384$ to $1000+$) rely on **Cosine Similarity** rather than raw Euclidean distance for k-Nearest Neighbors (KNN) retrieval. As dimensionality $d \to \infty$, the relative gap between the farthest and nearest Euclidean distances collapses toward zero (the Curse of Dimensionality), making Euclidean proximity unreliable. Cosine similarity ignores vector magnitude across the hyper-volume and measures the directional angle between rays from the origin, preserving neighbor discrimination in high dimensions.
@@ -52,15 +52,15 @@ Alongside these objectives, high-dimensional NLP embedding spaces ($d = 384$ to 
   - **Case $y = 0$ (dissimilar pair):** The $y$ term vanishes, leaving $\max(0, m - \|e_1 - e_2\|_2)^2$. If $\|e_1 - e_2\|_2 \ge m$, the loss is $0$ (no over-penalization); if $\|e_1 - e_2\|_2 < m$, the loss pushes the pair apart until they are at least $m$ units apart.
 
 - **4. Triplet Loss (Relative Metric Learning):**
-  - Operates on three sentences per training example: Anchor ($e_a$), Positive ($e_p$, semantically similar to the Anchor), and Negative ($e_n$, semantically unrelated to the Anchor).
+  - Operates on three sentences per training example: Anchor ($e_a $), Positive ($e_p$, semantically similar to the Anchor), and Negative ($e_n$, semantically unrelated to the Anchor).
   - Margin ranking formula:
 
     $$L_{\text{triplet}} = \max\left(\|e_a - e_p\|_2^2 - \|e_a - e_n\|_2^2 + \alpha, 0\right)$$
 
-  - Enforces the relative constraint that the squared distance from Anchor to Positive is at least margin $\alpha$ smaller than the squared distance from Anchor to Negative ($\|e_a - e_p\|_2^2 + \alpha \le \|e_a - e_n\|_2^2$).
+  - Enforces the relative constraint that the squared distance from Anchor to Positive is at least margin $\alpha$ smaller than the squared distance from Anchor to Negative ($\|e_a - e_p\|_2^2 + \alpha \le \|e_a - e_n\|_2^2 $).
 
 - **Two Advantages of Triplet Loss over Contrastive Loss:**
-  - **Preserving Intra-Class Variance:** Contrastive Loss is rigid because for every positive pair ($y = 1$) it tries to drive $\|e_1 - e_2\|_2^2 \to 0$, forcing related yet distinct items (such as `"iPhone 13"` and `"iPhone 15"`) to collapse onto the exact same coordinate. Triplet Loss only requires the anchor-positive distance to stay smaller than the anchor-negative distance by margin $\alpha$, allowing a category to form a natural cluster or cloud while preserving intra-class diversity.
+  - **Preserving Intra-Class Variance:** Contrastive Loss is rigid because for every positive pair ($y = 1 $) it tries to drive $\|e_1 - e_2\|_2^2 \to 0$, forcing related yet distinct items (such as `"iPhone 13"` and `"iPhone 15"`) to collapse onto the exact same coordinate. Triplet Loss only requires the anchor-positive distance to stay smaller than the anchor-negative distance by margin $\alpha$, allowing a category to form a natural cluster or cloud while preserving intra-class diversity.
   - **Simultaneous Pull and Push Gradients:** Contrastive Loss observes only two points per update, so a single step either pulls $(A, P)$ together or pushes $(A, N)$ apart in isolation. Triplet Loss observes $(A, P, N)$ simultaneously in one update, giving the encoder joint gradient guidance that identifies which features separate the Positive from the Negative relative to the Anchor.
 
 - **Loss Selection Summary:**
@@ -127,19 +127,19 @@ $$L_{\text{triplet}} = \max(0.3 - 0.9 + 0.5, 0) = \max(-0.1, 0) = 0$$
 
 **Q1.** Why does Euclidean distance fail for k-Nearest Neighbors (KNN) search in high-dimensional embedding spaces, and how does Cosine Similarity resolve this failure?
 
-> **Answer:** As dimension $d \to \infty$, distance concentration drives $\frac{\text{dist}_{\max} - \text{dist}_{\min}}{\text{dist}_{\min}} \to 0$, so the Euclidean distance to the nearest neighbor (for example, $99.9$ units) and the farthest point in the dataset (for example, $100.1$ units) become nearly indistinguishable. Because KNN relies on distance separation to rank neighbors, Euclidean KNN degenerates toward random selection. Cosine similarity ($\cos(\theta) = \frac{A \cdot B}{\|A\|_2 \|B\|_2}$) resolves this by normalizing out vector magnitude and measuring directional alignment (the angle between rays from the origin), preserving meaningful neighbor ranking in high-dimensional spaces.
+> **Answer:** As dimension $d \to \infty$, distance concentration drives $\frac{\text{dist}_{\max} - \text{dist}_{\min}}{\text{dist}_{\min}} \to 0$, so the Euclidean distance to the nearest neighbor (for example, $99.9$ units) and the farthest point in the dataset (for example, $100.1$ units) become nearly indistinguishable. Because KNN relies on distance separation to rank neighbors, Euclidean KNN degenerates toward random selection. Cosine similarity ($\cos(\theta) = \frac{A \cdot B}{\|A\|_2 \|B\|_2} $) resolves this by normalizing out vector magnitude and measuring directional alignment (the angle between rays from the origin), preserving meaningful neighbor ranking in high-dimensional spaces.
 
-**Q2.** State the formula for Contrastive Loss and explain how the margin $m$ prevents over-penalization on dissimilar sentence pairs ($y = 0$).
+**Q2.** State the formula for Contrastive Loss and explain how the margin $m$ prevents over-penalization on dissimilar sentence pairs ($y = 0 $).
 
 > **Answer:** The formula is $L_{\text{contrastive}} = y \cdot \|e_1 - e_2\|_2^2 + (1 - y) \cdot \max(0, m - \|e_1 - e_2\|_2)^2$. When $y = 0$ (dissimilar sentences), only the second term is active: $\max(0, m - \|e_1 - e_2\|_2)^2$. Once the Euclidean distance $\|e_1 - e_2\|_2$ reaches or exceeds the margin $m$, $m - \|e_1 - e_2\|_2 \le 0$, so $\max(0, \cdot)$ clamps the loss to $0$ and stops wasting gradient updates pushing already-separated pairs further apart.
 
 **Q3.** Why does Contrastive Loss harm intra-class variance on related items (such as `"iPhone 13"` and `"iPhone 15"`), and how does Triplet Loss preserve it?
 
-> **Answer:** For any positive pair ($y = 1$), Contrastive Loss minimizes $\|e_1 - e_2\|_2^2$, which is minimized only when $e_1 = e_2$. It therefore pushes all similar items toward the exact same coordinate, collapsing fine-grained intra-class differences. Triplet Loss instead enforces $\|e_a - e_p\|_2^2 + \alpha \le \|e_a - e_n\|_2^2$, which is satisfied whenever the positive is at least margin $\alpha$ closer to the anchor than the negative is. Related items can therefore form a neighborhood cluster that preserves intra-class diversity while staying separated from unrelated items.
+> **Answer:** For any positive pair ($y = 1 $), Contrastive Loss minimizes $\|e_1 - e_2\|_2^2$, which is minimized only when $e_1 = e_2$. It therefore pushes all similar items toward the exact same coordinate, collapsing fine-grained intra-class differences. Triplet Loss instead enforces $\|e_a - e_p\|_2^2 + \alpha \le \|e_a - e_n\|_2^2$, which is satisfied whenever the positive is at least margin $\alpha$ closer to the anchor than the negative is. Related items can therefore form a neighborhood cluster that preserves intra-class diversity while staying separated from unrelated items.
 
 **Q4.** What gradient advantage does Triplet Loss provide over Contrastive Loss during a single parameter update?
 
-> **Answer:** Contrastive Loss processes only two sentences per update, so each step either pulls a positive pair $(A, P)$ closer together or pushes a negative pair $(A, N)$ farther apart in isolation. Triplet Loss processes the Anchor ($A$), Positive ($P$), and Negative ($N$) simultaneously in one update, giving joint pull-and-push gradient guidance that directly identifies which features distinguish the Positive from the Negative relative to the Anchor.
+> **Answer:** Contrastive Loss processes only two sentences per update, so each step either pulls a positive pair $(A, P)$ closer together or pushes a negative pair $(A, N)$ farther apart in isolation. Triplet Loss processes the Anchor ($A $), Positive ($P $), and Negative ($N $) simultaneously in one update, giving joint pull-and-push gradient guidance that directly identifies which features distinguish the Positive from the Negative relative to the Anchor.
 
 **Q5.** Which loss function is used for initial SBERT warm-up pretraining on SNLI/MultiNLI, and which loss function is used afterward for continuous STS similarity regression? Give both formulas.
 

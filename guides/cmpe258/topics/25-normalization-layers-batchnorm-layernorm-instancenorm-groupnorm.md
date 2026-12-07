@@ -4,7 +4,7 @@
 
 ## Overview
 
-Training deep neural networks is significantly accelerated and stabilized by normalizing intermediate activation tensors to have zero mean ($\mu = 0$) and unit variance ($\sigma^2 = 1$), followed by a learnable affine transformation ($\gamma \hat{x} + \beta$). However, for a 4D convolutional activation tensor of shape $[N, C, H, W]$ (where $N$ is batch size, $C$ is channels, $H$ is height, and $W$ is width), there are four fundamentally different ways to choose **which axes to average over** when computing $\mu$ and $\sigma^2$: **Batch Normalization (BN)**, **Layer Normalization (LN)**, **Instance Normalization (IN)**, and **Group Normalization (GN)**.
+Training deep neural networks is significantly accelerated and stabilized by normalizing intermediate activation tensors to have zero mean ($\mu = 0 $) and unit variance ($\sigma^2 = 1 $), followed by a learnable affine transformation ($\gamma \hat{x} + \beta $). However, for a 4D convolutional activation tensor of shape $[N, C, H, W]$ (where $N$ is batch size, $C$ is channels, $H$ is height, and $W$ is width), there are four fundamentally different ways to choose **which axes to average over** when computing $\mu$ and $\sigma^2$: **Batch Normalization (BN)**, **Layer Normalization (LN)**, **Instance Normalization (IN)**, and **Group Normalization (GN)**.
 
 Understanding the exact normalization axes, batch-size dependencies, test-time behavior, and domain-specific extensions (**Synchronized BatchNorm** for multi-GPU training and **Adaptive Instance Normalization / AdaIN** for style transfer) is one of the highest-yield topics in deep learning system design.
 
@@ -33,7 +33,7 @@ where $S_i$ is the **subset of tensor indices** over which the mean $\mu_{S_i}$ 
 
   $$\mu_c = \frac{1}{N H W} \sum_{n=1}^N \sum_{h=1}^H \sum_{w=1}^W x_{n,c,h,w}, \qquad \sigma_c^2 = \frac{1}{N H W} \sum_{n=1}^N \sum_{h=1}^H \sum_{w=1}^W (x_{n,c,h,w} - \mu_c)^2$$
 
-- **Train vs. Test Time:** During training, BN uses the current mini-batch's $(\mu_c, \sigma_c^2)$ and updates a running exponential moving average (EMA). At **test time**, BN freezes and uses those **running averages** so single-sample inference ($N=1$) is deterministic.
+- **Train vs. Test Time:** During training, BN uses the current mini-batch's $(\mu_c, \sigma_c^2)$ and updates a running exponential moving average (EMA). At **test time**, BN freezes and uses those **running averages** so single-sample inference ($N=1 $) is deterministic.
 - **Small-Batch Failure Mode:** Because BN estimates population statistics from the current mini-batch, when the batch size $N$ is very small (e.g., $N = 1, 2, 4$ in memory-heavy object detection or segmentation), the batch mean and variance become noisy, inaccurate estimates, severely degrading training stability and test accuracy.
 - **Synchronized Batch Normalization (SyncBN):** In large-scale multi-GPU distributed training, standard BN computes $(\mu_c, \sigma_c^2)$ separately on each GPU's local mini-batch shard (which may be only 2 images per GPU). **Synchronized BN** communicates and aggregates the mean and standard deviation **across all GPU workers** at every step, increasing the effective statistical batch size back to the global batch size.
 
@@ -79,7 +79,7 @@ Imagine you have a classroom of $N$ students (samples in a batch), and each stud
 
 ### Example 1: Numerical Comparison of BatchNorm vs. LayerNorm on a 2D Batch
 
-Suppose a mini-batch of $N = 2$ samples with $D = 4$ features ($[N=2, D=4]$) has activation matrix $X$ (assume $\gamma = 1, \beta = 0, \epsilon = 0$):
+Suppose a mini-batch of $N = 2$ samples with $D = 4$ features ($[N=2, D=4] $) has activation matrix $X$ (assume $\gamma = 1, \beta = 0, \epsilon = 0$):
 
 $$X = \begin{bmatrix}
 2 & 4 & 6 & 8 \\
@@ -91,13 +91,13 @@ $$X = \begin{bmatrix}
 
 #### Part A: Layer Normalization (Per Sample Across D = 4 Features, Row-Wise)
 
-- **Sample 1 ($[2, 4, 6, 8]$):**
+- **Sample 1 ($[2, 4, 6, 8] $):**
 
   $$\mu_1 = \frac{2 + 4 + 6 + 8}{4} = 5, \qquad \sigma_1^2 = \frac{(-3)^2 + (-1)^2 + 1^2 + 3^2}{4} = \frac{20}{4} = 5, \qquad \sigma_1 = \sqrt{5} \approx 2.236$$
 
   $$\text{LN}(X_{1,:}) = \left[\frac{-3}{\sqrt{5}}, \frac{-1}{\sqrt{5}}, \frac{1}{\sqrt{5}}, \frac{3}{\sqrt{5}}\right] \approx [-1.342, -0.447, 0.447, 1.342]$$
 
-- **Sample 2 ($[6, 4, 2, 0]$):**
+- **Sample 2 ($[6, 4, 2, 0] $):**
 
   $$\mu_2 = \frac{6 + 4 + 2 + 0}{4} = 3, \qquad \sigma_2^2 = \frac{3^2 + 1^2 + (-1)^2 + (-3)^2}{4} = 5, \qquad \sigma_2 = \sqrt{5} \approx 2.236$$
 
@@ -105,10 +105,10 @@ $$X = \begin{bmatrix}
 
 #### Part B: Batch Normalization (Per Feature Across N = 2 Samples, Column-Wise)
 
-- **Feature 1 ($\text{col } 1 = [2, 6]^T$):** $\mu_{\text{col }1} = 4, \sigma_{\text{col }1} = 2 \implies \hat{X}_{:,1} = [-1, +1]^T$
-- **Feature 2 ($\text{col } 2 = [4, 4]^T$):** $\mu_{\text{col }2} = 4, \sigma_{\text{col }2} = 0 \implies \hat{X}_{:,2} = [0, 0]^T$
-- **Feature 3 ($\text{col } 3 = [6, 2]^T$):** $\mu_{\text{col }3} = 4, \sigma_{\text{col }3} = 2 \implies \hat{X}_{:,3} = [+1, -1]^T$
-- **Feature 4 ($\text{col } 4 = [8, 0]^T$):** $\mu_{\text{col }4} = 4, \sigma_{\text{col }4} = 4 \implies \hat{X}_{:,4} = [+1, -1]^T$
+- **Feature 1 ($\text{col } 1 = [2, 6]^T $):** $\mu_{\text{col }1} = 4, \sigma_{\text{col }1} = 2 \implies \hat{X}_{:,1} = [-1, +1]^T$
+- **Feature 2 ($\text{col } 2 = [4, 4]^T $):** $\mu_{\text{col }2} = 4, \sigma_{\text{col }2} = 0 \implies \hat{X}_{:,2} = [0, 0]^T$
+- **Feature 3 ($\text{col } 3 = [6, 2]^T $):** $\mu_{\text{col }3} = 4, \sigma_{\text{col }3} = 2 \implies \hat{X}_{:,3} = [+1, -1]^T$
+- **Feature 4 ($\text{col } 4 = [8, 0]^T $):** $\mu_{\text{col }4} = 4, \sigma_{\text{col }4} = 4 \implies \hat{X}_{:,4} = [+1, -1]^T$
 
 Notice how completely different the normalized outputs are: LN normalizes each row independently of other rows, whereas BN normalizes each column across the rows.
 
@@ -151,7 +151,7 @@ Given an activation tensor of shape $[N=8, C=64, H=32, W=32]$:
 
 > **Answer:** Group Normalization partitions the $C$ channels of a sample into $G$ groups of $C/G$ channels each and normalizes over $(C/G, H, W)$:
 >
-> - When **$G = 1$**, all $C$ channels belong to a single group ($C/1 = C$), so GN normalizes across $(C, H, W)$ per sample, which is identical to **Layer Normalization (LN)**.
+> - When **$G = 1$**, all $C$ channels belong to a single group ($C/1 = C $), so GN normalizes across $(C, H, W)$ per sample, which is identical to **Layer Normalization (LN)**.
 > - When **$G = C$**, each group contains only $C/C = 1$ channel, so GN normalizes across $(H, W)$ per channel per sample, which is identical to **Instance Normalization (IN)**.
 
 **Q5.** Why is Layer Normalization preferred over Batch Normalization in Recurrent Neural Networks (RNNs) and Transformers?

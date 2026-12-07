@@ -15,7 +15,7 @@ The **Transformer Decoder** extends the encoder-decoder Transformer architecture
 While the Transformer Encoder contains 2 sub-layers per block (Multi-Head Self-Attention and Feed-Forward Network), each of the $N = 6$ **Transformer Decoder** blocks contains **3 sub-layers**, each wrapped with a residual connection and `LayerNorm`:
 
 1. **Masked Multi-Head Self-Attention:** Attends over the previous decoder outputs (shifted right), using a causal upper-triangular mask so position $i$ can only attend to positions $\le i$.
-2. **Encoder-Decoder Cross-Attention:** Takes **Queries ($Q$)** from the previous decoder sub-layer and **Keys ($K$)** and **Values ($V$)** from the **Encoder output** (`enc_output`). This allows every decoder position to attend over all positions in the input sequence.
+2. **Encoder-Decoder Cross-Attention:** Takes **Queries ($Q $)** from the previous decoder sub-layer and **Keys ($K $)** and **Values ($V $)** from the **Encoder output** (`enc_output`). This allows every decoder position to attend over all positions in the input sequence.
 3. **Position-wise Feed-Forward Network (FFN):** Applies a two-layer MLP ($d_{\text{model}} \to d_{\text{ff}} \to d_{\text{model}}$, typically $512 \to 2048 \to 512$) independently to each position, followed by a residual connection and `LayerNorm`.
 
 Finally, a linear projection (`fc_out: nn.Linear(d_model, tgt_vocab_size)`) and `Softmax` map the decoder output to next-token probabilities over the target vocabulary.
@@ -29,7 +29,7 @@ Finally, a linear projection (`fc_out: nn.Linear(d_model, tgt_vocab_size)`) and 
 nopeak_mask = (1 - torch.triu(torch.ones(1, seq_length, seq_length), diagonal=1)).bool()
 ```
 
-  In raw attention score space ($\text{scores} = Q K^T / \sqrt{d_k}$), masked future positions ($j > i$) are filled with $-\infty$ (`scores.masked_fill(mask == 0, -1e9)` or `-inf`) **before** applying `softmax`. After `softmax`, $\exp(-\infty) = 0$, guaranteeing zero information leakage from future tokens.
+  In raw attention score space ($\text{scores} = Q K^T / \sqrt{d_k} $), masked future positions ($j > i $) are filled with $-\infty$ (`scores.masked_fill(mask == 0, -1e9)` or `-inf`) **before** applying `softmax`. After `softmax`, $\exp(-\infty) = 0$, guaranteeing zero information leakage from future tokens.
 
 ### 3. Training vs. Inference in the Transformer Decoder
 
@@ -49,10 +49,10 @@ nopeak_mask = (1 - torch.triu(torch.ones(1, seq_length, seq_length), diagonal=1)
 | **Training parallelism** | Sequential ($O(n)$ sequential steps) | Parallel across all tokens during training |
 | **Computational complexity** | $O(n \cdot d^2)$ | **$O(n^2 \cdot d)$** (self-attention computes an $n \times n$ matrix) |
 
-Because self-attention scales **quadratically** ($O(n^2)$) with sequence length $n$, models enforce a maximum context length (for example, `max_seq_len = 512` in standard BERT):
+Because self-attention scales **quadratically** ($O(n^2) $) with sequence length $n$, models enforce a maximum context length (for example, `max_seq_len = 512` in standard BERT):
 
-- **Short sequences ($n < 512$):** Padded with `[PAD]` tokens (`pad_mask` masks out attention to `[PAD]` positions).
-- **Long sequences ($n > 512$):** Handled via **truncation** (discarding tokens beyond 512), **chunking / sliding window** (splitting into overlapping 512-token windows), or specialized long-context architectures (Longformer, BigBird).
+- **Short sequences ($n < 512 $):** Padded with `[PAD]` tokens (`pad_mask` masks out attention to `[PAD]` positions).
+- **Long sequences ($n > 512 $):** Handled via **truncation** (discarding tokens beyond 512), **chunking / sliding window** (splitting into overlapping 512-token windows), or specialized long-context architectures (Longformer, BigBird).
 
 ### 5. Three Levels of PyTorch Attention Implementation
 
@@ -86,7 +86,7 @@ During training, giving the whole answer sentence to the decoder at once would l
 
 Suppose a target sequence has length `seq_len = 4`: `["<bos>", "I", "love", "DL"]`.
 
-1. **Upper-triangular matrix:** `torch.triu(torch.ones(1, 4, 4), diagonal=1)` has `1`s strictly above the main diagonal ($j > i$).
+1. **Upper-triangular matrix:** `torch.triu(torch.ones(1, 4, 4), diagonal=1)` has `1`s strictly above the main diagonal ($j > i $).
 2. **Boolean causal mask (`nopeak_mask`):**
 
 $$\text{mask} = \begin{bmatrix}
@@ -125,7 +125,7 @@ Given `batch_size = 2`, `seq_len = 10`, `d_model = 512`, and `num_heads = 8`:
 **Q1.** Why does a Transformer Decoder layer have three sub-layers whereas a Transformer Encoder layer has only two?
 
 > **Answer:**
-> In addition to (1) Multi-Head Self-Attention (which is causally masked in the decoder) and (3) the Position-wise Feed-Forward Network, the Decoder inserts a middle sub-layer: (2) **Encoder-Decoder Cross-Attention**. In this sub-layer, Queries ($Q$) come from the decoder's masked self-attention output while Keys ($K$) and Values ($V$) come from the Encoder's final hidden states, enabling the decoder to condition its generation on the encoded source sequence.
+> In addition to (1) Multi-Head Self-Attention (which is causally masked in the decoder) and (3) the Position-wise Feed-Forward Network, the Decoder inserts a middle sub-layer: (2) **Encoder-Decoder Cross-Attention**. In this sub-layer, Queries ($Q $) come from the decoder's masked self-attention output while Keys ($K $) and Values ($V $) come from the Encoder's final hidden states, enabling the decoder to condition its generation on the encoded source sequence.
 
 **Q2.** Explain why Transformer training can process all target time steps in parallel, whereas Transformer inference must still run sequentially step by step.
 
@@ -135,16 +135,16 @@ Given `batch_size = 2`, `seq_len = 10`, `d_model = 512`, and `num_heads = 8`:
 **Q3.** In a standard PyTorch Transformer implementation of `PositionWiseFeedForward` and `MultiHeadAttention`, what are the input, hidden, and output dimensions when `d_model = 512`, `num_heads = 8`, and `d_ff = 2048`?
 
 > **Answer:**
-> In `MultiHeadAttention`, `d_model = 512` is split evenly across `num_heads = 8` so each head operates on $d_k = 512 / 8 = 64$, then concatenates the 8 heads back to `512` before `W_o` ($512 \to 512$). In `PositionWiseFeedForward`, `fc1` expands each token vector from `d_model = 512` to `d_ff = 2048`, applies ReLU, and `fc2` projects it back from `2048` to `512`.
+> In `MultiHeadAttention`, `d_model = 512` is split evenly across `num_heads = 8` so each head operates on $d_k = 512 / 8 = 64$, then concatenates the 8 heads back to `512` before `W_o` ($512 \to 512 $). In `PositionWiseFeedForward`, `fc1` expands each token vector from `d_model = 512` to `d_ff = 2048`, applies ReLU, and `fc2` projects it back from `2048` to `512`.
 
 **Q4.** Why is the causal mask applied by setting future positions to $-\infty$ (or `-1e9`) *before* the Softmax operation rather than multiplying by `0` *after* Softmax?
 
 > **Answer:**
-> If you multiply attention weights by `0` *after* Softmax, the remaining unmasked weights in that row no longer sum to $1.0$ (their probability mass was leaked to the future tokens during normalization), and the magnitude of future logits would still affect the denominator $\sum_j e^{s_{ij}}$. Setting masked positions to $-\infty$ *before* Softmax ensures $e^{-\infty} = 0$, so Softmax normalizes strictly over the valid past and current positions ($j \le i$) and the resulting weights sum to $1.0$.
+> If you multiply attention weights by `0` *after* Softmax, the remaining unmasked weights in that row no longer sum to $1.0$ (their probability mass was leaked to the future tokens during normalization), and the magnitude of future logits would still affect the denominator $\sum_j e^{s_{ij}}$. Setting masked positions to $-\infty$ *before* Softmax ensures $e^{-\infty} = 0$, so Softmax normalizes strictly over the valid past and current positions ($j \le i $) and the resulting weights sum to $1.0$.
 
 **Q5.** What is the computational complexity of self-attention with respect to sequence length $n$, and what are three standard techniques for handling sequences when a model has a fixed limit like `max_seq_len = 512`?
 
 > **Answer:**
-> Self-attention has **$O(n^2)$** time and memory complexity with respect to sequence length $n$ because every token attends to every other token in an $n \times n$ attention matrix. To work with a fixed `max_seq_len = 512`, standard approaches are: (1) **Padding** short sequences ($n < 512$) with `[PAD]` tokens and masking them out via a padding mask; (2) **Truncation** of long sequences ($n > 512$) by cutting off tokens beyond 512; and (3) **Chunking / Sliding Window** (or sparse attention architectures like Longformer/BigBird) to split long sequences into manageable segments.
+> Self-attention has **$O(n^2)$** time and memory complexity with respect to sequence length $n$ because every token attends to every other token in an $n \times n$ attention matrix. To work with a fixed `max_seq_len = 512`, standard approaches are: (1) **Padding** short sequences ($n < 512 $) with `[PAD]` tokens and masking them out via a padding mask; (2) **Truncation** of long sequences ($n > 512 $) by cutting off tokens beyond 512; and (3) **Chunking / Sliding Window** (or sparse attention architectures like Longformer/BigBird) to split long sequences into manageable segments.
 
 ---

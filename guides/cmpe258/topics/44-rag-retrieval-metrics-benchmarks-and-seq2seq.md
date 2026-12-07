@@ -20,7 +20,7 @@ Moving beyond fixed-vector retrieval to general sequence-to-sequence mapping int
      - **General Multi-Document Recall@K:** Fraction of all relevant documents for a query that appear in the top $k$ retrieved items.
      - **Limitation:** Insensitive to rank position within the Top-K. A relevant document ranked 1st and one buried at rank 10 receive the exact same score under Recall@10.
   2. **Precision@K and MAP (Mean Average Precision):**
-     - **Precision@K ($P@k$):** Fraction of the top-$k$ retrieved documents that are relevant.
+     - **Precision@K ($P@k $):** Fraction of the top-$k$ retrieved documents that are relevant.
      - **Average Precision (AP):** For a single query, averages $P@k$ across every rank position $k$ where a relevant document is retrieved (divided by the total number of relevant documents for that query).
      - **MAP:** Mean of AP across all queries, summarizing precision across ranks when multiple relevant documents exist.
   3. **MRR (Mean Reciprocal Rank):**
@@ -40,9 +40,9 @@ Moving beyond fixed-vector retrieval to general sequence-to-sequence mapping int
        $$\text{NDCG@k} = \frac{\text{DCG@k}}{\text{IDCG@k}}$$
 
      - **Three Design Pillars:**
-       - **Graded Relevance ($\text{rel}_i$):** Supports multi-level relevance ratings such as Highly Relevant ($3$), Generally Relevant ($2$), Weakly Relevant ($1$), and Irrelevant ($0$), rather than binary labels only.
-       - **Logarithmic Rank Discounting:** Dividing by $\log_2(i + 1)$ gives rank $1$ full credit ($\log_2(2) = 1$) while applying a smooth logarithmic penalty at lower ranks because users and LLMs attend most strongly to top-ranked context.
-       - **Ideal-Order Normalization ($\text{IDCG@k}$):** Divides $\text{DCG@k}$ by the DCG of the ideal descending relevance ordering, bounding $\text{NDCG@k} \in [0, 1]$ so scores are comparable across queries with different numbers of relevant documents.
+       - **Graded Relevance ($\text{rel}_i $):** Supports multi-level relevance ratings such as Highly Relevant ($3 $), Generally Relevant ($2 $), Weakly Relevant ($1 $), and Irrelevant ($0 $), rather than binary labels only.
+       - **Logarithmic Rank Discounting:** Dividing by $\log_2(i + 1)$ gives rank $1$ full credit ($\log_2(2) = 1 $) while applying a smooth logarithmic penalty at lower ranks because users and LLMs attend most strongly to top-ranked context.
+       - **Ideal-Order Normalization ($\text{IDCG@k} $):** Divides $\text{DCG@k}$ by the DCG of the ideal descending relevance ordering, bounding $\text{NDCG@k} \in [0, 1]$ so scores are comparable across queries with different numbers of relevant documents.
 
 - **Retrieval Metric Comparison:**
 
@@ -77,7 +77,7 @@ Moving beyond fixed-vector retrieval to general sequence-to-sequence mapping int
 ### Common Pitfalls
 
 - **Confusing MRR with MAP.** MRR considers only the rank of the *first* relevant document per query, ignoring all subsequent hits. MAP averages Precision@K across the ranks of *every* relevant document retrieved.
-- **Forgetting the $+1$ offset in the DCG denominator.** Using $\log_2(i)$ instead of $\log_2(i + 1)$ causes division by zero at rank $i = 1$ ($\log_2(1) = 0$). The correct denominator is $\log_2(i + 1)$, which gives $\log_2(2) = 1$ at rank $1$.
+- **Forgetting the $+1$ offset in the DCG denominator.** Using $\log_2(i)$ instead of $\log_2(i + 1)$ causes division by zero at rank $i = 1$ ($\log_2(1) = 0 $). The correct denominator is $\log_2(i + 1)$, which gives $\log_2(2) = 1$ at rank $1$.
 - **Assuming Recall@K distinguishes top-ranked hits from bottom-ranked hits.** If a RAG pipeline feeds only the top 3 passages to an LLM or suffers from "lost in the middle" degradation, Recall@10 alone can hide poor ranking quality; pair Recall@K with MRR or NDCG@K.
 - **Conflating SentEval with BEIR.** SentEval measures general sentence transfer (classification, NLI, STS), whereas BEIR specifically benchmarks zero-shot information retrieval across dense, sparse, and hybrid systems.
 
@@ -96,9 +96,9 @@ Suppose you ask a research assistant for books to answer a question, and the ass
 Suppose a query has 3 relevant documents in the corpus, and the top 5 ranked results returned by a retriever have binary relevance labels $[1, 0, 1, 1, 0]$ (relevant items appear at ranks $1, 3, 4$).
 
 1. Compute $P@k$ at each rank where a relevant document is retrieved (plus overall $P@5$):
-   - Rank $1$ ($\text{rel}_1 = 1$): $P@1 = \dfrac{1}{1} = 1.000$
-   - Rank $3$ ($\text{rel}_3 = 1$): $P@3 = \dfrac{2}{3} \approx 0.667$
-   - Rank $4$ ($\text{rel}_4 = 1$): $P@4 = \dfrac{3}{4} = 0.750$
+   - Rank $1$ ($\text{rel}_1 = 1 $): $P@1 = \dfrac{1}{1} = 1.000$
+   - Rank $3$ ($\text{rel}_3 = 1 $): $P@3 = \dfrac{2}{3} \approx 0.667$
+   - Rank $4$ ($\text{rel}_4 = 1 $): $P@4 = \dfrac{3}{4} = 0.750$
    - Overall top-5 precision: $P@5 = \dfrac{3}{5} = 0.600$
 2. Compute Average Precision (AP) across the 3 relevant documents:
 
@@ -109,16 +109,16 @@ Suppose a query has 3 relevant documents in the corpus, and the top 5 ranked res
 Suppose $Q = 3$ queries have their first relevant document at ranks $1$, $2$, and $4$, respectively.
 
 1. Reciprocal ranks:
-   - Query 1 ($\text{rank}_1 = 1$): $\dfrac{1}{1} = 1.00$
-   - Query 2 ($\text{rank}_2 = 2$): $\dfrac{1}{2} = 0.50$
-   - Query 3 ($\text{rank}_3 = 4$): $\dfrac{1}{4} = 0.25$
+   - Query 1 ($\text{rank}_1 = 1 $): $\dfrac{1}{1} = 1.00$
+   - Query 2 ($\text{rank}_2 = 2 $): $\dfrac{1}{2} = 0.50$
+   - Query 3 ($\text{rank}_3 = 4 $): $\dfrac{1}{4} = 0.25$
 2. Compute MRR:
 
    $$\text{MRR} = \frac{1}{3} \left(1 + \frac{1}{2} + \frac{1}{4}\right) = \frac{1}{3} \times \frac{7}{4} = \frac{7}{12} \approx 0.583$$
 
 ### Example 3: DCG@5 and NDCG@5 Calculation
 
-Suppose a query has 3 binary-relevant documents ($\text{rel} = 1$) placed at ranks $1, 2,$ and $5$, giving the relevance vector $[1, 1, 0, 0, 1]$.
+Suppose a query has 3 binary-relevant documents ($\text{rel} = 1 $) placed at ranks $1, 2,$ and $5$, giving the relevance vector $[1, 1, 0, 0, 1]$.
 
 1. Discounted gain at each relevant rank $i$ using $\dfrac{\text{rel}_i}{\log_2(i + 1)}$:
    - Rank $i = 1$: $\dfrac{1}{\log_2(2)} = \dfrac{1}{1} = 1.000$
@@ -128,7 +128,7 @@ Suppose a query has 3 binary-relevant documents ($\text{rel} = 1$) placed at ran
 
    $$\text{DCG@5} = 1.000 + 0.631 + 0.387 = 2.018$$
 
-3. Compute Ideal DCG ($\text{IDCG@5}$) by placing all 3 relevant documents at ranks $1, 2, 3$ ($[1, 1, 1, 0, 0]$):
+3. Compute Ideal DCG ($\text{IDCG@5} $) by placing all 3 relevant documents at ranks $1, 2, 3$ ($[1, 1, 1, 0, 0] $):
 
    $$\text{IDCG@5} = \frac{1}{\log_2(2)} + \frac{1}{\log_2(3)} + \frac{1}{\log_2(4)} = 1.000 + 0.631 + 0.500 = 2.131$$
 
@@ -144,7 +144,7 @@ Suppose a query has 3 binary-relevant documents ($\text{rel} = 1$) placed at ran
 
 **Q2.** In what two ways does NDCG improve upon MRR for evaluating ranked retrieval lists?
 
-> **Answer:** First, MRR evaluates only the rank of the single *first* relevant result and ignores all additional relevant passages, whereas NDCG evaluates all top-$k$ positions with logarithmic rank discounting ($\frac{\text{rel}_i}{\log_2(i+1)}$). Second, MRR assumes binary relevance, whereas NDCG supports graded relevance levels (such as $3$ for highly relevant down to $0$ for irrelevant) and normalizes by $\text{IDCG@k}$ so scores always lie in $[0, 1]$.
+> **Answer:** First, MRR evaluates only the rank of the single *first* relevant result and ignores all additional relevant passages, whereas NDCG evaluates all top-$k$ positions with logarithmic rank discounting ($\frac{\text{rel}_i}{\log_2(i+1)} $). Second, MRR assumes binary relevance, whereas NDCG supports graded relevance levels (such as $3$ for highly relevant down to $0$ for irrelevant) and normalizes by $\text{IDCG@k}$ so scores always lie in $[0, 1]$.
 
 **Q3.** What is the BEIR benchmark (Thakur et al., 2021), who developed it, and what specific retrieval setting is it designed to test?
 

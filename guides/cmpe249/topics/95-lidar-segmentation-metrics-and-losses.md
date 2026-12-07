@@ -148,7 +148,7 @@ CE, in contrast, changes from $-\log 0.40 = 0.916$ to $-\log 0.49 = 0.713$ over 
 **6. Lovasz-Softmax on a tiny class.** Background, not on the slides: the standard construction for one class. There are 3 points and the true pedestrian points are 1 and 2. The model's pedestrian probabilities are $f = (0.8, 0.4, 0.3)$.
 
 - Per-point error: true points use $1 - f$, other points use $f$. So $m = (0.2, 0.6, 0.3)$.
-- Sort errors from largest to smallest: point 2 ($0.6$), point 3 ($0.3$), point 1 ($0.2$).
+- Sort errors from largest to smallest: point 2 ($0.6 $), point 3 ($0.3 $), point 1 ($0.2 $).
 - Jaccard loss of the growing error set $S$ (the set of mistakes, $\lvert S\rvert / \lvert G \cup S\rvert$ with $G = \{1, 2\}$): $S = \{2\}$ gives $1/2 = 0.5$; $S = \{2, 3\}$ gives $2/3 = 0.6667$; $S = \{2, 3, 1\}$ gives $3/3 = 1$.
 - Increments: $0.5$, $0.1667$, $0.3333$.
 
@@ -168,13 +168,13 @@ If training raises point 2 to $0.9$, then $m = (0.2, 0.1, 0.3)$, the sorted orde
 
 > **Answer:** Road, building, and vegetation make up most of the points (about 95 percent in the deck's example) while pedestrians are about 1 percent. Accuracy counts points, so correct road labels hide missed pedestrians. mIoU computes IoU per class and averages with equal weight, so a pedestrian IoU near zero pulls the mean down as much as a road IoU near zero would.
 
-**Q3.** Class A has $TP = 30$, $FP = 10$, $FN = 20$. Class B has $TP = 8$, $FP = 2$, $FN = 2$. Compute each IoU and the two-class mIoU.
+**Q3.** Why is IoU a stricter score than recall or precision for a class such as pedestrians?
 
-> **Answer:** $\text{IoU}_A = 30/(30 + 10 + 20) = 30/60 = 0.5$. $\text{IoU}_B = 8/(8 + 2 + 2) = 8/12 = 0.667$. $\text{mIoU} = (0.5 + 0.667)/2 = 0.583$.
+> **Answer:** $\text{IoU}_c = TP_c/(TP_c + FP_c + FN_c)$ counts both false positives and false negatives in the denominator. Recall ignores false positives and precision ignores misses, so IoU is no larger than either. A model that over-labels or misses pedestrians is penalized in both ways.
 
-**Q4.** Compute the focal loss with $\gamma = 2$ for a point whose true-class probability is $p = 0.6$, and compare it with cross-entropy.
+**Q4.** How does focal loss with $\gamma = 2$ change the loss of an easy point compared with a hard point, and how does it differ from weighted cross-entropy?
 
-> **Answer:** $\text{CE} = -\log 0.6 = 0.5108$. The factor is $(1 - 0.6)^2 = 0.16$. $\text{FL} = 0.16 \times 0.5108 = 0.0817$. Focal loss is 16 percent of the CE value for this point.
+> **Answer:** Focal loss multiplies CE by $(1 - p)^{\gamma}$, so an easy point with $p$ near 1 is shrunk to almost nothing while a hard point keeps most of its CE. Weighted CE instead multiplies each class by a fixed weight, regardless of the model's confidence on a given point.
 
 **Q5.** What is the IoU staircase problem, and why does the deck recommend Lovasz-Softmax combined with CE or focal loss?
 

@@ -6,7 +6,7 @@
 
 Standard (Bernoulli) dropout regularizes neural networks by randomly zeroing out unit activations with probability $p$ during training, preventing feature co-adaptation and forcing redundant representations across sub-networks. However, unit-wise Bernoulli dropout is not equally effective across all layer types, tensor shapes, or training workflows. Scaling test-time weights adds deployment complexity, dropping independent masks at every recurrent timestep disrupts temporal memory, and zeroing scattered individual pixels in convolutional feature maps fails to suppress spatially correlated activations.
 
-To address these architecture-specific challenges, researchers developed specialized dropout variants: Inverted Dropout, Gaussian Dropout, DropConnect, Variational Dropout, Attention Dropout, DropBlock, and Embedding Dropout. Each variant alters either when scaling occurs, what noise distribution is injected, or which structural granularity (weights, recurrent masks, attention weights, contiguous spatial regions, or vocabulary rows) is masked during training.
+To address these architecture-specific challenges, researchers developed specialized dropout variants: Inverted Dropout, Gaussian Dropout, DropConnect, Variational Dropout, Attention Dropout, DropBlock, and Embedding Dropout. Each variant alters either when scaling occurs, what noise distribution is injected, or which structural unit (weights, recurrent masks, attention weights, contiguous spatial regions, or vocabulary rows) is masked during training.
 
 ## Key Concepts
 
@@ -18,7 +18,7 @@ $$
 \tilde{h} = \frac{m \odot h}{1 - p}, \quad m_i \sim \text{Bernoulli}(1 - p)
 $$
 
-During training, surviving activations are scaled up by $\frac{1}{1 - p}$ so that $\mathbb{E}[\tilde{h}] = h$. During inference, the layer acts as an identity function ($\tilde{h} = h$), keeping deployment pipelines clean and fast.
+During training, surviving activations are scaled up by $\frac{1}{1 - p}$ so that $\mathbb{E}[\tilde{h}] = h$. During inference, the layer acts as an identity function ($\tilde{h} = h $), keeping deployment pipelines clean and fast.
 
 ### 2. Gaussian Dropout
 
@@ -52,7 +52,7 @@ Here $m_h$ and $m_x$ remain fixed across all timesteps $t$ within a forward and 
 
 ### 5. Attention Dropout
 
-Designed for attention mechanisms in Transformer architectures, **Attention Dropout** randomly drops entries of the attention weight matrix (typically post-softmax weights $A = \text{softmax}(QK^T / \sqrt{d_k})$) with probability $p$. This prevents the model from over-relying on single dominant token-to-token alignments and encourages attention heads to aggregate context across multiple relevant positions.
+Designed for attention mechanisms in Transformer architectures, **Attention Dropout** randomly drops entries of the attention weight matrix (typically post-softmax weights $A = \text{softmax}(QK^T / \sqrt{d_k}) $) with probability $p$. This prevents the model from over-relying on single dominant token-to-token alignments and encourages attention heads to aggregate context across multiple relevant positions.
 
 ### 6. DropBlock (for CNNs)
 
@@ -80,7 +80,7 @@ In Convolutional Neural Networks (CNNs), standard unit-wise dropout is largely i
 
 Imagine a group of students studying for an exam:
 
-- **Standard vs. Inverted Dropout:** Standard dropout lets half the study group stay home during practice, then scales everyone's effort down on exam day. **Inverted Dropout** makes the students who show up during practice work twice as hard ($\frac{1}{1 - p}$), so on exam day when everyone is present, nobody has to adjust their pace.
+- **Standard vs. Inverted Dropout:** Standard dropout lets half the study group stay home during practice, then scales everyone's effort down on exam day. **Inverted Dropout** makes the students who show up during practice work twice as hard ($\frac{1}{1 - p} $), so on exam day when everyone is present, nobody has to adjust their pace.
 - **DropConnect:** Instead of telling whole students to stay home (Dropout), everyone shows up, but you randomly cut specific phone lines between pairs of students so they can only talk to a sparse subset of teammates.
 - **Variational Dropout:** In a multi-day relay project (an RNN sequence), instead of swapping out random team members every hour (which causes chaos), the exact same subset of students stays home for the entire project duration.
 - **DropBlock:** Imagine trying to hide an object in a high-resolution photo. Poking tiny scattered pinhole dots (standard dropout) does not hide anything because your brain fills in the gaps from neighboring pixels. **DropBlock** places solid sticky notes over whole square patches of the image, forcing you to recognize the object from its other parts.
@@ -141,7 +141,7 @@ $$
 \tilde{h}_{\text{test}} = h = [1.2, 0.8, 2.0, 1.6]^T
 $$
 
-### Example 2: DropConnect vs. Standard Dropout Granularity
+### Example 2: DropConnect vs. Standard Dropout Masking Level
 
 Consider a small fully connected layer with 3 input units $x = [x_1, x_2, x_3]^T$ and 2 output units $y = [y_1, y_2]^T$ connected by weight matrix $W \in \mathbb{R}^{2 \times 3}$:
 
@@ -169,7 +169,7 @@ w_{22}x_2 + w_{23}x_3
 \end{bmatrix}
 $$
 
-Here $x_2$ is dropped for output unit 1 ($M_{12} = 0$) but retained for output unit 2 ($M_{22} = 1$). Because each of the 6 weights is masked independently, DropConnect induces $2^6 = 64$ possible sparse connectivity graphs for this single layer.
+Here $x_2$ is dropped for output unit 1 ($M_{12} = 0 $) but retained for output unit 2 ($M_{22} = 1 $). Because each of the 6 weights is masked independently, DropConnect induces $2^6 = 64$ possible sparse connectivity graphs for this single layer.
 
 ## Practice Questions
 
@@ -179,11 +179,11 @@ Here $x_2$ is dropped for output unit 1 ($M_{12} = 0$) but retained for output u
 
 **Q2.** Explain mathematically and conceptually why DropConnect is considered a generalization of standard Dropout.
 
-> **Answer:** Standard Dropout applies a binary mask $m$ to the unit activations $x$, computing $y = \sigma(W(m \odot x))$. Zeroing activation $x_j$ ($m_j = 0$) is mathematically equivalent to zeroing the entire $j$-th column of the weight matrix $W$. DropConnect instead applies a binary mask $M$ directly to the individual entries of the weight matrix, computing $y = \sigma((M \odot W)x)$. Because DropConnect can zero any combination of individual weights independently rather than being restricted to zeroing whole columns or rows tied to a unit, standard Dropout is a special case of DropConnect where the weight mask is constrained to mask entire rows or columns at once.
+> **Answer:** Standard Dropout applies a binary mask $m$ to the unit activations $x$, computing $y = \sigma(W(m \odot x))$. Zeroing activation $x_j$ ($m_j = 0 $) is mathematically equivalent to zeroing the entire $j$-th column of the weight matrix $W$. DropConnect instead applies a binary mask $M$ directly to the individual entries of the weight matrix, computing $y = \sigma((M \odot W)x)$. Because DropConnect can zero any combination of individual weights independently rather than being restricted to zeroing whole columns or rows tied to a unit, standard Dropout is a special case of DropConnect where the weight mask is constrained to mask entire rows or columns at once.
 
 **Q3.** Why does standard unit-wise Dropout fail to effectively regularize convolutional layers in a CNN, and how does DropBlock solve this issue?
 
-> **Answer:** Convolutional feature maps exhibit strong spatial locality: adjacent pixels represent overlapping receptive fields and share highly correlated activations. When standard Dropout randomly zeros isolated individual units, neighboring spatial activations still carry virtually the same feature information into the next convolutional layer, allowing the network to bypass the dropped units without learning broader representations. DropBlock solves this by masking out entire contiguous square regions ($\text{block\_size} \times \text{block\_size}$) of the feature map, eliminating spatially redundant neighbors together and forcing the CNN to rely on other distinct spatial regions.
+> **Answer:** Convolutional feature maps exhibit strong spatial locality: adjacent pixels represent overlapping receptive fields and share highly correlated activations. When standard Dropout randomly zeros isolated individual units, neighboring spatial activations still carry virtually the same feature information into the next convolutional layer, allowing the network to bypass the dropped units without learning broader representations. DropBlock solves this by masking out entire contiguous square regions ($\text{block\_size} \times \text{block\_size} $) of the feature map, eliminating spatially redundant neighbors together and forcing the CNN to rely on other distinct spatial regions.
 
 **Q4.** How does Variational Dropout differ from applying naive step-by-step Dropout in a Recurrent Neural Network, and why is this difference critical for sequence modeling?
 

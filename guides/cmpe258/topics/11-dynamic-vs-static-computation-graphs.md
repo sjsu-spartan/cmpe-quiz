@@ -75,7 +75,7 @@ Suppose the single weight is initialized to $w = 2.0$.
    - The `if` branch executes: $y = \text{ReLU}(1.0) = 1.0$ (`grad_fn=<ReluBackward0>`).
    - **DAG built for Iteration 1:** $w \to (\text{Linear}) \to z \to (\text{ReLU}) \to y$.
 2. **Backward Pass (`y.backward()`):**
-   - Replays the Iteration 1 tape through `<ReluBackward0>` ($\text{ReLU}'(1.0) = 1.0$) and `<MmBackward0>` ($\frac{\partial z}{\partial w} = x^{(1)} = 0.5$):
+   - Replays the Iteration 1 tape through `<ReluBackward0>` ($\text{ReLU}'(1.0) = 1.0 $) and `<MmBackward0>` ($\frac{\partial z}{\partial w} = x^{(1)} = 0.5 $):
 
 $$
 \frac{\partial y}{\partial w} = 1.0 \cdot 0.5 = 0.5
@@ -89,7 +89,7 @@ $$
    - The `else` branch executes: $y = \tanh(-1.0) \approx -0.7616$ (`grad_fn=<TanhBackward0>`).
    - **DAG built for Iteration 2:** $w \to (\text{Linear}) \to z \to (\text{Tanh}) \to y$.
 2. **Backward Pass (`y.backward()`):**
-   - Replays the Iteration 2 tape through `<TanhBackward0>` ($1 - \tanh^2(-1.0) \approx 1 - 0.5800 = 0.4200$) and `<MmBackward0>` ($\frac{\partial z}{\partial w} = x^{(2)} = -0.5$):
+   - Replays the Iteration 2 tape through `<TanhBackward0>` ($1 - \tanh^2(-1.0) \approx 1 - 0.5800 = 0.4200 $) and `<MmBackward0>` ($\frac{\partial z}{\partial w} = x^{(2)} = -0.5 $):
 
 $$
 \frac{\partial y}{\partial w} = 0.4200 \cdot (-0.5) = -0.2100

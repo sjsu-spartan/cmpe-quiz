@@ -46,7 +46,7 @@ The model gives every possible next word a ticket count. Greedy always picks the
 
 Low temperature approaches greedy and very high temperature approaches uniform ($1/3$ each).
 
-**Temperature is gap scaling.** Dividing $[2, 1, 0.5]$ by $\tau = 2$ gives $[1, 0.5, 0.25]$, and softmax of that equals the $\tau = 2$ row above ($0.481, 0.292, 0.227$).
+**Temperature is gap scaling.** Dividing $[2, 1, 0.5]$ by $\tau = 2$ gives $[1, 0.5, 0.25]$, and softmax of that equals the $\tau = 2$ row above ($0.481, 0.292, 0.227 $).
 
 **Top-$p$ adapts, top-$k$ does not.** Take $p = 0.8$.
 

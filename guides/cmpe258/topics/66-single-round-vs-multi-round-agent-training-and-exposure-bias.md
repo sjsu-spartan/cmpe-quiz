@@ -74,8 +74,8 @@ Thus, even a 90%-accurate behavioral cloner fails on `65.1%` of 10-turn trajecto
 
 > **Answer:** Multi-Round RL places the agent inside a real sandbox where it executes its own actions across multiple turns, makes real mistakes, reads the resulting error logs, adjusts its strategy, and receives a delayed `+1` reward when tests finally pass. Experiencing and recovering from its own errors during training teaches the metacognitive skill of self-correction.
 
-**Q5.** If a behavioral-cloning agent stays on the happy path with probability $0.90$ per turn and cannot recover once off-path, compute its probability of completing a 10-turn trajectory cleanly and explain what this implies for agent training.
+**Q5.** Why does a small per-turn error rate make happy-path behavioral cloning fragile for long-horizon agents, and what training stage addresses it?
 
-> **Answer:** The probability of staying on the happy path for all 10 turns is $0.90^{10} \approx 34.9\%$, meaning `65.1%` of episodes fail. This compounding failure shows why happy-path behavioral cloning alone is fragile for long-horizon agents and must be followed by on-policy multi-round RL.
+> **Answer:** A behavioral-cloning agent that cannot recover once it leaves the happy path fails an episode if it errs on any turn, so the chance of finishing cleanly shrinks multiplicatively as the number of turns grows. Because SFT traces never show recovery, the agent has no way out of error states. This is why happy-path cloning must be followed by on-policy multi-round RL, which trains on the agent's own mistakes.
 
 ---

@@ -50,6 +50,6 @@ ViT cuts a picture into a grid of little squares, treats each square like a word
 
 > **Answer:** The whole image is compressed into a single context vector $c$, so everything the model wants to say must pass through it. With attention, each decoder step uses a different context vector that looks at different image regions.
 
-**Q3.** For a $224 \times 224$ image with patch size 16, give the sequence length ViT sees and the size of one flattened patch.
+**Q3.** Why does a smaller patch size make ViT more expensive, and what does one flattened patch contain?
 
-> **Answer:** $14 \times 14 = 196$ patches plus one classification token gives 197 tokens. Each flattened RGB patch has $16 \times 16 \times 3 = 768$ values.
+> **Answer:** The number of patches is $(H/P)(W/P)$, so a smaller patch size $P$ gives a longer sequence, and self-attention compares every pair of tokens so its cost grows with the square of the sequence length. Each flattened RGB patch holds $P \cdot P \cdot 3$ values, which a linear layer then embeds.

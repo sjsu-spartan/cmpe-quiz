@@ -18,9 +18,9 @@ As convolutional neural networks matured beyond hand-crafted single architecture
 
 When scaling up a baseline ConvNet to use more compute, prior work typically scaled only a single dimension:
 
-- **Depth scaling ($d$):** Deeper networks capture richer, more complex features across larger receptive fields, but very deep networks become harder to train due to vanishing gradients.
-- **Width scaling ($w$):** Wider networks capture more fine-grained features and are easier to train, but extremely wide, shallow networks struggle to capture high-level semantics.
-- **Resolution scaling ($r$):** Higher-resolution input images provide finer spatial detail, but accuracy gains saturate unless network depth and width also increase to process the larger receptive fields and additional pixels.
+- **Depth scaling ($d $):** Deeper networks capture richer, more complex features across larger receptive fields, but very deep networks become harder to train due to vanishing gradients.
+- **Width scaling ($w $):** Wider networks capture more fine-grained features and are easier to train, but extremely wide, shallow networks struggle to capture high-level semantics.
+- **Resolution scaling ($r $):** Higher-resolution input images provide finer spatial detail, but accuracy gains saturate unless network depth and width also increase to process the larger receptive fields and additional pixels.
 
 **Premise of Compound Scaling:** Depth, width, and resolution are not independent. Higher resolution requires greater depth (to increase the receptive field proportionally to the object size in pixels) and greater width (to capture more fine-grained patterns). EfficientNet couples all three dimensions using a single user-specified **compound coefficient** $\phi$:
 
@@ -31,7 +31,7 @@ $$\begin{aligned}
 \text{subject to } \alpha \cdot \beta^2 \cdot \gamma^2 &\approx 2, \quad \alpha \ge 1, \beta \ge 1, \gamma \ge 1
 \end{aligned}$$
 
-Because doubling network depth doubles FLOPs ($\propto d$), while doubling width or resolution quadruples FLOPs ($\propto w^2, r^2$), the constraint $\alpha \cdot \beta^2 \cdot \gamma^2 \approx 2$ ensures that total FLOPs scale by approximately $2^\phi$.
+Because doubling network depth doubles FLOPs ($\propto d $), while doubling width or resolution quadruples FLOPs ($\propto w^2, r^2 $), the constraint $\alpha \cdot \beta^2 \cdot \gamma^2 \approx 2$ ensures that total FLOPs scale by approximately $2^\phi$.
 
 **EfficientNet-B0 Baseline Architecture:**
 
@@ -69,10 +69,10 @@ Instead of searching for one single hand-tuned or NAS-discovered network instanc
 | Architecture | Defining Mechanism (One-Line Idea) |
 | :--- | :--- |
 | **ResNeXt** | Introduces **cardinality** (parallel uniform convolutional branches / grouped convolutions) as a third dimension alongside depth and width. |
-| **SqueezeNet** | Uses **Fire modules** ($1 \times 1$ squeeze layer + mixed $1 \times 1$ and $3 \times 3$ expand layer) to achieve AlexNet-level accuracy with $50\times$ fewer parameters ($<0.5\text{ MB}$). |
+| **SqueezeNet** | Uses **Fire modules** ($1 \times 1$ squeeze layer + mixed $1 \times 1$ and $3 \times 3$ expand layer) to achieve AlexNet-level accuracy with $50\times$ fewer parameters ($<0.5\text{ MB} $). |
 | **DenseNet** | Connects each layer to every subsequent layer via **feature concatenation** (rather than addition), maximizing feature reuse. |
 | **SE-Net** | Adaptively reweights channel-wise feature responses via a **Squeeze-and-Excitation** global-pooling and gating block. |
-| **MobileNetV1** | Replaces standard convolutions with **Depthwise Separable Convolutions** (depthwise $3 \times 3$ + pointwise $1 \times 1$) to cut parameters ($\sim 3.3\text{M}$). |
+| **MobileNetV1** | Replaces standard convolutions with **Depthwise Separable Convolutions** (depthwise $3 \times 3$ + pointwise $1 \times 1$) to cut parameters ($\sim 3.3\text{M} $). |
 | **MobileNetV2** | Introduces **inverted residuals** (narrow $\to$ wide $\to$ narrow), **linear bottlenecks**, and **ReLU6** for mobile fixed-point inference. |
 | **EfficientNet** | Uniformly scales **depth, width, and resolution** together via a single **compound coefficient** on top of MBConv + SE blocks. |
 | **RegNet** | Parameterizes network design spaces via a **quantized linear function** of widths/depths using group-convolutional bottleneck blocks (X/Y), running up to $5\times$ faster than EfficientNet on GPUs. |
@@ -98,7 +98,7 @@ Imagine building a camera system to spot tiny birds in a forest:
 - Compound scaling constants found via grid search: $\alpha = 1.2$ (depth), $\beta = 1.1$ (width), $\gamma = 1.15$ (resolution).
 - User chooses compound coefficient $\phi = 2$.
 
-**Step 1: Verify the single-step FLOP multiplier ($\phi = 1$)**
+**Step 1: Verify the single-step FLOP multiplier ($\phi = 1 $)**
 
 $$\alpha \cdot \beta^2 \cdot \gamma^2 = 1.2 \times (1.1)^2 \times (1.15)^2 = 1.2 \times 1.21 \times 1.3225 \approx 1.92 \approx 2$$
 

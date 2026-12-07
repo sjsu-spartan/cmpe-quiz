@@ -47,12 +47,16 @@ $$
 | Primary weaknesses | Latency and multi-stage pipeline complexity | Class imbalance from dense negative anchors | Slow convergence in original DETR ($\approx 500$ epochs) |
 | Typical AV production role | Offline auto-labeling and teacher models | Low-latency on-vehicle detection heads | Multi-camera global context and 3D query fusion |
 
-- **Key milestone shifts:** Learned RPN replacing Selective Search (Faster R-CNN, 2016); three multi-scale heads (YOLOv3, 2018); anchor-free detection (YOLOv6, 2022); decoupled head + TAL + DFL (YOLOv8, 2023); one-to-one Hungarian matching without NMS (DETR, 2020); multi-scale sparse attention (Deformable DETR, 2021); contrastive denoising (DINO, 2022); NMS-free dual-label assignment in one-stage detectors (YOLOv10, 2024).
+- **Key milestone shifts:** Learned RPN replacing Selective Search (Faster R-CNN, 2016); three multi-scale heads (YOLOv3, 2018); anchor-free detection (YOLOX, 2021); decoupled head + TAL + DFL (YOLOv8, 2023); one-to-one Hungarian matching without NMS (DETR, 2020); multi-scale sparse attention (Deformable DETR, 2021); contrastive denoising (DINO, 2022); NMS-free dual-label assignment in one-stage detectors (YOLOv10, 2024).
 - **No universal accuracy hierarchy:** Modern one-stage detectors (YOLOv8 to v11) routinely match or exceed classic Faster R-CNN accuracy while running far faster, and original DETR trailed tuned CNN detectors on small objects until Deformable DETR and DINO closed the gap.
+
+### ELI5
+
+There are three ways to find objects. Two-stage detectors first propose places and then study each one, which is accurate but slower. One-stage detectors, like YOLO, guess boxes everywhere in a single pass, which is fast but has to deal with a huge number of empty guesses. Transformer detectors, like DETR, ask a fixed number of learned questions about the image and match answers to objects one to one, so they need no anchors or box filtering. In driving, each one tends to fit a different job: offline labeling, on-vehicle detection, or multi-camera reasoning.
 
 ## Worked Examples
 
-**Dense negative imbalance in one-stage detectors vs. two-stage filtering.** Consider a $640 \times 640$ frame processed at FPN strides $8, 16, 32$ ($80 \times 80$, $40 \times 40$, $20 \times 20$) with $A = 3$ anchors per cell:
+**Dense negative imbalance in one-stage detectors vs. two-stage filtering.** Consider a $640 \times 640$ frame processed at FPN strides $8, 16, 32$ ($80 \times 80$, $40 \times 40$, $20 \times 20 $) with $A = 3$ anchors per cell:
 
 $$
 N_{\text{total}} = (6{,}400 + 1{,}600 + 400) \times 3 = 25{,}200\text{ dense anchor slots}
@@ -70,7 +74,7 @@ In a two-stage detector, the RPN first discards nearly all easy background ancho
 
 **Q1.** Contrast the core pipeline and strength/weakness tradeoff of two-stage detectors versus one-stage detectors.
 
-> **Answer:** Two-stage detectors ($\text{Backbone} \to \text{RPN} \to \text{RoI extraction} \to \text{Classifier + Regressor}$) propose candidate regions first and refine each one, delivering strong accuracy and explicit localization refinement at the cost of higher latency and pipeline complexity. One-stage detectors (YOLO, SSD, RetinaNet) predict classes and boxes directly across dense grids or anchors in one pass, delivering high speed and simple embedded deployment while facing severe class imbalance from dense negative anchors.
+> **Answer:** Two-stage detectors ($\text{Backbone} \to \text{RPN} \to \text{RoI extraction} \to \text{Classifier + Regressor} $) propose candidate regions first and refine each one, delivering strong accuracy and explicit localization refinement at the cost of higher latency and pipeline complexity. One-stage detectors (YOLO, SSD, RetinaNet) predict classes and boxes directly across dense grids or anchors in one pass, delivering high speed and simple embedded deployment while facing severe class imbalance from dense negative anchors.
 
 **Q2.** State the six-stage stable architectural grammar of the YOLO family and describe how newer YOLO heads differ from older YOLO heads.
 

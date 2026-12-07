@@ -27,6 +27,10 @@ Crucially, both Selective Search and EdgeBoxes are algorithmic pre-filters drive
 - **R-CNN pros and cons:** Pros are high accuracy (relative to pre-CNN detectors) and modularity; cons are redundant per-region CNN forward passes, slow training, slow inference, and disjointly trained (ad hoc) objectives.
 - **Historical bridge:** R-CNN's redundant CNN passes and disjoint training stages directly motivated shared feature extraction (Fast R-CNN) and learned in-network proposals (Faster R-CNN).
 
+### ELI5
+
+Imagine looking for your keys by checking every square inch of the house at every zoom level. That is a sliding window, and with a neural network at each step it takes forever. Region proposal methods first mark a couple of thousand spots that look like objects, using simple cues like color, texture, and edges. R-CNN then runs a CNN on each of those spots. This is far cheaper than a full sweep, but still repeats a lot of work, which later detectors remove.
+
 ## Worked Examples
 
 **Search-space reduction: sliding windows vs. Selective Search.** Consider an $800 \times 600$ image scanned exhaustively by a sliding window at stride $4\text{ px}$ across $10$ object scales and $5$ aspect ratios:
@@ -45,7 +49,7 @@ $$
 \frac{1{,}500{,}000}{2{,}000} = 750\times
 $$
 
-Even at $20\text{ ms}$ per CNN forward pass, evaluating $1.5 \times 10^6$ sliding windows would take $30{,}000\text{ s}$ ($\approx 8.3\text{ hours}$) per frame, whereas $2{,}000$ proposals drop that to $40\text{ s}$ per frame, making CNN detection feasible for the first time while still exposing the redundancy that Fast R-CNN later removes.
+Even at $20\text{ ms}$ per CNN forward pass, evaluating $1.5 \times 10^6$ sliding windows would take $30{,}000\text{ s}$ ($\approx 8.3\text{ hours} $) per frame, whereas $2{,}000$ proposals drop that to $40\text{ s}$ per frame, making CNN detection feasible for the first time while still exposing the redundancy that Fast R-CNN later removes.
 
 ## Practice Questions
 

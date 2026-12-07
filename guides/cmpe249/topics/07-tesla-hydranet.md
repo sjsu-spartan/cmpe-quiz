@@ -26,6 +26,10 @@ Tesla's perception stack also evolved from per-camera "Detect-Then-Fuse" toward 
 - **Per-camera Detect-Then-Fuse vs. Vector Space:** Detect-Then-Fuse detects objects per camera and merges boxes afterward; Vector Space fuses multi-camera features directly into a shared BEV representation via Transformer query/key/value attention, positional encoding, and context summary pooling before planning and control.
 - **Architectural limitation:** HydraNet improved perception-side efficiency, but it still left planning and control as partly separate downstream systems rather than one unified world representation.
 
+### ELI5
+
+HydraNet is like one student who reads the textbook once and then answers five different questions, instead of five students each reading the whole book. The shared part (the backbone) extracts features from the camera images one time. Five small heads then use those features for detecting objects, lanes, semantics, depth, and traffic lights. This saves compute, and each head can be retuned without redoing the rest. Its limit is that planning and control still sat outside this shared model.
+
 ## Worked Examples
 
 ### Amortized Backbone Compute vs. Independent Networks
@@ -56,9 +60,9 @@ As an illustrative numerical check, suppose $B = 20\text{ GFLOPs}$ and $H = 2\te
 
 > **Answer:** Feature sharing improves test-time inference efficiency because multi-scale visual features are computed once by the shared backbone, cached, and reused across all heads. Decoupling tasks into separate heads on that shared trunk lets engineers fine-tune an individual task head on new data without retraining every other head or the entire network from scratch.
 
-**Q3.** A perception stack runs $N = 5$ tasks where a full backbone costs $B = 20\text{ GFLOPs}$ and each lightweight head costs $H = 2\text{ GFLOPs}$. Compare the per-frame compute of $N$ independent networks against a HydraNet shared-backbone design.
+**Q3.** Why does a HydraNet shared-backbone design cost less per frame than $N$ independent networks when the backbone is much more expensive than each head, and how does the saving change as tasks are added?
 
-> **Answer:** Five independent networks cost $5(20 + 2) = 110\text{ GFLOPs}$ because low- and mid-level features are extracted five times. HydraNet computes the shared backbone once and runs five heads, costing $20 + 5(2) = 30\text{ GFLOPs}$. Sharing the trunk saves $(N - 1)B = 80\text{ GFLOPs}$, or $72.7\%$ of the independent compute cost.
+> **Answer:** Independent networks recompute low- and mid-level features $N$ times, costing $N$ backbones plus $N$ heads. HydraNet computes the shared backbone once and runs $N$ lightweight heads. The saving is $(N - 1)B$, so it grows with the number of tasks, and each new head adds only its own small cost.
 
 **Q4.** How does Tesla's "Vector Space" approach differ from "Per-camera Detect-Then-Fuse," and what mechanism enables this shift?
 

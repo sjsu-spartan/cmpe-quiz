@@ -12,7 +12,7 @@ $$
 
 Light first travels through the lens optics and strikes the CMOS image sensor, where exposure control governs how long light integrates on the photodiodes. The raw sensor readout then enters an Image Signal Processor (ISP), which performs operations such as demosaicing, white balance, tone mapping, and noise reduction. Finally, the processed image is compressed for transport or storage, assigned a capture timestamp, and delivered to the neural network as model input.
 
-The central implication of this chain is that a perception model never observes the physical world directly. It consumes a processed pixel stream already shaped by optical distortion, sensor noise, exposure clipping, ISP nonlinearities, lossy compression artifacts, and timestamping latency. Because these transformations occur upstream of the network, hardware-induced errors blend seamlessly into the input pixels rather than appearing as separate flags.
+The central implication of this chain is that a perception model never observes the physical world directly. It consumes a processed pixel stream already shaped by optical distortion, sensor noise, exposure clipping, ISP nonlinearities, lossy compression artifacts, and timestamping latency. Because these transformations occur upstream of the network, hardware-induced errors blend into the input pixels rather than appearing as separate flags.
 
 Camera selection also imposes a fundamental field-of-view (FOV) tradeoff. A wide-FOV lens captures broad near-field context, such as pedestrians stepping off curbs or vehicles cutting into adjacent lanes, but spreads a fixed sensor resolution over a large angular span so distant vehicles occupy very few pixels. A narrow-FOV (telephoto) lens concentrates pixels on the far road for long-range detection, at the expense of losing peripheral context near the vehicle. Production AV suites resolve this tension by combining multiple cameras with distinct fields of view.
 
@@ -27,6 +27,10 @@ A further safety-critical issue arises from sensor capture timing: motion blur a
 - **Motion blur:** Nonzero exposure duration smears fast-moving objects along their image-plane velocity vector, softening edges and biasing bounding-box boundaries.
 - **Rolling shutter distortion:** Sequential row-by-row CMOS readout captures the top and bottom of a frame at slightly different instants, skewing vertical structures and shifting apparent object positions under ego rotation or cross-traffic motion.
 - **Safety impact on tracking:** Motion blur and rolling shutter can systematically shift bounding boxes and corrupt velocity estimates derived from consecutive frames, independent of detector weight quality.
+
+### ELI5
+
+A neural network never sees the real road. It sees a picture that has already passed through a lens, a sensor, exposure settings, image processing, compression, and a timestamp, and each step can change the picture. A wide lens sees a lot of the scene but makes far cars tiny. A telephoto lens sees far cars well but misses the sides, so cars carry several cameras. Fast motion can also blur objects, and a sensor that reads rows one after another can skew them, which throws off box positions and speed estimates.
 
 ## Worked Examples
 

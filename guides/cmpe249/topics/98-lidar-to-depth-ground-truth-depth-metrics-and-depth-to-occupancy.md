@@ -28,7 +28,7 @@ $$
 - **Collision rule.** Several LiDAR points can land on one pixel (a wall behind a car). The nearest point, smallest $z$, wins. This mimics occlusion.
 - **Output.** A sparse metric depth $D \in \mathbb{R}^{H\times W}$ and a binary mask $M \in \{0,1\}^{H\times W}$. Loss and evaluation use only $M = 1$.
 - **Sparsity.** The deck says only about 4 to 5 percent of image pixels get LiDAR depth on KITTI, and KITTI metrics are computed exactly on those pixels.
-- **Pitfalls.** Use the correct rectified matrix, keep only $z > 0$, clip to image bounds, and handle collisions. A point behind the camera ($z<0$) can still land on a valid-looking pixel after division (Part 42).
+- **Pitfalls.** Use the correct rectified matrix, keep only $z > 0$, clip to image bounds, and handle collisions. A point behind the camera ($z<0 $) can still land on a valid-looking pixel after division (Part 42).
 - **Error metrics (deck pages 23 and 24)** over the $N$ valid pixels, with prediction $\hat d_i$ and truth $d_i$:
 
 $$
@@ -51,7 +51,7 @@ $$
 
   - $1.25^1 = 1.25$, $1.25^2 = 1.5625$, $1.25^3 = 1.953125$.
   - The deck's "within 25, 56, and 95 percent" are rounded forms of these: 25 percent, 56.25 percent, 95.3125 percent excess over 1.
-  - The test is strict ($<$), so a ratio of exactly 1.25 fails $\delta_1$.
+  - The test is strict ($< $), so a ratio of exactly 1.25 fails $\delta_1$.
 - **Garg crop (deck page 25).** A fixed crop applied at evaluation. The deck says it skips the top of the image (sky, no valid depth) and unreliable LiDAR edges so that networks compare fairly.
 - **Depth to occupancy (deck page 26).** Four steps with no learning:
   - Back-project: $X_{\text{cam}} = d\,K^{-1}[u, v, 1]^{\top}$.
@@ -168,10 +168,10 @@ The point falls in voxel $(143, 96, 4)$. Check: that voxel spans $x \in [17.2, 1
 
 > **Answer:** They are rounded forms of the thresholds on the ratio: $1.25^2 = 1.5625$ (56.25 percent above 1) and $1.25^3 = 1.953125$ (95.3125 percent above 1). A pixel counts when $\max(\hat d/d,\, d/\hat d)$ is strictly below the threshold.
 
-**Q4.** Compute AbsRel, SqRel, RMSE, and $\delta_1$ for true depths $[10, 25, 60]$ m and predictions $[8, 30, 90]$ m.
+**Q4.** Why does RMSE_log balance near and far errors better than RMSE, and why is SqRel described as an outlier detector?
 
-> **Answer:** Relative errors: $2/10 = 0.2$, $5/25 = 0.2$, $30/60 = 0.5$. AbsRel $= 0.9/3 = 0.30$. SqRel $= (0.04 + 0.04 + 0.25)/3 = 0.11$. Squared errors $4 + 25 + 900 = 929$, so RMSE $= \sqrt{309.67} \approx 17.60$ m. Ratios $1.25$, $1.20$, $1.50$: only $1.20 < 1.25$ passes, so $\delta_1 = 1/3$.
+> **Answer:** RMSE is in metres, so a 10 m error at 100 m dominates a 1 m error at 10 m. RMSE_log depends only on the ratio $\hat d_i / d_i$, so equal ratios give equal terms at any range. SqRel squares the relative error, so one large mistake dominates the sum and stands out.
 
-**Q5.** Back-project pixel $(560, 190)$ with depth $14$ m using $f = 700$, $c_x = 620$, $c_y = 190$, then find its voxel with $t_{c\to e} = (1.5, 0.1, 1.5)$, origin $(-40, -40, -1)$, voxel size $0.4$, and the axis conventions of Worked Example 3.
+**Q5.** Name the four steps of the no-learning depth-to-occupancy baseline and say why a predicted depth that is too large can change the voxel a pixel lands in.
 
-> **Answer:** $K^{-1}[560, 190, 1]^{\top} = (-60/700,\ 0,\ 1)$, so $X_{\text{cam}} = (-1.2,\ 0,\ 14)$. Ego: $x = 14 + 1.5 = 15.5$, $y = 1.2 + 0.1 = 1.3$, $z = 0 + 1.5 = 1.5$. Index: $\lfloor 55.5/0.4 \rfloor = \lfloor 138.75 \rfloor = 138$, $\lfloor 41.3/0.4 \rfloor = \lfloor 103.25 \rfloor = 103$, $\lfloor 2.5/0.4 \rfloor = \lfloor 6.25 \rfloor = 6$. Voxel $(138, 103, 6)$.
+> **Answer:** The steps are back-projection $X_{\text{cam}} = d\,K^{-1}[u,v,1]^{\top}$, the ego transform, a semantic tag, and the voxel splat. The vector $K^{-1}[u,v,1]^{\top}$ is a fixed ray direction and $d$ scales it, so a wrong depth moves the point along the ray, and a large enough error moves it into another voxel.

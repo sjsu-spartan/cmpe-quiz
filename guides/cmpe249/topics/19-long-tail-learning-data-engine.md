@@ -36,6 +36,10 @@ The data engine is organized into six sequential stages:
 - **Evidence-Gated Release Governance:**
   - Deployment decisions depend on multi-dimensional evaluation evidence rather than a fixed release calendar.
 
+### ELI5
+
+Most driving is boring, and the danger hides in rare events, like a cyclist darting out from behind a parked van in the rain. A data engine is a loop that finds those rare moments and learns from them. It collects fleet logs, labels them with automated tools plus human checks, and adds simulated variations of the rare cases. It then trains on a deliberately balanced mix, tests the new model several ways, and only releases it when the evidence is good enough. Simply collecting more data would mostly add more routine driving.
+
 ## Worked Examples
 
 ### Example 1: Tracing a Long-Tail Edge Case Through All Six Stages

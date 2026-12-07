@@ -61,7 +61,7 @@ $$
 - The value is $4$ at $p = 0.5$ and $3.36$ at $p = 0.3$.
 - The loss is lowest at the mean, even though the mean may be the one place the car cannot go. A low training loss does not mean a feasible plan.
 
-Background, not on the slides: a mean absolute error ($L_1$) loss has a median as its minimizer instead. At $p = 0.5$ every $y$ between $-2$ and $+2$ ties, and at $p = 0.3$ the median is $+2$. $L_1$ can avoid the average in a skewed case, but it does not give a distribution over modes, which is the deck's point.
+Background, not on the slides: a mean absolute error ($L_1 $) loss has a median as its minimizer instead. At $p = 0.5$ every $y$ between $-2$ and $+2$ ties, and at $p = 0.3$ the median is $+2$. $L_1$ can avoid the average in a skewed case, but it does not give a distribution over modes, which is the deck's point.
 
 ### Vocabulary selection
 
@@ -186,21 +186,21 @@ That is $50$ evaluations instead of $1000$. Note that "$950$ fewer" and "$20$ ti
 
 ## Practice Questions
 
-**Q1.** In the deck's example, two valid lateral targets $-2$ m and $+2$ m appear equally often. Show why squared-error regression predicts $0$ m, and give the expected loss at that prediction and at one of the targets.
+**Q1.** In the deck's example, two valid lateral targets $-2$ m and $+2$ m appear equally often. Show why squared-error regression predicts $0$ m, and say why the low loss at that prediction does not make it a good plan.
 
-> **Answer:** Minimize $J(y) = \tfrac12(y+2)^2 + \tfrac12(y-2)^2$. The derivative is $(y+2) + (y-2) = 2y$, which is zero at $y = 0$. $J(0) = 0.5(4) + 0.5(4) = 4$, while $J(-2) = 0.5(0) + 0.5(16) = 8$. The mean has the lowest loss, but it can lie inside an obstacle, which is the deck's warning.
+> **Answer:** Minimize $J(y) = \tfrac12(y+2)^2 + \tfrac12(y-2)^2$. The derivative is $(y+2) + (y-2) = 2y$, which is zero at $y = 0$, the mean of the targets. The mean has a lower loss than either target, but the loss only measures distance to demonstrations. The mean can lie inside an obstacle, which is the deck's warning.
 
-**Q2.** Modes at $-2$ m with probability $0.3$ and $+2$ m with probability $0.7$. What does a squared-error regressor predict, and what is its expected loss?
+**Q2.** Modes sit at $-2$ m with probability $0.3$ and $+2$ m with probability $0.7$. How does the squared-error prediction change compared with the equal case, and does it become a feasible maneuver?
 
-> **Answer:** The minimizer is the mean, $-2(0.3) + 2(0.7) = 0.8$ m (equivalently $2 - 4p$ with $p = 0.3$). The expected loss is $0.3(2.8)^2 + 0.7(1.2)^2 = 2.352 + 1.008 = 3.36$, which equals $16p(1-p)$. The loss at the $+2$ m mode is $4.8$, so the infeasible mean still scores better.
+> **Answer:** The minimizer is the mean, $2 - 4p$, so it shifts toward the more probable $+2$ m mode (to $0.8$ m in the note). It still lies between the two modes, so it is not one of the valid maneuvers and can still fall inside an obstacle. Its loss is still lower than at either mode.
 
-**Q3.** A vocabulary has five candidates with scores $2.0, 1.5, 1.0, 0.0, -1.0$. Give the softmax probability of the best-scoring candidate. Then remove that candidate with a collision filter and give the new probability of the second candidate.
+**Q3.** A vocabulary planner scores candidates and a softmax turns the scores into probabilities. What does a hard collision filter with renormalization do, and can it fix a coverage failure?
 
-> **Answer:** The exponentials are $7.3891, 4.4817, 2.7183, 1.0, 0.3679$, summing to $15.9569$. The best candidate has $7.3891 / 15.9569 = 0.463$. After removing it the sum is $8.5679$, and the second candidate has $4.4817 / 8.5679 = 0.523$.
+> **Answer:** The filter removes the failing candidate and renormalizes the softmax over the rest, so the remaining ratios are unchanged and the former runner-up becomes the argmax. It cannot fix a coverage failure, because if no safe candidate is in the set there is nothing safe to select.
 
-**Q4.** For $\bar\alpha_k = 0.81$, $x = 2.0$, $\varepsilon = 1.0$, compute $z_k$, then recover $x$ from $z_k$ and $\varepsilon$.
+**Q4.** Write the forward noising equation, say what happens to its two weights as $\bar\alpha_k$ falls, and explain why predicting $\varepsilon$ is equivalent to predicting $x$.
 
-> **Answer:** $z_k = 0.9(2.0) + \sqrt{0.19}(1.0) = 1.8 + 0.43589 = 2.23589$. Recovery: $x = (2.23589 - 0.43589)/0.9 = 1.8/0.9 = 2.0$.
+> **Answer:** $z_k = \sqrt{\bar\alpha_k}\,x + \sqrt{1-\bar\alpha_k}\,\varepsilon$. As $\bar\alpha_k$ falls the signal weight falls and the noise weight rises, and their squares sum to 1. Given $z_k$ and the weights, $x = (z_k - b\,\varepsilon)/a$ and $\varepsilon = (z_k - a\,x)/b$, so each can be solved from the other and a network that predicts one gives the other.
 
 **Q5.** State the two cautions the deck gives for diffusion planning, and say what a truncated schedule from level 50 of an illustrative 1000-level schedule saves.
 

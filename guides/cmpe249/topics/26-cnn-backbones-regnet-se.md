@@ -40,11 +40,15 @@ Because SE operates on 1D channel summary vectors ($C$ scalars) instead of dense
 - **Why SE is computationally cheap:** It computes attention over $C$ global channel statistics rather than $H \times W$ pixel pairs, adding minimal FLOPs for consistent accuracy gains.
 - **SE adoption:** Used in RegNetY, EfficientNet, and Tesla's multi-camera visual backbone.
 
+### ELI5
+
+RegNet asks which simple, regular family of networks gives the best accuracy for a given compute budget, instead of hand-tuning one odd design. Two tricks keep cost low. Grouped convolution splits channels into teams that work separately, which cuts the multiplications by the number of teams, and 1x1 convolutions then let the teams share information again. A Squeeze-and-Excitation block summarizes each channel with one number, learns which channels matter, and turns the important ones up. That costs very little compute.
+
 ## Worked Examples
 
-**Grouped convolution MAC comparison.** Consider a $3 \times 3$ convolution ($K = 3$) over a $56 \times 56$ feature map with $C_{\text{in}} = C_{\text{out}} = 256$.
+**Grouped convolution MAC comparison.** Consider a $3 \times 3$ convolution ($K = 3 $) over a $56 \times 56$ feature map with $C_{\text{in}} = C_{\text{out}} = 256$.
 
-For a standard convolution ($G = 1$):
+For a standard convolution ($G = 1 $):
 
 $$
 \text{MAC}_{\text{std}} = 56 \times 56 \times 3^2 \times 256 \times 256 = 1{,}849{,}688{,}064 \approx 1.85\text{ GMACs}
@@ -56,9 +60,9 @@ $$
 \text{MAC}_{\text{grp}} = \frac{1{,}849{,}688{,}064}{8} = 231{,}211{,}008 \approx 0.231\text{ GMACs}
 $$
 
-Grouping with $G = 8$ cuts spatial MACs and weights by $8\times$. A follow-up $1 \times 1$ mixing convolution costs $56 \times 56 \times 1 \times 256 \times 256 \approx 0.206\text{ GMACs}$, so the combined grouped $3 \times 3$ plus $1 \times 1$ mixing step ($0.437\text{ GMACs}$) still saves more than $4\times$ compute over a standard $3 \times 3$ layer while restoring cross-channel mixing.
+Grouping with $G = 8$ cuts spatial MACs and weights by $8\times$. A follow-up $1 \times 1$ mixing convolution costs $56 \times 56 \times 1 \times 256 \times 256 \approx 0.206\text{ GMACs}$, so the combined grouped $3 \times 3$ plus $1 \times 1$ mixing step ($0.437\text{ GMACs} $) still saves more than $4\times$ compute over a standard $3 \times 3$ layer while restoring cross-channel mixing.
 
-**SE block cost vs. spatial feature size.** For the same $56 \times 56 \times 256$ feature map and SE bottleneck reduction ratio $r = 16$ (hidden size $256 / 16 = 16$), the Excitation MLP performs:
+**SE block cost vs. spatial feature size.** For the same $56 \times 56 \times 256$ feature map and SE bottleneck reduction ratio $r = 16$ (hidden size $256 / 16 = 16 $), the Excitation MLP performs:
 
 $$
 \text{MAC}_{\text{SE-MLP}} = 256 \times 16 + 16 \times 256 = 8{,}192\text{ MACs}
@@ -76,9 +80,9 @@ Even including the global average pool ($56 \times 56 \times 256 = 802{,}816$ ad
 
 > **Answer:** Because $\text{MAC}_{\text{grp}} = (H W K^2 C_{\text{in}} C_{\text{out}}) / G$, doubling $G$ halves both MACs and parameters in the grouped layer. However, larger $G$ restricts each filter to a smaller channel subset, weakening cross-channel interaction unless compensated by $1 \times 1$ mixing convolutions.
 
-**Q3.** A $3 \times 3$ layer operates on a $56 \times 56$ map with $C_{\text{in}} = C_{\text{out}} = 256$. What factor of MAC reduction does switching from $G = 1$ to $G = 16$ achieve in that $3 \times 3$ layer?
+**Q3.** Why does increasing the number of groups $G$ in a $3 \times 3$ layer lower its compute, and what must a backbone add to keep the layer useful?
 
-> **Answer:** Switching from $G = 1$ to $G = 16$ reduces the $3 \times 3$ layer's MACs and parameters by exactly $16\times$ (from about $1.85\text{ GMACs}$ down to about $0.116\text{ GMACs}$).
+> **Answer:** Each group processes only $C_{\text{in}}/G$ input channels into $C_{\text{out}}/G$ output channels, so total MACs and parameters fall in proportion to $G$. Because each filter then sees only a subset of channels, cross-channel interaction weakens, so backbones pair the grouped layer with $1 \times 1$ convolutions that remix all channels.
 
 **Q4.** Describe the three steps of a Squeeze-and-Excitation (SE) block and what tensor shape each produces for an input of shape $C \times H \times W$.
 

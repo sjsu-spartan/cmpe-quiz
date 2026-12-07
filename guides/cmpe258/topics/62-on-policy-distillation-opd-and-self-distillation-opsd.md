@@ -58,7 +58,7 @@ D_{\text{KL}}(p \,\Vert\, q) &= 0.7 \ln\!\left(\frac{0.7}{0.5}\right) + 0.2 \ln\
 \end{aligned}
 $$
 
-If the student and teacher distributions matched identically ($p = q$), every log-ratio would equal $\ln(1) = 0$, giving $D_{\text{KL}}(p \,\Vert\, q) = 0$. Note that KL divergence is asymmetric: $D_{\text{KL}}(q \,\Vert\, p)$ yields a different value ($0.5\ln(5/7) + 0.3\ln(3/2) + 0.2\ln(2) \approx 0.0921$).
+If the student and teacher distributions matched identically ($p = q $), every log-ratio would equal $\ln(1) = 0$, giving $D_{\text{KL}}(p \,\Vert\, q) = 0$. Note that KL divergence is asymmetric: $D_{\text{KL}}(q \,\Vert\, p)$ yields a different value ($0.5\ln(5/7) + 0.3\ln(3/2) + 0.2\ln(2) \approx 0.0921 $).
 
 ### Example 2: Sequence summation (OPD) versus averaging (OPSD)
 
@@ -92,9 +92,9 @@ OPD and OPSD supply 2,000 dense per-token distribution targets along the student
 
 > **Answer:** Prompts $x$ are drawn from the dataset and responses $y$ are sampled on-policy from the current student $\pi_\theta$. The sum runs over every token position $t = 1, \dots, \lvert y \rvert$. Both models condition on the identical shared state $(x, y_{<t})$, and the reverse KL divergence penalizes the student whenever its next-token distribution diverges from the frozen teacher's distribution at that state.
 
-**Q3.** Compute $D_{\text{KL}}(p \,\Vert\, q)$ for student distribution $p = (0.7, 0.2, 0.1)$ and teacher distribution $q = (0.5, 0.3, 0.2)$, and state why swapping the order changes the answer.
+**Q3.** Why is KL divergence asymmetric, and what does the choice of $D_{\text{KL}}(\pi_\theta \Vert \pi_{\text{teacher}})$ (reverse KL) imply for OPD?
 
-> **Answer:** Evaluating each term gives $0.7 \ln(1.4) = 0.2355$, $0.2 \ln(2/3) = -0.0811$, and $0.1 \ln(0.5) = -0.0693$, which sum to $0.0851$. Because KL divergence weights the log-ratios by the first argument, it is asymmetric, so $D_{\text{KL}}(q \,\Vert\, p) \approx 0.0921$ differs from $D_{\text{KL}}(p \,\Vert\, q)$.
+> **Answer:** KL divergence weights the log-ratios by the first argument, so swapping the two distributions generally gives a different value. In OPD the student is the first argument, which makes this the reverse KL evaluated on the student's own distribution at each student prefix. It encourages mode-seeking alignment toward high-probability teacher continuations at the states the student actually visits. When the student and teacher distributions match exactly, every log-ratio is zero and the divergence is zero.
 
 **Q4.** How does OPSD derive both student and teacher distributions from a single model, and why must gradients be blocked on the teacher branch?
 

@@ -96,9 +96,9 @@ Suppose a $1{,}000$-voxel region contains $80$ occupied voxels, $300$ ray-verifi
 
 > **Answer:** LiDAR returns only sparse points on object surfaces with gaps between laser beams. Poisson surface reconstruction estimates normals and solves a 3D Poisson equation to fit a continuous watertight mesh over the accumulated points, filling inter-beam gaps and giving solid interior volume to objects such as cars and tree trunks rather than leaving hollow shells.
 
-**Q4.** Compute the maximum fraction of a $200 \times 200 \times 16$ voxel grid that $30{,}000$ single-sweep LiDAR points can occupy, and state what this implies for label generation.
+**Q4.** Why can a single LiDAR sweep not serve as a dense occupancy label, and what does this imply for label generation?
 
-> **Answer:** The grid contains $200 \times 200 \times 16 = 640{,}000$ voxels. Even with zero collisions between points, $30{,}000$ points cover at most $30{,}000 / 640{,}000 \approx 4.7\%$ of the grid. Because a single sweep is far too sparse to supervise a dense 3D grid, labels must be synthesized through multi-sweep aggregation and surface reconstruction.
+> **Answer:** A single sweep returns sparse points on object surfaces, so even with zero collisions between points it covers only a small fraction of the voxel grid. Because it is far too sparse to supervise a dense 3D grid, labels must be synthesized through multi-sweep aggregation and surface reconstruction.
 
 **Q5.** Compare labeling all voxels outside a reconstructed surface mesh as `free` against applying a visibility mask that marks unobserved voxels as `unknown`. Why does this difference matter?
 

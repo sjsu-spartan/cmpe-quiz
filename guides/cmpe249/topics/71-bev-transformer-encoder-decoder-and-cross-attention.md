@@ -6,7 +6,7 @@
 
 Camera-to-BEV view transformation follows two main paradigms: explicit bottom-up depth lifting (such as Lift-Splat-Shoot, which projects every pixel into 3D via a predicted depth distribution) and learned attention via a Transformer decoder. A BEV Transformer maps multi-camera 2D image features into a bird's-eye-view (BEV) feature grid without explicit per-pixel depth bins.
 
-In this architecture, a Transformer **encoder** applies self-attention across multi-camera image tokens to fuse cross-view context, while a Transformer **decoder** represents the BEV ground grid as learnable spatial queries and uses **cross-attention** to read relevant camera features into each BEV cell. Understanding the exact assignments of queries ($Q$), keys ($K$), values ($V$), positional encodings, and attention matrix scaling clarifies both how learned view transformation works and why dense global cross-attention hits a memory bottleneck.
+In this architecture, a Transformer **encoder** applies self-attention across multi-camera image tokens to fuse cross-view context, while a Transformer **decoder** represents the BEV ground grid as learnable spatial queries and uses **cross-attention** to read relevant camera features into each BEV cell. Understanding the exact assignments of queries ($Q $), keys ($K $), values ($V $), positional encodings, and attention matrix scaling clarifies both how learned view transformation works and why dense global cross-attention hits a memory bottleneck.
 
 ## Key Concepts
 
@@ -20,16 +20,16 @@ $$s_c = N_c \cdot H_c \cdot W_c$$
 
 - **Encoder self-attention.** Inside the Transformer encoder (analogous to ViT or Swin Transformer stages), $Q$, $K$, and $V$ all originate from the same input tensor (multi-camera image features). Self-attention fuses visual information across cameras and strengthens feature representations before view transformation. The encoder block is typically stacked $N$ times.
 - **Decoder cross-attention ($Q$, $K$, and $V$ assignment).** Unlike self-attention, cross-attention draws $Q$ from one modality/coordinate frame and $K, V$ from another:
-  - **Queries ($Q$):** Processed BEV features plus BEV positional encodings.
-  - **Keys ($K$):** Encoded camera features plus camera feature positional encodings.
-  - **Values ($V$):** Encoded camera features (without adding positional encodings).
+  - **Queries ($Q $):** Processed BEV features plus BEV positional encodings.
+  - **Keys ($K $):** Encoded camera features plus camera feature positional encodings.
+  - **Values ($V $):** Encoded camera features (without adding positional encodings).
   - All $s_{\text{bev}}$ BEV queries are processed in parallel across the layer. Including camera positional encodings in $K$ while keeping $V$ pure lets each BEV cell match camera tokens by spatial location and appearance while copying clean visual content into the BEV representation.
 - **Decoder block architecture.** Each Transformer decoder layer contains three submodules in sequence: a **self-attention** module (allowing BEV queries to exchange spatial context with one another), a **cross-attention** module (transforming encoded camera features into the BEV frame), and a **feed-forward network (FFN)**. Stacking $M$ decoder layers outputs the final dense BEV feature map.
 - **BEV queries versus DETR object queries.** Both DETR and BEV Transformers use learned queries decoded in parallel at every decoder layer, but each query represents something different:
   - In **DETR**, each learned query is an **object slot**; the decoder outputs $N$ object embeddings passed to a shared FFN that emits bounding-box predictions or a "no-object" class, requiring set-based matching during training.
   - In a **BEV Transformer**, each learned query is a **metric ground-plane grid cell**; the decoder outputs a dense spatial BEV feature map that downstream heads (3D detection, BEV segmentation, or occupancy) read.
 - **Necessity of BEV positional encodings.** Standard attention is permutation-equivariant with respect to token order. Without distinct BEV positional encodings tying each query to its $(x, y)$ ground coordinate, two grid cells with identical initial features would compute identical attention weights and produce identical outputs.
-- **Dense cross-attention memory bottleneck.** Full global cross-attention between $s_{\text{bev}}$ BEV queries and $s_c$ camera tokens forms an $s_{\text{bev}} \times s_c$ attention score matrix per head per layer. For realistic BEV grids (such as $200 \times 200$) and multi-camera feature maps, this dense query cost quickly exhausts GPU memory, motivating sparse and deformable cross-attention methods that sample only a small set of projected image locations per query.
+- **Dense cross-attention memory bottleneck.** Full global cross-attention between $s_{\text{bev}}$ BEV queries and $s_c$ camera tokens forms an $s_{\text{bev}} \times s_c$ attention score matrix per head per layer. For realistic BEV grids (such as $200 \times 200 $) and multi-camera feature maps, this dense query cost quickly exhausts GPU memory, motivating sparse and deformable cross-attention methods that sample only a small set of projected image locations per query.
 
 ### ELI5
 
@@ -47,7 +47,7 @@ Picture a top-down checkerboard laid over the road around the car. Each square o
 
 $$s_c = 6 \times 32 \times 88 = 6 \times 2{,}816 = 16{,}896$$
 
-- Score matrix entries for one attention head in one layer (batch size $1$):
+- Score matrix entries for one attention head in one layer (batch size $1 $):
 
 $$s_{\text{bev}} \times s_c = 40{,}000 \times 16{,}896 = 675{,}840{,}000\text{ entries}$$
 
@@ -67,11 +67,11 @@ $$s_{\text{bev}} \times s_c = 40{,}000 \times 16{,}896 = 675{,}840{,}000\text{ e
 
 **Q2.** In BEV decoder cross-attention, keys add camera positional encodings to the encoded camera features, whereas values use the encoded camera features alone. Why are positional encodings included in $K$ but omitted from $V$?
 
-> **Answer:** The dot product $Q K^\top$ computes attention compatibility scores between each BEV query (carrying its BEV positional encoding) and each camera token. Adding camera positional encodings to $K$ supplies geometric location cues so queries can attend to spatially corresponding camera pixels. Omitting positional encodings from $V$ ensures that the weighted sum $\operatorname{softmax}(Q K^\top / \sqrt{d_k}) V$ aggregates clean visual content features rather than injecting positional encoding artifacts into the resulting BEV features.
+> **Answer:** The dot product $Q K^\top$ computes attention compatibility scores between each BEV query (carrying its BEV positional encoding) and each camera token. Adding camera positional encodings to $K$ supplies geometric location cues so queries can attend to spatially corresponding camera pixels. Omitting positional encodings from $V$ ensures that the weighted sum $\mathrm{softmax}(Q K^\top / \sqrt{d_k}) V$ aggregates clean visual content features rather than injecting positional encoding artifacts into the resulting BEV features.
 
-**Q3.** Given a $200 \times 200$ BEV grid and $6$ surround cameras with $32 \times 88$ feature maps, compute $s_{\text{bev}}$, $s_c$, and the fp16 memory required for one attention head's global cross-attention score matrix.
+**Q3.** Why does global cross-attention between a dense BEV grid and the tokens of several surround cameras become a memory bottleneck, and what does sparse sampling change?
 
-> **Answer:** $s_{\text{bev}} = 200 \times 200 = 40{,}000$ BEV queries, and $s_c = 6 \times 32 \times 88 = 16{,}896$ camera tokens. One attention score matrix contains $40{,}000 \times 16{,}896 = 675{,}840{,}000$ entries. At $2$ bytes per fp16 entry, a single head in a single layer requires $1{,}351{,}680{,}000\text{ bytes} \approx 1.35\text{ GB}$ for batch size $1$.
+> **Answer:** Each of the $s_{\text{bev}}$ BEV queries scores every one of the $s_c$ camera tokens, so each head in each layer stores an $s_{\text{bev}} \times s_c$ score matrix, and heads, layers, and batch size multiply that cost. Sparse deformable sampling lets each query read only a small set of projected image locations, so the number of scores per query falls from all camera tokens to a handful (compare Worked Examples 2 and 3).
 
 **Q4.** Compare learned queries in DETR against learned queries in a BEV Transformer in terms of what each query represents and what the decoder outputs.
 

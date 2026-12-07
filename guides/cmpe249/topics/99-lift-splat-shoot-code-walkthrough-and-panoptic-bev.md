@@ -139,7 +139,7 @@ Suppose five points have been sorted by voxel ID, with one feature channel:
 - Voxel IDs: $[7, 7, 7, 12, 12]$
 - Values: $[1.0, 2.0, 0.5, 3.0, 1.0]$
 
-The cumulative sum is $[1.0, 3.0, 3.5, 6.5, 7.5]$. Keep the entries at the last point of each voxel run: position 3 ($3.5$) and position 5 ($7.5$). The sum for voxel 7 is $3.5$. The sum for voxel 12 is the difference $7.5 - 3.5 = 4.0$. A direct check gives $1.0 + 2.0 + 0.5 = 3.5$ and $3.0 + 1.0 = 4.0$. The sort is what makes this work: without points in the same voxel adjacent, a running difference would mix voxels.
+The cumulative sum is $[1.0, 3.0, 3.5, 6.5, 7.5]$. Keep the entries at the last point of each voxel run: position 3 ($3.5 $) and position 5 ($7.5 $). The sum for voxel 7 is $3.5$. The sum for voxel 12 is the difference $7.5 - 3.5 = 4.0$. A direct check gives $1.0 + 2.0 + 0.5 = 3.5$ and $3.0 + 1.0 = 4.0$. The sort is what makes this work: without points in the same voxel adjacent, a running difference would mix voxels.
 
 ## Practice Questions
 
@@ -147,17 +147,17 @@ The cumulative sum is $[1.0, 3.0, 3.5, 6.5, 7.5]$. Keep the entries at the last 
 
 > **Answer:** The feature map is $128/16 = 8$ by $352/16 = 22$, so the frustum has shape $[41, 8, 22, 3]$, where the last axis holds column, row, and depth. One camera produces $41 \times 8 \times 22 = 7{,}216$ points.
 
-**Q2.** For a batch of 4 samples with 6 cameras each, compute $N'$ in `voxel_pooling` and the float32 size of the lifted feature tensor for one sample with 64 channels.
+**Q2.** What does $N'$ count in `voxel_pooling`, and why are the points sorted by voxel before they are summed?
 
-> **Answer:** $N' = 4 \times 6 \times 41 \times 8 \times 22 = 173{,}184$. One sample has $43{,}296$ points, so the lifted tensor holds $43{,}296 \times 64 = 2{,}770{,}944$ values, which is $2{,}770{,}944 \times 4 = 11{,}083{,}776$ bytes, about $11.08$ MB.
+> **Answer:** $N' = B \cdot N \cdot D \cdot f_H \cdot f_W$ counts every frustum point across the batch, cameras, depth bins, and feature-map locations, before the filter removes points outside the box. Sorting puts points of the same voxel next to each other. Background, not on the slides: a running cumulative sum then gives each voxel's total as a difference of cumulative values, with no scatter-add.
 
 **Q3.** Describe what `get_cam_feats` does between the encoder output and the tensor of shape $[4, 6, 41, 8, 22, 64]$.
 
 > **Answer:** The encoder output is fused to 512 channels at $H/16 \times W/16$. Depthnet maps it to $41 + 64$ channels. A softmax over the 41 depth logits gives the depth distribution, and an outer product with the 64 context channels gives $[24, 64, 41, 8, 22]$. Reshaping to $[4, 6, \ldots]$ and permuting puts the channels last: $[4, 6, 41, 8, 22, 64]$.
 
-**Q4.** A pixel has depth distribution $(0.1, 0.7, 0.2)$ and feature $(4.0, -2.0)$. Give the three lifted vectors, then the sum-pooled value in a cell that receives the middle-bin point and one extra point $(0.5, 1.5)$.
+**Q4.** Why does summing a pixel's lifted frustum points over all depth bins return its context vector, and how does the splat step combine points that land in one BEV cell?
 
-> **Answer:** The lifted vectors are $(0.4, -0.2)$, $(2.8, -1.4)$, and $(0.8, -0.4)$. The cell sum is $(2.8 + 0.5, \; -1.4 + 1.5) = (3.3, \; 0.1)$.
+> **Answer:** Each frustum point is the context vector scaled by the bin probability, and the softmax probabilities sum to 1, so the scaled copies add back up to the original vector. The splat step sum-pools: all points whose ego-frame position falls in a cell are added, so cells hit by many points get larger magnitudes than cells hit by few.
 
 **Q5.** Name two limits of the LSS design that the deck lists, and say which step of `voxel_pooling` or `get_cam_feats` each one comes from.
 

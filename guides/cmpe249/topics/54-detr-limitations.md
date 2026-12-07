@@ -8,14 +8,18 @@ Despite introducing a clean, NMS-free set-prediction paradigm, the original DETR
 
 - **Slow training convergence ($300$ to $500$ epochs):** Original DETR requires roughly $300$ to $500$ epochs on COCO to reach competitive AP, compared to roughly $50$ to $100$ epochs for CNN detectors like Faster R-CNN or YOLO. Because object queries start randomly initialized with no geometric prior, early predictions overlap chaotically and Hungarian bipartite matching flips assignments from epoch to epoch, creating noisy optimization targets.
 - **Weak small-object detection:** Original DETR operates on a single coarse stride-$32$ feature map from the final stage of ResNet-50. Without fine-grained stride-$8$ or stride-$16$ feature pyramid levels, small and distant objects (such as far pedestrians, cones, and traffic signs in autonomous driving scenes) occupy too few feature pixels for accurate localization.
-- **Quadratic encoder attention cost ($O((HW)^2)$):** Global self-attention in DETR's Transformer encoder computes pairwise interactions between every pair of flattened spatial tokens. If the feature map has spatial dimensions $H' \times W'$, the token count is $N_{\text{tok}} = H' W'$, so encoder self-attention scales as $O((H' W')^2)$. Adding higher-resolution or multi-scale feature maps naively causes attention compute and memory to explode.
+- **Quadratic encoder attention cost ($O((HW)^2 $):** Global self-attention in DETR's Transformer encoder computes pairwise interactions between every pair of flattened spatial tokens. If the feature map has spatial dimensions $H' \times W'$, the token count is $N_{\text{tok}} = H' W'$, so encoder self-attention scales as $O((H' W')^2)$. Adding higher-resolution or multi-scale feature maps naively causes attention compute and memory to explode.
 
 ## Key Concepts
 
-- **Coupling between small objects and quadratic attention:** Small-object detection demands high-resolution, multi-scale feature maps (e.g., stride $8$ and stride $16$). However, feeding those denser maps into vanilla global self-attention multiplies token count dramatically and blows up $O((H' W')^2)$ cost, preventing a naive FPN plug-in.
+- **Coupling between small objects and quadratic attention:** Small-object detection demands high-resolution, multi-scale feature maps (e.g., stride $8$ and stride $16 $). However, feeding those denser maps into vanilla global self-attention multiplies token count dramatically and blows up $O((H' W')^2)$ cost, preventing a naive FPN plug-in.
 - **Training dynamics vs. model capacity:** DETR's $300$ to $500$ epoch requirement is primarily a training-dynamics bottleneck (unstructured queries plus unstable early Hungarian assignment and uniform initial attention weights), not a lack of network capacity.
 - **Paradigm vs. implementation flaw:** Weak small-object AP is a limitation of vanilla DETR's single-scale coarse encoder, not an inherent flaw of set prediction or bipartite matching. Keeping set prediction while replacing dense global attention with sparse multi-scale deformable attention resolves both the small-object and convergence bottlenecks.
 - **Autonomous driving impact:** Highway and urban driving perception demands high recall on small, distant vulnerable road users and signs at real-time latency, making vanilla DETR's coarse single-scale features and heavy encoder attention unsuitable without later architectural fixes.
+
+### ELI5
+
+Original DETR has three problems. It trains very slowly, taking hundreds of passes over COCO, partly because its slots start with no sense of where objects are and the object-to-slot pairing keeps shifting early on. It misses small objects because it only looks at one coarse feature map. Looking at finer maps would help, but every extra tile has to attend to every other tile, so the cost grows with the square of the tile count. The fix is to keep the set-prediction idea and make the attention cheaper and multi-scale.
 
 ## Worked Examples
 
@@ -46,7 +50,7 @@ Increasing spatial resolution by $4 \times$ along each axis increases token coun
 > **Answer:** Original DETR extracts features at a single coarse stride-$32$ scale without fine multi-scale pyramid levels. In driving scenes, distant pedestrians, cyclists, and traffic signs shrink to only a few pixels and lose spatial detail on stride-$32$ maps.
 
 **Q3.** How does vanilla DETR's encoder self-attention scale with feature map size $H' \times W'$, and why does naive multi-scale global attention fail?
-> **Answer:** Encoder self-attention scales quadratically as $O((H' W')^2)$. Adding stride-$8$ and stride-$16$ feature maps multiplies total tokens by more than $20\times$, exploding quadratic compute and memory by over $400\times$.
+> **Answer:** Encoder self-attention scales quadratically as $O((H' W')^2)$. Adding stride-$8$ and stride-$16$ feature maps greatly increases the total number of tokens, and because every token attends to every other token, compute and memory grow with the square of that count.
 
 **Q4.** How are DETR's small-object weakness and attention cost directly linked?
 > **Answer:** Fixing small-object localization requires finer, multi-scale feature maps, which dramatically increase the number of spatial tokens; under quadratic global self-attention, that token increase makes computation intractable unless the attention mechanism itself is made sparse.

@@ -34,9 +34,9 @@ Imagine finishing a sentence one word at a time. Greedy always grabs the most ob
 
 **Beam search with $k = 2$** (the deck's figure). Scores are running log-probabilities.
 
-- Step 1: the best two first words are "he" ($-0.7$) and "I" ($-0.9$).
-- Step 2: expanding each gives four candidates. "he hit" is $-1.7 = \log P(\text{hit} \mid \text{he}) + (-0.7)$, so $\log P(\text{hit} \mid \text{he}) = -1.0$ and $P \approx 0.37$. "he struck" is $-2.9$, "I was" is $-1.6$, and "I got" is $-1.8$. Keep the top two: "I was" ($-1.6$) and "he hit" ($-1.7$).
-- Step 3: the candidates are "he hit a" ($-2.8$), "he hit me" ($-2.5$), "I was hit" ($-2.9$), and "I was struck" ($-3.8$). Keep "he hit me" ($-2.5$) and "he hit a" ($-2.8$).
+- Step 1: the best two first words are "he" ($-0.7 $) and "I" ($-0.9 $).
+- Step 2: expanding each gives four candidates. "he hit" is $-1.7 = \log P(\text{hit} \mid \text{he}) + (-0.7)$, so $\log P(\text{hit} \mid \text{he}) = -1.0$ and $P \approx 0.37$. "he struck" is $-2.9$, "I was" is $-1.6$, and "I got" is $-1.8$. Keep the top two: "I was" ($-1.6 $) and "he hit" ($-1.7 $).
+- Step 3: the candidates are "he hit a" ($-2.8 $), "he hit me" ($-2.5 $), "I was hit" ($-2.9 $), and "I was struck" ($-3.8 $). Keep "he hit me" ($-2.5 $) and "he hit a" ($-2.8 $).
 
 **Greedy can miss the best sequence.** Suppose the first token A has probability $0.6$ and B has $0.4$. After A the best next token has $0.5$, but after B the best next token has $0.9$. Greedy picks A then the $0.5$ token, giving $0.6 \times 0.5 = 0.30$. The sequence B then the $0.9$ token has $0.4 \times 0.9 = 0.36$, which is higher. Beam search with $k = 2$ keeps both first tokens and finds it. In log space the greedy path is $\log 0.6 + \log 0.5 = -1.204$.
 

@@ -63,6 +63,6 @@ which is $D/N = 1.25$ tokens per parameter, far below the Chinchilla ratio of 20
 
 > **Answer:** The deck says Kaplan used a fixed cosine learning-rate schedule, which penalized shorter training runs, so under-trained runs looked worse and the recipe favored bigger models seeing fewer tokens.
 
-**Q3.** Compute the compute-optimal parameter count and token count for $C = 1.2\times 10^{22}$ FLOPs under $C = 6ND$ and $D = 20N$.
+**Q3.** Explain how $C = 6ND$ and $D = 20N$ together determine the compute-optimal model size and token count.
 
-> **Answer:** $C = 120N^2$, so $N = \sqrt{1.2\times 10^{22}/120} = 10^{10}$ (10B parameters) and $D = 20N = 2\times 10^{11}$ (200B tokens).
+> **Answer:** Substituting $D = 20N$ into $C = 6ND$ gives $C = 120N^2$, so $N = \sqrt{C/120}$ and $D = 20N$. Both grow as the square root of the budget, which is the proportional growth Chinchilla recommends.
