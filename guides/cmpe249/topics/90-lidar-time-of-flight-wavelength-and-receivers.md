@@ -36,7 +36,7 @@ $$
 - **Receivers.**
   - **APD** (linear avalanche): good sensitivity, mature at 905 nm, used in scanning ToF LiDAR.
   - **SPAD** (Geiger-mode single photon): very high sensitivity and precise timing, used in flash dToF and solid-state arrays.
-  - **SiPM** (an array of SPAD microcells): high gain and robust photon counting, used in automotive 905 nm receiver arrays.
+  - **SiPM** (an array of SPAD microcells): high gain and reliable photon counting, used in automotive 905 nm receiver arrays.
   - **InGaAs** (SWIR photodiode): works at 1550 nm and supports coherent detection, used in long-range and FMCW systems.
 - **Detection statistics** (deck): the signal-to-noise ratio and the detection probability of a photon-counting detector are
 
@@ -51,7 +51,7 @@ $$
   - Hesai AT128: 905 nm, 128 multi-junction VCSEL arrays for 128-channel electronic scanning, 200 m range at 10 percent reflectivity, ground detection out to about 70 m, over 1.53 million points per second (single return).
   - Luminar Iris: 1550 nm fiber laser with an InGaAs receiver, used in the Volvo EX90.
   - Aeva (FMCW): 4D points $(x, y, z, v)$ with direct velocity.
-- **Camera versus LiDAR versus radar** (deck sensing table). Camera: semantics and texture, but no direct metric depth and sensitive to lighting and weather. LiDAR: accurate 3D geometry and free space, but sparse, weather-sensitive, costly, with scanning limits. Radar: direct velocity, long range, and weather robustness, but lower angular resolution, multipath, and ghosting.
+- **Camera versus LiDAR versus radar** (deck sensing table). Camera: semantics and texture, but no direct metric depth and sensitive to lighting and weather. LiDAR: accurate 3D geometry and free space, but sparse, weather-sensitive, costly, with scanning limits. Radar: direct velocity, long range, and weather tolerance, but lower angular resolution, multipath, and ghosting.
 
 ### ELI5
 
@@ -79,7 +79,7 @@ $$
 
 This is why SPAD and SiPM receivers, with picosecond-scale timing, matter for compact solid-state LiDAR.
 
-**Check of the 6.7 ns rule.** For $R = 1\text{ m}$, $\Delta t = 2/c \approx 6.67\text{ ns}$, so the deck's "6.7 ns per 1 m" is the round-trip delay per metre of range, not the one-way travel time ($3.34\text{ ns}$).
+**Check of the 6.7 ns rule.** For $R = 1\text{ m}$, $\Delta t = 2/c \approx 6.67\text{ ns}$, so the deck's "6.7 ns per 1 m" is the round-trip delay per metre of range, not the one-way travel time ($3.34\text{ ns} $).
 
 **Point formation.** A return at $R = 20\text{ m}$, azimuth $\varphi = 30^\circ$, elevation $\theta = 0^\circ$:
 
@@ -95,9 +95,9 @@ The same range at $\theta = 5^\circ$ gives $z = 20\sin 5^\circ \approx 1.74\text
 
 > **Answer:** $R = c\,\Delta t / 2$. The measured delay $\Delta t$ covers the trip to the target and back, so the one-way range is half of $c\,\Delta t$.
 
-**Q2.** A LiDAR must resolve range to $10\text{ cm}$. What round-trip timing resolution does it need, and what does that imply for the receiver?
+**Q2.** Why does resolving range to a finer step demand finer timing, and what does that imply for the receiver?
 
-> **Answer:** $\Delta t_{\text{res}} = 2\,\Delta R / c = 2(0.10)/(3.0\times 10^{8}) \approx 667\text{ ps}$. The timing electronics and detector jitter must be well below that, which favors fast photon-counting receivers such as SPAD and SiPM arrays.
+> **Answer:** Range resolution follows time resolution, $\Delta R \approx c\,\Delta t_{\text{res}} / 2$, so a smaller range step needs a shorter timing step. The timing electronics and detector jitter must be well below that step, which favors fast photon-counting receivers such as SPAD and SiPM arrays.
 
 **Q3.** Compare 905 nm and 1550 nm LiDAR on detector technology, eye-safety headroom, and cost, and say which application each suits.
 

@@ -9,11 +9,11 @@ Introduced in DeepSeekMath (Shao et al., 2024) and popularized at scale in DeepS
 ## Key Concepts
 
 - **Origin and adoption.** GRPO was introduced in **DeepSeekMath** (Shao et al., 2024) for mathematical reasoning and popularized in **DeepSeek-R1** (DeepSeek-AI, 2025) alongside rule-based verifiable rewards.
-- **Automatic difficulty calibration.** Under binary rewards ($r_i \in \{0, 1\}$) with $k$ successes out of $G$ rollouts ($0 < k < G$) and population standard deviation, the normalized advantages take the closed form:
+- **Automatic difficulty calibration.** Under binary rewards ($r_i \in \{0, 1\} $) with $k$ successes out of $G$ rollouts ($0 < k < G $) and population standard deviation, the normalized advantages take the closed form:
 
 $$A_{\text{success}} = \sqrt{\frac{G - k}{k}}, \qquad A_{\text{failure}} = -\sqrt{\frac{k}{G - k}}$$
 
-  On a hard prompt where only 1 of 8 rollouts succeeds, that rare success receives a large positive advantage ($\sqrt{7} \approx +2.65$) while each common failure receives a mild penalty ($-1/\sqrt{7} \approx -0.38$). As the model improves and solves most rollouts, the advantage magnitude shifts toward penalizing rare regressions rather than boosting already-routine successes.
+  On a hard prompt where only 1 of 8 rollouts succeeds, that rare success receives a large positive advantage ($\sqrt{7} \approx +2.65 $) while each common failure receives a mild penalty ($-1/\sqrt{7} \approx -0.38 $). As the model improves and solves most rollouts, the advantage magnitude shifts toward penalizing rare regressions rather than boosting already-routine successes.
 - **Zero-signal groups.** When every rollout in the group obtains the exact same reward (all $1$ on an overly easy prompt, or all $0$ on an overly hard prompt), every deviation $r_i - \mu$ is zero, so every advantage is $0$ (with numerical stability guard $\sigma + \epsilon$). All $G$ rollouts consume generation compute while contributing zero policy-gradient signal from the advantage term. Follow-up variants (such as dynamic sampling in DAPO) filter or resample zero-variance groups to reclaim this wasted compute.
 - **Comparability assumption.** Group normalization yields a valid baseline only when all $G$ rollouts are sampled from the **exact same prompt**, scored in the **same environment/verifier**, and generated under the **same policy snapshot** $\pi_{\text{old}}$. Mixing prompts, stale snapshots, or inconsistent verifiers corrupts the empirical mean and standard deviation.
 - **Three PPO bottlenecks removed by dropping the Critic.**
@@ -21,7 +21,7 @@ $$A_{\text{success}} = \sqrt{\frac{G - k}{k}}, \qquad A_{\text{failure}} = -\sqr
   - **Synchronous baseline (no critic lag):** a learned PPO critic can lag behind a rapidly updating actor and emit stale or biased value baselines; GRPO's empirical group mean always reflects the policy's exact capability at the current training step.
   - **Reduced hyperparameter fragility:** removing the value network eliminates value-loss scaling, critic learning rates, GAE parameters, and critic divergence failure modes.
 - **Hardware fit (VRAM vs. compute trade-off).** Modern AI accelerators are primarily constrained by High Bandwidth Memory (HBM / VRAM) capacity rather than raw compute (FLOPS). GRPO frees HBM by eliminating the critic and pays for it with additional rollout generation compute ($G = 16$ to $64$ samples per prompt). Optimized inference engines such as **vLLM** (using paged KV caches and continuous batching) make generating large rollout groups fast and economical.
-- **Parallel search in verifiable domains.** In mathematics and coding, where compilers or symbolic verifiers provide exact binary feedback, sampling a large group (such as $G = 64$) acts as parallel search over reasoning trajectories. Even when single-attempt accuracy (`pass@1`) is low, finding a single valid chain of thought out of 64 rollouts gives it a strong positive advantage ($\sqrt{63} \approx +7.94$) that pulls the policy toward that reasoning strategy.
+- **Parallel search in verifiable domains.** In mathematics and coding, where compilers or symbolic verifiers provide exact binary feedback, sampling a large group (such as $G = 64$) acts as parallel search over reasoning trajectories. Even when single-attempt accuracy (`pass@1`) is low, finding a single valid chain of thought out of 64 rollouts gives it a strong positive advantage ($\sqrt{63} \approx +7.94 $) that pulls the policy toward that reasoning strategy.
 
 ### Common Pitfalls
 
@@ -42,7 +42,7 @@ Suppose $G = 8$ rollouts on a hard prompt produce rewards $r = (1, 0, 0, 0, 0, 0
 
 1. **Group mean:** $\mu = 1 / 8 = 0.125$.
 2. **Deviations:** $+0.875$ for the success, $-0.125$ for each of the $7$ failures.
-3. **Population variance ($\div 8$):**
+3. **Population variance ($\div 8 $):**
 
 $$\sigma^2 = \frac{0.875^2 + 7 \times (-0.125)^2}{8} = \frac{0.765625 + 0.109375}{8} = \frac{0.875}{8} = 0.109375$$
 
@@ -51,7 +51,7 @@ $$\sigma^2 = \frac{0.875^2 + 7 \times (-0.125)^2}{8} = \frac{0.765625 + 0.109375
    - Success: $A_{\text{success}} = 0.875 / 0.3307 \approx +2.6458$ (exact value $\sqrt{7}$).
    - Each failure: $A_{\text{failure}} = -0.125 / 0.3307 \approx -0.3780$ (exact value $-1/\sqrt{7}$).
    - Check sum: $2.6458 + 7 \times (-0.3780) = 2.6458 - 2.6460 \approx 0$.
-5. **Sample standard deviation ($\div 7$):** $s^2 = 0.875 / 7 = 0.125$, $s = \sqrt{0.125} \approx 0.3536$, giving $A_{\text{success}} \approx +2.4749$ and $A_{\text{failure}} \approx -0.3536$.
+5. **Sample standard deviation ($\div 7 $):** $s^2 = 0.875 / 7 = 0.125$, $s = \sqrt{0.125} \approx 0.3536$, giving $A_{\text{success}} \approx +2.4749$ and $A_{\text{failure}} \approx -0.3536$.
 
 Under either convention, the lone breakthrough receives roughly $7\times$ the magnitude of each failure penalty.
 
@@ -75,9 +75,9 @@ Consider a global batch budget of $1{,}024$ generated responses per training ste
 
 ## Practice Questions
 
-**Q1.** Explain why a hard prompt where 1 of 8 rollouts succeeds produces a strong learning signal in GRPO, and verify the advantages for binary rewards under population standard deviation.
+**Q1.** Explain why a hard prompt where only one rollout in a group succeeds produces a strong learning signal in GRPO under binary rewards.
 
-> **Answer:** With 1 success and 7 failures, the mean is $\mu = 0.125$ and the population standard deviation is $\sigma = \sqrt{0.109375} \approx 0.3307$. The success deviates by $+0.875$, giving $A_{\text{success}} = 0.875 / 0.3307 = \sqrt{7} \approx +2.6458$, whereas each failure deviates by $-0.125$, giving $A_{\text{failure}} = -0.3780$. Thus the rare valid trajectory is strongly reinforced while common failures are only lightly penalized.
+> **Answer:** The group mean is low, so the single success deviates far above it and receives a large positive advantage. Each of the many failures deviates only slightly below the mean and receives a mild penalty. The rare valid trajectory is strongly reinforced while common failures are lightly penalized. As the model improves and most rollouts succeed, the weighting shifts toward penalizing rare regressions instead of boosting routine successes.
 
 **Q2.** What happens when all $G$ responses in a group receive the same reward, and why is this a major efficiency concern in GRPO training?
 

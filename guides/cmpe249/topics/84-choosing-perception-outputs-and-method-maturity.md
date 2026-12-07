@@ -93,8 +93,8 @@ $$
 
 > **Answer:** PointPillars (and SECOND) has high maturity and medium momentum, best suited for teaching, embedded baselines, and ablation controls. CenterPoint-style BEV detection has high maturity and high momentum, serving as a strong object detection baseline. Temporal and future occupancy has emerging maturity and very high momentum, driving world models, prediction, and planning.
 
-**Q5.** Compute $\text{PQ}$ when $\text{SQ} = 0.80$ and $\text{RQ} = 0.75$, and explain what each factor measures.
+**Q5.** What do segmentation quality (SQ) and recognition quality (RQ) measure in panoptic segmentation, and how do they combine into PQ?
 
-> **Answer:** $\text{PQ} = \text{SQ} \times \text{RQ} = 0.80 \times 0.75 = 0.60$. Segmentation quality ($\text{SQ}$) is the mean IoU over matched segments, measuring boundary overlap quality. Recognition quality ($\text{RQ}$) is an $F_1$-style score over matched segments, measuring how accurately segments are detected and matched.
+> **Answer:** Segmentation quality ($\text{SQ}$) is the mean IoU over matched segments, measuring boundary overlap quality. Recognition quality ($\text{RQ}$) is an $F_1$-style score over matched segments, measuring how accurately segments are detected and matched. $\text{PQ}$ is their product, $\text{PQ} = \text{SQ} \times \text{RQ}$, so a low value in either factor lowers the overall score.
 
 ---

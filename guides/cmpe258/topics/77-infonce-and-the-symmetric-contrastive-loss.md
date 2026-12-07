@@ -53,6 +53,6 @@ with the correct pairs on the diagonal. With $\tau = 1$ the image-to-text loss i
 
 > **Answer:** Each row of similarities defines a distribution over the $N$ candidate captions, and the correct class for image $I_i$ is caption $T_i$, so the log term is a cross-entropy. CLIP applies it in both directions so images predict captions and captions predict images, then averages.
 
-**Q3.** What is the loss of an uninformative model with a batch of $N = 32$, and what does it show?
+**Q3.** Why does an uninformative model have loss $\ln N$, and what does that baseline show?
 
-> **Answer:** Every caption gets probability $1/32$, so the loss is $\ln 32 \approx 3.47$. It is the baseline: a trained model should score far below it.
+> **Answer:** Every caption gets probability $1/N$, so the loss is $-\log(1/N) = \ln N$, which grows with the batch size. It is the baseline: a trained model should score far below it.

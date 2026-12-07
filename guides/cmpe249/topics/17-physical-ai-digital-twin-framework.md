@@ -30,6 +30,10 @@ Autonomous vehicles represent only one domain within Physical AI. Other domains 
   - Bridging foundation-model intelligence with embodied control and verifiable safety.
   - Broad semantic reasoning from foundation models must be grounded in physical dynamics, real-time actuation limits, and formal safety guarantees regardless of hardware form factor.
 
+### ELI5
+
+Training a robot or car on real hardware is slow, costly, and sometimes dangerous, so engineers build two simulated copies. One copy is the machine itself (R), with its body, sensors, and limits. The other is the world around it (W), with maps, other agents, and physics. The learned brain (P) sits between them and turns what it senses into actions. That brain can be a chain of modules, one end-to-end network, a vision-language-action model, or a two-level planner. The same R/W/P setup applies to cars, drones, warehouse robots, and more.
+
 ## Worked Examples
 
 ### Example 1: Mapping R/W/P Across Two Physical AI Embodiments

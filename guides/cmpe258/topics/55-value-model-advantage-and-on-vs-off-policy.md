@@ -10,9 +10,9 @@ This topic covers how the critic produces advantages via TD errors and Generaliz
 
 ## Key Concepts
 
-- **Value model / critic ($V_\omega(s_t)$).** A trainable neural network (typically initialized from the reward model with a scalar value head) that takes the partial sequence state $s_t = (x, y_{<t})$ and predicts the expected cumulative future reward from step $t$ onward.
-- **Credit assignment via advantages ($A_t$).** The advantage measures how much better or worse the sampled token $a_t$ turned out compared with the critic's expectation from state $s_t$. If $A_t > 0$, the token outperformed expectations and its probability is increased; if $A_t < 0$, the token underperformed and its probability is decreased.
-- **TD error and GAE.** Describing advantage as "actual reward minus predicted value" captures the intuition, but intermediate tokens ($t < T$) receive only small KL penalties rather than the final reward score. PPO therefore computes one-step temporal-difference (TD) errors:
+- **Value model / critic ($V_\omega(s_t) $).** A trainable neural network (typically initialized from the reward model with a scalar value head) that takes the partial sequence state $s_t = (x, y_{<t})$ and predicts the expected cumulative future reward from step $t$ onward.
+- **Credit assignment via advantages ($A_t $).** The advantage measures how much better or worse the sampled token $a_t$ turned out compared with the critic's expectation from state $s_t$. If $A_t > 0$, the token outperformed expectations and its probability is increased; if $A_t < 0$, the token underperformed and its probability is decreased.
+- **TD error and GAE.** Describing advantage as "actual reward minus predicted value" captures the intuition, but intermediate tokens ($t < T $) receive only small KL penalties rather than the final reward score. PPO therefore computes one-step temporal-difference (TD) errors:
 
 $$\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$$
 
@@ -22,7 +22,7 @@ $$A_t = \sum_{l=0}^{T-t} (\gamma \lambda)^l \delta_{t+l} = \delta_t + \gamma \la
 
 where $\gamma \in (0, 1]$ is the discount factor (often $\gamma = 1$ in finite-horizon LLM episodes) and $\lambda \in [0, 1]$ controls the bias-variance tradeoff (commonly $\lambda = 0.95$).
 - **Per-token gather and sequence tensors.** A transformer forward pass produces next-token probabilities of shape $(B, T, |\mathcal{V}|)$ (for example, $|\mathcal{V}| = 50{,}000$ or $100{,}000$). An index-gather operation (`torch.gather`) selects the probability of the specific sampled token $a_t$ at each position, producing a $(B, T)$ tensor of scalar probabilities $\pi_\theta(a_t \mid s_t)$. Dividing element-wise by the stored rollout probabilities $\pi_{\text{old}}(a_t \mid s_t)$ yields $T$ probability ratios $r_t(\theta)$ per sequence.
-- **Actor loss assembly.** Each token's clipped surrogate term $\min(r_t(\theta) A_t, \operatorname{clip}(r_t(\theta), 1 - \varepsilon, 1 + \varepsilon) A_t)$ is averaged across valid response tokens into a single scalar objective. Optimizers minimize the negated scalar loss $-\mathcal{L}^{\text{CLIP}}(\theta)$ in one backward pass with respect to $\theta$ (not $T$ separate optimizer steps).
+- **Actor loss assembly.** Each token's clipped surrogate term $\min(r_t(\theta) A_t, \mathrm{clip}(r_t(\theta), 1 - \varepsilon, 1 + \varepsilon) A_t)$ is averaged across valid response tokens into a single scalar objective. Optimizers minimize the negated scalar loss $-\mathcal{L}^{\text{CLIP}}(\theta)$ in one backward pass with respect to $\theta$ (not $T$ separate optimizer steps).
 - **Critic return target and value loss.** Using the stored rollout value $V_{\text{old}}(s_t)$ and computed GAE advantage $A_t$, the critic's regression target is:
 
 $$R_t = A_t + V_{\text{old}}(s_t)$$
@@ -31,7 +31,7 @@ The unclipped value loss is half the mean squared error:
 
 $$\mathcal{L}^{\text{VF}}(\omega) = \frac{1}{2} \mathbb{E}_t \left[ \left( V_\omega(s_t) - R_t \right)^2 \right]$$
 
-To prevent overly aggressive critic updates across mini-batch epochs, PPO implementations often use a clipped value loss with $V_{\text{clipped}}(s_t) = V_{\text{old}}(s_t) + \operatorname{clip}(V_\omega(s_t) - V_{\text{old}}(s_t), -\varepsilon, \varepsilon)$:
+To prevent overly aggressive critic updates across mini-batch epochs, PPO implementations often use a clipped value loss with $V_{\text{clipped}}(s_t) = V_{\text{old}}(s_t) + \mathrm{clip}(V_\omega(s_t) - V_{\text{old}}(s_t), -\varepsilon, \varepsilon)$:
 
 $$\mathcal{L}^{\text{VF-CLIP}}(\omega) = \frac{1}{2} \mathbb{E}_t \left[ \max\!\left( \left(V_\omega(s_t) - R_t\right)^2,\; \left(V_{\text{clipped}}(s_t) - R_t\right)^2 \right) \right]$$
 
@@ -61,7 +61,7 @@ The critic is a coach watching a play unfold word by word and predicting the fin
 
 Set $\varepsilon = 0.2$ (clip interval $[0.8, 1.2]$) for a four-token response with rollout probabilities $\pi_{\text{old}}$, updated probabilities $\pi_\theta$, and GAE advantages $A_t$:
 
-| $t$ | $\pi_{\text{old}}$ | $\pi_\theta$ | $r_t = \pi_\theta / \pi_{\text{old}}$ | $A_t$ | Unclipped $r_t A_t$ | Clipped $\operatorname{clip}(r_t) A_t$ | Token $\min$ |
+| $t$ | $\pi_{\text{old}}$ | $\pi_\theta$ | $r_t = \pi_\theta / \pi_{\text{old}}$ | $A_t$ | Unclipped $r_t A_t$ | Clipped $\mathrm{clip}(r_t) A_t$ | Token $\min$ |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | 0.20 | 0.30 | 1.5 | 1.0 | 1.50 | 1.20 | 1.20 |
 | 2 | 0.50 | 0.45 | 0.9 | -0.5 | -0.45 | -0.45 | -0.45 |
@@ -125,17 +125,17 @@ Assume a $7\text{B}$-parameter critic trained in full fp32 with AdamW (ignoring 
 
 > **Answer:** The reward model outputs a single scalar score for the entire response. Applying that sequence score uniformly to every token gives identical credit or blame to strong reasoning tokens and poor filler tokens, creating high gradient variance. The critic predicts expected future return $V_\omega(s_t)$ at every token state, providing a context-specific baseline so GAE advantages $A_t$ isolate which individual tokens improved or hurt the trajectory.
 
-**Q2.** A sampled token has $\pi_{\text{old}} = 0.50$, $\pi_\theta = 0.25$, advantage $A_t = -0.5$, and $\varepsilon = 0.2$. Compute the PPO objective term and state whether gradients flow through $r_t(\theta)$.
+**Q2.** Under PPO clipping, a token has negative advantage and its ratio $r_t(\theta)$ has dropped below $1 - \varepsilon$. Another token has negative advantage and its ratio has risen above $1 + \varepsilon$. Explain whether gradients flow through $r_t(\theta)$ in each case and why.
 
-> **Answer:** The ratio is $r_t = 0.25 / 0.50 = 0.50$. The unclipped term is $0.50 \times (-0.5) = -0.25$. Clipping $r_t$ to $[0.8, 1.2]$ gives $0.8$, so the clipped term is $0.8 \times (-0.5) = -0.40$. Taking $\min(-0.25, -0.40)$ selects $-0.40$ (the clipped branch). Because the clipped branch is constant with respect to $r_t(\theta)$, no gradient flows through this token; the policy has already reduced its probability past the $0.8$ lower bound for this update.
+> **Answer:** In the first case the clipped branch $(1 - \varepsilon) A_t$ is the more negative of the two terms, so the $\min$ selects it. The clipped branch is constant with respect to $r_t(\theta)$, so no gradient flows: the policy has already lowered that token's probability far enough for this update. In the second case the policy moved the wrong way (it raised the probability of a negative-advantage token). The unclipped branch $r_t A_t$ is the more negative term and stays selected, so a nonzero gradient pulls the probability back down.
 
-**Q3.** For a single token with return target $R_t = 2.0$, rollout value $V_{\text{old}} = 1.2$, updated critic prediction $V_\omega = 1.5$, and $\varepsilon = 0.2$, compute both the unclipped and clipped critic losses using $\mathcal{L} = \frac{1}{2}(\text{error})^2$.
+**Q3.** Why does the clipped critic loss take the element-wise $\max$ of the unclipped and clipped squared errors, and how does this mirror the $\min$ in the actor objective?
 
-> **Answer:** The unclipped squared error is $(1.5 - 2.0)^2 = 0.25$, giving unclipped loss $\frac{1}{2}(0.25) = 0.125$. For the clipped branch, $V_{\text{clipped}} = 1.2 + \operatorname{clip}(1.5 - 1.2, -0.2, 0.2) = 1.2 + 0.2 = 1.4$, with squared error $(1.4 - 2.0)^2 = 0.36$. Taking $\max(0.25, 0.36) = 0.36$ gives clipped loss $\frac{1}{2}(0.36) = 0.18$. Because the critic jumped more than $\varepsilon$ from $V_{\text{old}}$, the clipped loss is larger and removes the incentive to overshoot.
+> **Answer:** The clipped value $V_{\text{clipped}}$ stays within $\varepsilon$ of the rollout value $V_{\text{old}}$. Taking the $\max$ of the two squared errors keeps the larger (more pessimistic) loss, so the critic gains nothing from jumping far beyond $\pm \varepsilon$ from $V_{\text{old}}$ in one update, even if that jump would lower the unclipped error. The actor maximizes a $\min$ (pessimistic lower bound on the objective), and the critic minimizes a $\max$ (pessimistic upper bound on the loss). Both use the pessimistic choice to discourage oversized updates.
 
-**Q4.** Given $s_1 \to s_2 \to s_3$ (terminal) with $r_1 = 0$, $r_2 = 1$, $V(s_1) = 0.4$, $V(s_2) = 0.6$, $V(s_3) = 0$, $\gamma = 1$, and $\lambda = 0.95$, compute $\delta_1$, $\delta_2$, $A_1$, and $A_2$, and explain why $r_1 - V(s_1)$ is misleading.
+**Q4.** Explain what a TD error and Generalized Advantage Estimation (GAE) compute, and what the parameter $\lambda$ controls.
 
-> **Answer:** $\delta_2 = 1 + 0 - 0.6 = 0.4$ and $\delta_1 = 0 + 0.6 - 0.4 = 0.2$. Computing GAE backward yields $A_2 = \delta_2 = 0.4$ and $A_1 = \delta_1 + \gamma \lambda A_2 = 0.2 + 0.95(0.4) = 0.58$. By contrast, naive $r_1 - V(s_1) = 0 - 0.4 = -0.4$ has the opposite sign because it ignores the value transition $V(s_2)$ and the terminal reward at step 2.
+> **Answer:** The one-step TD error $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$ compares the observed reward plus the next state's predicted value with the current prediction, with $V = 0$ at the terminal state. GAE sums discounted TD errors, $A_t = \sum_l (\gamma \lambda)^l \delta_{t+l}$, and is computed backward as $A_t = \delta_t + \gamma \lambda A_{t+1}$. This lets a reward at the end of the response reach earlier tokens. The parameter $\lambda$ controls the bias-variance tradeoff, and a common value is $0.95$.
 
 **Q5.** PPO is categorized as an on-policy algorithm, yet its loss relies on an importance-sampling ratio $r_t(\theta) = \pi_\theta / \pi_{\text{old}}$. Explain why both facts are true and what the on-policy label means in practice.
 

@@ -30,6 +30,10 @@ followed by normalizing $(x_c / W, y_c / H, w / W, h / H)$.
 - **Visual verification after conversion:** Format conversion bugs (swapped $W$ and $H$, wrong normalization denominator, or top-left vs. center confusion) show up immediately as visibly shifted or mis-scaled boxes when rendering roughly $100$ random converted samples, well before they can be diagnosed from aggregate mAP drops.
 - **KITTI multi-modal richness:** KITTI combines stereo cameras, Velodyne LiDAR, and GPS/IMU to support 2D detection, 3D detection, tracking, stereo, optical flow, and odometry. Each label line encodes visibility (`truncated`, `occluded`), observation angle (`alpha`), a 2D pixel box, 3D box dimensions $(h, w, l)$ in meters, 3D center `location` $(x, y, z)$ in camera coordinates, and yaw `rotation_y` around the camera vertical axis.
 
+### ELI5
+
+The same four numbers can mean different things depending on the file format. PASCAL VOC gives the top-left and bottom-right corners in pixels. COCO gives the top-left corner plus width and height in pixels. YOLO gives the box center, width, and height as fractions of the image size. If you mix them up, your boxes land in the wrong place and your overlap scores are wrong. Converting means doing a little arithmetic with the image size, and drawing a hundred or so converted boxes is a quick way to catch mistakes.
+
 ## Worked Examples
 
 **COCO to PASCAL VOC conversion:**
@@ -42,7 +46,7 @@ $$
 
 The equivalent PASCAL VOC box is $[100, 200, 150, 280]$.
 
-**PASCAL VOC to YOLO conversion ($W = 640$, $H = 480$, class index $0$):**
+**PASCAL VOC to YOLO conversion ($W = 640$, $H = 480$, class index $0 $):**
 
 Given VOC box $[100, 200, 150, 280]$:
 
@@ -73,8 +77,8 @@ The resulting YOLO label line is `0 0.195 0.500 0.078 0.167`.
 **Q3.** Convert the COCO box $[100, 200, 50, 80]$ into PASCAL VOC format.
 > **Answer:** Keeping $x_{\min} = 100$ and $y_{\min} = 200$, compute $x_{\max} = 100 + 50 = 150$ and $y_{\max} = 200 + 80 = 280$, giving $[100, 200, 150, 280]$.
 
-**Q4.** Convert the VOC box $[100, 200, 150, 280]$ into YOLO format for a $640 \times 480$ image (class $0$).
-> **Answer:** $w = 50$, $h = 80$, $x_c = 125$, $y_c = 240$. Dividing by $W = 640$ and $H = 480$ yields `0 0.195 0.500 0.078 0.167`.
+**Q4.** When converting a VOC box to YOLO format, which steps are needed and why do they require the image size?
+> **Answer:** The converter computes the width and height from the corners, shifts the reference point from the top-left corner to the box center, and then normalizes x values and widths by $W$ and y values and heights by $H$. The image size is required because YOLO values are fractions of the image dimensions, so the same pixel box gives different YOLO numbers on images of different sizes.
 
 **Q5.** What makes KITTI's annotation format structurally different from VOC, COCO, and YOLO?
 > **Answer:** Beyond a 2D pixel bounding box, each KITTI label line stores $15$ attributes including truncation and occlusion states, observation angle `alpha`, 3D box dimensions $(h, w, l)$ in meters, 3D location $(x, y, z)$ in camera coordinates, and yaw `rotation_y`, paired with a per-frame calibration file for 3D perception.

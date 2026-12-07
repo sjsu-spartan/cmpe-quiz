@@ -6,7 +6,7 @@
 
 Although Triplet Loss enforces relative margin constraints and provides simultaneous pull-and-push gradients, it suffers from a major training bottleneck known as the **Easy Negative Problem**. Once an encoder becomes moderately competent, almost any randomly sampled negative sentence $N$ already lies far from the Anchor $A$, satisfying $d(A, P) + \alpha < d(A, N)$. Whenever that inequality holds, $L_{\text{triplet}} = 0$, zero gradients are backpropagated, and training stalls. Keeping Triplet Loss informative requires **Hard Negative Mining** (actively searching the corpus for negatives that still fool the model by lying close to $A$), which is computationally expensive and difficult to maintain.
 
-Modern sentence-embedding pipelines (as well as multimodal models such as OpenAI's CLIP) therefore replace standalone Triplet Loss with **Multiple Negatives Ranking Loss (MNRL)**, which is mathematically equivalent to **InfoNCE**. Instead of requiring pre-mined triplets, MNRL takes a mini-batch of $B$ positive pairs $(a_i, p_i)$ and uses **In-Batch Negatives**: for anchor $a_i$, its matched $p_i$ serves as the positive target while the other $B - 1$ positives $p_j$ ($j \ne i$) in the same mini-batch act as free negatives. MNRL frames this as a $B$-way softmax cross-entropy classification problem over temperature-scaled cosine similarities. When $(A, P, HN)$ triplets with explicit hard negatives are available, those hard negatives can also be concatenated into the MNRL candidate pool for state-of-the-art retrieval accuracy.
+Modern sentence-embedding pipelines (as well as multimodal models such as OpenAI's CLIP) therefore replace standalone Triplet Loss with **Multiple Negatives Ranking Loss (MNRL)**, which is mathematically equivalent to **InfoNCE**. Instead of requiring pre-mined triplets, MNRL takes a mini-batch of $B$ positive pairs $(a_i, p_i)$ and uses **In-Batch Negatives**: for anchor $a_i$, its matched $p_i$ serves as the positive target while the other $B - 1$ positives $p_j$ ($j \ne i $) in the same mini-batch act as free negatives. MNRL frames this as a $B$-way softmax cross-entropy classification problem over temperature-scaled cosine similarities. When $(A, P, HN)$ triplets with explicit hard negatives are available, those hard negatives can also be concatenated into the MNRL candidate pool for state-of-the-art retrieval accuracy.
 
 ## Key Concepts
 
@@ -15,7 +15,7 @@ Modern sentence-embedding pipelines (as well as multimodal models such as OpenAI
   - Once the loss clamps to $0$, backpropagated gradients vanish and the encoder stops improving even though fine-grained semantic boundaries remain rough.
 
 - **Hard Negative Mining:**
-  - **Definition:** Actively selecting negative samples that currently fool the encoder, specifically negatives that lie closer to the Anchor than the Positive does ($d(A, N) < d(A, P)$) or violate the margin ($d(A, N) < d(A, P) + \alpha$).
+  - **Definition:** Actively selecting negative samples that currently fool the encoder, specifically negatives that lie closer to the Anchor than the Positive does ($d(A, N) < d(A, P) $) or violate the margin ($d(A, N) < d(A, P) + \alpha $).
   - **Limitation:** Explicit offline or online hard negative mining across a large corpus requires repeated nearest-neighbor searches or cross-encoder scoring, adding substantial compute and engineering overhead.
 
 - **Multiple Negatives Ranking Loss (MNRL / InfoNCE):**
@@ -45,7 +45,7 @@ Modern sentence-embedding pipelines (as well as multimodal models such as OpenAI
 
 - **Combining Explicit Hard Negatives with MNRL:**
   - When a dataset supplies $(A_i, P_i, HN_i)$ triplets (where $HN_i$ is a known hard negative), MNRL encodes all three texts per example.
-  - For anchor $A_1$, the negative pool contains its explicit hard negative $HN_1$ **plus** all other positives $P_j$ ($j \ne 1$) **and** all other hard negatives $HN_j$ ($j \ne 1$) across the batch, yielding $2B - 1$ negatives per anchor (a $B \times 2B$ similarity matrix).
+  - For anchor $A_1$, the negative pool contains its explicit hard negative $HN_1$ **plus** all other positives $P_j$ ($j \ne 1 $) **and** all other hard negatives $HN_j$ ($j \ne 1 $) across the batch, yielding $2B - 1$ negatives per anchor (a $B \times 2B$ similarity matrix).
   - This combines the broad coverage of In-Batch Negatives with the precision of explicit Hard Negative Mining.
 
 - **SBERT Training Playbook (Four Decision Rules):**
@@ -63,7 +63,7 @@ Modern sentence-embedding pipelines (as well as multimodal models such as OpenAI
 
 ### ELI5
 
-Imagine a multiple-choice vocabulary quiz where you are given a word ($A_1$) and must pick its synonym ($P_1$). If the page only lists $B = 8$ words (1 correct synonym and 7 random words from a dictionary), the 7 distractors are almost certainly unrelated, so you score 100% without learning fine distinctions. If the page instead lists $B = 2048$ words (1 correct synonym and 2047 distractors), pure chance ensures several of those 2047 words will be tricky near-synonyms ("spontaneous hard negatives"). Picking the single best match out of 2048 candidates forces you to learn subtle semantic boundaries.
+Imagine a multiple-choice vocabulary quiz where you are given a word ($A_1 $) and must pick its synonym ($P_1 $). If the page only lists $B = 8$ words (1 correct synonym and 7 random words from a dictionary), the 7 distractors are almost certainly unrelated, so you score 100% without learning fine distinctions. If the page instead lists $B = 2048$ words (1 correct synonym and 2047 distractors), pure chance ensures several of those 2047 words will be tricky near-synonyms ("spontaneous hard negatives"). Picking the single best match out of 2048 candidates forces you to learn subtle semantic boundaries.
 
 ## Worked Examples
 
@@ -74,11 +74,11 @@ Suppose a mini-batch has size $B = 64$:
 1. **Standard MNRL with $(A_i, P_i)$ pairs:**
    - Candidate pool size: $64$ positive vectors.
    - Pairwise similarity matrix shape: $64 \times 64$.
-   - For each anchor $A_i$: $1$ positive ($P_i$) and $B - 1 = 63$ in-batch negatives.
+   - For each anchor $A_i$: $1$ positive ($P_i $) and $B - 1 = 63$ in-batch negatives.
 2. **MNRL with 1 explicit hard negative per pair $(A_i, P_i, HN_i)$:**
    - Candidate pool size: $64$ positives $+ 64$ hard negatives $= 128$ candidate vectors.
    - Pairwise similarity matrix shape: $64 \times 128$.
-   - For each anchor $A_i$: $1$ positive ($P_i$) and $(64 - 1) + 64 = 127$ negatives ($63$ other positives $+ 1$ own explicit hard negative $+ 63$ other anchors' hard negatives), matching $2B - 1 = 127$.
+   - For each anchor $A_i$: $1$ positive ($P_i $) and $(64 - 1) + 64 = 127$ negatives ($63$ other positives $+ 1$ own explicit hard negative $+ 63$ other anchors' hard negatives), matching $2B - 1 = 127$.
 
 ### Example 2: Computing MNRL for a Mini-Batch of Two Pairs
 

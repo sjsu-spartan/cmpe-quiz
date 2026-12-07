@@ -93,7 +93,7 @@ $$\frac{N(N - 1)}{2} = \frac{10{,}000 \times 9{,}999}{2} = 49{,}995{,}000 \appro
 
 ### Example 2: Online Query Search Tensor Shapes (`all-MiniLM-L6-v2`)
 
-Given $N = 5{,}000$ indexed enterprise chunks and 1 incoming query encoded with `all-MiniLM-L6-v2` ($d = 384$):
+Given $N = 5{,}000$ indexed enterprise chunks and 1 incoming query encoded with `all-MiniLM-L6-v2` ($d = 384 $):
 
 1. Offline indexing: `candidate_embeddings = model.encode(candidates)` produces shape `[5000, 384]`.
 2. Online query encoding: `query_embedding = model.encode(query)` produces shape `[384]`.

@@ -12,7 +12,7 @@ $$
 
 followed by a ReLU activation. During backpropagation, the identity shortcut provides an unimpeded additive path for gradients to flow backward across dozens or hundreds of layers, preventing vanishing gradients and making deep backbones reliably trainable.
 
-When ResNet serves as an object detection backbone, its final global average pooling and fully connected classification layers are truncated. Detection requires spatial location cues across multiple object scales rather than a single image-level class vector. Intermediate stages, commonly denoted $C_3$, $C_4$, and $C_5$ (at spatial strides $8$, $16$, and $32$), are extracted as multi-scale feature maps and passed into a detection neck such as an FPN.
+When ResNet serves as an object detection backbone, its final global average pooling and fully connected classification layers are truncated. Detection requires spatial location cues across multiple object scales rather than a single image-level class vector. Intermediate stages, commonly denoted $C_3$, $C_4$, and $C_5$ (at spatial strides $8$, $16$, and $32 $), are extracted as multi-scale feature maps and passed into a detection neck such as an FPN.
 
 To keep deep variants such as ResNet-50, ResNet-101, and ResNet-152 computationally tractable, ResNet replaces pairs of full-width $3 \times 3$ convolutions with a three-layer bottleneck block: a $1 \times 1$ convolution that reduces channels from $C$ to $C/4$, a $3 \times 3$ spatial convolution operating at width $C/4$, and a second $1 \times 1$ convolution that expands channels back from $C/4$ to $C$. Surrounding the expensive $3 \times 3$ spatial filter with lightweight $1 \times 1$ projections lowers both parameter count and FLOPs dramatically while preserving channel capacity at the residual interface.
 
@@ -23,9 +23,13 @@ Even with residual learning and bottlenecks, detection backbones face an inheren
 - **Residual learning intuition:** Each block learns a residual correction $F(x)$ added to an identity shortcut $x$, yielding $y = F(x) + x$, which is easier to optimize than learning the full mapping directly.
 - **Gradient flow:** During backpropagation, $\frac{\partial y}{\partial x} = \frac{\partial F(x)}{\partial x} + I$, ensuring an unobstructed gradient path even when layer weights are small.
 - **Truncation for detection:** Classification heads collapse spatial geometry into a single vector, so detection pipelines truncate ResNet before global pooling and extract intermediate stages $C_3$, $C_4$, and $C_5$ for the neck.
-- **Bottleneck block structure:** $1 \times 1$ convolution ($C \to C/4$), $3 \times 3$ convolution ($C/4 \to C/4$), $1 \times 1$ convolution ($C/4 \to C$), followed by residual addition $y = F(x) + x$ and ReLU.
+- **Bottleneck block structure:** $1 \times 1$ convolution ($C \to C/4 $), $3 \times 3$ convolution ($C/4 \to C/4 $), $1 \times 1$ convolution ($C/4 \to C $), followed by residual addition $y = F(x) + x$ and ReLU.
 - **Purpose of $1 \times 1$ convolutions:** Reducing channel width by $4\times$ before the spatial $3 \times 3$ convolution and restoring it afterward slashes compute and parameter count relative to running $3 \times 3$ filters at full width $C$.
 - **Semantic depth vs. spatial resolution tradeoff:** Deeper downsampled stages capture stronger semantic meaning ("what"), whereas aggressive downsampling erases fine spatial detail and degrades small-object detection ("where").
+
+### ELI5
+
+Training a very deep network used to get worse, not better, as layers were added. ResNet fixes this by letting each block learn only a small correction and adding it to its own input through a shortcut. The shortcut gives learning signals a clear path back through many layers. To keep the cost down, blocks squeeze the channels with cheap 1x1 convolutions, do the costly 3x3 step on the thinner version, and widen again. For detection, the final classification layers are cut off and feature maps from three depths are passed on. Deep maps know what an object is. Shallow maps know where it is.
 
 ## Worked Examples
 
@@ -72,7 +76,7 @@ A distant pedestrian measuring $16 \times 32\text{ px}$ in the input image spans
 
 > **Answer:** The block maps $C \to C/4$ via a $1 \times 1$ convolution, processes spatially at $C/4 \to C/4$ via a $3 \times 3$ convolution, expands $C/4 \to C$ via a second $1 \times 1$ convolution, and computes $\text{ReLU}(F(x) + x)$. Running the costly $3 \times 3$ spatial filter on $C/4$ channels instead of $C$ reduces its parameters and MACs by $16\times$.
 
-**Q4.** Why is relying exclusively on the deepest ResNet stage ($C_5$) problematic for automotive object detection?
+**Q4.** Why is relying exclusively on the deepest ResNet stage ($C_5 $) problematic for automotive object detection?
 
 > **Answer:** Stage $C_5$ has undergone $32\times$ spatial downsampling, giving it strong semantic abstraction at the cost of coarse spatial resolution. Small or distant road objects such as pedestrians and traffic signs occupy less than one cell at stride $32$, causing severe localization loss and missed detections.
 

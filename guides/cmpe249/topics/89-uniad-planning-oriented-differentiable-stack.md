@@ -86,8 +86,8 @@ $$\text{Latency} = \frac{1000\text{ ms}}{1.8\text{ FPS}} \approx 555.6\text{ ms/
 
 > **Answer:** During training, the differentiable collision penalty computes IoU between inflated ego boxes and agent boxes inside $L_{\text{plan}}$ so gradients reshape upstream features. At inference time only, Newton refinement performs post-hoc numerical optimization to push predicted waypoints out of predicted occupied cells from OccFormer.
 
-**Q5.** What is UniAD's runtime speed on an A100 GPU, what per-frame latency does that correspond to, and which three follow-up systems were motivated by this cost?
+**Q5.** What is UniAD's runtime speed on an A100 GPU, why does it limit deployment, and which three follow-up systems were motivated by this cost?
 
-> **Answer:** UniAD runs at 1.8 FPS on an A100 GPU, which corresponds to $1000 / 1.8 \approx 555.6\text{ ms}$ per frame. This heavy compute cost directly motivated VAD, SparseDrive, and PARA-Drive.
+> **Answer:** UniAD runs at 1.8 FPS on an A100 GPU, about 555.6 ms per frame, which is far above the 50 to 100 ms per frame needed for 10 to 20 Hz closed-loop control. This heavy compute cost directly motivated VAD, SparseDrive, and PARA-Drive.
 
 ---

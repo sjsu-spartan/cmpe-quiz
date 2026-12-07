@@ -20,7 +20,7 @@ During backpropagation from the final layer back to the first layer, the gradien
 
 $$\frac{\partial \mathcal{L}}{\partial x_1} = \frac{\partial \mathcal{L}}{\partial x_L} \prod_{l=1}^{L-1} \frac{\partial x_{l+1}}{\partial x_l}$$
 
-Because you multiply by the weight matrix on every step, if the effective singular values or factors are less than $1$, the gradient decreases **exponentially quickly to zero** as $L$ grows large. Early layers receive almost zero gradient norm ($\approx \text{learning speed}$), and training stalls.
+Because you multiply by the weight matrix on every step, if the effective singular values or factors are less than $1$, the gradient decreases **exponentially quickly to zero** as $L$ grows large. Early layers receive almost zero gradient norm ($\approx \text{learning speed} $), and training stalls.
 
 ### 2. The Residual Block and Skip Connection Formula
 
@@ -29,7 +29,7 @@ ResNet introduces a **shortcut (skip) connection** that bypasses one or more con
 $$\text{output} = \mathcal{F}(x) + x$$
 
 - **What $\mathcal{F}(x)$ represents:** The **residual mapping** learned by the stacked weight layers (for example, two $3 \times 3$ conv layers or a $1 \times 1 \to 3 \times 3 \to 1 \times 1$ bottleneck with BatchNorm and ReLU).
-- **Why learning the residual is easier:** If the optimal mapping for a block is close to an identity function ($\text{output} \approx x$), a plain network must painstakingly tune a stack of nonlinear convolutional filters to approximate the identity matrix. In a residual block, the network can simply drive the weights of $\mathcal{F}(x)$ toward zero ($\mathcal{F}(x) \to 0$), and the skip connection $+x$ provides the exact identity mapping effortlessly.
+- **Why learning the residual is easier:** If the optimal mapping for a block is close to an identity function ($\text{output} \approx x $), a plain network must painstakingly tune a stack of nonlinear convolutional filters to approximate the identity matrix. In a residual block, the network can simply drive the weights of $\mathcal{F}(x)$ toward zero ($\mathcal{F}(x) \to 0 $), and the skip connection $+x$ provides the exact identity mapping effortlessly.
 
 ### 3. Gradient Highway: Mathematical Proof of Why Skip Connections Prevent Vanishing Gradients
 
@@ -37,8 +37,8 @@ Taking the derivative of a residual block's output $y = \mathcal{F}(x) + x$ with
 
 $$\frac{\partial \mathcal{L}}{\partial x} = \frac{\partial \mathcal{L}}{\partial y} \cdot \frac{\partial (\mathcal{F}(x) + x)}{\partial x} = \frac{\partial \mathcal{L}}{\partial y} \cdot \left( \frac{\partial \mathcal{F}(x)}{\partial x} + \mathbf{1} \right)$$
 
-- **Key Insight (The "$+1$" Term):** Even if the weights inside the convolutional branch $\mathcal{F}(x)$ have tiny derivatives ($\frac{\partial \mathcal{F}(x)}{\partial x} \approx 0$), the identity path always contributes $+1$. The upstream gradient $\frac{\partial \mathcal{L}}{\partial y}$ is passed directly backward to earlier layers unimpeded through addition rather than decaying through multiplication.
-- **Empirical Evidence (Gradient Norm Tracking):** Tracking the gradient norm ($\approx \text{learning speed}$) over training iterations shows that early layers in a network **with skip connections** maintain substantially higher, stable gradient norms throughout training compared to the rapidly decaying gradient norms of a plain network without skip connections.
+- **Key Insight (The "$+1$" Term):** Even if the weights inside the convolutional branch $\mathcal{F}(x)$ have tiny derivatives ($\frac{\partial \mathcal{F}(x)}{\partial x} \approx 0 $), the identity path always contributes $+1$. The upstream gradient $\frac{\partial \mathcal{L}}{\partial y}$ is passed directly backward to earlier layers unimpeded through addition rather than decaying through multiplication.
+- **Empirical Evidence (Gradient Norm Tracking):** Tracking the gradient norm ($\approx \text{learning speed} $) over training iterations shows that early layers in a network **with skip connections** maintain substantially higher, stable gradient norms throughout training compared to the rapidly decaying gradient norms of a plain network without skip connections.
 
 ### 4. The "Bottleneck" Residual Block (ResNet-50, ResNet-101, ResNet-152)
 
@@ -61,7 +61,7 @@ Element-wise addition $\mathcal{F}(x) + x$ requires $\mathcal{F}(x)$ and $x$ to 
 ### 6. ResNet V1 (Post-Activation) vs. ResNet V2 (Pre-Activation)
 
 - **Original ResNet V1:** Places a ReLU activation **after** the element-wise addition: $x_{l+1} = \text{ReLU}(\mathcal{F}(x_l) + x_l)$. Because the shortcut signal passes through ReLU after each block, the identity pathway is not completely free of non-linearities.
-- **ResNet V2 (He et al., 2016):** Moves BatchNorm and ReLU **inside** the residual branch before the convolutions ($\text{BN} \to \text{ReLU} \to \text{Conv}$) and **avoids all nonlinearities in the residual (shortcut) pathway itself**:
+- **ResNet V2 (He et al., 2016):** Moves BatchNorm and ReLU **inside** the residual branch before the convolutions ($\text{BN} \to \text{ReLU} \to \text{Conv} $) and **avoids all nonlinearities in the residual (shortcut) pathway itself**:
 
   $$x_{l+1} = \mathcal{F}(x_l) + x_l$$
 
@@ -72,7 +72,7 @@ Element-wise addition $\mathcal{F}(x) + x$ requires $\mathcal{F}(x)$ and $x$ to 
 Imagine water flowing down a tall 152-step mountain staircase to reach a garden at the bottom:
 
 - **Plain Network (No Skip Connections):** The water has to splash across every single stone step one by one. At each step, friction and evaporation absorb a fraction of the water (multiplying by $<1$). By step 152, the water has completely dried up (vanishing gradient), and the plants at the bottom get nothing.
-- **ResNet (With Skip Connections):** Alongside every pair of stone steps, you build a smooth frictionless bypass pipe (the $+x$ identity shortcut). Even if a set of steps is clogged or rocky ($\frac{\partial \mathcal{F}}{\partial x} \approx 0$), water flows freely through the $+1$ bypass pipe all the way down to the bottom of the mountain.
+- **ResNet (With Skip Connections):** Alongside every pair of stone steps, you build a smooth frictionless bypass pipe (the $+x$ identity shortcut). Even if a set of steps is clogged or rocky ($\frac{\partial \mathcal{F}}{\partial x} \approx 0 $), water flows freely through the $+1$ bypass pipe all the way down to the bottom of the mountain.
 
 ## Worked Examples
 
@@ -80,25 +80,25 @@ Imagine water flowing down a tall 152-step mountain staircase to reach a garden 
 
 Suppose a network consists of $10$ sequential blocks, and within each block the Jacobian (local derivative) of the convolutional transformation $\mathcal{F}_k$ has magnitude $\left\lvert\frac{\partial \mathcal{F}_k}{\partial x_k}\right\rvert = 0.2$. Suppose the gradient at the output of block 10 is $\frac{\partial \mathcal{L}}{\partial x_{10}} = 1.0$.
 
-1. **Plain Network ($x_{k+1} = \mathcal{F}_k(x_k)$):**
+1. **Plain Network ($x_{k+1} = \mathcal{F}_k(x_k) $):**
 
    $$\left\lvert\frac{\partial \mathcal{L}}{\partial x_0}\right\rvert = 1.0 \times \prod_{k=0}^{9} \left\lvert\frac{\partial \mathcal{F}_k}{\partial x_k}\right\rvert = (0.2)^{10} = \mathbf{1.024 \times 10^{-7}} \quad (\text{Vanished})$$
 
-2. **ResNet V2 ($x_{k+1} = \mathcal{F}_k(x_k) + x_k$):**
+2. **ResNet V2 ($x_{k+1} = \mathcal{F}_k(x_k) + x_k $):**
    At each block, the local derivative is $\frac{\partial x_{k+1}}{\partial x_k} = \frac{\partial \mathcal{F}_k}{\partial x_k} + 1 = 0.2 + 1 = 1.2$ (or even if $\frac{\partial \mathcal{F}_k}{\partial x_k} = 0$, the factor is $1.0$). Even if every $\frac{\partial \mathcal{F}_k}{\partial x_k} = 0$, the identity highway transmits $\left\lvert\frac{\partial \mathcal{L}}{\partial x_0}\right\rvert = 1.0 \times 1^{10} = \mathbf{1.0}$ directly to the first layer without decay.
 
 ### Example 2: Parameter Savings of the ResNet-50 "Wide-Narrow-Wide" Bottleneck Block
 
-Suppose an intermediate ResNet-50 feature map has $256$ channels ($H \times W \times 256$). Compare the number of learnable weights (ignoring biases and BatchNorm) in:
+Suppose an intermediate ResNet-50 feature map has $256$ channels ($H \times W \times 256 $). Compare the number of learnable weights (ignoring biases and BatchNorm) in:
 
 - **Option A (Standard 2-Layer Block at full 256 width):** Two $3 \times 3$ convolutions mapping $256 \to 256 \to 256$:
 
   $$N_{\text{standard}} = 2 \times (3 \times 3 \times 256 \times 256) = 2 \times 589{,}824 = \mathbf{1{,}179{,}648\text{ weights}}$$
 
 - **Option B (ResNet-50 "Wide-Narrow-Wide" Bottleneck Block: $256 \to 64 \to 64 \to 256$):**
-  1. $1 \times 1$ Conv ($256 \to 64$): $1 \times 1 \times 256 \times 64 = 16{,}384$ weights
-  2. $3 \times 3$ Conv ($64 \to 64$): $3 \times 3 \times 64 \times 64 = 36{,}864$ weights
-  3. $1 \times 1$ Conv ($64 \to 256$): $1 \times 1 \times 64 \times 256 = 16{,}384$ weights
+  1. $1 \times 1$ Conv ($256 \to 64 $): $1 \times 1 \times 256 \times 64 = 16{,}384$ weights
+  2. $3 \times 3$ Conv ($64 \to 64 $): $3 \times 3 \times 64 \times 64 = 36{,}864$ weights
+  3. $1 \times 1$ Conv ($64 \to 256 $): $1 \times 1 \times 64 \times 256 = 16{,}384$ weights
 
   $$N_{\text{bottleneck}} = 16{,}384 + 36{,}864 + 16{,}384 = \mathbf{69{,}632\text{ weights}}$$
 
@@ -126,7 +126,7 @@ Suppose an intermediate ResNet-50 feature map has $256$ channels ($H \times W \t
 
 **Q4.** How does ResNet V2 differ architecturally from the original ResNet V1 residual block?
 
-> **Answer:** In the original ResNet V1 block, a ReLU non-linearity is applied *after* the element-wise addition of the residual branch and the shortcut path ($\text{ReLU}(\mathcal{F}(x) + x)$), meaning the shortcut path still passes through a non-linearity at every block. In ResNet V2 (pre-activation ResNet), the BatchNorm and ReLU activations are moved inside the residual branch $\mathcal{F}(x)$, **avoiding all nonlinearities in the residual (shortcut) pathway itself** so the identity highway remains completely clean from input to output.
+> **Answer:** In the original ResNet V1 block, a ReLU non-linearity is applied *after* the element-wise addition of the residual branch and the shortcut path ($\text{ReLU}(\mathcal{F}(x) + x) $), meaning the shortcut path still passes through a non-linearity at every block. In ResNet V2 (pre-activation ResNet), the BatchNorm and ReLU activations are moved inside the residual branch $\mathcal{F}(x)$, **avoiding all nonlinearities in the residual (shortcut) pathway itself** so the identity highway remains completely clean from input to output.
 
 **Q5.** What empirical training-time evidence directly demonstrates the effect of skip connections on early-layer learning speed, and what were ResNet's headline results in 2015?
 

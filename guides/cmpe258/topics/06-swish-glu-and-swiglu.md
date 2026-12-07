@@ -4,7 +4,7 @@
 
 ## Overview
 
-While ReLU enabled the first generation of deep convolutional networks by solving positive-regime saturation, its hard cutoff at zero ($z \le 0 \implies 0$) discards negative gradient information and causes dying neurons. Modern smooth, non-monotonic, and gated activation functions power contemporary Transformer architectures and Large Language Models (LLMs). Understanding Swish (SiLU), GELU, Gated Linear Units (GLU), SwiGLU, GeGLU, and Mixture-of-Experts (MoE) sparse top-$k$ routing explains how models like BERT, GPT-3, PaLM, and LLaMA achieve superior gradient flow and parameter efficiency.
+While ReLU enabled the first generation of deep convolutional networks by solving positive-regime saturation, its hard cutoff at zero ($z \le 0 \implies 0 $) discards negative gradient information and causes dying neurons. Modern smooth, non-monotonic, and gated activation functions power contemporary Transformer architectures and Large Language Models (LLMs). Understanding Swish (SiLU), GELU, Gated Linear Units (GLU), SwiGLU, GeGLU, and Mixture-of-Experts (MoE) sparse top-$k$ routing explains how models like BERT, GPT-3, PaLM, and LLaMA achieve superior gradient flow and parameter efficiency.
 
 ## Key Concepts
 
@@ -21,7 +21,7 @@ $$
   - **As $\beta \to 0$:** $\sigma(0) = 0.5$ for all $x$, so $\text{Swish}_\beta(x) \to 0.5x$ (behaves like a **linear function**).
   - **As $\beta \to \infty$:** $\sigma(\beta x)$ approaches a hard Heaviside step function at $x = 0$, so $\text{Swish}_\beta(x) \to \max(0, x)$ (behaves like **standard ReLU**).
   - **At $\beta = 1$:** Standard **SiLU (Sigmoid Linear Unit)**, $\text{Swish}_1(x) = x \cdot \sigma(x)$.
-- **Derivative of Swish ($\beta = 1$):**
+- **Derivative of Swish ($\beta = 1 $):**
 
 $$
 \text{Swish}'(x) = \text{Swish}(x) + \sigma(x)\left(1 - \text{Swish}(x)\right)
@@ -51,8 +51,8 @@ $$
 \text{GLU}(x) = \underbrace{(x W + b)}_{\text{content path}} \otimes \underbrace{\sigma(x V + c)}_{\text{sigmoid gate path}}
 $$
 
-   - **Content Path ($xW + b$):** Computes a linear feature representation.
-   - **Gate Path ($\sigma(xV + c)$):** Computes an input-dependent gating mask in $(0, 1)$ that element-wise multiplies the content path to dynamically **pass or suppress** information.
+   - **Content Path ($xW + b $):** Computes a linear feature representation.
+   - **Gate Path ($\sigma(xV + c) $):** Computes an input-dependent gating mask in $(0, 1)$ that element-wise multiplies the content path to dynamically **pass or suppress** information.
 
 2. **SwiGLU (Swish-Gated Linear Unit):**
 
@@ -95,8 +95,8 @@ $$
 
 ### ELI5
 
-- **ReLU vs. Swish:** ReLU is like a rigid bouncer at a door who instantly slams it shut ($0$) on any negative number, cutting off its signal. **Swish** is a smooth dimmer switch: as numbers go slightly negative, it lets a small negative signal through before gently fading to zero, so neurons avoid getting permanently locked out.
-- **GLU and SwiGLU:** Imagine reading a textbook with a highlighter. One hand (the **content path** $xW$) reads the text, while your other hand (the **gate path** $\text{Swish}(xV)$) holds a smart highlighter that decides word-by-word how important each piece of content is and multiplies them together.
+- **ReLU vs. Swish:** ReLU is like a rigid bouncer at a door who instantly slams it shut ($0 $) on any negative number, cutting off its signal. **Swish** is a smooth dimmer switch: as numbers go slightly negative, it lets a small negative signal through before gently fading to zero, so neurons avoid getting permanently locked out.
+- **GLU and SwiGLU:** Imagine reading a textbook with a highlighter. One hand (the **content path** $xW$) reads the text, while your other hand (the **gate path** $\text{Swish}(xV) $) holds a smart highlighter that decides word-by-word how important each piece of content is and multiplies them together.
 - **Mixture-of-Experts (MoE) Top-$k$ Routing:** Imagine a hospital with 64 specialist doctors (experts). When a patient (token) arrives, you do not make all 64 doctors examine every patient. A triage nurse (the **MoE gating router**) looks at the patient and sends them to just the **top 2** most relevant specialists. The hospital has the knowledge of 64 doctors, but you only pay the compute bill for 2 doctors per patient.
 
 ## Worked Examples
@@ -150,7 +150,7 @@ V = \begin{bmatrix}
 \end{bmatrix}
 $$
 
-1. **Content Path ($xW$):**
+1. **Content Path ($xW $):**
 
 $$
 c = xW = [1.0, -1.0] \begin{bmatrix}
@@ -159,7 +159,7 @@ c = xW = [1.0, -1.0] \begin{bmatrix}
 \end{bmatrix} = [2.0, -1.0]
 $$
 
-2. **Gate Pre-Activation ($xV$):**
+2. **Gate Pre-Activation ($xV $):**
 
 $$
 g_{\text{pre}} = xV = [1.0, -1.0] \begin{bmatrix}
@@ -168,14 +168,14 @@ g_{\text{pre}} = xV = [1.0, -1.0] \begin{bmatrix}
 \end{bmatrix} = [1.0, 1.0]
 $$
 
-3. **Swish Gate ($\text{Swish}_1(xV)$):**
+3. **Swish Gate ($\text{Swish}_1(xV) $):**
    Since $\sigma(1.0) \approx 0.7311$, $\text{Swish}_1(1.0) = 1.0 \times 0.7311 = 0.7311$:
 
 $$
 g = [0.7311, \; 0.7311]
 $$
 
-4. **Element-wise Multiplication ($\text{SwiGLU}(x) = c \otimes g$):**
+4. **Element-wise Multiplication ($\text{SwiGLU}(x) = c \otimes g $):**
 
 $$
 \text{SwiGLU}(x) = [2.0 \times 0.7311, \; -1.0 \times 0.7311] = [1.4622, \; -0.7311]
@@ -193,7 +193,7 @@ $$
 
 **Q3.** Describe the two paths inside a Gated Linear Unit (GLU) and explain how SwiGLU and GeGLU modify the original GLU design.
 
-> **Answer:** A Gated Linear Unit splits the input projection into two parallel paths: a linear **content path** ($xW + b$) and a **gate path** ($\sigma(xV + c)$) that element-wise multiplies the content path to dynamically pass or suppress features. **SwiGLU** replaces the sigmoid gate with a **Swish** activation ($(xW) \otimes \text{Swish}(xV)$), while **GeGLU** replaces the gate activation with **GELU** ($(xW) \otimes \text{GELU}(xV)$).
+> **Answer:** A Gated Linear Unit splits the input projection into two parallel paths: a linear **content path** ($xW + b $) and a **gate path** ($\sigma(xV + c) $) that element-wise multiplies the content path to dynamically pass or suppress features. **SwiGLU** replaces the sigmoid gate with a **Swish** activation ($(xW) \otimes \text{Swish}(xV) $), while **GeGLU** replaces the gate activation with **GELU** ($(xW) \otimes \text{GELU}(xV) $).
 
 **Q4.** Match the following well-known model families to their characteristic activation functions: (a) BERT and GPT-3, (b) LLaMA and PaLM.
 

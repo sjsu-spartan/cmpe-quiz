@@ -26,7 +26,7 @@ Covers Parts 57 to 63 (Weeks 9 to 10, Post-Midterm).
 - **905 nm vs 1550 nm:** 905 nm uses silicon detectors (APD, SPAD, SiPM), is cheap and common in ADAS, but its eye-safe power limit is lower. 1550 nm uses InGaAs or coherent receivers, allows higher eye-safe power and long range, and costs more.
 - **Receivers:** APD (linear, mature at 905 nm), SPAD (single photon, precise timing), SiPM (array of SPAD cells), InGaAs (1550 nm and FMCW). $P_{\text{detect}} = 1 - \exp(-\eta N_{\text{photon}})$.
 - **Range-view segmentation:** SqueezeSeg projects the sweep to an $H \times W \times 5$ image (range, $x$, $y$, $z$, intensity), runs a 2D CNN, then clusters. HDL-64E gives $H = 64$, a $90^\circ$ front sector with 512 columns gives $W = 512$. RangeNet++ replaces the CRF with a GPU nearest-neighbor cleanup in 3D, because several points can share one pixel.
-- **Polar grids:** $\rho = \sqrt{x^2 + y^2}$, $\varphi = \operatorname{atan2}(y, x)$ fit a spinning sensor better than Cartesian cells. PolarNet pools per-cell features with a simplified PointNet.
+- **Polar grids:** $\rho = \sqrt{x^2 + y^2}$, $\varphi = \mathrm{atan2}(y, x)$ fit a spinning sensor better than Cartesian cells. PolarNet pools per-cell features with a simplified PointNet.
 - **Things and stuff:** things are countable objects with instance IDs, stuff is amorphous regions (road, vegetation) with one instance per class.
 - **Panoptic Quality:** match segments only when IoU $> 0.5$ (unique matching). $\text{PQ} = \dfrac{\sum_{TP}\text{IoU}}{|TP| + \tfrac12|FP| + \tfrac12|FN|} = \text{SQ} \times \text{RQ}$, where SQ is the mean IoU of matches and RQ is the F1 of the matching. PQ is computed per class then averaged.
 

@@ -10,7 +10,7 @@ While tri-perspective plane factorization reduces 3D memory cost, SurroundOcc an
 
 - **SurroundOcc 3D spatial cross-attention:** SurroundOcc maintains a multi-scale 3D query volume rather than flattening space to 2D. A 3D query $q_p$ at voxel location $p = (x, y, z)$ generates 3D reference points using learned offsets, projects them into visible 2D camera views, and samples multi-scale image features:
 
-$$\operatorname{3D\text{-}DefAttn}(q_p, p, x) = \sum_{m=1}^{M} W_m \sum_{k=1}^{K} A_{mk}\, W'\, x\!\left(\pi(p + \Delta p_{mk})\right)$$
+$$\mathrm{3D\text{-}DefAttn}(q_p, p, x) = \sum_{m=1}^{M} W_m \sum_{k=1}^{K} A_{mk}\, W'\, x\!\left(\pi(p + \Delta p_{mk})\right)$$
 
   Here $M$ is the number of attention heads, $K$ is the number of sampled points per head, $A_{mk}$ is the predicted attention weight, $W_m$ and $W'$ are learnable linear projections, $\Delta p_{mk} \in \mathbb{R}^3$ is the learned 3D spatial offset, and $\pi(\cdot)$ projects 3D coordinates onto the 2D image plane. Sampling only $M \times K$ points per hit view avoids the prohibitive cost of global 3D attention.
 - **SurroundOcc encoder block structure:** After cross-view deformable attention lifts 2D features into the 3D volume, the features pass through standard Transformer layers (residual Add & Norm and feed-forward network) followed by a 3D convolution layer that refines local 3D neighborhood geometry.
@@ -21,7 +21,7 @@ $$H \times W \times Z \;\to\; 2H \times 2W \times 2Z \;\to\; 4H \times 4W \times
   At each stage, upsampled features are fused with aggregated 2D-to-3D features from the corresponding scale so fine geometric detail from the camera views is preserved while keeping attention confined to cheaper coarser grids.
 - **OccNet motivation:** Bounding boxes oversimplify irregular geometry such as a vehicle with a protruding load or overhanging tail. OccNet quantizes 3D space into a structured semantic grid that captures arbitrary shape details and serves as a unified scene representation.
 - **OccNet Stage I (reconstruction):** A visual backbone extracts multi-view image features $F_t$. A BEV encoder combines current BEV queries $Q_t$ with historical BEV features $B_{t-1}$ to build a top-down representation. A cascade voxel decoder then constructs the 3D grid progressively, fusing early-stage current voxels $V'_{t,i}$ with historical voxels $V'_{t-1,i}$ and applying 3D deformable attention over $F_t$ to produce the final volume $V_t$, called the **occupancy descriptor**.
-- **OccNet Stage II (multi-task exploitation):** The shared occupancy descriptor $V_t$ drives four downstream tasks without rebuilding separate perception backbones: 3D semantic scene completion, 3D object detection (boxes regressed from the descriptor), BEV segmentation (compressed along $Z$), and motion planning.
+- **OccNet Stage II (multi-task exploitation):** The shared occupancy descriptor $V_t$ drives four downstream tasks without rebuilding separate perception backbones: 3D semantic scene completion, 3D object detection (boxes regressed from the descriptor), BEV segmentation (compressed along $Z $), and motion planning.
 - **OccNet planning pipeline:**
   1. **Spatial compression:** Compress the 3D descriptor $V \in \mathbb{R}^{X \times Y \times Z \times C}$ along the height axis $Z$ into a BEV feature and occupancy map $M_{\text{bev}} \in \mathbb{R}^{X \times Y \times C'}$.
   2. **Command-conditioned trajectory sampling:** Given a high-level navigation command $c$ (such as "turn left" or "keep straight"), a sampler generates $N$ candidate trajectories $\mathcal{T} = \{\tau_1, \dots, \tau_N\}$, where each trajectory is a sequence of $T$ future 2D waypoints $(x_1, y_1), \dots, (x_T, y_T)$.
@@ -36,7 +36,7 @@ $$J(\tau, M_{\text{bev}}) = \sum_{t=1}^{T} \left( \lambda_{\text{col}}\, M_{\tex
      where $\lambda_{\text{col}}\, M_{\text{bev}}(x_t, y_t)$ penalizes waypoints entering occupied cells and $\lambda_{\text{dyn}}\, \lVert \ddot{\tau}_t \rVert$ penalizes harsh acceleration or jerk (second-derivative norm of the path).
   4. **Autoregressive GRU refinement:** Because $\tau^*$ is a coarse, rigid curve, a GRU refines waypoints sequentially using the previous hidden state, previous waypoint, local BEV features, and front-view image features $F_{\text{front}}$:
 
-$$h_t = \operatorname{GRU}\!\left(h_{t-1},\, p_{t-1},\, F_{\text{bev}}(p_{t-1}),\, F_{\text{front}}\right), \qquad \Delta p_t = \operatorname{MLP}(h_t), \qquad p_t = p_{t-1} + \Delta p_t$$
+$$h_t = \mathrm{GRU}\!\left(h_{t-1},\, p_{t-1},\, F_{\text{bev}}(p_{t-1}),\, F_{\text{front}}\right), \qquad \Delta p_t = \mathrm{MLP}(h_t), \qquad p_t = p_{t-1} + \Delta p_t$$
 
      Front-view features $F_{\text{front}}$ supply vertical and visual cues, such as a changing traffic light or a partially occluded pedestrian, that top-down BEV compression may obscure.
 
@@ -45,7 +45,7 @@ $$h_t = \operatorname{GRU}\!\left(h_{t-1},\, p_{t-1},\, F_{\text{bev}}(p_{t-1}),
 - **Swapping $M$ and $K$ in SurroundOcc's deformable attention:** $M$ is the number of attention heads and $K$ is the number of sampled points per head, so each query takes $M \times K$ samples per projected view.
 - **Assuming OccNet builds the 3D voxel grid in a single shot:** Stage I uses a progressive cascade voxel decoder that fuses historical voxels $V'_{t-1,i}$ with current voxels $V'_{t,i}$ across cascade stages.
 - **Confusing $\arg\min$ with $\arg\max$ in trajectory selection:** The planner minimizes the cost $J$ (collision penalty plus acceleration/jerk penalty), so lower cost corresponds to a safer, smoother candidate path.
-- **Thinking the GRU outputs absolute coordinates from scratch:** The GRU predicts incremental displacements $\Delta p_t = \operatorname{MLP}(h_t)$ added to the previous waypoint $p_t = p_{t-1} + \Delta p_t$, using its hidden state to carry trajectory momentum.
+- **Thinking the GRU outputs absolute coordinates from scratch:** The GRU predicts incremental displacements $\Delta p_t = \mathrm{MLP}(h_t)$ added to the previous waypoint $p_t = p_{t-1} + \Delta p_t$, using its hidden state to carry trajectory momentum.
 
 ### ELI5
 
@@ -77,19 +77,19 @@ Most final voxels are generated by efficient 3D deconvolutions rather than heavy
 
 Let $\lambda_{\text{col}} = 10$, $\lambda_{\text{dyn}} = 1$, and $T = 3$ waypoints (illustrative):
 
-- **Candidate A:** Passes through free cells ($M_{\text{bev}} = 0, 0, 0$) with acceleration norms $\lVert \ddot{\tau}_t \rVert = (0.5, 0.5, 0.5)$:
+- **Candidate A:** Passes through free cells ($M_{\text{bev}} = 0, 0, 0 $) with acceleration norms $\lVert \ddot{\tau}_t \rVert = (0.5, 0.5, 0.5)$:
 
 $$J_A = (0 + 0.5) + (0 + 0.5) + (0 + 0.5) = 1.5$$
 
-- **Candidate B:** Enters one occupied cell at waypoint 2 ($M_{\text{bev}} = 0, 1, 0$) with acceleration norms $(0.1, 0.1, 0.1)$:
+- **Candidate B:** Enters one occupied cell at waypoint 2 ($M_{\text{bev}} = 0, 1, 0 $) with acceleration norms $(0.1, 0.1, 0.1)$:
 
 $$J_B = (0 + 0.1) + (10 \cdot 1 + 0.1) + (0 + 0.1) = 10.3$$
 
-- **Candidate C:** Passes through free cells ($M_{\text{bev}} = 0, 0, 0$) with acceleration norms $(0.2, 0.2, 0.2)$:
+- **Candidate C:** Passes through free cells ($M_{\text{bev}} = 0, 0, 0 $) with acceleration norms $(0.2, 0.2, 0.2)$:
 
 $$J_C = (0 + 0.2) + (0 + 0.2) + (0 + 0.2) = 0.6$$
 
-Taking $\arg\min$ selects **Candidate C** ($J_C = 0.6$), which avoids collisions and minimizes acceleration cost.
+Taking $\arg\min$ selects **Candidate C** ($J_C = 0.6 $), which avoids collisions and minimizes acceleration cost.
 
 **4. Single autoregressive GRU waypoint refinement step.**
 
@@ -101,19 +101,19 @@ $$p_t = p_{t-1} + \Delta p_t = (10.0 + 1.0,\; 2.0 - 0.5)\text{ m} = (11.0, 1.5)\
 
 **Q1.** Explain SurroundOcc's 3D deformable spatial cross-attention update and define each symbol in the formula.
 
-> **Answer:** A voxel query $q_p$ at 3D location $p = (x, y, z)$ generates offset 3D reference points $p + \Delta p_{mk}$, projects them into 2D camera views via $\pi$, and samples multi-scale image features: $\operatorname{3D\text{-}DefAttn}(q_p, p, x) = \sum_{m=1}^{M} W_m \sum_{k=1}^{K} A_{mk}\, W'\, x(\pi(p + \Delta p_{mk}))$. Here $M$ is the number of attention heads, $K$ is the number of sampled points per head, $A_{mk}$ is the predicted attention weight, $W_m$ and $W'$ are learnable projections, and $\Delta p_{mk} \in \mathbb{R}^3$ is the learned 3D spatial offset. Sampling only $M \times K$ sparse points per view avoids the cost of global 3D attention.
+> **Answer:** A voxel query $q_p$ at 3D location $p = (x, y, z)$ generates offset 3D reference points $p + \Delta p_{mk}$, projects them into 2D camera views via $\pi$, and samples multi-scale image features: $\mathrm{3D\text{-}DefAttn}(q_p, p, x) = \sum_{m=1}^{M} W_m \sum_{k=1}^{K} A_{mk}\, W'\, x(\pi(p + \Delta p_{mk}))$. Here $M$ is the number of attention heads, $K$ is the number of sampled points per head, $A_{mk}$ is the predicted attention weight, $W_m$ and $W'$ are learnable projections, and $\Delta p_{mk} \in \mathbb{R}^3$ is the learned 3D spatial offset. Sampling only $M \times K$ sparse points per view avoids the cost of global 3D attention.
 
-**Q2.** Describe SurroundOcc's coarse-to-fine decoder and compute the voxel count growth from a $25 \times 25 \times 2$ base volume after three doublings.
+**Q2.** Describe SurroundOcc's coarse-to-fine decoder and explain why generating most voxels by deconvolution is efficient.
 
-> **Answer:** The decoder starts at $H \times W \times Z$ and applies three 3D deconvolution stages to reach $2H \times 2W \times 2Z$, $4H \times 4W \times 4Z$, and $8H \times 8W \times 8Z$, fusing aggregated 2D-to-3D features at each resolution to preserve fine geometry. From $25 \times 25 \times 2 = 1{,}250$ base voxels, three doublings yield $200 \times 200 \times 16 = 640{,}000$ voxels, a growth factor of $8^3 = 512$.
+> **Answer:** The decoder starts at $H \times W \times Z$ and applies three 3D deconvolution stages to reach $2H \times 2W \times 2Z$, $4H \times 4W \times 4Z$, and $8H \times 8W \times 8Z$, fusing aggregated 2D-to-3D features at each resolution to preserve fine geometry. Doubling all three axes at each stage multiplies the voxel count many times over the coarse base volume. Most final voxels are produced by efficient 3D deconvolutions rather than heavy full-resolution attention.
 
 **Q3.** Summarize OccNet's two stages and list the four downstream tasks powered by the occupancy descriptor.
 
 > **Answer:** Stage I (reconstruction) extracts multi-view image features $F_t$, builds temporal BEV features from $Q_t$ and $B_{t-1}$, and runs a cascade voxel decoder fusing current and historical voxels with 3D deformable attention to produce the occupancy descriptor $V_t$. Stage II (exploitation) feeds that shared descriptor into four tasks: 3D semantic scene completion, 3D object detection, BEV segmentation, and motion planning.
 
-**Q4.** With $\lambda_{\text{col}} = 10$ and $\lambda_{\text{dyn}} = 1$ over $T = 3$ waypoints, compute the costs of Candidate A (free, acceleration norms $0.5$), Candidate B (one occupied cell, acceleration norms $0.1$), and Candidate C (free, acceleration norms $0.2$), and state which candidate is chosen.
+**Q4.** In OccNet's trajectory cost with $\lambda_{\text{col}}$ much larger than $\lambda_{\text{dyn}}$, why can a candidate that enters an occupied cell lose to a free-space candidate with larger accelerations?
 
-> **Answer:** Candidate A costs $3 \times 0.5 = 1.5$. Candidate B costs $0.1 + (10 + 0.1) + 0.1 = 10.3$ due to entering an occupied cell. Candidate C costs $3 \times 0.2 = 0.6$. The $\arg\min$ rule selects Candidate C because it achieves the lowest combined collision and smoothness cost.
+> **Answer:** The cost sums a collision penalty and a smoothness penalty over the waypoints. Because the collision weight is much larger, entering even one occupied BEV cell adds a penalty that a modest increase in acceleration cannot match. The $\arg\min$ rule therefore selects the collision-free candidate.
 
 **Q5.** What does the GRU refinement stage add after candidate selection in OccNet, and why does it incorporate front-view features $F_{\text{front}}$?
 

@@ -18,7 +18,7 @@ $$
 
 - **Modular Node Decomposition (Upstream $\times$ Local $=$ Downstream):**
   At any single node or layer $z = f(x, w)$ in a computational graph during the backward pass:
-  - **Upstream Gradient ($\frac{\partial \mathcal{L}}{\partial z}$):** The gradient of the final loss with respect to this node's output, passed backward from the layer(s) ahead of it.
+  - **Upstream Gradient ($\frac{\partial \mathcal{L}}{\partial z} $):** The gradient of the final loss with respect to this node's output, passed backward from the layer(s) ahead of it.
   - **Local Gradient ($\frac{\partial z}{\partial x}$ and $\frac{\partial z}{\partial w}$):** The derivative of this single layer's own output with respect to its own input or parameters, computed **independently of the rest of the network** using cached forward activations.
   - **Downstream Gradient ($\frac{\partial \mathcal{L}}{\partial x}$ and $\frac{\partial \mathcal{L}}{\partial w}$):** Obtained by multiplying the upstream gradient by the local gradient:
 
@@ -60,7 +60,7 @@ $$
 \end{cases}
 $$
 
-  Because all off-diagonal partial derivatives ($i \neq j$) are zero, the Jacobian of any elementwise activation is a **diagonal matrix** $\text{diag}(\text{ReLU}'(z))$, which reduces matrix-vector multiplication $J^T \delta$ to cheap elementwise (Hadamard) multiplication $\delta \odot \mathbb{1}[z > 0]$.
+  Because all off-diagonal partial derivatives ($i \neq j $) are zero, the Jacobian of any elementwise activation is a **diagonal matrix** $\text{diag}(\text{ReLU}'(z))$, which reduces matrix-vector multiplication $J^T \delta$ to cheap elementwise (Hadamard) multiplication $\delta \odot \mathbb{1}[z > 0]$.
 
 ### 4. Numerically Stable Softmax and Fused Softmax + Cross-Entropy Gradient
 
@@ -71,10 +71,10 @@ $$
 \text{Softmax}(z)_k = \frac{e^{z_k - c}}{\sum_{j=1}^K e^{z_j - c}} = \frac{e^{-c} e^{z_k}}{e^{-c} \sum_{j=1}^K e^{z_j}} = \frac{e^{z_k}}{\sum_{j=1}^K e^{z_j}} \quad \text{where } c = \max_j z_j
 $$
 
-  Since the largest shifted logit is $z_{\max} - c = 0$ ($e^0 = 1$) and all other shifted logits are $\le 0$, overflow is prevented.
+  Since the largest shifted logit is $z_{\max} - c = 0$ ($e^0 = 1 $) and all other shifted logits are $\le 0$, overflow is prevented.
 - **Why Softmax + Cross-Entropy Are Fused:**
-  1. **Numerical Stability:** Computing $\hat{p}_k = \text{Softmax}(z)_k$ and then $\ln(\hat{p}_k)$ separately can underflow when $\hat{p}_k \approx 0$ ($\ln(0) = -\infty$), whereas the fused log-sum-exp formulation $\ln \hat{p}_k = (z_k - c) - \ln\sum_j e^{z_j - c}$ is numerically stable.
-  2. **Clean Gradient Cancellation with One-Hot Targets:** When the target $y \in \{0, 1\}^K$ is a **one-hot encoded vector** ($\sum_{k=1}^K y_k = 1$, with $y_c = 1$ for the true class $c$ and $0$ elsewhere), all terms in $-\sum_{k=1}^K y_k \ln \hat{p}_k$ vanish except the single true-class term $-\ln \hat{p}_c$. Differentiating with respect to logit $z_i$ via the Softmax Jacobian ($\frac{\partial \hat{p}_c}{\partial z_i} = \hat{p}_c(\mathbb{1}[i = c] - \hat{p}_i)$) collapses into the simple vector form:
+  1. **Numerical Stability:** Computing $\hat{p}_k = \text{Softmax}(z)_k$ and then $\ln(\hat{p}_k)$ separately can underflow when $\hat{p}_k \approx 0$ ($\ln(0) = -\infty $), whereas the fused log-sum-exp formulation $\ln \hat{p}_k = (z_k - c) - \ln\sum_j e^{z_j - c}$ is numerically stable.
+  2. **Clean Gradient Cancellation with One-Hot Targets:** When the target $y \in \{0, 1\}^K$ is a **one-hot encoded vector** ($\sum_{k=1}^K y_k = 1$, with $y_c = 1$ for the true class $c$ and $0$ elsewhere), all terms in $-\sum_{k=1}^K y_k \ln \hat{p}_k$ vanish except the single true-class term $-\ln \hat{p}_c$. Differentiating with respect to logit $z_i$ via the Softmax Jacobian ($\frac{\partial \hat{p}_c}{\partial z_i} = \hat{p}_c(\mathbb{1}[i = c] - \hat{p}_i) $) collapses into the simple vector form:
 
 $$
 \frac{\partial \mathcal{L}}{\partial z} = \hat{p} - y \quad \left(\text{i.e., } \frac{\partial \mathcal{L}}{\partial z_i} = \hat{p}_i - y_i \text{ for every class } i\right)
@@ -99,7 +99,7 @@ $$
 ### ELI5
 
 - **Upstream $\times$ Local $=$ Downstream:** Imagine a bucket brigade passing water backward from a fire (the Loss). Each person (layer) only needs to know two things: how much water was handed to them from the person in front (**Upstream Gradient**), and their own personal multiplier (**Local Gradient**). They multiply those two numbers together and hand the result (**Downstream Gradient**) to the person behind them.
-- **Diagonal Jacobian for Elementwise ReLU:** If 4 students take an individual test in separate rooms ($a_1 = \text{ReLU}(z_1), \dots, a_4 = \text{ReLU}(z_4)$), Student 1's score depends only on Student 1's effort, not Student 2's effort. In the $4 \times 4$ grid of "who affects whom" (the **Jacobian matrix**), only the diagonal entries $(1, 1), (2, 2), (3, 3), (4, 4)$ are non-zero, and every off-diagonal entry is zero.
+- **Diagonal Jacobian for Elementwise ReLU:** If 4 students take an individual test in separate rooms ($a_1 = \text{ReLU}(z_1), \dots, a_4 = \text{ReLU}(z_4) $), Student 1's score depends only on Student 1's effort, not Student 2's effort. In the $4 \times 4$ grid of "who affects whom" (the **Jacobian matrix**), only the diagonal entries $(1, 1), (2, 2), (3, 3), (4, 4)$ are non-zero, and every off-diagonal entry is zero.
 - **One-Hot Softmax + Cross-Entropy Simplification:** If the true class is $[0, 1, 0]$ and your model predicts $[0.2, 0.7, 0.1]$, the gradient on the logits after all intermediate terms cancel is simply the difference of the two vectors: $[0.2, 0.7, 0.1] - [0, 1, 0] = [+0.2, -0.3, +0.1]$.
 
 ## Worked Examples
@@ -224,14 +224,14 @@ $$
    - $\frac{\partial \mathcal{L}}{\partial W_1} = \delta_1 \cdot x^T = \begin{bmatrix} -0.2230 & -0.1115 \\ 0 & 0 \end{bmatrix}$, $\quad \frac{\partial \mathcal{L}}{\partial b_1} = [-0.2230, \; 0]^T$
 3. **Common Pitfalls to Catch:**
    - Always place $\delta$ on the **left** and the transposed activation on the **right** ($\delta_1 x^T$, not $x^T \delta_1$) so the outer-product shape $(2 \times 1) \times (1 \times 2) = (2 \times 2)$ matches $W_1$.
-   - When backpropagating through $W_2$, transpose $W_2$ on the **left** ($W_2^T \delta_2$).
+   - When backpropagating through $W_2$, transpose $W_2$ on the **left** ($W_2^T \delta_2 $).
    - Remember that $\mathbb{1}[z_1 > 0]$ zeros out any coordinate where $z_1 \le 0$.
 
 ## Practice Questions
 
 **Q1.** Explain the "upstream / local / downstream" gradient framing in backpropagation. How does a single layer compute its parameter gradients and pass gradients backward without knowing the rest of the network's architecture?
 
-> **Answer:** Each layer caches its own inputs during the forward pass and knows how to compute its **local gradient** (the derivative of its own output with respect to its own input and parameters) independently of the rest of the network. During the backward pass, the layer receives the **upstream gradient** ($\frac{\partial \mathcal{L}}{\partial \text{out}}$) from the layer above it and multiplies the upstream gradient by its local gradients (via the chain rule) to produce the **downstream gradient** ($\frac{\partial \mathcal{L}}{\partial \text{in}}$) and its parameter gradients ($\frac{\partial \mathcal{L}}{\partial W}$).
+> **Answer:** Each layer caches its own inputs during the forward pass and knows how to compute its **local gradient** (the derivative of its own output with respect to its own input and parameters) independently of the rest of the network. During the backward pass, the layer receives the **upstream gradient** ($\frac{\partial \mathcal{L}}{\partial \text{out}} $) from the layer above it and multiplies the upstream gradient by its local gradients (via the chain rule) to produce the **downstream gradient** ($\frac{\partial \mathcal{L}}{\partial \text{in}} $) and its parameter gradients ($\frac{\partial \mathcal{L}}{\partial W} $).
 
 **Q2.** What happens during backpropagation when a tensor in the computational graph branches into two separate downstream paths (such as in a ResNet skip connection $y = F(x) + x$)?
 
@@ -239,11 +239,11 @@ $$
 
 **Q3.** Define the Jacobian matrix for a vector-valued function $f: \mathbb{R}^n \to \mathbb{R}^m$, and explain why the Jacobian of an elementwise ReLU layer is a diagonal matrix.
 
-> **Answer:** For $f: \mathbb{R}^n \to \mathbb{R}^m$, the Jacobian $J \in \mathbb{R}^{m \times n}$ is the matrix of all first-order partial derivatives where entry $J_{ij} = \frac{\partial f_i}{\partial x_j}$. For an elementwise activation layer like $a = \text{ReLU}(z)$, each output component $a_i = \max(0, z_i)$ depends **only** on its own corresponding input component $z_i$ and not on any other component $z_j$ ($j \neq i$). Consequently, all off-diagonal entries $\frac{\partial a_i}{\partial z_j}$ ($i \neq j$) are zero, making the Jacobian a diagonal matrix.
+> **Answer:** For $f: \mathbb{R}^n \to \mathbb{R}^m$, the Jacobian $J \in \mathbb{R}^{m \times n}$ is the matrix of all first-order partial derivatives where entry $J_{ij} = \frac{\partial f_i}{\partial x_j}$. For an elementwise activation layer like $a = \text{ReLU}(z)$, each output component $a_i = \max(0, z_i)$ depends **only** on its own corresponding input component $z_i$ and not on any other component $z_j$ ($j \neq i $). Consequently, all off-diagonal entries $\frac{\partial a_i}{\partial z_j}$ ($i \neq j $) are zero, making the Jacobian a diagonal matrix.
 
 **Q4.** Why do practical implementations subtract $\max_j(z_j)$ from the input logits before computing Softmax? Prove briefly that this shift does not change the Softmax output.
 
-> **Answer:** Subtracting $c = \max_j(z_j)$ prevents floating-point overflow when exponentiating large positive logits ($e^{z_k}$), because the shifted logits $z_k - c$ are all $\le 0$ (with the maximum shifted logit equal to $0$, so $e^0 = 1$). Mathematically, $\frac{e^{z_k - c}}{\sum_j e^{z_j - c}} = \frac{e^{-c} e^{z_k}}{e^{-c}\sum_j e^{z_j}} = \frac{e^{z_k}}{\sum_j e^{z_j}}$, as the constant factor $e^{-c}$ cancels out of the numerator and denominator.
+> **Answer:** Subtracting $c = \max_j(z_j)$ prevents floating-point overflow when exponentiating large positive logits ($e^{z_k} $), because the shifted logits $z_k - c$ are all $\le 0$ (with the maximum shifted logit equal to $0$, so $e^0 = 1$). Mathematically, $\frac{e^{z_k - c}}{\sum_j e^{z_j - c}} = \frac{e^{-c} e^{z_k}}{e^{-c}\sum_j e^{z_j}} = \frac{e^{z_k}}{\sum_j e^{z_j}}$, as the constant factor $e^{-c}$ cancels out of the numerator and denominator.
 
 **Q5.** Why do deep learning frameworks fuse Softmax and Cross-Entropy into a single operation, and why does one-hot encoding of the target vector $y$ simplify the gradient to $\hat{p} - y$?
 

@@ -4,7 +4,7 @@
 
 ## Overview
 
-In the 2014 ImageNet challenge (ILSVRC 2014), **GoogLeNet (Inception-v1)** by Szegedy et al. won first place with a $6.7\%$ top-5 error rate while using a **22-layer** architecture that had $12\times$ fewer parameters ($\sim 5\text{M}$) than AlexNet ($\sim 60\text{M}$) and $27\times$ fewer than VGG16 ($\sim 138\text{M}$). Instead of forcing the designer to choose a single filter size at each layer or simply stacking uniform $3 \times 3$ layers deeper and deeper, GoogLeNet introduced the **Inception module**, which applies multiple convolutional filter sizes ($1 \times 1$, $3 \times 3$, $5 \times 5$) and max pooling **in parallel**, expanding the network's width alongside its depth to capture multi-scale visual features simultaneously.
+In the 2014 ImageNet challenge (ILSVRC 2014), **GoogLeNet (Inception-v1)** by Szegedy et al. won first place with a $6.7\%$ top-5 error rate while using a **22-layer** architecture that had $12\times$ fewer parameters ($\sim 5\text{M} $) than AlexNet ($\sim 60\text{M} $) and $27\times$ fewer than VGG16 ($\sim 138\text{M} $). Instead of forcing the designer to choose a single filter size at each layer or simply stacking uniform $3 \times 3$ layers deeper and deeper, GoogLeNet introduced the **Inception module**, which applies multiple convolutional filter sizes ($1 \times 1$, $3 \times 3$, $5 \times 5$) and max pooling **in parallel**, expanding the network's width alongside its depth to capture multi-scale visual features simultaneously.
 
 However, a naive parallel Inception module suffers from an explosion in computational operations and ever-growing channel depth after concatenation. GoogLeNet solved this problem by introducing **$1 \times 1$ convolution "bottleneck" layers** for channel dimension reduction before the expensive $3 \times 3$ and $5 \times 5$ convolutions (and after the parallel pooling branch), cutting the module's convolutional cost by more than half (from $854\text{M}$ operations down to $358\text{M}$ operations on a $28 \times 28 \times 256$ input). To train its 22-layer depth without vanishing gradients, GoogLeNet also introduced intermediate **Auxiliary Classifiers** during training and replaced large fully-connected classification heads with $1 \times 1$ average pooling and Dropout.
 
@@ -32,7 +32,7 @@ In a **naive Inception module**, the $1 \times 1$, $3 \times 3$, and $5 \times 5
 
 A **$1 \times 1$ convolution** applies $K$ filters of size $1 \times 1 \times C_{\text{in}}$ across an input volume of shape $H \times W \times C_{\text{in}}$:
 
-- It **preserves spatial dimensions** ($H \times W$) exactly.
+- It **preserves spatial dimensions** ($H \times W $) exactly.
 - It computes linear combinations across channels at each pixel (followed by ReLU) and **projects depth to a lower dimension** whenever $K < C_{\text{in}}$ (for example, shrinking $64$ channels down to $32$ channels using thirty-two $1 \times 1$ filters).
 
 In the **Inception module with dimension reduction**:
@@ -53,12 +53,12 @@ Because GoogLeNet is 22 layers deep (and predates ResNet's skip connections), gr
 Instead of VGG's three massive dense layers, GoogLeNet ends after its last Inception module with:
 
 1. **Average Pooling Layer:** Takes the mean across each feature map, reducing spatial height and width down to **$1 \times 1$** (Global Average Pooling).
-2. **Dropout Layer ($40\%$):** Regularizes the pooled representation just before classification.
+2. **Dropout Layer ($40\% $):** Regularizes the pooled representation just before classification.
 3. **Final Linear + Softmax Layer:** Maps the $1{,}024$-dimensional vector to $1{,}000$ ImageNet class probabilities.
 
 ### ELI5
 
-Imagine running a package-sorting warehouse where 256 conveyor belts ($256$ channels) enter a room and you want to inspect packages with small ($1 \times 1$), medium ($3 \times 3$), and giant ($5 \times 5$) X-ray scanners all at once:
+Imagine running a package-sorting warehouse where 256 conveyor belts ($256$ channels) enter a room and you want to inspect packages with small ($1 \times 1 $), medium ($3 \times 3 $), and giant ($5 \times 5 $) X-ray scanners all at once:
 
 - **Naive Inception:** You hook up all 256 belts directly to the giant $5 \times 5$ X-ray machines. The electricity bill ($854\text{M}$ ops) bankrupts the warehouse, and the express bypass lane (pooling) dumps all 256 belts back out at the end, jamming the exit.
 - **Inception with $1 \times 1$ Bottlenecks:** Before the expensive $3 \times 3$ and $5 \times 5$ scanners, you install a fast smart funnel ($1 \times 1$ convolution) that merges the 256 belts down into fewer summary belts. Now the heavy scanners inspect far fewer belts, slashing the electricity bill from $854\text{M}$ down to $358\text{M}$ ops.
@@ -68,7 +68,7 @@ Imagine running a package-sorting warehouse where 256 conveyor belts ($256$ chan
 
 ### Example 1: Naive Inception vs. Bottleneck Inception Operation Count
 
-Suppose the input to an Inception module is a feature volume of shape **$28 \times 28 \times 256$** ($H=28, W=28, C_{\text{in}}=256$). We compute the number of multiply-accumulate operations ($H_{\text{out}} \times W_{\text{out}} \times F^2 \times C_{\text{in}} \times C_{\text{out}}$) for both designs.
+Suppose the input to an Inception module is a feature volume of shape **$28 \times 28 \times 256$** ($H=28, W=28, C_{\text{in}}=256 $). We compute the number of multiply-accumulate operations ($H_{\text{out}} \times W_{\text{out}} \times F^2 \times C_{\text{in}} \times C_{\text{out}} $) for both designs.
 
 #### Case A: Naive Inception Module (No 1x1 Bottlenecks)
 

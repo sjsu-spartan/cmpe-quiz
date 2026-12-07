@@ -41,6 +41,10 @@ Even as bird's-eye-view (BEV) and end-to-end (E2E) architectures have gained pro
   - **Independent safety monitors:** Classical or modular perception and prediction checks guard end-to-end or neural planners.
   - **Practical research baseline:** Provides an interpretable benchmark against which BEV and end-to-end systems are evaluated.
 
+### ELI5
+
+From 2016 to 2020, robotaxi teams built their software like a relay race with six runners: sensors, perception, localization and map, prediction, planning, and control. Each runner passes a fixed package to the next, so engineers can test each leg and find which one failed. The downside is that a mistake early on, such as a bad box around a cyclist, gets passed along and grows. Detailed HD maps were also costly to keep up. The modular stack still matters as a baseline and as a safety check next to learned planners.
+
 ## Worked Examples
 
 ### Example 1: Tracing Error Propagation Through All Six Stages

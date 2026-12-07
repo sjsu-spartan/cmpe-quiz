@@ -1,3 +1,4 @@
+import { renderMarkdown } from '../utils/markdown';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import type { Question, Answer } from '../types';
 import { QuestionCard } from './QuestionCard';
@@ -170,6 +171,12 @@ export function QuizScreen({
             <span className="feedback-time">⏱ {formatTime(prevAnswer.timeSpent)}</span>
           </div>
           {q.explanation && <p className="feedback-explanation">{q.explanation}</p>}
+          {q.eli5 && (
+            <div className="eli5-box">
+              <div className="eli5-title">ELI5</div>
+              <div className="eli5-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(q.eli5) }} />
+            </div>
+          )}
           {q.optionContext && Object.keys(q.optionContext).length > 0 && (
             <div className="feedback-breakdown">
               <div className="breakdown-title">💡 Why each choice:</div>

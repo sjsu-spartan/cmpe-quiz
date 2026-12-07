@@ -51,7 +51,7 @@ Older self-driving cars worked like specialized factory workers who could only r
 
 ### Example 2: Why Latency Disqualifies Unbounded LLM Reasoning Inside Fast Control Loops
 
-Suppose a highway vehicle travels at $v = 30\text{ m/s}$ ($108\text{ km/h}$). Compare the distance traveled during one inference cycle of a fast onboard network ($30\text{ ms}$) versus a heavy unoptimized VLM reasoning loop ($600\text{ ms}$, illustrative latencies):
+Suppose a highway vehicle travels at $v = 30\text{ m/s}$ ($108\text{ km/h} $). Compare the distance traveled during one inference cycle of a fast onboard network ($30\text{ ms} $) versus a heavy unoptimized VLM reasoning loop ($600\text{ ms}$, illustrative latencies):
 
 $$d_{\text{fast}} = 30\text{ m/s} \times 0.030\text{ s} = 0.9\text{ m}$$
 

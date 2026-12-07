@@ -25,7 +25,7 @@ There are two mathematically equivalent ways to preserve expected activation mag
 
 #### Formulation A: Classical Scaling at Test Time
 
-- **Training time:** Zero each unit with drop probability $p$ (keep with probability $1 - p$), leaving surviving activations unscaled ($a_{\text{train}} = m \odot a$).
+- **Training time:** Zero each unit with drop probability $p$ (keep with probability $1 - p$), leaving surviving activations unscaled ($a_{\text{train}} = m \odot a $).
 - **Test time:** Keep all units present, and **scale down** their activations by the keep probability $(1 - p)$ so the next layer receives the same expected magnitude as during training:
 
 $$
@@ -48,7 +48,7 @@ $$
 \mathbb{E}[a_{\text{train}}] = \frac{1}{1 - p} \cdot \mathbb{E}[m_i] \cdot a = \frac{1}{1 - p} \cdot (1 - p) \cdot a = a
 $$
 
-- **Test time (`model.eval()`):** Keep all units present with **no scaling needed** ($a_{\text{test}} = a$), making test-time inference a pure identity pass with zero extra multiplication overhead.
+- **Test time (`model.eval()`):** Keep all units present with **no scaling needed** ($a_{\text{test}} = a $), making test-time inference a pure identity pass with zero extra multiplication overhead.
 
 ### 3. Why Dropout Regularizes: Co-Adaptation and Implicit Ensembling
 
@@ -114,7 +114,7 @@ $$
 
 - Inverted dropout training scale factor: $s = \frac{1}{1 - 0.2} = \frac{1}{0.8} = 1.25$.
 - During training, $20\%$ of activations are zeroed and the surviving $80\%$ are multiplied by $1.25$ (so $0.8 \times 1.25 = 1.0$).
-- During backpropagation (`loss.backward()`), gradients $\frac{\partial \mathcal{L}}{\partial a}$ are masked by the exact same mask $m$ and scaled by $1.25$: dropped units ($m_i = 0$) receive zero gradient on that pass.
+- During backpropagation (`loss.backward()`), gradients $\frac{\partial \mathcal{L}}{\partial a}$ are masked by the exact same mask $m$ and scaled by $1.25$: dropped units ($m_i = 0 $) receive zero gradient on that pass.
 
 ## Practice Questions
 
@@ -141,7 +141,7 @@ $$
 
 > **Answer:** Because a library dropout layer zeroes a subset of the values passed into it, you place the dropout layer **immediately after** the hidden layer whose outputs you want to probabilistically zero. If you set $p = 0.95$, $95\%$ of that layer's activations are zeroed out on every forward pass, leaving only $5\%$ of units to carry forward signal and gradients; this starves the network of representational capacity and causes severe **underfitting**.
 
-**Q5.** A student evaluates their trained PyTorch model on the test set three times in a row and gets three slightly different test accuracies ($84.1\%, 83.8\%, 84.3\%$), even though the test DataLoader has `shuffle=False`. What bug did the student likely make regarding Dropout, and how should it be fixed?
+**Q5.** A student evaluates their trained PyTorch model on the test set three times in a row and gets three slightly different test accuracies ($84.1\%, 83.8\%, 84.3\% $), even though the test DataLoader has `shuffle=False`. What bug did the student likely make regarding Dropout, and how should it be fixed?
 
 > **Answer:** The student forgot to call `model.eval()` before running test evaluation, leaving `nn.Dropout` layers in training mode where they continue to randomly zero activations on each forward pass. This injects random noise into test predictions and causes accuracy to fluctuate across runs. Calling `model.eval()` (alongside `with torch.inference_mode():`) disables dropout's random masking at test time and makes inference deterministic.
 

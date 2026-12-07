@@ -79,8 +79,8 @@ Full-vocabulary storage uses roughly $853\times$ more memory per rollout than To
 
 Suppose cluster interruptions follow a constant hazard rate $\lambda = 0.25\text{ hr}^{-1}$, so a rollout requiring duration $T$ hours finishes without interruption with probability $P(\text{finish}) = e^{-\lambda T}$. If interrupted rollouts are discarded and resampled from scratch:
 
-- A short rollout ($T = 0.2\text{ hr}$) finishes with probability $e^{-0.25 \times 0.2} = e^{-0.05} \approx 95.1\%$.
-- A long System 2 reasoning rollout ($T = 4.0\text{ hr}$) finishes with probability $e^{-0.25 \times 4.0} = e^{-1.0} \approx 36.8\%$.
+- A short rollout ($T = 0.2\text{ hr} $) finishes with probability $e^{-0.25 \times 0.2} = e^{-0.05} \approx 95.1\%$.
+- A long System 2 reasoning rollout ($T = 4.0\text{ hr} $) finishes with probability $e^{-0.25 \times 4.0} = e^{-1.0} \approx 36.8\%$.
 
 Without resumable interruption recovery, long reasoning chains are dropped at more than $12\times$ the failure rate of short chains ($63.2\%$ vs. $4.9\%$), heavily biasing the effective training distribution toward short responses.
 

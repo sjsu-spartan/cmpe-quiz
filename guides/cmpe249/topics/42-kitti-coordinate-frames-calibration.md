@@ -21,8 +21,8 @@ $$
 | Term | Shape | Role |
 | :--- | :--- | :--- |
 | $\mathbf{x}_{\text{velo}} = [X, Y, Z, 1]^T$ | $4 \times 1$ | Homogeneous 3D point in Velodyne LiDAR coordinates |
-| $T_{\text{velo}}^{\text{cam}}$ (`Tr_velo_to_cam`) | $4 \times 4$ (extended from $3 \times 4$) | Extrinsic rigid-body transform (rotation and translation) from LiDAR to reference camera 0 |
-| $R_{\text{rect}}^{(0)}$ (`R0_rect`) | $4 \times 4$ (extended from $3 \times 3$) | Stereo rectification matrix aligning camera 0 to the common rectified camera plane |
+| $T_{\text{velo}}^{\text{cam}}$ (`Tr_velo_to_cam`) | $4 \times 4$ (extended from $3 \times 4 $) | Extrinsic rigid-body transform (rotation and translation) from LiDAR to reference camera 0 |
+| $R_{\text{rect}}^{(0)}$ (`R0_rect`) | $4 \times 4$ (extended from $3 \times 3 $) | Stereo rectification matrix aligning camera 0 to the common rectified camera plane |
 | $P_{\text{rect}}^{(2)}$ (`P2`) | $3 \times 4$ | Perspective projection matrix encoding intrinsics $(f_x, f_y, c_x, c_y)$ and stereo baseline for camera 2 |
 | $\mathbf{y} = [u z, v z, z]^T$ | $3 \times 1$ | Homogeneous image-plane coordinates; dividing by depth $z$ yields pixel coordinates $(u, v)$ |
 
@@ -34,15 +34,19 @@ $$
 4. Discard points with rectified depth $Z \le 0$ (behind or on the camera plane) before projection.
 5. Multiply by $P_{\text{rect}}^{(2)}$ to obtain $\mathbf{y} = [x', y', z']^T = [u z, v z, z]^T$, then divide by $z'$ to recover pixel coordinates $(u, v) = (x'/z', y'/z')$.
 
-**Strict matrix order.** Matrices are applied right to left: $T$ first, then $R$, then $P$. Multiplying $P_{\text{rect}}^{(2)} \mathbf{x}_{\text{velo}}$ first is both geometrically invalid (projecting a raw LiDAR-frame vector using camera intrinsics) and dimensionally broken for the rest of the chain: $P_{\text{rect}}^{(2)}$ ($3 \times 4$) maps a $4 \times 1$ point down to a $3 \times 1$ vector, which can no longer be multiplied by the $4 \times 4$ matrices $T_{\text{velo}}^{\text{cam}}$ or $R_{\text{rect}}^{(0)}$.
+**Strict matrix order.** Matrices are applied right to left: $T$ first, then $R$, then $P$. Multiplying $P_{\text{rect}}^{(2)} \mathbf{x}_{\text{velo}}$ first is both geometrically invalid (projecting a raw LiDAR-frame vector using camera intrinsics) and dimensionally broken for the rest of the chain: $P_{\text{rect}}^{(2)}$ ($3 \times 4 $) maps a $4 \times 1$ point down to a $3 \times 1$ vector, which can no longer be multiplied by the $4 \times 4$ matrices $T_{\text{velo}}^{\text{cam}}$ or $R_{\text{rect}}^{(0)}$.
 
 ## Key Concepts
 
 - **Why homogeneous coordinates are used:** Extending 3D points to $4 \times 1$ homogeneous vectors $[X, Y, Z, 1]^T$ and padding $T_{\text{velo}}^{\text{cam}}$ and $R_{\text{rect}}^{(0)}$ to $4 \times 4$ lets rotation plus translation be composed as a single chain of matrix multiplications rather than separate multiply-then-add steps.
 - **Why three separate matrices exist:** Each matrix corresponds to an independently calibrated physical step: $T_{\text{velo}}^{\text{cam}}$ captures extrinsic sensor mounting between LiDAR and camera 0, $R_{\text{rect}}^{(0)}$ aligns the stereo rig onto a shared coplanar image plane, and $P_{\text{rect}}^{(2)}$ applies camera 2's intrinsics and stereo baseline offset.
-- **Silent failure mode of missing rectification:** Omitting $R_{\text{rect}}^{(0)}$ rarely causes a runtime crash because matrix shapes still match ($3 \times 4$ times $4 \times 4$ times $4 \times 1$), yet it produces plausible-looking but systematically misregistered pixel projections.
-- **Depth filtering ($Z > 0$):** Perspective division $(x'/z', y'/z')$ projects points behind the camera ($z' < 0$) onto valid-looking image coordinates with inverted sign, so points with $Z \le 0$ must be filtered out before projection.
-- **KITTI 3D box convention:** In camera coordinates ($y$ down), a 3D box's local origin sits at the bottom center (ground level, $y = 0$), so the four bottom corners have local $y = 0$ and the four top corners have local $y = -h$. Yaw `rotation_y` rotates around the camera vertical $Y$ axis.
+- **Silent failure mode of missing rectification:** Omitting $R_{\text{rect}}^{(0)}$ rarely causes a runtime crash because matrix shapes still match ($3 \times 4$ times $4 \times 4$ times $4 \times 1 $), yet it produces plausible-looking but systematically misregistered pixel projections.
+- **Depth filtering ($Z > 0 $):** Perspective division $(x'/z', y'/z')$ projects points behind the camera ($z' < 0 $) onto valid-looking image coordinates with inverted sign, so points with $Z \le 0$ must be filtered out before projection.
+- **KITTI 3D box convention:** In camera coordinates ($y$ down), a 3D box's local origin sits at the bottom center (ground level, $y = 0 $), so the four bottom corners have local $y = 0$ and the four top corners have local $y = -h$. Yaw `rotation_y` rotates around the camera vertical $Y$ axis.
+
+### ELI5
+
+A LiDAR and a camera on the same car each use their own idea of which way is forward, left, and up. To paint a LiDAR point onto a camera image, you first move it into the camera's frame, then line up the stereo cameras, then project it onto the image plane using the camera's lens settings. The order of those three steps matters. Points behind the camera must be thrown out first, or they will show up in the picture in the wrong place. Skipping the alignment step does not crash anything. It just quietly puts the dots in the wrong spots.
 
 ## Worked Examples
 
@@ -80,7 +84,7 @@ The 3D LiDAR point projects onto pixel $(617, 73)$ in camera 2's image.
 **Q4.** Why must points with $Z \le 0$ be filtered before dividing by $z'$ to get $(u, v)$?
 > **Answer:** Points with $Z = 0$ cause division by zero, and points with $Z < 0$ lie behind the camera yet still divide to finite $(u, v)$ pixel coordinates with inverted signs, creating false ghost projections onto the image.
 
-**Q5.** Why does KITTI store three separate matrices ($T_{\text{velo}}^{\text{cam}}$, $R_{\text{rect}}^{(0)}$, $P_{\text{rect}}^{(2)}$) rather than one combined matrix?
-> **Answer:** Each matrix reflects a distinct physical calibration stage: extrinsic LiDAR-to-camera mounting ($T_{\text{velo}}^{\text{cam}}$), stereo-rig coplanar rectification ($R_{\text{rect}}^{(0)}$), and per-camera intrinsics plus stereo baseline ($P_{\text{rect}}^{(2)}$), allowing reuse of $T$ and $R$ across all four cameras on the rig.
+**Q5.** Why does KITTI store three separate matrices ($T_{\text{velo}}^{\text{cam}}$, $R_{\text{rect}}^{(0)}$, $P_{\text{rect}}^{(2)} $) rather than one combined matrix?
+> **Answer:** Each matrix reflects a distinct physical calibration stage: extrinsic LiDAR-to-camera mounting ($T_{\text{velo}}^{\text{cam}} $), stereo-rig coplanar rectification ($R_{\text{rect}}^{(0)} $), and per-camera intrinsics plus stereo baseline ($P_{\text{rect}}^{(2)} $), allowing reuse of $T$ and $R$ across all four cameras on the rig.
 
 ---

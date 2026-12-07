@@ -71,17 +71,17 @@ A mean cross-entropy of $1.386\text{ nats}$ gives $\text{PPL} = e^{1.386} = 4.0$
 
 ## Practice Questions
 
-**Q1.** State the relationship between mean per-token cross-entropy (in nats) and perplexity, and compute the perplexity when $\text{CE} = 2.0\text{ nats}$.
+**Q1.** State the relationship between mean per-token cross-entropy (in nats) and perplexity, and say what happens to perplexity when the cross-entropy rises by one nat.
 
-> **Answer:** Perplexity is the exponential of the mean per-token cross-entropy in nats: $\text{PPL} = e^{\text{CE}}$. For $\text{CE} = 2.0\text{ nats}$, $\text{PPL} = e^{2.0} \approx 7.39$.
+> **Answer:** Perplexity is the exponential of the mean per-token cross-entropy in nats: $\text{PPL} = e^{\text{CE}}$. Because of the exponential, every additional nat of cross-entropy multiplies perplexity by $e \approx 2.718$, so equal steps in cross-entropy become multiplicative steps in perplexity.
 
-**Q2.** A model assigns probability $1/50{,}000$ to every token in a $50{,}000$-token vocabulary. Compute its cross-entropy and perplexity, and interpret the result as a branching factor.
+**Q2.** A model assigns the same probability to every token in the vocabulary, so it is no better than uniform guessing. What is its perplexity in terms of the vocabulary size $V$, and how do you interpret that as a branching factor?
 
-> **Answer:** The cross-entropy is $-\ln(1/50{,}000) = \ln(50{,}000) \approx 10.82\text{ nats}$, so $\text{PPL} = e^{\ln(50{,}000)} = 50{,}000$. This equals the full vocabulary size, meaning the model performs no better than uniform random guessing over all $50{,}000$ tokens.
+> **Answer:** A uniform model assigns probability $1/V$ to each token, so its cross-entropy is $\ln V$ nats and $\text{PPL} = e^{\ln V} = V$. The effective branching factor equals the full vocabulary: at every step the model behaves as if all $V$ tokens were equally likely, so it has learned nothing about the text.
 
-**Q3.** Construct a concrete numerical example showing how Model A can achieve a lower per-token perplexity than Model B on the exact same $100$-byte passage even though Model B assigns a higher total probability to the text.
+**Q3.** Explain how Model A can achieve a lower per-token perplexity than Model B on the exact same passage even though Model B assigns a higher total probability to the text.
 
-> **Answer:** Suppose Model A segments the $100$-byte passage into $60$ tokens with per-token $\text{PPL} = 5$, while Model B segments the same passage into $30$ tokens with per-token $\text{PPL} = 12$. Model A's total negative log-likelihood is $60 \ln(5) \approx 96.57\text{ nats}$ (joint probability $e^{-96.57}$), whereas Model B's total negative log-likelihood is $30 \ln(12) \approx 74.55\text{ nats}$ (joint probability $e^{-74.55}$). Model B assigns a much higher total probability to the passage despite having a worse per-token perplexity ($12 > 5$).
+> **Answer:** Per-token perplexity divides the total negative log-likelihood by the number of tokens $N$, and $N$ depends on the tokenizer. If Model A uses a finer tokenizer, it splits the passage into more, shorter and easier-to-predict tokens, so the same total surprise is spread over a larger denominator and the per-token value drops. Model B can still give the whole passage a higher joint probability. This is why per-token perplexity cannot be compared across tokenizers and bits per byte is used instead.
 
 **Q4.** Why must perplexity be measured on held-out text rather than the training corpus, and what fails if training data leaks into the test set?
 

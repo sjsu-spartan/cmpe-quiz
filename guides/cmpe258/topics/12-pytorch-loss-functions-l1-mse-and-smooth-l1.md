@@ -30,7 +30,7 @@ $$
 \end{cases}
 $$
 
-- **Strengths and Weaknesses:** Because the penalty grows linearly with the error and its gradient magnitude is constant ($\pm 1$), L1 loss is **robust to outliers and noisy data**. However, its derivative is discontinuous at $x_n - y_n = 0$ and never shrinks as the prediction approaches the target, which can cause oscillations around the minimum during gradient descent with a fixed learning rate.
+- **Strengths and Weaknesses:** Because the penalty grows linearly with the error and its gradient magnitude is constant ($\pm 1 $), L1 loss is **insensitive to outliers and noisy data**. However, its derivative is discontinuous at $x_n - y_n = 0$ and never shrinks as the prediction approaches the target, which can cause oscillations around the minimum during gradient descent with a fixed learning rate.
 
 ### 2. MSE Loss (`nn.MSELoss` - Mean Squared Error / L2 Loss)
 
@@ -59,7 +59,7 @@ $$
 
 Maximizing $\ln L(w)$ is mathematically equivalent to minimizing the sum of squared errors (MSE).
 
-- **Strengths and Weaknesses:** MSE is smooth everywhere and its gradient $2(x_n - y_n)$ naturally approaches zero as the error shrinks, aiding fine convergence. However, because it squares the error, **large errors are penalized disproportionately more while small errors ($< 1$) are suppressed**. Consequently, MSE is **less robust to outliers** than MAE, and on large unnormalized errors it can produce huge gradients that trigger **exploding gradients**.
+- **Strengths and Weaknesses:** MSE is smooth everywhere and its gradient $2(x_n - y_n)$ naturally approaches zero as the error shrinks, aiding fine convergence. However, because it squares the error, **large errors are penalized disproportionately more while small errors ($< 1 $) are suppressed**. Consequently, MSE is **more sensitive to outliers** than MAE, and on large unnormalized errors it can produce huge gradients that trigger **exploding gradients**.
 
 ### 3. Smooth L1 Loss (`nn.SmoothL1Loss`)
 
@@ -84,9 +84,9 @@ $$
 $$
 
 - **Why It Works:**
-  1. **Small errors ($\lvert x_n - y_n \rvert < \beta$):** Uses a squared term, providing smooth, continuous gradients that shrink gracefully toward $0$ near the target and avoid L1's oscillation around zero.
-  2. **Large errors ($\lvert x_n - y_n \rvert \ge \beta$):** Switches to a linear absolute term with gradient capped at $\pm 1$, conferring robustness to outliers and **preventing exploding gradients** when high-error samples occur.
-  3. **Continuity at $\lvert x_n - y_n \rvert = \beta$:** Subtracting $0.5\beta$ in the linear branch ensures both the function value ($0.5\beta$) and the derivative ($\pm 1$) match smoothly at the boundary $\lvert x_n - y_n \rvert = \beta$.
+  1. **Small errors ($\lvert x_n - y_n \rvert < \beta $):** Uses a squared term, providing smooth, continuous gradients that shrink gracefully toward $0$ near the target and avoid L1's oscillation around zero.
+  2. **Large errors ($\lvert x_n - y_n \rvert \ge \beta $):** Switches to a linear absolute term with gradient capped at $\pm 1$, limiting the influence of outliers and **preventing exploding gradients** when high-error samples occur.
+  3. **Continuity at $\lvert x_n - y_n \rvert = \beta$:** Subtracting $0.5\beta$ in the linear branch ensures both the function value ($0.5\beta $) and the derivative ($\pm 1 $) match smoothly at the boundary $\lvert x_n - y_n \rvert = \beta$.
 
 ### Input Domain and `reduction` Parameter
 
@@ -101,8 +101,8 @@ $$
 Imagine coaching an archer aiming at a bullseye:
 
 - **MSE Loss** is an overreacting coach who squares every miss: if you miss by 1 cm, the penalty is $1^2 = 1$, which is gentle; if a gust of wind (an outlier) blows one arrow 10 cm off target, the coach penalizes you $10^2 = 100$ times harder and forces you to yank your bow violently, ruining your aim.
-- **L1 Loss (MAE)** is a calm coach who charges exactly 1 point per centimeter missed, so a 10 cm wind gust only costs 10 points; however, even when you are 0.01 cm from the center, this coach still pushes you with full force ($\pm 1$), making your hands jitter around the bullseye.
-- **Smooth L1 Loss** is the balanced coach: when your arrow is far away ($\ge \beta$), the coach uses the calm linear rule so wind gusts never make you yank the bow; once your arrow is close to the bullseye ($< \beta$), the coach switches to the gentle squared rule so you can smoothly settle right onto the center.
+- **L1 Loss (MAE)** is a calm coach who charges exactly 1 point per centimeter missed, so a 10 cm wind gust only costs 10 points; however, even when you are 0.01 cm from the center, this coach still pushes you with full force ($\pm 1 $), making your hands jitter around the bullseye.
+- **Smooth L1 Loss** is the balanced coach: when your arrow is far away ($\ge \beta $), the coach uses the calm linear rule so wind gusts never make you yank the bow; once your arrow is close to the bullseye ($< \beta $), the coach switches to the gentle squared rule so you can smoothly settle right onto the center.
 
 ## Worked Examples
 
@@ -110,8 +110,8 @@ Imagine coaching an archer aiming at a bullseye:
 
 Suppose a batch of $N = 2$ samples has predictions $x = [1.4, \; 10.0]$ and ground-truth targets $y = [1.0, \; 2.0]$ with $\beta = 1.0$:
 
-- Sample 1 has a small error: $e_1 = x_1 - y_1 = 1.4 - 1.0 = 0.4$ ($\lvert e_1 \rvert = 0.4 < 1.0$).
-- Sample 2 is an outlier error: $e_2 = x_2 - y_2 = 10.0 - 2.0 = 8.0$ ($\lvert e_2 \rvert = 8.0 \ge 1.0$).
+- Sample 1 has a small error: $e_1 = x_1 - y_1 = 1.4 - 1.0 = 0.4$ ($\lvert e_1 \rvert = 0.4 < 1.0 $).
+- Sample 2 is an outlier error: $e_2 = x_2 - y_2 = 10.0 - 2.0 = 8.0$ ($\lvert e_2 \rvert = 8.0 \ge 1.0 $).
 
 **1. `nn.L1Loss`:**
 
@@ -149,7 +149,7 @@ $$
 
 **Q1.** Why is `nn.L1Loss` (MAE) preferred over `nn.MSELoss` when a regression dataset contains corrupted target labels or heavy outliers?
 
-> **Answer:** `nn.MSELoss` squares the residual $(x_n - y_n)^2$, which quadratically amplifies large outlier errors and produces massive gradients ($2(x_n - y_n)$) that pull the model weights toward fitting the outliers at the expense of clean data. `nn.L1Loss` penalizes errors linearly ($\lvert x_n - y_n \rvert$) and has a bounded per-sample gradient magnitude of $\pm 1$ regardless of how far the outlier is, making it much more robust to outliers and noise.
+> **Answer:** `nn.MSELoss` squares the residual $(x_n - y_n)^2$, which quadratically amplifies large outlier errors and produces massive gradients ($2(x_n - y_n) $) that pull the model weights toward fitting the outliers at the expense of clean data. `nn.L1Loss` penalizes errors linearly ($\lvert x_n - y_n \rvert $) and has a bounded per-sample gradient magnitude of $\pm 1$ regardless of how far the outlier is, making it much more robust to outliers and noise.
 
 **Q2.** Write the piecewise formula for `nn.SmoothL1Loss` with hyperparameter $\beta$, and explain how it prevents both exploding gradients and oscillations around zero.
 
@@ -168,15 +168,12 @@ $$
 
 > **Answer:** Assume the target $y$ is generated by $y = f(x; w) + \epsilon$ where the additive noise is i.i.d. Gaussian: $\epsilon \sim \mathcal{N}(0, \sigma^2)$. The conditional probability density for observation $n$ is $p(y_n \mid x_n; w) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(y_n - f(x_n; w))^2}{2\sigma^2}\right)$. Taking the log-likelihood over $N$ samples gives $\ln L(w) = -\frac{N}{2}\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{n=1}^N (y_n - f(x_n; w))^2$. Because the first term and $\sigma^2 > 0$ are constants with respect to $w$, maximizing $\ln L(w)$ is equivalent to minimizing $\sum_{n=1}^N (y_n - f(x_n; w))^2$, which is the MSE objective.
 
-**Q4.** For a single sample with prediction $\hat{y} = 0.5$, target $y = 2.5$, and $\beta = 1.0$, compute the exact loss value and the gradient $\frac{\partial l}{\partial \hat{y}}$ for (a) L1Loss, (b) MSELoss, and (c) SmoothL1Loss.
+**Q4.** A sample has a large residual (larger than $\beta$). Compare how L1Loss, MSELoss, and SmoothL1Loss behave on it in terms of loss growth and gradient, and say which one risks unstable training.
 
-> **Answer:** Here the error is $e = \hat{y} - y = 0.5 - 2.5 = -2.0$, so $\lvert e \rvert = 2.0$.
-> - **(a) L1Loss:** $l = \lvert -2.0 \rvert = 2.0$, and $\frac{\partial l}{\partial \hat{y}} = \text{sign}(-2.0) = -1.0$.
-> - **(b) MSELoss:** $l = (-2.0)^2 = 4.0$, and $\frac{\partial l}{\partial \hat{y}} = 2(-2.0) = -4.0$.
-> - **(c) SmoothL1Loss ($\beta = 1.0$):** Since $\lvert e \rvert = 2.0 \ge 1.0$, we use the linear branch: $l = \lvert -2.0 \rvert - 0.5(1.0) = 1.5$, and $\frac{\partial l}{\partial \hat{y}} = \text{sign}(-2.0) = -1.0$.
+> **Answer:** MSELoss grows quadratically and its gradient $2(x_n - y_n)$ grows with the error, so a large residual produces a huge gradient and risks exploding gradients. L1Loss grows linearly and its gradient is bounded at $\pm 1$. SmoothL1Loss uses the linear branch $\lvert x_n - y_n \rvert - 0.5\beta$ for large residuals, so its gradient is also capped at $\pm 1$. MSE is the one that risks unstable training.
 
 **Q5.** If you change a loss criterion from `nn.MSELoss(reduction='mean')` to `nn.MSELoss(reduction='sum')` while using a batch size of $N = 64$ and SGD, how does that affect the gradient magnitude and how would you adjust the learning rate $\eta$ to keep the exact same parameter update?
 
-> **Answer:** Switching from `reduction='mean'` to `reduction='sum'` removes the $\frac{1}{N}$ factor from the loss and therefore multiplies all parameter gradients by $N = 64$. To produce the exact same parameter update step $\Delta \theta = -\eta \nabla \mathcal{L}$, you must divide the learning rate $\eta$ by $64$ ($\eta_{\text{new}} = \eta / 64$).
+> **Answer:** Switching from `reduction='mean'` to `reduction='sum'` removes the $\frac{1}{N}$ factor from the loss and therefore multiplies all parameter gradients by $N = 64$. To produce the exact same parameter update step $\Delta \theta = -\eta \nabla \mathcal{L}$, you must divide the learning rate $\eta$ by $64$ ($\eta_{\text{new}} = \eta / 64 $).
 
 ---

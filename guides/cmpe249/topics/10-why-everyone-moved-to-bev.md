@@ -22,6 +22,10 @@ A unified BEV frame also simplifies multi-sensor fusion. Once camera features an
 - **Foundational BEV model family:** LSS (depth-distribution lifting), BEVDet (camera-based BEV detection), BEVFormer (spatiotemporal BEV Transformer queries), BEVFusion (camera-LiDAR BEV feature fusion), TransFusion (Transformer-based LiDAR-camera fusion), and 3D occupancy networks (dense free/occupied space modeling).
 - **Functional vs. cosmetic representation:** BEV does not eliminate the planning module or sensor calibration requirements; instead, it gives downstream planners a distance-invariant, unified metric space.
 
+### ELI5
+
+A front camera sees the world like a photo. Far cars look tiny, near cars block the ones behind them, and parallel lanes seem to meet at a point. Planning needs a map seen from above, where a car is the same size at any distance and objects, lanes, and paths share one coordinate system. Bird's-eye-view perception redraws what the sensors see onto that top-down grid. Camera and LiDAR data can then be combined on the same grid before the task heads run.
+
 ## Worked Examples
 
 ### Front-View Scale Variation vs. Distance-Invariant BEV Scale
@@ -38,7 +42,7 @@ Now compare its size in the image plane against its footprint on a BEV grid with
 | $20\text{ m}$ | $1000 \times 2.0 / 20 = 100\text{ px}$ | $2.0 / 0.5 = 4\text{ cells}$ |
 | $50\text{ m}$ | $1000 \times 2.0 / 50 = 40\text{ px}$ | $2.0 / 0.5 = 4\text{ cells}$ |
 
-- In the front-view image plane, moving from $10\text{ m}$ to $50\text{ m}$ shrinks the vehicle by $5\times$ (from $200\text{ px}$ down to $40\text{ px}$), forcing image-plane detectors and planners to cope with drastic scale variation.
+- In the front-view image plane, moving from $10\text{ m}$ to $50\text{ m}$ shrinks the vehicle by $5\times$ (from $200\text{ px}$ down to $40\text{ px} $), forcing image-plane detectors and planners to cope with drastic scale variation.
 - In BEV, the vehicle spans exactly $4$ grid cells at every distance, matching the metric ground plane used for lane keeping, gap evaluation, and collision checking.
 
 ## Practice Questions
@@ -59,8 +63,8 @@ Now compare its size in the image plane against its footprint on a BEV grid with
 
 > **Answer:** Cameras produce dense 2D semantic pixels in perspective coordinates while LiDAR produces sparse 3D geometric points in ego coordinates. Projecting both modalities into one common BEV spatial grid aligns camera semantics with LiDAR geometry at matching ground-plane cells, enabling feature-level fusion before task heads run.
 
-**Q5.** A $2.0\text{ m}$ wide vehicle is observed at $10\text{ m}$ and $50\text{ m}$ by a camera with $f = 1000\text{ px}$. Compare its image-plane pixel width against its cell width in a $0.5\text{ m/cell}$ BEV grid.
+**Q5.** How does the apparent size of a fixed-width vehicle change with distance in a front-view image compared with a metric BEV grid, and why does BEV remove the difference?
 
-> **Answer:** In the image plane, its width drops from $1000 \times 2.0 / 10 = 200\text{ px}$ at $10\text{ m}$ to $1000 \times 2.0 / 50 = 40\text{ px}$ at $50\text{ m}$, a $5\times$ scale drop. In the $0.5\text{ m/cell}$ BEV grid, it occupies $2.0 / 0.5 = 4\text{ cells}$ at both distances, illustrating why BEV removes distance-dependent scale distortion.
+> **Answer:** In the image plane the pixel width scales as $fW / Z$, so it shrinks in inverse proportion to distance. In a BEV grid with uniform metric cells the vehicle covers the same number of cells at any distance. BEV removes the difference because its cells have a fixed physical size on the ground plane, independent of depth.
 
 ---

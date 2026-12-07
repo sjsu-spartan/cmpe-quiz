@@ -6,7 +6,7 @@
 
 Camera-only 3D object detection architectures fall into three primary families: depth-lifted BEV grids (such as BEVDet and BEVDepth), dense BEV query transformers (such as BEVFormer), and sparse object-centric query detectors (such as DETR3D, PETR, StreamPETR, and Sparse4D). DETR3D carries the end-to-end set-prediction paradigm of 2D DETR directly into 3D multi-camera space.
 
-Rather than lifting every image pixel into a dense 3D frustum or maintaining tens of thousands of dense BEV grid queries, DETR3D maintains a fixed sparse set of learnable 3D object queries (commonly $N = 900$). Each query predicts a 3D reference point in the ego frame, projects that point into all camera views using known calibration matrices, samples 2D multi-scale image features at the projected pixels, and iteratively refines its 3D bounding box through a Transformer decoder. Combined with one-to-one Hungarian matching during training, this design removes dense BEV grids, 3D anchor boxes, and Non-Maximum Suppression (NMS).
+Rather than lifting every image pixel into a dense 3D frustum or maintaining tens of thousands of dense BEV grid queries, DETR3D maintains a fixed sparse set of learnable 3D object queries (commonly $N = 900 $). Each query predicts a 3D reference point in the ego frame, projects that point into all camera views using known calibration matrices, samples 2D multi-scale image features at the projected pixels, and iteratively refines its 3D bounding box through a Transformer decoder. Combined with one-to-one Hungarian matching during training, this design removes dense BEV grids, 3D anchor boxes, and Non-Maximum Suppression (NMS).
 
 ## Key Concepts
 
@@ -21,22 +21,22 @@ $$\mathbf{b} = (x, y, z,\; w, l, h,\; \sin\theta, \cos\theta,\; v_x, v_y,\; c)$$
 $$\mathcal{L}_{\text{dense}} = \mathcal{L}_{\text{focal}}(H, \hat{H}) + \lambda_1 \mathcal{L}_1(b, \hat{b})$$
 
     Because many neighboring grid cells activate around each object, dense detectors decode top-$K$ peaks and rely on NMS to remove duplicates.
-  - **Query-based detectors (e.g., DETR3D):** Maintain a fixed sparse set of $N$ learnable object queries and assign each ground-truth object to exactly one query via one-to-one Hungarian matching ($\sigma^*$). Unmatched queries are trained as "no-object," removing the need for anchor boxes and NMS.
+  - **Query-based detectors (e.g., DETR3D):** Maintain a fixed sparse set of $N$ learnable object queries and assign each ground-truth object to exactly one query via one-to-one Hungarian matching ($\sigma^* $). Unmatched queries are trained as "no-object," removing the need for anchor boxes and NMS.
 - **Three camera-only families and their primary risks.**
   - **Depth-lifted BEV (BEVDet, BEVDepth):** Explicit per-pixel depth distribution; primary risk is depth discretization and lifting error.
   - **BEV query transformer (BEVFormer):** Metric grid with spatial cross-attention; primary risk is dense query compute and memory cost.
   - **Object-centric queries (DETR3D, PETR, StreamPETR, Sparse4D):** Sparse 3D reference points or 3D position embeddings; primary risk is query initialization and reference-point accuracy.
   - No family eliminates projective depth ambiguity; each chooses where in the pipeline to represent and resolve it.
-- **Per-query 3D reference point.** DETR3D maintains a learnable query embedding table of shape $(N_q, C)$ (for example, $N_q = 900$). For each query $\mathbf{q}_i$, a linear/MLP head predicts a 3D reference point $\mathbf{c}_i = (x_i, y_i, z_i)$ in the ego vehicle's 3D coordinate system. In typical implementations, predicted coordinates are stored in normalized $[0, 1]^3$ form with tensor shape $(B, N_q, 3)$ and rescaled to metric ego-frame scene bounds before camera projection.
+- **Per-query 3D reference point.** DETR3D maintains a learnable query embedding table of shape $(N_q, C)$ (for example, $N_q = 900 $). For each query $\mathbf{q}_i$, a linear/MLP head predicts a 3D reference point $\mathbf{c}_i = (x_i, y_i, z_i)$ in the ego vehicle's 3D coordinate system. In typical implementations, predicted coordinates are stored in normalized $[0, 1]^3$ form with tensor shape $(B, N_q, 3)$ and rescaled to metric ego-frame scene bounds before camera projection.
 - **Top-down camera projection and feature sampling.** Instead of back-projecting every image pixel into 3D, DETR3D reverses the flow and projects each sparse 3D reference point into camera $k$ using camera intrinsics $\mathbf{K}_k$ and the ego-to-camera extrinsic transform $\mathbf{T}_{\text{ego}\to\text{cam}_k}$:
 
 $$\begin{bmatrix} u \\ v \\ w \end{bmatrix} = \mathbf{K}_k \, \mathbf{T}_{\text{ego}\to\text{cam}_k} \begin{bmatrix} x_i \\ y_i \\ z_i \\ 1 \end{bmatrix}, \qquad u' = \frac{u}{w}, \qquad v' = \frac{v}{w}$$
 
   Bilinear sampling then extracts the 2D multi-scale image feature at the projected pixel coordinate: $\mathbf{f}_{i,k} = \mathbf{F}_k(u', v')$.
-- **Multi-view aggregation.** When a 3D reference point projects inside the image bounds of multiple overlapping cameras (valid views with $w > 0$), the sampled feature vectors $\mathbf{f}_{i,k}$ are averaged or summed across valid cameras into a single feature vector $\mathbf{f}_i$ for query $\mathbf{q}_i$.
+- **Multi-view aggregation.** When a 3D reference point projects inside the image bounds of multiple overlapping cameras (valid views with $w > 0 $), the sampled feature vectors $\mathbf{f}_{i,k}$ are averaged or summed across valid cameras into a single feature vector $\mathbf{f}_i$ for query $\mathbf{q}_i$.
 - **Iterative decoder refinement.** Across decoder layers $t = 0, \dots, L-1$, each query updates its representation using its previous state and the features sampled at its projected reference point $\pi(\mathbf{q}_i^{(t)})$:
 
-$$\mathbf{q}_i^{(t+1)} = \operatorname{Decoder}\!\left(\mathbf{q}_i^{(t)},\; \operatorname{Sample}\!\left(\mathbf{F}^{\text{cam}},\; \pi(\mathbf{q}_i^{(t)})\right)\right)$$
+$$\mathbf{q}_i^{(t+1)} = \mathrm{Decoder}\!\left(\mathbf{q}_i^{(t)},\; \mathrm{Sample}\!\left(\mathbf{F}^{\text{cam}},\; \pi(\mathbf{q}_i^{(t)})\right)\right)$$
 
   Each updated query predicts an updated 3D reference point and refined 3D box parameters for the next layer.
 - **Projective ray ambiguity and reference-point risk.** Because a single camera pixel fixes only a 3D ray and not metric depth, a query must infer depth from 2D appearance cues and multi-view overlap. If a query's predicted 3D reference point $\mathbf{c}_i$ is inaccurate, its 2D projection lands outside the target object on road or sky, providing uninformative features to the decoder update.
@@ -47,7 +47,7 @@ A DETR3D query is a learned hypothesis that an object might sit at a particular 
 
 ## Worked Examples
 
-**Example 1: Pinhole projection of a 3D reference point and ray ambiguity.** Suppose camera $k$ has an image resolution of $1600 \times 900$, identity extrinsics ($\mathbf{T}_{\text{ego}\to\text{cam}_k} = \mathbf{I}$), and intrinsic matrix:
+**Example 1: Pinhole projection of a 3D reference point and ray ambiguity.** Suppose camera $k$ has an image resolution of $1600 \times 900$, identity extrinsics ($\mathbf{T}_{\text{ego}\to\text{cam}_k} = \mathbf{I} $), and intrinsic matrix:
 
 $$\mathbf{K} = \begin{bmatrix} 1000 & 0 & 800 \\ 0 & 1000 & 450 \\ 0 & 0 & 1 \end{bmatrix}$$
 
@@ -71,11 +71,11 @@ This count isolates geometric projection operations only; total runtime and accu
 
 **Q1.** Why does DETR3D project sparse 3D reference points into 2D image features instead of lifting every 2D image pixel into 3D space?
 
-> **Answer:** Lifting every image pixel across multiple high-resolution cameras and discrete depth bins creates a massive 3D frustum tensor and dense BEV grid, incurring heavy memory and compute overhead and exposing the detector to discrete depth-bin quantization errors. DETR3D reverses the geometric flow by allocating computation only to a small fixed set of $N$ 3D reference points (such as $900$), projecting them into 2D images via known camera calibration and sampling features directly without constructing a dense BEV grid.
+> **Answer:** Lifting every image pixel across multiple high-resolution cameras and discrete depth bins creates a massive 3D frustum tensor and dense BEV grid, incurring heavy memory and compute overhead and exposing the detector to discrete depth-bin quantization errors. DETR3D reverses the geometric flow by allocating computation only to a small fixed set of $N$ 3D reference points (such as $900 $), projecting them into 2D images via known camera calibration and sampling features directly without constructing a dense BEV grid.
 
-**Q2.** Given $\mathbf{K} = \begin{bmatrix} 1000 & 0 & 800 \\ 0 & 1000 & 450 \\ 0 & 0 & 1 \end{bmatrix}$ and camera-frame point $(2.0, 1.0, 10.0)\text{ m}$, compute $(u', v')$ and explain how the perspective divide $w$ demonstrates monocular ray ambiguity.
+**Q2.** Explain how the perspective divide by $w$ in DETR3D's camera projection demonstrates monocular ray ambiguity.
 
-> **Answer:** Computing $\mathbf{K}[2, 1, 10]^\top$ gives $u = 10{,}000$, $v = 5{,}500$, and $w = 10$, so $(u', v') = (1000, 550)$. Dividing by depth $w$ makes the projected pixel invariant to any positive scaling $(\alpha x, \alpha y, \alpha z)$ of the 3D point (for instance, $(4.0, 2.0, 20.0)\text{ m}$ also projects to $(1000, 550)$). Because all points along the same ray map to the same pixel, a single camera view constrains the ray direction but leaves depth ambiguous.
+> **Answer:** Dividing by the depth term $w$ makes the projected pixel invariant to any positive scaling $(\alpha x, \alpha y, \alpha z)$ of the 3D point (Worked Example 1 shows a point at twice the distance landing on the same pixel). Because all points along the same ray map to the same pixel, a single camera view constrains the ray direction but leaves depth ambiguous.
 
 **Q3.** Explain why query initialization and reference-point accuracy are the primary architectural risks for object-centric query detectors like DETR3D.
 
@@ -85,8 +85,8 @@ This count isolates geometric projection operations only; total runtime and accu
 
 > **Answer:** A dense CenterPoint-style detector supervises a 2D BEV heatmap near object centers using focal loss plus an $L_1$ box regression term. Because multiple adjacent grid cells fire on the same object, inference decodes top-$K$ peaks and applies NMS to suppress overlapping duplicates. DETR3D instead uses a fixed sparse set of queries paired one-to-one with ground-truth objects via Hungarian matching; all unmatched queries are supervised as "no-object," training the model not to emit duplicate boxes and eliminating the need for NMS.
 
-**Q5.** Compare the number of query-to-camera projections per layer for DETR3D ($900$ queries, $6$ cameras) versus a dense $200 \times 200$ BEV grid ($6$ cameras), and state two important factors this projection count omits.
+**Q5.** Why does DETR3D need far fewer query-to-camera projections per layer than a dense BEV grid, and what two important factors does the projection count omit?
 
-> **Answer:** DETR3D performs $900 \times 6 = 5{,}400$ projections per layer, while a $200 \times 200$ dense BEV grid performs $40{,}000 \times 6 = 240{,}000$ projections (about $44.4\times$ more). However, counting projections alone omits (1) the cost of multi-scale bilinear sampling, query self-attention ($O(N_q^2)$), and backbone feature extraction, and (2) downstream detection accuracy and recall (for example, dense BEV grids can also serve dense tasks like BEV segmentation directly).
+> **Answer:** Projection count scales with the number of queries times the number of cameras, and a small fixed set of object queries is much smaller than the cells of a dense BEV grid (see Worked Example 2). However, counting projections alone omits (1) the cost of multi-scale bilinear sampling, query self-attention ($O(N_q^2) $), and backbone feature extraction, and (2) downstream detection accuracy and recall (for example, dense BEV grids can also serve dense tasks like BEV segmentation directly).
 
 ---

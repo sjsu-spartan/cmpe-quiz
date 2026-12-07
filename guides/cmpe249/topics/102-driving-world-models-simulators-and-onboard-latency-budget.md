@@ -127,18 +127,18 @@ A short test: a simulator must match the policy's sensor interface (Waymo, camer
 
 > **Answer:** Total latency equals sensor encoding plus context and reasoning plus action sampling plus runtime overhead. For a diffusion action expert, the action sampling term is the number of steps times the time per step.
 
-**Q2.** Sensor encoding takes 18 ms, reasoning 35 ms, action sampling is 4 steps at 3 ms each, and overhead is 5 ms. Compute the total and the frame rate.
+**Q2.** For a diffusion action expert with $K$ steps, how is the action sampling term computed, and how does the frame rate follow from the total latency?
 
-> **Answer:** Action sampling is $4 \times 3 = 12$ ms. Total is $18 + 35 + 12 + 5 = 70$ ms, so the rate is $1000 / 70 \approx 14.3$ FPS.
+> **Answer:** The action term is $K$ times the time per step, because the steps run one after another. With one plan per cycle, the frame rate is $1000 / t_{\text{total}}$ with the time in milliseconds, so lowering any of the four terms raises the rate.
 
-**Q3.** In Q2, cutting diffusion steps from 4 to 2 saves how many milliseconds and what percent of the total? Compare with halving reasoning time.
+**Q3.** Why does the deck say that reducing diffusion steps addresses only one part of the deployment cost, and which term should you look at first?
 
-> **Answer:** Two steps save $2 \times 3 = 6$ ms, which is $6 / 70 \approx 8.6\%$. Halving reasoning saves $17.5$ ms, which is $25\%$. Reasoning offers about 2.9 times the saving, matching the deck's point that fewer diffusion steps address only one part of the cost.
+> **Answer:** Fewer steps shorten only the action sampling term. Sensor encoding, context and reasoning, and runtime overhead are separate terms in the sum. The largest term gives the largest saving for the same fractional cut, which in the note's illustrative pipeline is reasoning, so measure all four terms on the target hardware before optimizing one.
 
 **Q4.** Name the two XPENG systems on the deck and state how their roles differ.
 
 > **Answer:** X-World is a controllable multi-camera video simulator that generates future observations conditioned on camera history and proposed actions, supporting VLA development and evaluation. X-Mind embeds a predictive world representation inside the driving model so the planner can read a compact predicted future. X-World generates simulator observations, X-Mind supplies predictive representations.
 
-**Q5.** A policy passes 47 of 50 replayed clips before a change and 49 of 50 after. Give both pass rates and say whether the result shows a reliable gain.
+**Q5.** A policy passes slightly more replayed clips after a change, in a suite of 50 clips. Does that show a reliable gain?
 
-> **Answer:** $94\%$ before and $98\%$ after, a 4 point gain from 2 clips. With 50 clips, a Wilson or binomial interval would be wide and the two intervals would overlap, so it does not show a reliable gain (background, not on the slides).
+> **Answer:** Not by itself. With only 50 clips, a couple of clips decide the result, and a Wilson or binomial interval on each pass rate would be wide and overlap (background, not on the slides). It is a hint to investigate. More clips, repeated runs, and a leakage check would strengthen the claim.

@@ -148,13 +148,13 @@ Three of the four rows are public material about ideas or workflow. Only the pro
 
 > **Answer:** Perception grounding, reasoning with instructions (DriveGPT), action generation (diffusion or transformer decoding of continuous trajectories), and self-reflection. Self-reflection, where the model predicts explanations for its chosen action, happens during training.
 
-**Q3.** An autoregressive planning head emits 6 waypoints with 2 coordinates each, 256 bins per coordinate. How many tokens per plan, how many sequential steps, and what is the per-token vocabulary? How many outputs does a regression head have?
+**Q3.** For an autoregressive planning head, how are the number of tokens per plan and the number of sequential decoding steps determined, and how does a regression head differ?
 
-> **Answer:** $6 \times 2 = 12$ tokens, 12 sequential steps, and a 256-entry vocabulary per token (under the shared-vocabulary assumption). A regression head has 12 continuous outputs in a single pass.
+> **Answer:** The plan has waypoints times coordinates tokens, decoded one at a time, so the sequential steps equal the token count, and each step is a softmax over the bin vocabulary (under the shared-vocabulary assumption). A regression head produces all its continuous outputs in a single forward pass, with no vocabulary and no quantization.
 
-**Q4.** A diffusion expert uses $K = 10$ steps over a 12-dimensional vector. Compare its sequential steps with the 12-step token head and say which one scales with plan length.
+**Q4.** Why does an autoregressive token head's step count grow with plan length while a diffusion expert's does not?
 
-> **Answer:** Diffusion needs 10 sequential evaluations against 12 for tokens. Token steps grow as $N \cdot D$, so 12 waypoints give 24 steps, while diffusion stays at $K = 10$ and each step just processes a larger vector.
+> **Answer:** Token steps grow as $N \cdot D$, one per coordinate, so a longer plan needs proportionally more steps. A diffusion expert runs a fixed $K$ evaluations over the whole vector, so a longer plan only makes each step process a larger vector.
 
 **Q5.** Using the deck's Li Auto table, why can a result in the MindVLA-U1 preprint not be taken as a description of Li Auto's shipped driving software?
 

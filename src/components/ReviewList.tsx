@@ -138,6 +138,12 @@ export function ReviewList({ answers, onGradeExamSA, onOpenStudyGuide }: ReviewL
             ) : (
               a.question.explanation && <p className="review-explanation">{a.question.explanation}</p>
             )}
+            {a.question.eli5 && (
+              <div className="eli5-box">
+                <div className="eli5-title">ELI5</div>
+                <div className="eli5-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(a.question.eli5) }} />
+              </div>
+            )}
             {a.pendingSelfGrade && onGradeExamSA && (
               <div className="self-grade">
                 <button className="btn-grade got-it" onClick={() => onGradeExamSA(a.qIndex, true)}>

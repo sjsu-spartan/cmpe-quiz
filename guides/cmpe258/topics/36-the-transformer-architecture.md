@@ -24,12 +24,12 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^T}{\sqrt{d_k}}\rig
 
 $$\mathbb{E}[q \cdot k] = 0, \quad \text{Var}(q \cdot k) = d_k, \quad \text{StdDev}(q \cdot k) = \sqrt{d_k}$$
 
-  When $d_k$ is large (for example, $d_k = 64$ or $512$), unscaled dot products grow large in magnitude, pushing the softmax function into saturated regions where one entry approaches $1.0$, all other entries approach $0.0$, and **softmax gradients become extremely small (vanish)**. Dividing by $\sqrt{d_k}$ restores **unit variance** ($\text{Var}\!\left(\frac{q \cdot k}{\sqrt{d_k}}\right) = \frac{d_k}{(\sqrt{d_k})^2} = 1$), keeping softmax in a well-behaved gradient regime.
+  When $d_k$ is large (for example, $d_k = 64$ or $512$), unscaled dot products grow large in magnitude, pushing the softmax function into saturated regions where one entry approaches $1.0$, all other entries approach $0.0$, and **softmax gradients become extremely small (vanish)**. Dividing by $\sqrt{d_k}$ restores **unit variance** ($\text{Var}\!\left(\frac{q \cdot k}{\sqrt{d_k}}\right) = \frac{d_k}{(\sqrt{d_k})^2} = 1 $), keeping softmax in a well-behaved gradient regime.
   - **Common Trap:** Do **not** divide by $d_k$ (which would over-shrink variance to $1/d_k$ and flatten softmax to near-uniform weights); always divide by $\sqrt{d_k}$.
 
 ### 2. Positional Encoding (Sinusoidal Frequencies)
 
-Because dot-product self-attention is **permutation invariant** (it has no built-in notion of token order, so *"Man bites Dog"* and *"Dog bites Man"* look identical to $Q K^T$ without position info), the Transformer adds an explicit **Positional Encoding ($PE$)** vector of dimension $d_{\text{model}}$ to each input token embedding:
+Because dot-product self-attention is **permutation invariant** (it has no built-in notion of token order, so *"Man bites Dog"* and *"Dog bites Man"* look identical to $Q K^T$ without position info), the Transformer adds an explicit **Positional Encoding ($PE $)** vector of dimension $d_{\text{model}}$ to each input token embedding:
 
 $$X_{\text{input}} = \text{TokenEmbedding}(X) + PE$$
 
@@ -75,15 +75,15 @@ $$\text{Output} = \text{LayerNorm}\!\left(x + \text{Sublayer}(x)\right)$$
 
 **Why the Transformer Encoder Is Fully Parallelizable:**
 
-Unlike an RNN (which must wait for step $t - 1$ before computing step $t$), self-attention computes scores for all token positions simultaneously via matrix multiplications ($Q K^T$), and both the FFN and LayerNorm operate independently across token positions. Thus, the entire input sequence is processed in parallel during training. (Computational complexity per layer is $O(n^2 \cdot d_{\text{model}})$ with respect to sequence length $n$.)
+Unlike an RNN (which must wait for step $t - 1$ before computing step $t$), self-attention computes scores for all token positions simultaneously via matrix multiplications ($Q K^T $), and both the FFN and LayerNorm operate independently across token positions. Thus, the entire input sequence is processed in parallel during training. (Computational complexity per layer is $O(n^2 \cdot d_{\text{model}})$ with respect to sequence length $n$.)
 
 ### 5. Transformer Decoder Block (Masked Self-Attention + Cross-Attention)
 
 While each Encoder block has **2** sub-layers, each Transformer **Decoder** block has **3** sub-layers (each wrapped with `LayerNorm(x + Sublayer(x))`):
 
 1. **Masked Multi-Head Self-Attention:**
-   - During training, the entire target sequence is available in the batch, but when predicting the token at position $t$, the decoder must **not cheat by looking at future tokens** ($> t$).
-   - **Causal Masking:** Before applying softmax, alignment scores $e_{t,j}$ for all future positions $j > t$ are set to $-\infty$ (so $\exp(-\infty) = 0$ after softmax). This ensures the decoder's self-attention **only interacts with past and present positions ($\le t$)**, preserving autoregressive causality while still allowing parallel training across all target positions.
+   - During training, the entire target sequence is available in the batch, but when predicting the token at position $t$, the decoder must **not cheat by looking at future tokens** ($> t $).
+   - **Causal Masking:** Before applying softmax, alignment scores $e_{t,j}$ for all future positions $j > t$ are set to $-\infty$ (so $\exp(-\infty) = 0$ after softmax). This ensures the decoder's self-attention **only interacts with past and present positions ($\le t $)**, preserving autoregressive causality while still allowing parallel training across all target positions.
 2. **Encoder-Decoder Multi-Head Attention (Cross-Attention, NOT Self-Attention):**
    - Queries $Q$ come from the **decoder's** previous sub-layer vectors $x$.
    - Keys $K$ and Values $V$ come from the **encoder's** output context vectors $c$.
@@ -92,8 +92,8 @@ While each Encoder block has **2** sub-layers, each Transformer **Decoder** bloc
 
 ### ELI5
 
-- **Scaled Dot-Product ($\sqrt{d_k}$):** Imagine grading an exam with $512$ questions where each question adds $+1$ or $-1$ to the raw score. Without dividing by $\sqrt{512} \approx 22.6$, the top student's score looks like $+400$ and the second-place student looks like $+380$, and when you plug those huge numbers into `softmax`, the top student gets $99.9999999\%$ of the prize and everyone else gets $0\%$. Dividing by $\sqrt{d_k}$ keeps the scores on a normal scale so softmax shares attention smoothly across all relevant words.
-- **Multi-Head Attention:** Instead of hiring one generalist detective to read a sentence with a single 512-watt flashlight, you hire $8$ specialist detectives (**8 heads**), each with a 64-watt flashlight ($8 \times 64 = 512$ total watts, same electricity bill). Detective 1 looks for grammar, Detective 2 looks for who *"it"* refers to, Detective 3 looks for tone, and at the end they staple their notes together (`Concat`) and write a joint report ($W^O$).
+- **Scaled Dot-Product ($\sqrt{d_k} $):** Imagine grading an exam with $512$ questions where each question adds $+1$ or $-1$ to the raw score. Without dividing by $\sqrt{512} \approx 22.6$, the top student's score looks like $+400$ and the second-place student looks like $+380$, and when you plug those huge numbers into `softmax`, the top student gets $99.9999999\%$ of the prize and everyone else gets $0\%$. Dividing by $\sqrt{d_k}$ keeps the scores on a normal scale so softmax shares attention smoothly across all relevant words.
+- **Multi-Head Attention:** Instead of hiring one generalist detective to read a sentence with a single 512-watt flashlight, you hire $8$ specialist detectives (**8 heads**), each with a 64-watt flashlight ($8 \times 64 = 512$ total watts, same electricity bill). Detective 1 looks for grammar, Detective 2 looks for who *"it"* refers to, Detective 3 looks for tone, and at the end they staple their notes together (`Concat`) and write a joint report ($W^O $).
 - **Masked Decoder Attention:** When a student takes a practice test where the answer key is printed on the same page, **causal masking** puts a piece of cardboard over answers $t + 1, t + 2, \dots$ so when answering question $t$, the student can only see questions $1$ through $t$.
 
 ---
@@ -139,11 +139,11 @@ $$\frac{Q K^T}{\sqrt{2}} \approx \begin{bmatrix}
 
 **Step 3: Apply Softmax Row-Wise**
 
-For Row 1 ($[0.7071, 0]$), $e^{0.7071} \approx 2.0281$ and $e^0 = 1.0000$, sum $= 3.0281$:
+For Row 1 ($[0.7071, 0] $), $e^{0.7071} \approx 2.0281$ and $e^0 = 1.0000$, sum $= 3.0281$:
 
 $$\text{softmax}([0.7071, 0]) = \left[\frac{2.0281}{3.0281},\, \frac{1.0000}{3.0281}\right] \approx [0.6698,\, 0.3302]$$
 
-By symmetry, Row 2 ($\text{softmax}([0, 0.7071])$) is $[0.3302,\, 0.6698]$:
+By symmetry, Row 2 ($\text{softmax}([0, 0.7071]) $) is $[0.3302,\, 0.6698]$:
 
 $$A = \begin{bmatrix}
 0.6698 & 0.3302 \\
@@ -169,10 +169,10 @@ $$\text{Output} = A V = \begin{bmatrix}
 
 **Given:**
 
-A Transformer uses $d_{\text{model}} = 512$ and $h = 8$ attention heads on an input sequence of length $n = 10$ ($X \in \mathbb{R}^{10 \times 512}$). Trace the matrix dimensions through Multi-Head Attention:
+A Transformer uses $d_{\text{model}} = 512$ and $h = 8$ attention heads on an input sequence of length $n = 10$ ($X \in \mathbb{R}^{10 \times 512} $). Trace the matrix dimensions through Multi-Head Attention:
 
 1. **Per-Head Dimension:** $d_k = d_v = \frac{d_{\text{model}}}{h} = \frac{512}{8} = 64$.
-2. **Per-Head Projections ($i = 1, \dots, 8$):**
+2. **Per-Head Projections ($i = 1, \dots, 8 $):**
    - $Q_i = X W_i^Q \in \mathbb{R}^{10 \times 64}$ (since $W_i^Q \in \mathbb{R}^{512 \times 64}$)
    - $K_i = X W_i^K \in \mathbb{R}^{10 \times 64}$, $V_i = X W_i^V \in \mathbb{R}^{10 \times 64}$
 3. **Per-Head Attention Output:**
@@ -192,7 +192,7 @@ A Transformer uses $d_{\text{model}} = 512$ and $h = 8$ attention heads on an in
 >
 > $$\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^T}{\sqrt{d_k}}\right) V$$
 >
-> If the entries of $q$ and $k$ are independent random variables with mean $0$ and variance $1$, their dot product $q \cdot k = \sum_{i=1}^{d_k} q_i k_i$ has mean $0$ and variance $d_k$ (standard deviation $\sqrt{d_k}$). For large $d_k$, the dot products grow large in magnitude, pushing the softmax function into saturated regions where gradients are extremely small (near zero). Dividing by $\sqrt{d_k}$ restores unit variance ($\text{Var} = 1$) and keeps softmax gradients healthy.
+> If the entries of $q$ and $k$ are independent random variables with mean $0$ and variance $1$, their dot product $q \cdot k = \sum_{i=1}^{d_k} q_i k_i$ has mean $0$ and variance $d_k$ (standard deviation $\sqrt{d_k}$). For large $d_k$, the dot products grow large in magnitude, pushing the softmax function into saturated regions where gradients are extremely small (near zero). Dividing by $\sqrt{d_k}$ restores unit variance ($\text{Var} = 1 $) and keeps softmax gradients healthy.
 
 **Q2.** Why does the Transformer require explicit **Positional Encoding** added to the input embeddings, and why do the sinusoidal positional encoding functions vary their frequency across the embedding dimension index $i$?
 
@@ -216,7 +216,7 @@ A Transformer uses $d_{\text{model}} = 512$ and $h = 8$ attention heads on an in
 > **Answer:**
 > A Transformer Decoder block contains:
 >
-> 1. **Masked Multi-Head Self-Attention:** Applies a causal mask (setting future alignment scores $j > t$ to $-\infty$ before softmax) so that position $t$ can **only interact with past and present outputs ($\le t$)**, preventing the decoder from cheating by looking at future tokens it is supposed to predict.
+> 1. **Masked Multi-Head Self-Attention:** Applies a causal mask (setting future alignment scores $j > t$ to $-\infty$ before softmax) so that position $t$ can **only interact with past and present outputs ($\le t $)**, preventing the decoder from cheating by looking at future tokens it is supposed to predict.
 > 2. **Encoder-Decoder Multi-Head Attention (Cross-Attention):** Unlike the first block, this is **NOT self-attention**; it takes queries $Q$ from the decoder's hidden vectors $x$ and attends over keys $K$ and values $V$ from the **encoder's output context vectors $c$**, allowing the decoder to read from the encoded source sequence.
 > 3. **Position-Wise Feed-Forward Network (FFN)** (with `LayerNorm(x + Sublayer(x))` around all three sub-layers).
 

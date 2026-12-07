@@ -10,21 +10,21 @@ Group Relative Policy Optimization (GRPO) combines three building blocks into a 
 
 - **GRPO objective.** For a prompt $q$ with a group of $G$ sampled responses $\{o_1, \dots, o_G\}$ where response $o_i$ has length $T_i$, the objective in its unnormalized token-sum form is:
 
-$$J_{\text{GRPO}}(\theta) = \frac{1}{G} \sum_{i=1}^{G} \sum_{t=1}^{T_i} \left[ \min\left( \rho_{i,t}(\theta) A_i,\; \operatorname{clip}\left(\rho_{i,t}(\theta), 1 - \varepsilon, 1 + \varepsilon\right) A_i \right) - \beta D_{\text{KL}}\left(\pi_\theta \parallel \pi_{\text{ref}}\right)_t \right]$$
+$$J_{\text{GRPO}}(\theta) = \frac{1}{G} \sum_{i=1}^{G} \sum_{t=1}^{T_i} \left[ \min\left( \rho_{i,t}(\theta) A_i,\; \mathrm{clip}\left(\rho_{i,t}(\theta), 1 - \varepsilon, 1 + \varepsilon\right) A_i \right) - \beta D_{\text{KL}}\left(\pi_\theta \parallel \pi_{\text{ref}}\right)_t \right]$$
 
-- **Group averaging ($\frac{1}{G} \sum_{i=1}^{G}$).** The outer sum averages across the $G$ responses sampled for the same prompt. Normalizing rewards within each group supplies the baseline without a learned critic.
+- **Group averaging ($\frac{1}{G} \sum_{i=1}^{G} $).** The outer sum averages across the $G$ responses sampled for the same prompt. Normalizing rewards within each group supplies the baseline without a learned critic.
 - **Token-level summation and length weighting.** The inner sum runs over every token $t = 1, \dots, T_i$ in response $i$. Without an explicit $\frac{1}{T_i}$ length-normalization factor, longer responses contribute more token terms to the sum than shorter responses with the same advantage. Many implementations (including the original DeepSeekMath formulation) divide each response's inner sum by $T_i$ to weight responses equally regardless of length, whereas removing $\frac{1}{T_i}$ weights every token equally across the group.
-- **Importance probability ratio ($\rho_{i,t}$).** Defined per token as:
+- **Importance probability ratio ($\rho_{i,t} $).** Defined per token as:
 
 $$\rho_{i,t}(\theta) = \frac{\pi_\theta(a_{i,t} \mid s_{i,t})}{\pi_{\text{old}}(a_{i,t} \mid s_{i,t})}$$
 
   It compares the updated policy $\pi_\theta$ against the snapshot $\pi_{\text{old}}$ that generated the rollouts. Immediately after rollout generation, $\pi_\theta = \pi_{\text{old}}$ so $\rho_{i,t} = 1$.
-- **Sequence-level ("shared fate") advantage ($A_i$).** The group advantage $A_i = (r_i - \mu) / \sigma$ has no token index $t$. The same scalar $A_i$ is broadcast to every token $t = 1, \dots, T_i$ in response $i$.
-- **Clipped surrogate objective.** Inherited from PPO, the term $\min(\rho_{i,t} A_i, \operatorname{clip}(\rho_{i,t}, 1 - \varepsilon, 1 + \varepsilon) A_i)$ restricts updates to a trust region (commonly $\varepsilon = 0.2$, giving clip interval $[0.8, 1.2]$). Taking the minimum forms a pessimistic lower bound:
+- **Sequence-level ("shared fate") advantage ($A_i $).** The group advantage $A_i = (r_i - \mu) / \sigma$ has no token index $t$. The same scalar $A_i$ is broadcast to every token $t = 1, \dots, T_i$ in response $i$.
+- **Clipped surrogate objective.** Inherited from PPO, the term $\min(\rho_{i,t} A_i, \mathrm{clip}(\rho_{i,t}, 1 - \varepsilon, 1 + \varepsilon) A_i)$ restricts updates to a trust region (commonly $\varepsilon = 0.2$, giving clip interval $[0.8, 1.2]$). Taking the minimum forms a pessimistic lower bound:
   - When $A_i > 0$ and $\rho_{i,t} > 1 + \varepsilon$, the clipped value $(1 + \varepsilon) A_i$ is smaller than $\rho_{i,t} A_i$, capping further probability increases.
   - When $A_i < 0$ and $\rho_{i,t} < 1 - \varepsilon$, the clipped value $(1 - \varepsilon) A_i$ is more negative than $\rho_{i,t} A_i$, capping further probability decreases.
   - When a token moves in the wrong direction (such as $A_i < 0$ with $\rho_{i,t} > 1 + \varepsilon$, or $A_i > 0$ with $\rho_{i,t} < 1 - \varepsilon$), $\min$ selects the unclipped term so the full corrective gradient remains active.
-- **Token-level KL penalty ($-\beta D_{\text{KL}}$).** Applied directly inside the objective at each token $t$ rather than folded into the reward before advantage normalization. The coefficient $\beta$ controls how tightly $\pi_\theta$ stays anchored to the frozen reference policy $\pi_{\text{ref}}$ to preserve general language capabilities and prevent policy collapse. GRPO implementations commonly use Schulman's nonnegative unbiased per-token estimator:
+- **Token-level KL penalty ($-\beta D_{\text{KL}} $).** Applied directly inside the objective at each token $t$ rather than folded into the reward before advantage normalization. The coefficient $\beta$ controls how tightly $\pi_\theta$ stays anchored to the frozen reference policy $\pi_{\text{ref}}$ to preserve general language capabilities and prevent policy collapse. GRPO implementations commonly use Schulman's nonnegative unbiased per-token estimator:
 
 $$\hat{D}_{\text{KL}}(\pi_\theta \parallel \pi_{\text{ref}})_t = \frac{\pi_{\text{ref}}(a_{i,t} \mid s_{i,t})}{\pi_\theta(a_{i,t} \mid s_{i,t})} - \log \frac{\pi_{\text{ref}}(a_{i,t} \mid s_{i,t})}{\pi_\theta(a_{i,t} \mid s_{i,t})} - 1$$
 
@@ -66,9 +66,9 @@ Both conventions preserve zero sum and identical response ordering; population a
 
 ### Example 2: Clipped surrogate across four token cases (clip = 0.2)
 
-Using the advantages from Example 1 and clip interval $[0.8, 1.2]$, evaluate $\min(\rho A_i, \operatorname{clip}(\rho, 0.8, 1.2) A_i)$:
+Using the advantages from Example 1 and clip interval $[0.8, 1.2]$, evaluate $\min(\rho A_i, \mathrm{clip}(\rho, 0.8, 1.2) A_i)$:
 
-| Case | $A_i$ | $\rho_{i,t}$ | Unclipped ($\rho_{i,t} A_i$) | Clipped ($\operatorname{clip}(\rho_{i,t}) A_i$) | $\min$ (Active Term) |
+| Case | $A_i$ | $\rho_{i,t}$ | Unclipped ($\rho_{i,t} A_i $) | Clipped ($\mathrm{clip}(\rho_{i,t}) A_i $) | $\min$ (Active Term) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | a | $+1.4606$ | $1.3$ | $+1.8988$ | $1.2 \times 1.4606 = +1.7527$ | $+1.7527$ (clipped) |
 | b | $-1.0954$ | $0.7$ | $-0.7668$ | $0.8 \times (-1.0954) = -0.8763$ | $-0.8763$ (clipped) |
@@ -87,19 +87,19 @@ For $r = (0.99, 0.01, 0.99, 0.01)$, $\mu = 0.50$, deviations are $\pm 0.49$, and
 
 **Q1.** Break down each term in the GRPO objective $J_{\text{GRPO}}(\theta)$ and identify which quantities are computed per response versus per token.
 
-> **Answer:** The factor $\frac{1}{G} \sum_{i=1}^G$ averages across the $G$ responses sampled for one prompt, and the inner sum $\sum_{t=1}^{T_i}$ accumulates over all tokens in response $i$. Inside the sum, $\min(\rho_{i,t} A_i, \operatorname{clip}(\rho_{i,t}, 1-\varepsilon, 1+\varepsilon) A_i)$ is the clipped policy surrogate, and $-\beta D_{\text{KL}}(\pi_\theta \parallel \pi_{\text{ref}})_t$ is the KL regularization penalty. The advantage $A_i$ is computed once per response and broadcast to every token, whereas the probability ratio $\rho_{i,t}$ and the KL divergence term vary at every token $t$.
+> **Answer:** The factor $\frac{1}{G} \sum_{i=1}^G$ averages across the $G$ responses sampled for one prompt, and the inner sum $\sum_{t=1}^{T_i}$ accumulates over all tokens in response $i$. Inside the sum, $\min(\rho_{i,t} A_i, \mathrm{clip}(\rho_{i,t}, 1-\varepsilon, 1+\varepsilon) A_i)$ is the clipped policy surrogate, and $-\beta D_{\text{KL}}(\pi_\theta \parallel \pi_{\text{ref}})_t$ is the KL regularization penalty. The advantage $A_i$ is computed once per response and broadcast to every token, whereas the probability ratio $\rho_{i,t}$ and the KL divergence term vary at every token $t$.
 
-**Q2.** Given group rewards $r = (0.9, 0.2, 0.6, 0.3)$, calculate the normalized advantages under the population standard deviation and explain why they always sum to zero.
+**Q2.** Explain why GRPO group advantages always sum to zero for a non-degenerate group, and what that implies about the baseline.
 
-> **Answer:** The mean is $0.5$, the deviations are $+0.4, -0.3, +0.1, -0.2$, the population variance is $0.30 / 4 = 0.075$, and $\sigma = 0.2739$. Dividing each deviation by $0.2739$ gives $+1.4606, -1.0954, +0.3651, -0.7303$. Because deviations around a sample mean always sum to zero ($\sum_i (r_i - \mu) = 0$) and every term is divided by the same positive scalar $\sigma$, the normalized advantages necessarily sum to zero.
+> **Answer:** The advantage is $A_i = (r_i - \mu) / \sigma$. Deviations around the group mean always sum to zero ($\sum_i (r_i - \mu) = 0 $), and every term is divided by the same positive scalar $\sigma$, so the normalized advantages also sum to zero. The group mean therefore acts as a baseline that splits the group into above-average responses (reinforced) and below-average responses (suppressed), with no learned critic involved.
 
-**Q3.** For a token with $A_i = -1.0954$ and probability ratio $\rho_{i,t} = 0.7$ under $\varepsilon = 0.2$, compute the unclipped term, the clipped term, and the value chosen by $\min$. Why is this called a pessimistic bound?
+**Q3.** For a token with negative advantage whose probability ratio $\rho_{i,t}$ has fallen below $1 - \varepsilon$, which branch does the $\min$ in the GRPO surrogate select, and why is this called a pessimistic bound?
 
-> **Answer:** The unclipped product is $0.7 \times (-1.0954) = -0.7668$. Clipping $\rho_{i,t}$ to $[0.8, 1.2]$ gives $0.8$, so the clipped product is $0.8 \times (-1.0954) = -0.8763$. The minimum is $-0.8763$. Because we maximize $J_{\text{GRPO}}$, selecting the lower (more negative) constant $-0.8763$ removes any incentive to push the token probability further below $0.8 \cdot \pi_{\text{old}}$, bounding step size pessimistically.
+> **Answer:** Multiplying by a negative advantage reverses the inequality, so the clipped product $(1 - \varepsilon) A_i$ is more negative than $\rho_{i,t} A_i$ and the $\min$ selects the clipped branch. Because we maximize $J_{\text{GRPO}}$, choosing the lower constant value removes any incentive to push the token probability further below $(1 - \varepsilon) \pi_{\text{old}}$. This bounds the step size pessimistically.
 
-**Q4.** For $r = (0.9, 0.2, 0.6, 0.3)$, compare the advantage of the $0.9$-reward response under population ($\div G$) versus sample ($\div (G-1)$) standard deviation, and describe the practical impact on training.
+**Q4.** Compare the population and sample standard deviation conventions for GRPO group advantages, and describe the practical impact on training.
 
-> **Answer:** Under population std ($\sigma = 0.2739$), $A_1 = 0.4 / 0.2739 = +1.4606$. Under sample std ($s = 0.3162$), $A_1 = 0.4 / 0.3162 = +1.2649$. Because both conventions divide every deviation by a constant differing by $\sqrt{G / (G - 1)} = \sqrt{4/3} \approx 1.155$, response signs and rankings are identical, and only the effective policy gradient scale changes (by about $15.5\%$ at $G = 4$, shrinking as $G$ grows).
+> **Answer:** Both conventions divide every deviation by a constant, and the constants differ by the factor $\sqrt{G / (G - 1)}$. Response signs and rankings are therefore identical, and only the effective policy gradient scale changes. The population version gives uniformly larger advantages. The gap is noticeable at small $G$ and shrinks as $G$ grows.
 
 **Q5.** Explain the function of $-\beta D_{\text{KL}}(\pi_\theta \parallel \pi_{\text{ref}})_t$ in GRPO and how its placement differs from standard PPO-RLHF.
 

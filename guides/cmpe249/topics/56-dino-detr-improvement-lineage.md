@@ -26,17 +26,21 @@ DINO (Zhang et al., 2022) stands for **DETR with Improved deNoising anchOr boxes
 - **Attention masking and zero inference cost:** Self-attention masks block normal matching queries from reading denoising queries during training (preventing ground-truth leakage). At test time, no ground-truth boxes exist, so the entire denoising branch is removed with zero inference latency overhead.
 - **Disambiguating the two "DINO" papers:** Detection DINO (Zhang et al., 2022, DETR with Improved deNoising anchOr boxes) is an end-to-end transformer object detector. Self-supervised DINO (Caron et al., 2021, self-**di**stillation with **no** labels) is a ViT feature pretraining method unrelated in architecture and objective.
 
+### ELI5
+
+Each DETR follow-up fixed one weakness. Deformable DETR made attention cheap and multi-scale. DAB-DETR gave each query a box with a position and size to refine layer by layer. DN-DETR trained with slightly corrupted copies of the true boxes, which the model learns to clean up, so training is steadier. DINO combined these and added contrastive noisy copies, where small noise should give the right box and large noise should give "no object". With a ResNet-50 backbone DINO reached 49.0 AP in 12 epochs. The extra noisy copies are dropped at test time.
+
 ## Worked Examples
 
 **Convergence speedup across the DETR lineage on COCO (ResNet-50 backbone):**
 
 - **Original DETR (2020):** $\approx 500$ epochs to reach $\approx 42.0\text{ AP}$.
 - **Deformable DETR (2021):** $\approx 50$ epochs ($\frac{500}{50} = 10\times$ epoch reduction).
-- **DINO (2022):** $12$ epochs to reach $49.0\text{ AP}$ ($\frac{500}{12} \approx 41.7\times$, roughly $40\times$ fewer epochs than original DETR while improving accuracy by $+7.0\text{ AP}$).
+- **DINO (2022):** $12$ epochs to reach $49.0\text{ AP}$ ($\frac{500}{12} \approx 41.7\times$, roughly $40\times$ fewer epochs than original DETR while improving accuracy by $+7.0\text{ AP} $).
 
 **Denoising attention-mask isolation:**
 
-If a decoder runs $N = 900$ normal object queries alongside $N_{\text{dn}} = 200$ contrastive denoising queries during training, the self-attention mask blocks all $900$ normal queries from attending to any of the $200$ denoising queries (and blocks distinct denoising groups from seeing each other). At inference, only the $900$ normal queries run ($N_{\text{dn}} = 0$).
+If a decoder runs $N = 900$ normal object queries alongside $N_{\text{dn}} = 200$ contrastive denoising queries during training, the self-attention mask blocks all $900$ normal queries from attending to any of the $200$ denoising queries (and blocks distinct denoising groups from seeing each other). At inference, only the $900$ normal queries run ($N_{\text{dn}} = 0 $).
 
 ## Practice Questions
 

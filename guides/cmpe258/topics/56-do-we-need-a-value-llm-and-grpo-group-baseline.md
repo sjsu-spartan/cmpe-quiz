@@ -9,11 +9,11 @@ Proximal Policy Optimization (PPO) relies on a per-token advantage estimate prod
 ## Key Concepts
 
 - **Role of the Value LLM in PPO.** The Value LLM (critic) estimates expected future return $V(s_t)$ from any token state $s_t$. PPO defines the advantage as the difference between the observed return and this predicted baseline. A positive advantage indicates that a token performed better than expected, so the update raises its probability; a negative advantage lowers its probability.
-- **Memory footprint of four-model PPO.** Standard RLHF with PPO holds four full LLMs in GPU VRAM simultaneously: the trainable Actor (policy $\pi_\theta$), the frozen Reference model ($\pi_{\text{ref}}$), the frozen Reward model ($r_\phi$), and the trainable Critic ($V_\psi$, typically initialized from the Reward model and matching the Actor in size). Because both Actor and Critic store weights, gradients, and optimizer states, peak memory is high.
+- **Memory footprint of four-model PPO.** Standard RLHF with PPO holds four full LLMs in GPU VRAM simultaneously: the trainable Actor (policy $\pi_\theta$), the frozen Reference model ($\pi_{\text{ref}} $), the frozen Reward model ($r_\phi $), and the trainable Critic ($V_\omega$, typically initialized from the Reward model and matching the Actor in size). Because both Actor and Critic store weights, gradients, and optimizer states, peak memory is high.
 - **Eliminating the critic in GRPO.** GRPO removes the Value LLM entirely, dropping the active footprint from four LLMs to three (Actor, Reference, and Reward) when using a learned reward model, and reducing trainable models from two to one. (When rule-based verifiers also replace the Reward model, only the Actor and Reference models remain.)
 - **Group baseline formula.** For a single prompt $q$, GRPO samples a group of $G$ candidate responses $\{o_1, o_2, \dots, o_G\}$ (for example, $G = 4$ to $8$ in small setups, or $16$ to $64$ in reasoning runs) from the current policy snapshot $\pi_{\text{old}}$. Each response receives a scalar reward $r_i$, and its normalized group advantage is:
 
-$$A_i = \frac{r_i - \operatorname{mean}(\{r_1, \dots, r_G\})}{\operatorname{std}(\{r_1, \dots, r_G\})}$$
+$$A_i = \frac{r_i - \mathrm{mean}(\{r_1, \dots, r_G\})}{\mathrm{std}(\{r_1, \dots, r_G\})}$$
 
 - **Relative advantage sign.** A response scoring above the group mean receives $A_i > 0$ and is reinforced; a response scoring below the group mean receives $A_i < 0$ and is suppressed. The advantage measures relative standing within the group rather than an absolute quality score.
 - **Sequence-level credit assignment.** Unlike PPO's per-token value baseline, $A_i$ is a single scalar per response that is broadcast across every token in $o_i$.
@@ -23,7 +23,7 @@ $$A_i = \frac{r_i - \operatorname{mean}(\{r_1, \dots, r_G\})}{\operatorname{std}
 
 - **Confusing "no value model" with "no reward model."** Core GRPO removes only the Value LLM while keeping a Reward model (or an external verifier) to score responses. Replacing the Reward model with deterministic rules is a separate design choice for verifiable tasks.
 - **Assuming GRPO produces per-token advantages.** The group formula outputs one scalar $A_i$ per response, not a separate baseline per token.
-- **Ignoring zero-variance groups.** When all $G$ responses receive identical rewards, $\operatorname{std}(\{r_1, \dots, r_G\}) = 0$ and the raw formula produces $0 / 0$. Production implementations prevent division by zero by adding a small constant $\epsilon$ (such as $10^{-8}$) to the denominator or explicitly assigning $A_i = 0$.
+- **Ignoring zero-variance groups.** When all $G$ responses receive identical rewards, $\mathrm{std}(\{r_1, \dots, r_G\}) = 0$ and the raw formula produces $0 / 0$. Production implementations prevent division by zero by adding a small constant $\epsilon$ (such as $10^{-8}$) to the denominator or explicitly assigning $A_i = 0$.
 - **Underestimating small-group variance.** With small $G$ (such as $G = 4$), a single outlier reward shifts both the group mean and standard deviation substantially, increasing batch-to-batch variance in the advantage estimates.
 
 ### ELI5
@@ -62,9 +62,9 @@ Suppose all four responses receive the same score: $r = (0.5, 0.5, 0.5, 0.5)$.
 | Component | Standard PPO-RLHF | Reward-Model GRPO | Trainable? |
 | :--- | :--- | :--- | :--- |
 | Actor (Policy $\pi_\theta$) | Loaded | Loaded | Yes |
-| Reference ($\pi_{\text{ref}}$) | Loaded | Loaded | No (frozen) |
-| Reward ($r_\phi$) | Loaded | Loaded | No (frozen) |
-| Critic / Value ($V_\psi$) | Loaded | Removed | Yes (in PPO) |
+| Reference ($\pi_{\text{ref}} $) | Loaded | Loaded | No (frozen) |
+| Reward ($r_\phi $) | Loaded | Loaded | No (frozen) |
+| Critic / Value ($V_\omega $) | Loaded | Removed | Yes (in PPO) |
 
 Dropping the Critic removes one of four full model slots and eliminates one of the two trainable networks (along with its gradients and optimizer states, which dominate training VRAM).
 
@@ -72,7 +72,7 @@ Dropping the Critic removes one of four full model slots and eliminates one of t
 
 **Q1.** Explain how GRPO constructs an advantage baseline without a Value LLM, and state the group advantage formula.
 
-> **Answer:** GRPO samples a group of $G$ responses $\{o_1, \dots, o_G\}$ to the exact same prompt and scores each response to obtain rewards $r_1, \dots, r_G$. It uses the group mean as the baseline and the group standard deviation as the scale: $A_i = (r_i - \operatorname{mean}(\mathbf{r})) / \operatorname{std}(\mathbf{r})$. Because the baseline comes from empirical group statistics rather than a learned value network, no Value LLM is needed.
+> **Answer:** GRPO samples a group of $G$ responses $\{o_1, \dots, o_G\}$ to the exact same prompt and scores each response to obtain rewards $r_1, \dots, r_G$. It uses the group mean as the baseline and the group standard deviation as the scale: $A_i = (r_i - \mathrm{mean}(\mathbf{r})) / \mathrm{std}(\mathbf{r})$. Because the baseline comes from empirical group statistics rather than a learned value network, no Value LLM is needed.
 
 **Q2.** A student claims that GRPO removes both the value model and the reward model by definition. Clarify what core GRPO removes and when the reward model is also removed.
 
@@ -82,9 +82,9 @@ Dropping the Critic removes one of four full model slots and eliminates one of t
 
 > **Answer:** First, the empirical mean estimated from only four samples has high variance, so a single unusually strong or weak rollout shifts the baseline significantly for all other responses in the group. Second, the empirical standard deviation is noisy at small $G$, causing the scale of the advantages (and effective update step size) to fluctuate across batches, and increasing the chance of degenerate all-equal groups.
 
-**Q4.** For group rewards $r = (0.99, 0.01, 0.99, 0.01)$, compute the normalized advantages under the population standard deviation.
+**Q4.** In GRPO, what does the sign of the group advantage $A_i$ mean, and why is it a relative measure rather than an absolute quality score?
 
-> **Answer:** The group mean is $\mu = (0.99 + 0.01 + 0.99 + 0.01) / 4 = 0.50$. The deviations are $+0.49, -0.49, +0.49, -0.49$, so every squared deviation is $0.2401$, giving population variance $0.2401$ and standard deviation $\sigma = 0.49$. Dividing each deviation by $0.49$ yields $A = (+1, -1, +1, -1)$.
+> **Answer:** The advantage is $A_i = (r_i - \mathrm{mean}) / \mathrm{std}$ over the group of responses sampled for the same prompt. A response above the group mean gets $A_i > 0$ and is reinforced, and a response below the mean gets $A_i < 0$ and is suppressed. Because the baseline is the group's own mean, the same reward can be positive in one group and negative in another. The value depends only on standing within the group. No critic network is needed to produce the baseline.
 
 **Q5.** Compare PPO and reward-model GRPO in terms of loaded models and why removing the Critic produces an outsized VRAM reduction.
 

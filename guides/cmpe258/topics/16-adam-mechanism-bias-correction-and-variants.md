@@ -33,7 +33,7 @@ Standard default hyperparameters:
 
 Because $m_0 = 0$ and $v_0 = 0$, the moving averages $m_t$ and $v_t$ are heavily **biased toward zero** during the first several iterations (at $t = 1$ with $\beta_1 = 0.9$ and $\beta_2 = 0.999$, $m_1 = 0.1 g_1$ and $v_1 = 0.001 g_1^2$).
 
-- **Step-Size Perspective (Preventing Overly Large Early Steps):** Because $\beta_2 = 0.999$ is much closer to $1$ than $\beta_1 = 0.9$, the uncorrected denominator $\sqrt{v_1} = \sqrt{0.001}\lvert g_1 \rvert \approx 0.0316\lvert g_1 \rvert$ is much smaller than the uncorrected numerator $m_1 = 0.1 g_1$, which would cause an erratic, overly large first update step ($\approx 3.16\eta$) if left uncorrected.
+- **Step-Size Perspective (Preventing Overly Large Early Steps):** Because $\beta_2 = 0.999$ is much closer to $1$ than $\beta_1 = 0.9$, the uncorrected denominator $\sqrt{v_1} = \sqrt{0.001}\lvert g_1 \rvert \approx 0.0316\lvert g_1 \rvert$ is much smaller than the uncorrected numerator $m_1 = 0.1 g_1$, which would cause an erratic, overly large first update step ($\approx 3.16\eta $) if left uncorrected.
 - **Statistical Perspective (Correcting Zero-Initialization Bias):** Dividing $m_t$ by $(1 - \beta_1^t)$ and $v_t$ by $(1 - \beta_2^t)$ rescales both moments so their expected values match the true first and second moments $\mathbb{E}[g_t]$ and $\mathbb{E}[g_t^2]$ from step $t = 1$ onward (at $t = 1$, $\hat{m}_1 = g_1$ and $\hat{v}_1 = g_1^2$, so the initial step magnitude is cleanly bounded at $\eta$).
 - **Asymptotic Behavior:** As $t \to \infty$, both $\beta_1^t \to 0$ and $\beta_2^t \to 0$, so $1 - \beta^t \to 1$ and bias correction naturally fades away ($\hat{m}_t \approx m_t$ and $\hat{v}_t \approx v_t$).
 
@@ -66,9 +66,9 @@ When GPU memory can only fit a small mini-batch (such as 8 samples) but a large 
 ### ELI5
 
 - **Adam** is a hiker who combines a heavy rolling ball (**Momentum** $m_t$, which remembers which direction is downhill) with adaptive hiking boots (**RMSprop** $v_t$, which take smaller steps on steep rocky slopes and longer strides on flat trails). **Bias correction** adjusts the first few steps so the boots do not misjudge the slope when their memory counters start at zero.
-- **AdaMax** judges trail steepness by the single biggest rock encountered recently ($\max$) instead of averaging squared rocks.
+- **AdaMax** judges trail steepness by the single biggest rock encountered recently ($\max $) instead of averaging squared rocks.
 - **Nadam** gives the Adam hiker Nesterov binoculars to look ahead along the momentum path before stepping.
-- **AdaBelief** asks whether the slope matches expectations: if the slope agrees with what momentum predicted ($g_t \approx m_t$), it strides confidently; if the slope suddenly twists ($g_t \neq m_t$), it slows down cautiously.
+- **AdaBelief** asks whether the slope matches expectations: if the slope agrees with what momentum predicted ($g_t \approx m_t $), it strides confidently; if the slope suddenly twists ($g_t \neq m_t $), it slows down cautiously.
 
 ## Worked Examples
 
@@ -84,7 +84,7 @@ At $t = 1$ with $g_1 = 0.2$:
 1. **Update biased moments:**
    - $m_1 = 0.9(0) + (1 - 0.9)(0.2) = 0.02$
    - $v_1 = 0.999(0) + (1 - 0.999)(0.2)^2 = 0.001(0.04) = 0.00004$
-2. **Apply bias correction ($t = 1$):**
+2. **Apply bias correction ($t = 1 $):**
    - $\hat{m}_1 = \frac{m_1}{1 - 0.9^1} = \frac{0.02}{0.1} = 0.20$
    - $\hat{v}_1 = \frac{v_1}{1 - 0.999^1} = \frac{0.00004}{0.001} = 0.04$
 3. **Update parameter:**
@@ -102,7 +102,7 @@ At $t = 2$ with $g_2 = 0.4$:
 1. **Update biased moments (using uncorrected $m_1, v_1$):**
    - $m_2 = 0.9(0.02) + 0.1(0.4) = 0.018 + 0.040 = 0.058$
    - $v_2 = 0.999(0.00004) + 0.001(0.4)^2 = 0.00003996 + 0.00016 = 0.00019996$
-2. **Apply bias correction ($t = 2$):**
+2. **Apply bias correction ($t = 2 $):**
    - $\hat{m}_2 = \frac{0.058}{1 - 0.9^2} = \frac{0.058}{1 - 0.81} = \frac{0.058}{0.19} \approx 0.3053$
    - $\hat{v}_2 = \frac{0.00019996}{1 - 0.999^2} = \frac{0.00019996}{1 - 0.998001} = \frac{0.00019996}{0.001999} \approx 0.10003$
 3. **Update parameter:**
@@ -158,14 +158,8 @@ $$
 > - **AdaMax** replaces Adam's $L_2$-norm second-moment update with an $L_\infty$ (max-based) norm $u_t = \max(\beta_2 u_{t-1}, \lvert g_t \rvert)$, which often provides better stability in models with sparse embedding layers.
 > - **Nadam (Nesterov-accelerated Adam)** replaces Adam's classical momentum term with Nesterov look-ahead momentum, which typically provides faster convergence on loss surfaces with high curvature or very noisy gradients.
 
-**Q5.** Compute one full Adam update step at $t = 1$ for a parameter $\theta_0 = 2.0$ given gradient $g_1 = -0.5$, starting from $m_0 = 0, v_0 = 0$ with $\beta_1 = 0.9, \beta_2 = 0.999, \eta = 0.01$, and $\epsilon = 0$.
+**Q5.** At step $t = 1$ with the default $\beta_1$ and $\beta_2$, what are the bias-corrected moments $\hat{m}_1$ and $\hat{v}_1$, and how large is the first Adam step compared with $\eta$? Why is this a useful property?
 
-> **Answer:**
->
-> - $m_1 = 0.9(0) + 0.1(-0.5) = -0.05$
-> - $v_1 = 0.999(0) + 0.001(-0.5)^2 = 0.001(0.25) = 0.00025$
-> - $\hat{m}_1 = \frac{-0.05}{1 - 0.9^1} = \frac{-0.05}{0.1} = -0.5$
-> - $\hat{v}_1 = \frac{0.00025}{1 - 0.999^1} = \frac{0.00025}{0.001} = 0.25$
-> - $\theta_1 = 2.0 - 0.01 \cdot \frac{-0.5}{\sqrt{0.25} + 0} = 2.0 - 0.01 \cdot \frac{-0.5}{0.5} = 2.0 - 0.01(-1.0) = 2.01$.
+> **Answer:** Starting from $m_0 = 0$ and $v_0 = 0$, the correction cancels the initialization factors exactly, so $\hat{m}_1 = g_1$ and $\hat{v}_1 = g_1^2$. The update is then $\eta g_1 / (\lvert g_1 \rvert + \epsilon)$, which has magnitude about $\eta$ and the sign of the gradient, no matter how large or small $g_1$ is. The first step is therefore cleanly bounded. Without the correction, $v_1$ would be biased toward zero much more than $m_1$, the denominator would be too small, and the first step would be several times larger than $\eta$.
 
 ---

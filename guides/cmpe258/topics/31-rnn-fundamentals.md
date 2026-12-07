@@ -31,7 +31,7 @@ h_t &= f_W(h_{t-1}, x_t) = \tanh\!\left(W_{hh} h_{t-1} + W_{xh} x_t + b_h\right)
 
 In classification or language modeling tasks, $\hat{y}_t$ represents raw output logits at step $t$, followed by $p_t = \text{softmax}(\hat{y}_t)$.
 
-- **Parameter Sharing Across Time:** The exact same weight matrices ($W_{hh} \in \mathbb{R}^{d_h \times d_h}$, $W_{xh} \in \mathbb{R}^{d_h \times d_x}$, $W_{hy} \in \mathbb{R}^{d_y \times d_h}$) and biases ($b_h, b_y$) are reused at **every time step**. This keeps the total parameter count independent of sequence length $T$ and allows the network to generalize temporal patterns across positions.
+- **Parameter Sharing Across Time:** The exact same weight matrices ($W_{hh} \in \mathbb{R}^{d_h \times d_h}$, $W_{xh} \in \mathbb{R}^{d_h \times d_x}$, $W_{hy} \in \mathbb{R}^{d_y \times d_h}$) and biases ($b_h, b_y $) are reused at **every time step**. This keeps the total parameter count independent of sequence length $T$ and allows the network to generalize temporal patterns across positions.
 
 ### 3. Why tanh Is Preferred Over Sigmoid or ReLU in Vanilla RNNs
 
@@ -65,7 +65,7 @@ A recurrent loop $h_t \leftarrow f_W(h_{t-1}, x_t)$ looks cyclic when drawn comp
 In language models (such as predicting the next character in `"hello"` from vocabulary `['h', 'e', 'l', 'o']`), each token can be represented as a one-hot vector $x_t \in \{0, 1\}^V$:
 
 - Multiplying a weight matrix $W_{xh}$ by a one-hot vector simply **extracts a single column** of $W_{xh}$.
-- For large vocabularies ($V = 50,000$), practitioners insert a separate learnable **Embedding Layer** ($E \in \mathbb{R}^{d_e \times V}$ with $d_e \ll V$) between the one-hot input and the recurrent hidden layer to map sparse discrete tokens into a lower-dimensional, dense, continuous semantic space.
+- For large vocabularies ($V = 50,000 $), practitioners insert a separate learnable **Embedding Layer** ($E \in \mathbb{R}^{d_e \times V}$ with $d_e \ll V$) between the one-hot input and the recurrent hidden layer to map sparse discrete tokens into a lower-dimensional, dense, continuous semantic space.
 
 ### 7. Sequence-to-Sequence (Sutskever et al., 2014) Encoder-Decoder
 
@@ -79,7 +79,7 @@ For tasks where input length $T$ and output length $T'$ differ (for example, tra
 Imagine reading a mystery novel one word at a time:
 
 - A **feedforward network (MLP)** has amnesia: every time you show it a word, it forgets every word that came before.
-- An **RNN** carries a small scratchpad called the **hidden state ($h_t$)**. At each word ($x_t$), it looks at both the new word and its scratchpad from a moment ago ($h_{t-1}$), updates the scratchpad using the exact same rulebook ($W_{hh}, W_{xh}$), and optionally makes a prediction ($y_t$).
+- An **RNN** carries a small scratchpad called the **hidden state ($h_t $)**. At each word ($x_t $), it looks at both the new word and its scratchpad from a moment ago ($h_{t-1} $), updates the scratchpad using the exact same rulebook ($W_{hh}, W_{xh} $), and optionally makes a prediction ($y_t $).
 - **Unrolling** means laying out snapshots of that scratchpad from page 1 to page 100 in a straight line so you can trace back where a clue came from.
 
 ---
@@ -92,8 +92,8 @@ Imagine reading a mystery novel one word at a time:
 
 - Vocabulary: `['h', 'e', 'l', 'o']` ($V = 4$, one-hot encoded: `'h'` $= [1, 0, 0, 0]^T$)
 - Hidden dimension $d_h = 2$, initialized at $h_0 = [0, 0]^T$
-- Input at $t = 1$: $x_1 = [1, 0, 0, 0]^T$ (`'h'`), target next character: `'e'` ($[0, 1, 0, 0]^T$)
-- Zero biases ($b_h = 0, b_y = 0$) and weight matrices:
+- Input at $t = 1$: $x_1 = [1, 0, 0, 0]^T$ (`'h'`), target next character: `'e'` ($[0, 1, 0, 0]^T $)
+- Zero biases ($b_h = 0, b_y = 0 $) and weight matrices:
 
 $$W_{xh} = \begin{bmatrix}
 0.5 & -0.2 & 0.1 & 0.3 \\
@@ -179,7 +179,7 @@ Because parameters are **shared across all time steps**, the model has the **exa
 >
 > $$h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h), \quad \hat{y}_t = W_{hy} h_t + b_y$$
 >
-> Parameter sharing means the exact same transition function $f_W$ and the exact same weight matrices ($W_{hh}, W_{xh}, W_{hy}$) and biases ($b_h, b_y$) are reused at every time step $t = 1, \dots, T$. This allows the RNN to process sequences of arbitrary length without adding new parameters per step.
+> Parameter sharing means the exact same transition function $f_W$ and the exact same weight matrices ($W_{hh}, W_{xh}, W_{hy} $) and biases ($b_h, b_y $) are reused at every time step $t = 1, \dots, T$. This allows the RNN to process sequences of arbitrary length without adding new parameters per step.
 
 **Q3.** Why is $\tanh$ traditionally preferred over Sigmoid and ReLU as the activation function inside a vanilla RNN's hidden-state update?
 
@@ -187,7 +187,7 @@ Because parameters are **shared across all time steps**, the model has the **exa
 >
 > - **$\tanh$** is **zero-centered** and **bounded in $(-1, 1)$**, preventing hidden states from drifting systematically in one sign or growing without bound across time steps.
 > - **Sigmoid** outputs values strictly in $(0, 1)$ (not zero-centered, causing positive drift in $h_t$) and has a maximum derivative of only $0.25$, causing gradients to vanish rapidly.
-> - **ReLU** is unbounded for positive inputs ($[0, \infty)$), so repeated multiplication by $W_{hh}$ across many time steps can cause the hidden state values and gradients to **explode**.
+> - **ReLU** is unbounded for positive inputs ($[0, \infty $), so repeated multiplication by $W_{hh}$ across many time steps can cause the hidden state values and gradients to **explode**.
 
 **Q4.** What does "unrolling" an RNN produce, and how do the five computational graph patterns (one-to-one, one-to-many, many-to-one, synchronized many-to-many, and encoder-decoder many-to-many) map to real applications?
 

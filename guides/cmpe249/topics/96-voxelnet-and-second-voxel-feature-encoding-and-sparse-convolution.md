@@ -138,18 +138,18 @@ The map after the third block has $50 \times 44 = 2200$ cells, which is $2200 / 
 
 > **Answer:** Feature learning network (voxel partition, grouping, random sampling of at most $T$ points, stacked VFE), then convolutional middle layers (3D convolution, BN, ReLU), then the RPN with three blocks that output the 3D detections. Inside a voxel the VFE computes the centroid, appends each point's offset from it, passes each point through an FCN, max-pools element-wise across the points to get $\tilde f$, and concatenates $\tilde f$ onto each point-wise feature.
 
-**Q2.** A grid covers $x \in [0, 51.2]$ m, $y \in [-25.6, 25.6]$ m, $z \in [-2, 2]$ m with voxel size $0.16 \times 0.16 \times 0.5$ m. How many voxels are there, and what fraction is occupied if 15,000 voxels contain points?
+**Q2.** How does VoxelNet's voxel partition determine the grid size, and why is the grid mostly empty?
 
-> **Answer:** $W' = 51.2 / 0.16 = 320$, $H' = 51.2 / 0.16 = 320$, $D' = 4 / 0.5 = 8$. Total $= 320 \times 320 \times 8 = 819{,}200$. Occupied fraction $= 15{,}000 / 819{,}200 \approx 0.0183$, about 1.8%.
+> **Answer:** Each axis range is divided by the voxel size, $D' = D/v_D$, $H' = H/v_H$, $W' = W/v_W$, and the grid holds $D' H' W'$ voxels. LiDAR points occupy only a small fraction of them, so most voxels are empty. That is why dense 3D convolution wastes work and why only non-empty voxels are processed.
 
 **Q3.** A voxel contains 100 points and another contains 20. With $T = 35$, what does the sampling step keep from each, and why is the sampling needed?
 
 > **Answer:** The 100-point voxel keeps 35 points chosen at random (each with probability $0.35$) and drops 65. The 20-point voxel keeps all 20, since the sampling applies only to voxels with more than $T$ points. Sampling bounds the per-voxel work and the tensor size, and reduces the imbalance between crowded and sparse voxels.
 
-**Q4.** Compute the raw Smooth L1 loss and SECOND's sine loss for $\theta_p - \theta_t = \pi/2$ and $\pi$, with $\beta = 1$. What does the $\pi$ case imply about the direction classifier?
+**Q4.** Why does SECOND's sine loss remove VoxelNet's large loss for reversed boxes, and what does that imply for the direction classifier?
 
-> **Answer:** At $\pi/2$: raw $= 1.5708 - 0.5 = 1.071$. Sine loss $= \text{SmoothL1}(1) = 0.5$. At $\pi$: raw $= 3.1416 - 0.5 = 2.642$. Sine loss $= \text{SmoothL1}(\sin \pi) \approx 0$. A box that is aligned but reversed gets a large raw loss and no sine loss. The sine loss therefore cannot tell front from back, so SECOND adds an auxiliary direction classifier to recover the facing direction.
+> **Answer:** A reversed box has $\theta_p - \theta_t = \pi$, which gives a large raw Smooth L1 loss even though the box is aligned. The sine loss applies Smooth L1 to $\sin(\theta_p - \theta_t)$, which is zero at $\pi$. The loss then treats the front and back as the same, so it cannot tell which way the box faces. SECOND adds an auxiliary direction classifier to recover the facing direction.
 
-**Q5.** On an $8 \times 8$ grid with a $3 \times 3$ kernel and active sites $(1,1)$, $(1,2)$, $(2,2)$, $(5,5)$, $(5,6)$, how many outputs does a dense convolution, a regular sparse rule, and a submanifold-style rule evaluate? Which parts of the deck formula does this use, and which parts does it not cover?
+**Q5.** Compare a dense convolution, a regular sparse rule, and a submanifold-style rule in terms of which outputs they evaluate. Which part does the deck formula fix, and which part does it leave open?
 
-> **Answer:** Dense: $64$ outputs. Regular sparse (outputs wherever an active input reaches): $15 + 12 = 27$. Submanifold-style (outputs only at the 5 active sites): $5$ outputs, with $13$ active input-output pairs. The deck formula $Y_o = \sum_{o+k \in A} W_k X_{o+k}$ fixes only that inputs must be active. It does not say which output coordinates $o$ are evaluated, so the counts of 27 and 5 are illustrative choices of rule.
+> **Answer:** Dense convolution evaluates every grid site. The regular sparse rule evaluates every output reached by at least one active input, so the active set grows. The submanifold-style rule evaluates outputs only at existing active sites, so the active set stays fixed. The deck formula $Y_o = \sum_{o+k \in A} W_k X_{o+k}$ fixes only that inputs must be active. It does not say which output coordinates $o$ are evaluated, so the output rule is a separate choice.

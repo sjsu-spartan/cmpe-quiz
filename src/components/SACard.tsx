@@ -59,6 +59,12 @@ export function SACard({ question, revealed, gotIt, onReveal, onGrade, onOpenStu
               className="sa-answer-text"
               dangerouslySetInnerHTML={{ __html: renderMarkdown(question.answerText || '') }}
             />
+            {question.eli5 && (
+              <div className="eli5-box">
+                <div className="eli5-title">ELI5</div>
+                <div className="eli5-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(question.eli5) }} />
+              </div>
+            )}
           </div>
           <div className="self-grade">
             <button

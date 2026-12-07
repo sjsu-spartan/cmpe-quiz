@@ -8,7 +8,7 @@ Autonomous driving architectures have evolved along a three-stage progression: m
 
 End-to-end driving is both attractive and dangerous. It is attractive because it optimizes the metric that actually matters, driving behavior itself, rather than a bundle of proxy scores that may not align with planning quality. It is dangerous because it hides the intermediate interfaces (such as object lists and predicted trajectories) that enabled unit debugging, targeted testing, and safety certification. To manage this tension, modern production stacks adopt a practical compromise: a hybrid architecture combining a learned bird's-eye-view (BEV) or world-state representation, planning-oriented heads, and interpretable safety monitors.
 
-Tesla's Full Self-Driving (FSD) architecture illustrates this shift in deployment. Starting with v12 in early 2024, Tesla replaced traditional hand-coded planning modules with an end-to-end neural network and removed more than 300,000 lines of C++ code. Across FSD v12 through v14, however, the system is not a pure black box: underneath the primary end-to-end neural decision engine, it retains a modular safety structure that includes a separate occupancy network and vector lane networks to feed the AI and enforce guardrails. Onboard, this stack runs locally on Tesla's AI4 (HW4) hardware using specialized Neural Processing Units (NPUs) in a redundant dual-SoC design, processing sensor data 36 times per second.
+Tesla's Full Self-Driving (FSD) architecture illustrates this shift in deployment. Starting with v12 in early 2024, Tesla replaced traditional hand-coded planning modules with an end-to-end neural network and removed more than 300,000 lines of C++ code. Across FSD v12 through v14, however, the system is not a pure black box: underneath the primary end-to-end neural decision engine, it retains a modular safety structure that includes a separate occupancy network and vector lane networks to feed the AI and enforce guardrails. Onboard, this stack runs locally on specialized Neural Processing Units (NPUs). The course decks do not give the hardware generation or the processing rate.
 
 ## Key Concepts
 
@@ -21,7 +21,7 @@ Tesla's Full Self-Driving (FSD) architecture illustrates this shift in deploymen
 - **The Modern Compromise:** A hybrid design combining a learned BEV or world-state representation, planning-oriented heads, and interpretable safety monitors to retain end-to-end learning capacity without sacrificing safety oversight.
 - **Tesla FSD v12+ Transition (Early 2024):** Replaced traditional modular C++ planning logic with an end-to-end neural network, removing over 300,000 lines of C++ code.
 - **Hybrid Safety Structure in FSD v12 to v14:** Although the primary decision engine is an end-to-end neural network, the stack is not a pure black box. It maintains an underlying modular safety structure with a separate occupancy network and vector lane networks to feed the AI and provide guardrails.
-- **Onboard Compute (AI4 / HW4):** Runs locally inside the vehicle on specialized NPUs with a redundant dual-SoC design, processing data at 36 Hz (36 times per second).
+- **Onboard Compute:** The stack runs locally inside the vehicle on specialized NPUs, so the cycle time is set by the onboard processing rate. The processing rate is not given in the course decks, so this note does not state one.
 
 ### Common Pitfalls
 
@@ -31,7 +31,7 @@ Tesla's Full Self-Driving (FSD) architecture illustrates this shift in deploymen
 
 ### ELI5
 
-Think of learning to ride a bicycle. Modular training is like taking separate written quizzes on balance, road signs, and pedal pressure and hoping you ride well afterward. Planning-oriented training practices those skills specifically for how they help you stay upright and reach your destination. End-to-end policy skips the separate quizzes and practices riding directly from what your eyes see to how you steer. Because a pure black-box rider is hard to inspect if something goes wrong, modern self-driving cars keep safety guardrails underneath, like an occupancy grid and lane map, to double-check the neural network 36 times every second.
+Think of learning to ride a bicycle. Modular training is like taking separate written quizzes on balance, road signs, and pedal pressure and hoping you ride well afterward. Planning-oriented training practices those skills specifically for how they help you stay upright and reach your destination. End-to-end policy skips the separate quizzes and practices riding directly from what your eyes see to how you steer. Because a pure black-box rider is hard to inspect if something goes wrong, modern self-driving cars keep safety guardrails underneath, like an occupancy grid and lane map, to double-check the neural network on every cycle.
 
 ## Worked Examples
 
@@ -43,13 +43,9 @@ Think of learning to ride a bicycle. Modular training is like taking separate wr
 | Planning-oriented training | Safe, comfortable, goal-directed driving behavior | Shared learned representations and task heads | Aligns perception with planning needs | More complex multi-task training |
 | End-to-end policy | Direct raw-observation-to-control behavior | None (hidden internal features) | Optimizes driving behavior directly | Hides interfaces needed for debugging and certification |
 
-### Example 2: Computing the Real-Time Frame Budget for AI4 (HW4)
+### Example 2: Per-Cycle Budget at a Given Rate
 
-Tesla's FSD v12 to v14 onboard stack processes data at $f = 36\text{ Hz}$ (36 times per second) locally on its dual-SoC AI4 (HW4) hardware. The per-cycle latency budget is:
-
-$$T_{\text{cycle}} = \frac{1000\text{ ms}}{36\text{ Hz}} \approx 27.8\text{ ms}$$
-
-Every 27.8 ms, the onboard system must run visual encoding, its auxiliary safety networks (occupancy and vector lanes), and the primary end-to-end driving network locally, which is why dedicated NPUs and local redundant dual-SoC compute are used instead of remote cloud inference.
+For any onboard processing rate $f$, the time available per cycle is $T_{\text{cycle}} = 1000\text{ ms} / f$. The onboard system must run visual encoding, its auxiliary safety networks (occupancy and vector lanes), and the primary end-to-end driving network within that budget, which is why the compute runs locally rather than in a remote cloud. (A worked number needs a rate from a source. The course decks do not give one.)
 
 ## Practice Questions
 
@@ -69,8 +65,8 @@ Every 27.8 ms, the onboard system must run visual encoding, its auxiliary safety
 
 > **Answer:** Starting with v12 in early 2024, Tesla replaced traditional hand-coded modules with an end-to-end neural network and removed over 300,000 lines of C++ code. Even so, FSD v12 to v14 retains a modular safety structure underneath the primary neural engine, using a separate occupancy network and vector lane networks to feed the AI and establish guardrails.
 
-**Q5.** Describe the onboard hardware and processing rate of Tesla's FSD v12 to v14 stack, and compute the available time per processing cycle in milliseconds.
+**Q5.** Describe where Tesla's FSD v12 to v14 stack runs, and state how the per-cycle time budget is computed from the processing rate $f$.
 
-> **Answer:** The stack runs locally on Tesla's AI4 (HW4) hardware with specialized Neural Processing Units and a redundant dual-SoC design, processing data 36 times per second. At 36 Hz, the per-cycle time budget is $1000\text{ ms} / 36 \approx 27.8\text{ ms}$.
+> **Answer:** The stack runs locally on onboard Neural Processing Units. The course decks do not give a processing rate, so the per-cycle budget cannot be computed from the course material. For any rate $f$, the budget is $1000\text{ ms} / f$.
 
 ---

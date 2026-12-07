@@ -10,7 +10,7 @@ $$
 \text{IoU}(B, G) = \frac{\text{Area}(B \cap G)}{\text{Area}(B \cup G)}
 $$
 
-- **True Positive (TP):** A prediction counts as TP only if (1) its confidence score clears the operating threshold, (2) its predicted class matches the ground-truth class, (3) its IoU with that ground-truth box meets or exceeds the IoU threshold (commonly $0.50$), and (4) that ground-truth object has not already been claimed by a higher-confidence prediction.
+- **True Positive (TP):** A prediction counts as TP only if (1) its confidence score clears the operating threshold, (2) its predicted class matches the ground-truth class, (3) its IoU with that ground-truth box meets or exceeds the IoU threshold (commonly $0.50 $), and (4) that ground-truth object has not already been claimed by a higher-confidence prediction.
 - **False Positive (FP):** A prediction with the wrong class, an IoU below the threshold, or a duplicate match to a ground-truth object already claimed by a higher-confidence detection.
 - **False Negative (FN):** A ground-truth object that no valid prediction matched.
 
@@ -24,14 +24,14 @@ Precision measures detection purity (what fraction of reported detections are ri
 
 **Non-Maximum Suppression (NMS) and variants.** Dense detectors emit many overlapping boxes for the same physical object, so post-processing removes redundant boxes:
 
-- **Hard NMS:** Sorts detections by confidence, keeps the highest-scoring box $M$, deletes every remaining box $b_i$ with $\text{IoU}(M, b_i) \ge \tau_{\text{nms}}$ (commonly $0.5$), and repeats. In crowded scenes (such as adjacent pedestrians), Hard NMS can delete valid neighboring objects whose boxes overlap heavily.
+- **Hard NMS:** Sorts detections by confidence, keeps the highest-scoring box $M$, deletes every remaining box $b_i$ with $\text{IoU}(M, b_i) \ge \tau_{\text{nms}}$ (commonly $0.5 $), and repeats. In crowded scenes (such as adjacent pedestrians), Hard NMS can delete valid neighboring objects whose boxes overlap heavily.
 - **Soft-NMS:** Decays the confidence score of overlapping boxes instead of deleting them outright:
 
 $$
 s_i \leftarrow s_i \exp\!\left(-\frac{\text{IoU}(M, b_i)^2}{\sigma}\right)
 $$
 
-where $\sigma$ is a decay parameter (commonly $0.5$). If the decayed score still clears the final confidence threshold, the adjacent object survives.
+where $\sigma$ is a decay parameter (commonly $0.5 $). If the decayed score still clears the final confidence threshold, the adjacent object survives.
 
 - **DIoU-NMS:** Replaces plain IoU with Distance IoU in the suppression check:
 
@@ -49,20 +49,24 @@ where $\rho(b, b')$ is the Euclidean distance between box centers and $c$ is the
 
 ## Key Concepts
 
-- **Four-step evaluation matching rule:** Filter predictions by class, sort in descending order of confidence score, greedily match each prediction to the highest-IoU unmatched ground-truth box of that class (assigning each ground truth at most once if $\text{IoU} \ge \tau$), and tally TP, FP, and FN.
+- **Four-step evaluation matching rule:** Filter predictions by class, sort in descending order of confidence score, greedily match each prediction to the highest-IoU unmatched ground-truth box of that class (assigning each ground truth at most once if $\text{IoU} \ge \tau $), and tally TP, FP, and FN.
 - **Duplicate detection trap:** If two predictions both achieve $\text{IoU} \ge 0.50$ with the same single ground-truth box, only the higher-confidence prediction counts as TP. The second prediction is always counted as FP because each ground truth can be matched at most once.
 - **Scale sensitivity of IoU:** Under a fixed IoU threshold, small boxes suffer much larger IoU drops from the same pixel localization error than large boxes, because a fixed pixel shift removes a larger fraction of a small box's area.
 - **Soft-NMS survival rule:** Soft-NMS never permanently discards a box solely for exceeding an IoU threshold; a box is dropped only if its decayed score falls below the final confidence cutoff.
+
+### ELI5
+
+Grading a detector is like grading a game of "find the cars." A guess counts as correct only if it names the right class, sits on the object closely enough (IoU, the overlap between the guess and the true box), and is the first guess to claim that object. A second guess on the same car counts as a mistake. Precision asks how many of your guesses were right, and recall asks how many of the real objects you found. Non-maximum suppression removes repeated guesses on one object. Hard NMS can wrongly delete a neighbor in a crowd, while Soft-NMS and DIoU-NMS are gentler.
 
 ## Worked Examples
 
 **Greedy TP/FP/FN matching with a duplicate detection:**
 
-Suppose an image contains $2$ ground-truth `Car` boxes ($G_1, G_2$) and a detector outputs $3$ `Car` predictions evaluated at $\tau_{\text{IoU}} = 0.50$:
+Suppose an image contains $2$ ground-truth `Car` boxes ($G_1, G_2 $) and a detector outputs $3$ `Car` predictions evaluated at $\tau_{\text{IoU}} = 0.50$:
 
 - $P_1$: confidence $0.92$, $\text{IoU}(P_1, G_1) = 0.80$ -> **TP** ($G_1$ is now claimed).
-- $P_2$: confidence $0.75$, $\text{IoU}(P_2, G_1) = 0.65$ -> **FP** (duplicate match against already-claimed $G_1$).
-- $P_3$: confidence $0.60$, $\text{IoU}(P_3, G_2) = 0.42$ -> **FP** (overlap is below $0.50$).
+- $P_2$: confidence $0.75$, $\text{IoU}(P_2, G_1) = 0.65$ -> **FP** (duplicate match against already-claimed $G_1 $).
+- $P_3$: confidence $0.60$, $\text{IoU}(P_3, G_2) = 0.42$ -> **FP** (overlap is below $0.50 $).
 
 Because $G_2$ was never matched, $\text{FN} = 1$. With $\text{TP} = 1$, $\text{FP} = 2$, and $\text{FN} = 1$:
 
@@ -83,7 +87,7 @@ Under Hard NMS with threshold $0.50$, $b_i$ would be deleted outright. Under Sof
 ## Practice Questions
 
 **Q1.** State the conditions that must all hold for a detection to count as a true positive.
-> **Answer:** The confidence score must exceed the threshold, the predicted class must match the ground-truth class, the IoU with a ground-truth box must meet or exceed the IoU threshold (e.g., $0.50$), and that ground-truth object must not already have been matched by a higher-confidence prediction.
+> **Answer:** The confidence score must exceed the threshold, the predicted class must match the ground-truth class, the IoU with a ground-truth box must meet or exceed the IoU threshold (e.g., $0.50 $), and that ground-truth object must not already have been matched by a higher-confidence prediction.
 
 **Q2.** Two predictions both achieve $\text{IoU} = 0.80$ with the same single ground-truth object, with confidences $0.90$ and $0.60$. How are they classified?
 > **Answer:** Because detections are processed in descending confidence order, the $0.90$ prediction claims the ground-truth object as a TP. The $0.60$ prediction is counted as an FP because it is a duplicate detection of an already-matched ground truth.

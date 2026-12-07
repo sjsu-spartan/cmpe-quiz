@@ -21,8 +21,8 @@ $$
 \text{FL}(p_t) = -\alpha_t (1 - p_t)^\gamma \ln(p_t)
 $$
 
-  For well-classified easy negatives ($p_t \to 1$), $(1 - p_t)^\gamma \to 0$, preventing easy background anchors from drowning out gradients from rare positive and hard negative anchors. Setting $\gamma = 0$ recovers $\alpha$-weighted standard cross-entropy.
-- **Box regression loss (SmoothL1).** Applied strictly to positive anchors over the $7$ residual targets $(t_x, t_y, t_z, t_l, t_w, t_h, t_\theta)$, with heading error often wrapped via $\sin(\Delta \theta)$. Standard SmoothL1 (transition at $1$) is quadratic near zero and linear for large errors:
+  For well-classified easy negatives ($p_t \to 1 $), $(1 - p_t)^\gamma \to 0$, preventing easy background anchors from drowning out gradients from rare positive and hard negative anchors. Setting $\gamma = 0$ recovers $\alpha$-weighted standard cross-entropy.
+- **Box regression loss (SmoothL1).** Applied strictly to positive anchors over the $7$ residual targets $(t_x, t_y, t_z, t_l, t_w, t_h, t_\theta)$, with heading error often wrapped via $\sin(\Delta \theta)$. Standard SmoothL1 (transition at $1 $) is quadratic near zero and linear for large errors:
 
 $$
 \text{SmoothL1}(x) =
@@ -48,23 +48,23 @@ $$
 
 ### ELI5: why focal loss needs the modulating factor
 
-Suppose $99$ out of $100$ anchors are empty road and the model already predicts background with $0.90$ confidence. Under plain cross-entropy, those $99$ easy anchors still generate a combined loss large enough to overwhelm the single car anchor. Multiplying each anchor's loss by $(1 - p_t)^\gamma$ shrinks confident correct anchors by roughly $100\times$ (at $\gamma = 2$), focusing gradient updates on the rare objects and hard boundary cases.
+Suppose $99$ out of $100$ anchors are empty road and the model already predicts background with $0.90$ confidence. Under plain cross-entropy, those $99$ easy anchors still generate a combined loss large enough to overwhelm the single car anchor. Multiplying each anchor's loss by $(1 - p_t)^\gamma$ shrinks confident correct anchors by roughly $100\times$ (at $\gamma = 2 $), focusing gradient updates on the rare objects and hard boundary cases.
 
 ## Worked Examples
 
 **Focal loss on easy versus hard anchors.** Using $\alpha_t = 1$ and $\gamma = 2$:
 
-- Easy anchor ($p_t = 0.9$): $(1 - 0.9)^2 \cdot (-\ln 0.9) = 0.01 \times 0.1054 \approx 0.00105$.
-- Hard anchor ($p_t = 0.1$): $(1 - 0.1)^2 \cdot (-\ln 0.1) = 0.81 \times 2.3026 \approx 1.865$.
+- Easy anchor ($p_t = 0.9 $): $(1 - 0.9)^2 \cdot (-\ln 0.9) = 0.01 \times 0.1054 \approx 0.00105$.
+- Hard anchor ($p_t = 0.1 $): $(1 - 0.1)^2 \cdot (-\ln 0.1) = 0.81 \times 2.3026 \approx 1.865$.
 
-The hard anchor contributes roughly $1,770\times$ more loss than the easy anchor. Under plain cross-entropy ($\gamma = 0$), the ratio is only $2.3026 / 0.1054 \approx 21.9\times$. The modulating factor amplifies the hard-to-easy ratio by $0.81 / 0.01 = 81\times$.
+The hard anchor contributes roughly $1,770\times$ more loss than the easy anchor. Under plain cross-entropy ($\gamma = 0 $), the ratio is only $2.3026 / 0.1054 \approx 21.9\times$. The modulating factor amplifies the hard-to-easy ratio by $0.81 / 0.01 = 81\times$.
 
 **SmoothL1 in quadratic versus linear regimes.** With transition threshold $1$:
 
-- Small residual ($x = 0.5$, $\lvert x \rvert < 1$): $0.5 \times 0.5^2 = 0.125$.
-- Large residual ($x = 2.5$, $\lvert x \rvert \ge 1$): $2.5 - 0.5 = 2.0$ (compared with $0.5 \times 2.5^2 = 3.125$ for pure quadratic L2).
+- Small residual ($x = 0.5$, $\lvert x \rvert < 1 $): $0.5 \times 0.5^2 = 0.125$.
+- Large residual ($x = 2.5$, $\lvert x \rvert \ge 1 $): $2.5 - 0.5 = 2.0$ (compared with $0.5 \times 2.5^2 = 3.125$ for pure quadratic L2).
 
-**BEV NMS overlap.** Consider two axis-aligned BEV boxes $A = [0, 4] \times [0, 2]$ (area $8$) and $B = [1, 5] \times [0, 2]$ (area $8$). Their intersection is $[1, 4] \times [0, 2]$ with area $6$, and their union is $8 + 8 - 6 = 10$:
+**BEV NMS overlap.** Consider two axis-aligned BEV boxes $A = [0, 4] \times [0, 2]$ (area $8 $) and $B = [1, 5] \times [0, 2]$ (area $8 $). Their intersection is $[1, 4] \times [0, 2]$ with area $6$, and their union is $8 + 8 - 6 = 10$:
 
 $$
 \text{IoU}(A, B) = \frac{6}{10} = 0.60
@@ -78,9 +78,9 @@ Under an NMS IoU threshold of $0.50$, the lower-scoring box is suppressed becaus
 
 > **Answer:** The total loss is $L = L_{\text{cls}} + \beta L_{\text{box}} + \lambda_{\text{dir}} L_{\text{dir}}$. $L_{\text{cls}}$ supervises foreground/background class prediction across positive and negative anchors via focal loss, $L_{\text{box}}$ supervises the 7-D box residuals on positive anchors via SmoothL1, and $L_{\text{dir}}$ supervises the 2-bin heading orientation on positive anchors via cross-entropy. Focal loss is needed because dense BEV grids contain hundreds of thousands of anchors, almost all of which are easy background negatives that would otherwise dominate standard cross-entropy gradients.
 
-**Q2.** With $\alpha_t = 1$ and $\gamma = 2$, compute the focal loss for an easy anchor ($p_t = 0.9$) and a hard anchor ($p_t = 0.1$). Compare their ratio against standard cross-entropy.
+**Q2.** Why does focal loss with $\gamma = 2$ give a hard anchor far more loss than an easy anchor, compared with plain cross-entropy?
 
-> **Answer:** Easy anchor: $(1 - 0.9)^2 (-\ln 0.9) = 0.01 \times 0.1054 \approx 0.00105$. Hard anchor: $(1 - 0.1)^2 (-\ln 0.1) = 0.81 \times 2.3026 \approx 1.865$. The focal loss ratio is $1.865 / 0.00105 \approx 1,770$, whereas standard cross-entropy gives $2.3026 / 0.1054 \approx 21.9$. Focal loss widens the hard-to-easy weighting by $81\times$.
+> **Answer:** The factor $(1 - p_t)^\gamma$ is close to $0$ for a confident, correct anchor ($p_t \to 1$) and close to $1$ for a hard anchor ($p_t$ small). Cross-entropy alone already gives the hard anchor more loss, and the modulating factor widens that gap further, so rare foreground and hard anchors dominate the gradient instead of easy background anchors. With $\gamma = 0$ the factor is $1$ and the loss reduces to $\alpha$-weighted cross-entropy.
 
 **Q3.** Why is SmoothL1 box regression loss applied only to positive anchors, and why is SmoothL1 preferred over pure L2 loss for box residuals?
 

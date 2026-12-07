@@ -45,7 +45,7 @@ LiDAR semantic segmentation gives every LiDAR return a class label. Lecture 17 c
 - **Polar and cylindrical grids** (deck). A spinning LiDAR samples angularly, so a polar grid fits the sensor better than a Cartesian one:
 
 $$
-\rho = \sqrt{x^2 + y^2}, \qquad \varphi = \operatorname{atan2}(y, x), \qquad z = z
+\rho = \sqrt{x^2 + y^2}, \qquad \varphi = \mathrm{atan2}(y, x), \qquad z = z
 $$
 
   - Benefits: more uniform occupancy under angular scanning, better far-range allocation than a Cartesian BEV, and a natural fit for spinning LiDAR.
@@ -69,7 +69,7 @@ If a front-sector sweep has $N = 100{,}000$ points, the average is $100{,}000/32
 
 **Cartesian versus polar occupancy.** In a Cartesian BEV with $0.2\text{ m}$ cells, a cell at range $40\text{ m}$ covers area $0.04\text{ m}^2$ whatever its range, but the LiDAR returns per cell fall steeply with range, so far cells are mostly empty. In a polar grid the cell grows with range, so points per cell stay more even. This is the deck's reason that polar grids give more uniform occupancy.
 
-**Polar coordinates.** A point at $(x, y) = (3, 4)\text{ m}$ has $\rho = \sqrt{9 + 16} = 5\text{ m}$ and $\varphi = \operatorname{atan2}(4, 3) \approx 53.1^\circ$.
+**Polar coordinates.** A point at $(x, y) = (3, 4)\text{ m}$ has $\rho = \sqrt{9 + 16} = 5\text{ m}$ and $\varphi = \mathrm{atan2}(4, 3) \approx 53.1^\circ$.
 
 ## Practice Questions
 

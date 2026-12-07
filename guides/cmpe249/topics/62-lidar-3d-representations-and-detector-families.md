@@ -9,7 +9,7 @@ In 3D autonomous-driving perception, the choice of input representation shapes a
 ## Key Concepts
 
 - **Six core 3D perception representations:**
-  - **Raw points** ($N \times [x, y, z, r]$): Preserve exact 3D geometry without quantization, but points are unordered with irregular spatial density, requiring specialized set or neighbor-search operators (PointNet++, PointRCNN, PTv3).
+  - **Raw points** ($N \times [x, y, z, r] $): Preserve exact 3D geometry without quantization, but points are unordered with irregular spatial density, requiring specialized set or neighbor-search operators (PointNet++, PointRCNN, PTv3).
   - **3D voxels**: Discretize space into a regular 3D grid with per-cell features. Retaining full 3D structure preserves fine height detail, but dense 3D convolutions incur cubic memory growth, so practical detectors rely on 3D sparse convolutions (VoxelNet, SECOND, CenterPoint).
   - **Pillars**: Collapse the vertical axis into a single bin per $(x, y)$ cell so a pure 2D CNN can run at high speed with simple tensor shapes, at the cost of compressing fine vertical structure (PointPillars).
   - **Range image**: Projects LiDAR returns into a dense 2D matrix indexed by laser beam (elevation) and azimuth angle. Standard 2D image CNNs run quickly on the native sensor layout, but physical object size shrinks dramatically with distance (RangeNet++, SalsaNext, RangeDet).
@@ -29,7 +29,7 @@ A standard convolution operates over a regular grid. Because LiDAR arrives as an
 
 ## Worked Examples
 
-**Pillar versus 3D voxel column count.** Consider a $4\text{ m}$ vertical detection range ($z \in [-3, 1]\text{ m}$). A pillar uses $1$ vertical cell per $(x, y)$ column. An isotropic 3D voxel grid with $v_z = 0.16\text{ m}$ requires:
+**Pillar versus 3D voxel column count.** Consider a $4\text{ m}$ vertical detection range ($z \in [-3, 1]\text{ m} $). A pillar uses $1$ vertical cell per $(x, y)$ column. An isotropic 3D voxel grid with $v_z = 0.16\text{ m}$ requires:
 
 $$
 N_z = \frac{4.0}{0.16} = 25\text{ cells per column}
@@ -45,13 +45,13 @@ $$
 
 Even a $1.7\%$ relative depth error corresponds to half a meter in world space, which can be large enough to shift a vehicle across a lane boundary or alter emergency braking decisions.
 
-**LiDAR sensor density comparison.** A typical single nuScenes $32$-beam sweep contains roughly $34,720$ raw points (about $26\%$ of which strike the ego vehicle itself), whereas a Waymo $64$-beam top LiDAR ($64 \times 2650$ range image) produces roughly $115,603$ returns per sweep:
+**LiDAR sensor density comparison (illustrative).** The per-sweep point counts for specific sensors are not given in the course decks, so the numbers below are an example of the method, not measured values. Take a sweep with $N_a = 34{,}720$ points for a $32$-beam sensor and $N_b = 115{,}603$ for a $64$-beam sensor:
 
 $$
 \frac{115,603}{34,720} \approx 3.33\times
 $$
 
-Waymo's top LiDAR provides over three times as many returns per frame before adding its four short-range LiDARs.
+In this example the denser sensor gives about three times as many returns per frame. The ratio, not the absolute count, is the point.
 
 ## Practice Questions
 

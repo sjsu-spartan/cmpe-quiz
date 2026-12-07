@@ -14,7 +14,7 @@ Each training iteration cycles through four phases: generating rollouts from the
 - **Reference model ($\pi_{\text{ref}}$, frozen).** An immutable copy of the initial SFT checkpoint. It supplies baseline token probabilities for the KL divergence penalty, anchoring the actor so it does not drift into degenerate, high-reward gibberish.
 - **Reward model ($r_\phi$, frozen).** A preference model trained beforehand on human rankings. It takes a prompt and generated response $(x, y)$ and outputs a single scalar score.
 - **Critic / Value model ($V_\omega$, trainable).** A value network, typically initialized from the reward model with a scalar value head. For every token state $s_t$, it predicts the expected future cumulative reward so PPO can compute per-token advantages.
-- **Trainable versus frozen split.** Only two of the four models receive gradient updates during PPO: the actor ($\theta$) and the critic ($\omega$). Both the reference model ($\pi_{\text{ref}}$) and the reward model ($r_\phi$) remain frozen throughout training.
+- **Trainable versus frozen split.** Only two of the four models receive gradient updates during PPO: the actor ($\theta $) and the critic ($\omega $). Both the reference model ($\pi_{\text{ref}} $) and the reward model ($r_\phi $) remain frozen throughout training.
 - **KL-regularized RLHF objective.** PPO maximizes expected preference reward penalized by divergence from the frozen reference policy:
 
 $$\max_{\theta} \; \mathbb{E}_{x \sim \mathcal{D},\, y \sim \pi_\theta(\cdot \mid x)} \left[ r_\phi(x, y) - \beta \, D_{\text{KL}}\!\left(\pi_\theta(y \mid x) \,\Vert\, \pi_{\text{ref}}(y \mid x)\right) \right]$$
@@ -42,7 +42,7 @@ Four teammates work together in each practice round. One writes the answer (acto
 
 ### Example 1: Weight Memory Budget for Four 7B Models
 
-Assume all four models in full-parameter PPO have $7 \times 10^9$ parameters stored in 16-bit floating point ($2$ bytes per parameter). Using decimal gigabytes ($1\text{ GB} = 10^9\text{ bytes}$):
+Assume all four models in full-parameter PPO have $7 \times 10^9$ parameters stored in 16-bit floating point ($2$ bytes per parameter). Using decimal gigabytes ($1\text{ GB} = 10^9\text{ bytes} $):
 
 1. Weight memory per model:
 
@@ -72,15 +72,15 @@ $$64 \times 500 = 32{,}000 \text{ scalar values}$$
 
 **Q1.** Name the four models used in PPO for RLHF. For each model, state its initialization and whether its weights are trainable or frozen.
 
-> **Answer:** The actor ($\pi_\theta$) is initialized from the SFT model and is trainable. The reference model ($\pi_{\text{ref}}$) is a frozen copy of the SFT model. The reward model ($r_\phi$) is pretrained on human preference rankings and stays frozen. The critic ($V_\omega$) is typically initialized from the reward model and is trainable. Thus, only the actor and critic are updated during PPO.
+> **Answer:** The actor ($\pi_\theta $) is initialized from the SFT model and is trainable. The reference model ($\pi_{\text{ref}} $) is a frozen copy of the SFT model. The reward model ($r_\phi $) is pretrained on human preference rankings and stays frozen. The critic ($V_\omega $) is typically initialized from the reward model and is trainable. Thus, only the actor and critic are updated during PPO.
 
 **Q2.** Explain why PPO in RLHF includes a frozen reference model alongside the reward model, and write the regularized objective.
 
 > **Answer:** Because the reward model is an imperfect learned proxy, optimizing its score alone allows the policy to discover out-of-distribution hacks that score highly while producing poor text. Adding a KL divergence penalty against the frozen SFT reference model $\pi_{\text{ref}}$ constrains policy drift: $\max_\theta \mathbb{E}[r_\phi(x, y) - \beta \, D_{\text{KL}}(\pi_\theta(y \mid x) \,\Vert\, \pi_{\text{ref}}(y \mid x))]$. The reward model drives preference alignment while the reference model anchors fluency and coherence.
 
-**Q3.** Compute the weights-only memory footprint of four $7\text{B}$-parameter models in 16-bit precision ($1\text{ GB} = 10^9\text{ bytes}$), and list the major memory consumers omitted from that calculation.
+**Q3.** Why does counting only model weights underestimate the GPU memory needed for full-parameter PPO, and which two models account for most of the extra state?
 
-> **Answer:** Each model requires $7 \times 10^9 \times 2 = 14\text{ GB}$, so four models require $56\text{ GB}$ for weights alone. This omits gradients, optimizer states (such as Adam first and second moments and fp32 master weights) for the two trainable models (actor and critic), intermediate activations needed for backpropagation, and key-value (KV) caches used during autoregressive rollout generation.
+> **Answer:** Weights are only one memory consumer. The actor and critic are trainable, so each also needs gradients, optimizer states (such as Adam first and second moments and fp32 master weights), and intermediate activations for backpropagation. Autoregressive rollout generation additionally needs key-value (KV) caches. The frozen reference and reward models need weights only, so the extra training state comes mostly from the actor and critic, and it often exceeds raw weight memory by several multiples.
 
 **Q4.** Walk through the four phases of a single PPO iteration in RLHF and explain why the rollout phase must be repeated after each optimization step.
 

@@ -8,7 +8,7 @@ Natural language processing (NLP) divides into two complementary problems: natur
 
 ## Key Concepts
 
-- **NLU vs. NLG.** NLP encompasses both understanding and generation ($\text{NLP} = \text{NLU} + \text{NLG}$). NLU maps text to discrete labels, embeddings, or extracted spans (such as sentiment classification, named entity recognition, or extractive question answering). NLG produces fluent, coherent, and useful text sequences for human consumption (such as conversational assistants like ChatGPT, summarization, translation, and story writing).
+- **NLU vs. NLG.** NLP encompasses both understanding and generation ($\text{NLP} = \text{NLU} + \text{NLG} $). NLU maps text to discrete labels, embeddings, or extracted spans (such as sentiment classification, named entity recognition, or extractive question answering). NLG produces fluent, coherent, and useful text sequences for human consumption (such as conversational assistants like ChatGPT, summarization, translation, and story writing).
 - **Autoregressive generation objective.** Most neural NLG systems factor the conditional probability of a target sequence $y = (y_1, \dots, y_T)$ given input context $x$ left-to-right:
 
 $$P(y \mid x) = \prod_{t=1}^{T} P(y_t \mid y_{<t}, x)$$
@@ -21,7 +21,7 @@ $$P(y \mid x) = \prod_{t=1}^{T} P(y_t \mid y_{<t}, x)$$
   - **Contextual ambiguity.** When a long or loosely structured context provides no explicit cues about which segments govern the next response, cross-attention over a static encoder representation can dilute relevant details and yield vague or misaligned outputs.
   - **Sequential dependencies across turns.** An encoder-decoder assumes the entire input $x$ can be encoded in one bidirectional pass before output generation starts. When context and response depend on each other turn by turn, the input is never static, forcing repeated re-encoding of growing histories.
 - **Decoder-only alternative and its limits.** A decoder-only Transformer concatenates prompt, history, and output into one unified sequence processed with causal self-attention, eliminating the rigid split between encoding and decoding. However, decoder-only models still face important constraints:
-  - **Finite maximum context length ($L_{\max}$).** Both prompt and generated tokens share the same context window, so very long conversations or documents eventually exceed $L_{\max}$ and require truncation or memory management.
+  - **Finite maximum context length ($L_{\max} $).** Both prompt and generated tokens share the same context window, so very long conversations or documents eventually exceed $L_{\max}$ and require truncation or memory management.
   - **Training data coverage.** Unified generation still underperforms on interleaved dialogue or instruction following unless training data covers those context-response patterns.
 - **Architecture selection rule.** Use encoder-decoder models when context and response are strongly separated and bidirectional source encoding adds value (for example, translation or bounded summarization). Prefer decoder-only models when context and response blend across turns or when output freedom is high.
 

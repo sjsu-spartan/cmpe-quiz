@@ -16,8 +16,8 @@ $$
 
   The target equals $1$ at the exact center and decays smoothly toward $0$ with distance.
 - **Object-size-dependent Gaussian radius.** The Gaussian spread $\sigma_c$ scales with the physical footprint of the object (following CenterNet's IoU-derived radius rule), giving larger vehicles wider target peaks than pedestrians.
-- **Peak extraction and lightweight deduplication.** At inference, a $3 \times 3$ max-pooling filter retains only local maxima on each heatmap, and the top-$K$ peaks (for example, $K = 500$) are selected as candidate detections. Because center points rarely overlap compared with dense rotated anchors, post-processing needs far less aggressive NMS, though lightweight NMS or local max-pooling still removes adjacent duplicate peaks.
-- **Per-center regression head.** At each positive center location, parallel $1 \times 1$ regression heads predict the sub-cell horizontal refinement $(\delta_x, \delta_y)$, vertical center $z$, 3D dimensions $(w, l, h)$, yaw $\theta$ (typically via $\sin \theta, \cos \theta$), and BEV velocity $(v_x, v_y)$. This yields a $9$-parameter state vector:
+- **Peak extraction and lightweight deduplication.** At inference, a $3 \times 3$ max-pooling filter retains only local maxima on each heatmap, and the top-$K$ peaks (for example, $K = 500 $) are selected as candidate detections. Because center points rarely overlap compared with dense rotated anchors, post-processing needs far less aggressive NMS, though lightweight NMS or local max-pooling still removes adjacent duplicate peaks.
+- **Per-center regression head.** At each positive center location, parallel $1 \times 1$ regression heads predict the sub-cell horizontal refinement $(\delta_x, \delta_y)$, vertical center $z$, 3D dimensions $(w, l, h)$, yaw $\theta$ (typically via $\sin \theta, \cos \theta $), and BEV velocity $(v_x, v_y)$. This yields a $9$-parameter state vector:
 
 $$
 b = (x, y, z, w, l, h, \theta, v_x, v_y)
@@ -40,7 +40,7 @@ L_{\text{heatmap}} = -\frac{1}{N} \sum_{x, y}
 $$
 
   Standard CenterNet hyperparameters are $\alpha = 2$ and $\beta = 4$.
-- **Near-miss forgiveness.** For non-center pixels ($y < 1$), the factor $(1 - y)^\beta$ shrinks the false-positive penalty near an object center where $y$ is close to $1$, while imposing full penalty far away where $y = 0$.
+- **Near-miss forgiveness.** For non-center pixels ($y < 1 $), the factor $(1 - y)^\beta$ shrinks the false-positive penalty near an object center where $y$ is close to $1$, while imposing full penalty far away where $y = 0$.
 - **Anchor-free versus anchor-based heads.** Anchor-based heads (such as PointPillars) place multiple class- and rotation-specific boxes at every BEV cell and require hand-tuned anchor sizes, yaw priors, and IoU matching thresholds. Anchor-free center heads predict one heatmap channel per class, replace anchor priors with a Gaussian target radius, and naturally support velocity estimation and center-based tracking.
 
 ### ELI5: find the peak of a hill, then read the box at the summit
@@ -62,9 +62,9 @@ The difference between $1$ cell and $2$ cells is $0.8825 - 0.6065 = 0.2760$.
 
 **Modified focal loss on exact center, near miss, and far miss.** Using $\alpha = 2$, $\beta = 4$, and a constant predicted probability $\hat{y} = 0.6$ (before the $1/N$ normalization):
 
-- Exact center ($y = 1$): $(1 - 0.6)^2 \cdot (-\ln 0.6) = 0.16 \times 0.5108 \approx 0.0817$.
-- Near miss ($y = 0.8$): $(1 - 0.8)^4 \cdot 0.6^2 \cdot (-\ln 0.4) = 0.0016 \times 0.36 \times 0.9163 \approx 0.000528$.
-- Far miss ($y = 0$): $(1 - 0)^4 \cdot 0.6^2 \cdot (-\ln 0.4) = 1 \times 0.36 \times 0.9163 \approx 0.330$.
+- Exact center ($y = 1 $): $(1 - 0.6)^2 \cdot (-\ln 0.6) = 0.16 \times 0.5108 \approx 0.0817$.
+- Near miss ($y = 0.8 $): $(1 - 0.8)^4 \cdot 0.6^2 \cdot (-\ln 0.4) = 0.0016 \times 0.36 \times 0.9163 \approx 0.000528$.
+- Far miss ($y = 0 $): $(1 - 0)^4 \cdot 0.6^2 \cdot (-\ln 0.4) = 1 \times 0.36 \times 0.9163 \approx 0.330$.
 
 At the same predicted confidence $\hat{y} = 0.6$, a far miss costs $1 / (1 - 0.8)^4 = 1 / 0.0016 = 625\times$ more than a near miss at $y = 0.8$.
 
@@ -74,11 +74,11 @@ At the same predicted confidence $\hat{y} = 0.6$, a far miss costs $1 / (1 - 0.8
 
 **Q1.** Why does CenterPoint supervise its heatmap with a 2D Gaussian around each object center instead of a binary $1$ at the center pixel and $0$ everywhere else?
 
-> **Answer:** A binary one-hot target penalizes a prediction one pixel off-center just as harshly as a false positive across the scene, creating brittle gradients around discrete grid quantization boundaries. A smooth 2D Gaussian assigns intermediate values ($0 < y < 1$) to adjacent pixels, and the $(1 - y)^\beta$ factor in the modified focal loss strongly reduces penalties for near misses while keeping full penalty on distant false positives.
+> **Answer:** A binary one-hot target penalizes a prediction one pixel off-center just as harshly as a false positive across the scene, creating brittle gradients around discrete grid quantization boundaries. A smooth 2D Gaussian assigns intermediate values ($0 < y < 1 $) to adjacent pixels, and the $(1 - y)^\beta$ factor in the modified focal loss strongly reduces penalties for near misses while keeping full penalty on distant false positives.
 
-**Q2.** With $\sigma_c = 2$ cells, compute the Gaussian target value at $1$ cell and at $2$ cells from the center. Which is larger, and by how much?
+**Q2.** How does the Gaussian target change with distance from an object center, and what controls how quickly it decays?
 
-> **Answer:** At $d = 1$, $H(1) = \exp(-1/8) \approx 0.8825$. At $d = 2$, $H(2) = \exp(-4/8) = \exp(-0.5) \approx 0.6065$. The value at $1$ cell is larger by $0.8825 - 0.6065 = 0.2760$.
+> **Answer:** The target equals $1$ at the center and decays smoothly toward $0$ as $\exp(-d^2 / (2\sigma_c^2))$, so a cell nearer the center always has a higher target than a farther one. The spread $\sigma_c$ controls the decay rate and scales with the physical size of the object.
 
 **Q3.** Why does CenterPoint greatly reduce the burden on NMS compared with dense anchor-based detectors, and why is lightweight peak filtering still needed?
 

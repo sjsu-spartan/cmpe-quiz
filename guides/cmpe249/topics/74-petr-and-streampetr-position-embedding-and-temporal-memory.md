@@ -62,9 +62,9 @@ Because point count scales linearly with $D$, finer depth discretization directl
 
 > **Answer:** StreamPETR uses the same per-frame backbone extraction as PETR and saves compact historical representations in a rolling feature queue (stream buffer) instead of re-running the image backbone on past frames. At each new frame, stored historical features/coordinates are transformed into the current ego coordinate frame using the vehicle's ego pose (odometry), achieving temporal alignment without dense BEV projection. Current-frame object queries then attend jointly to the current 3D position-aware image features and the ego-aligned historical features in the queue.
 
-**Q3.** At time $t-1$, a moving vehicle is at $(30.0, 2.0)\text{ m}$ relative to the ego car. Between $t-1$ and $t$, the ego car moves $5.0\text{ m}$ forward and the target vehicle moves $2.0\text{ m}$ forward in the global frame. Compute the target vehicle's true ego-frame position at time $t$, its ego-pose-aligned past position, and the residual alignment error.
+**Q3.** After ego-pose alignment, why does a moving vehicle's stored feature still disagree with its true current position, while a static object's feature does not?
 
-> **Answer:** In global coordinates anchored at the $t-1$ ego origin, the ego car moves to $(5.0, 0.0)\text{ m}$ and the target car moves to $(32.0, 2.0)\text{ m}$, so the target's true ego-frame position at time $t$ is $(32.0 - 5.0, 2.0) = (27.0, 2.0)\text{ m}$. Pure ego-pose alignment subtracts the $5.0\text{ m}$ ego motion from the stored $(30.0, 2.0)\text{ m}$ position, placing it at $(25.0, 2.0)\text{ m}$. The residual offset is $2.0\text{ m}$, which equals the target vehicle's own independent motion that ego-pose compensation alone cannot remove.
+> **Answer:** Ego-pose alignment cancels the ego vehicle's own translation and rotation, so static structure such as roads and parked cars lines up exactly across frames. A moving vehicle also moved independently during the frame interval, and the pose cannot predict that displacement, so the aligned feature keeps a residual offset equal to the vehicle's own motion (compare Worked Example 3).
 
 **Q4.** How does PETRv2's Feature-guided Position Encoder (FPE) change PETR's 3D position embedding, and why is FPE described as data-adaptive?
 

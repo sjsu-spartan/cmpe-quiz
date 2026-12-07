@@ -58,11 +58,11 @@ $$\text{KV Cache Bytes} = 2 \cdot B \cdot L \cdot T \cdot d_{\text{model}} \cdot
 1. **GPT-1 scale ($L = 12$, $d_{\text{model}} = 768$, $B = 1$, FP16 $b = 2$ bytes):**
    - Values per token per layer: $2 \times 768 = 1{,}536$ values ($3{,}072$ bytes).
    - Values per token across 12 layers: $12 \times 1{,}536 = 18{,}432$ values.
-   - Bytes per token: $18{,}432 \times 2 = 36{,}864\text{ bytes} = 36\text{ KiB}$ ($\approx 36.9\text{ KB}$).
-   - For $T = 1{,}000$ tokens: $36{,}864 \times 1{,}000 = 36{,}864{,}000\text{ bytes} \approx 36.86\text{ MB}$ ($\approx 35.16\text{ MiB}$).
+   - Bytes per token: $18{,}432 \times 2 = 36{,}864\text{ bytes} = 36\text{ KiB}$ ($\approx 36.9\text{ KB} $).
+   - For $T = 1{,}000$ tokens: $36{,}864 \times 1{,}000 = 36{,}864{,}000\text{ bytes} \approx 36.86\text{ MB}$ ($\approx 35.16\text{ MiB} $).
 
 2. **Modern 7B-class assistant scale ($L = 32$, $d_{\text{model}} = 4{,}096$, $B = 1$, FP16 $b = 2$ bytes, standard MHA):**
-   - Bytes per token: $2 \times 32 \times 4{,}096 \times 2 = 524{,}288\text{ bytes} = 512\text{ KiB}$ ($0.5\text{ MiB}$).
+   - Bytes per token: $2 \times 32 \times 4{,}096 \times 2 = 524{,}288\text{ bytes} = 512\text{ KiB}$ ($0.5\text{ MiB} $).
    - For $T = 4{,}096$ tokens: $524{,}288 \times 4{,}096 = 2{,}147{,}483{,}648\text{ bytes} = 2.0\text{ GiB}$ for a single active sequence.
 
 At batch size $B = 16$, that single 7B model needs $32\text{ GiB}$ purely for KV caches, illustrating why serving engines adopt Grouped-Query Attention (GQA) and KV cache quantization to curb memory growth.

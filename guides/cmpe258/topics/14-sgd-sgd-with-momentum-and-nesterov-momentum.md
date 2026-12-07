@@ -67,7 +67,7 @@ optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9, nesterov=
 ### ELI5
 
 - **Vanilla SGD** is like a hiker walking downhill in thick fog who can only feel the slope directly under their feet: if they step onto a flat ledge (a saddle point), they stop moving.
-- **SGD with Momentum** replaces the hiker with a heavy bowling ball rolling downhill: even when the ball rolls onto a flat ledge where the slope is zero, its built-up inertia ($v_t$) keeps it rolling right across the ledge.
+- **SGD with Momentum** replaces the hiker with a heavy bowling ball rolling downhill: even when the ball rolls onto a flat ledge where the slope is zero, its built-up inertia ($v_t $) keeps it rolling right across the ledge.
 - **Nesterov Momentum** is a bowling ball that looks ahead along its current path: if it sees that its inertia is about to carry it up the opposite wall of the valley, it brakes *before* climbing the wall instead of waiting until after it overshoots.
 
 ## Worked Examples
@@ -125,18 +125,11 @@ Update rule: $v_t = \rho v_{t-1} - \eta \nabla \mathcal{L}(\theta_{t-1} + \rho v
 
 > **Answer:** In a narrow ravine, mini-batch gradients have large components that oscillate back and forth perpendicular to the valley floor and a smaller component pointing consistently downhill along the valley floor. Because momentum takes an exponentially weighted moving average of past gradients, the oscillating perpendicular components with opposite signs cancel each other out (reducing stochastic noise and zig-zagging), while the consistent downhill components accumulate and accelerate convergence.
 
-**Q4.** Given $\theta_0 = 5.0$, $v_0 = 0.0$, $\eta = 0.1$, $\rho = 0.9$, and a saddle-like sequence of gradients $g_1 = 2.0$ at step 1 followed by $g_2 = 0.0$ at step 2, compute the parameter updates $\theta_1$ and $\theta_2$ for (a) Vanilla SGD and (b) SGD with Momentum.
+**Q4.** A parameter receives a large gradient on step 1 and a gradient of exactly zero on step 2, as happens when a mini-batch lands on a flat region. Compare what vanilla SGD and SGD with Momentum do on step 2, and explain why.
 
-> **Answer:**
->
-> - **(a) Vanilla SGD:**
->   - Step 1: $\theta_1 = 5.0 - 0.1(2.0) = 4.80$.
->   - Step 2: Since $g_2 = 0.0$, $\theta_2 = 4.80 - 0.1(0.0) = 4.80$ (stalls on step 2).
-> - **(b) SGD with Momentum ($v_t = \rho v_{t-1} - \eta g_t$, $\theta_t = \theta_{t-1} + v_t$):**
->   - Step 1: $v_1 = 0.9(0.0) - 0.1(2.0) = -0.20 \implies \theta_1 = 5.0 - 0.20 = 4.80$.
->   - Step 2: Even though $g_2 = 0.0$, $v_2 = 0.9(-0.20) - 0.1(0.0) = -0.18 \implies \theta_2 = 4.80 - 0.18 = 4.62$ (continues moving forward via retained momentum).
+> **Answer:** Vanilla SGD uses only the current gradient, so its step on step 2 is $-\eta \cdot 0 = 0$ and the parameter stalls. SGD with Momentum still carries the velocity from step 1, so its step is $v_2 = \rho v_1 - \eta \cdot 0 = \rho v_1$, which is non-zero and points in the same direction as before. The velocity then shrinks by the friction factor $\rho$ on each later step, so the parameter keeps coasting across the flat region and slows down gradually instead of stopping at once.
 
-**Q5.** Why are second-order optimization methods like Newton-Raphson ($\theta \leftarrow \theta - H^{-1}\nabla \mathcal{L}(\theta)$) not used instead of SGD with Momentum for training deep neural networks?
+**Q5.** Why are second-order optimization methods like Newton-Raphson ($\theta \leftarrow \theta - H^{-1}\nabla \mathcal{L}(\theta) $) not used instead of SGD with Momentum for training deep neural networks?
 
 > **Answer:** For a deep network with $d$ parameters (for example, $d = 10^8$), the Hessian matrix $H \in \mathbb{R}^{d \times d}$ of second-order partial derivatives contains $d^2 = 10^{16}$ entries, requiring $O(d^2)$ memory to store and $O(d^3)$ floating-point operations to invert at every step. Deep learning therefore relies on first-order methods like SGD with Momentum or Adam that require only $O(d)$ memory and computation per step.
 

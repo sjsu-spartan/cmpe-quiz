@@ -20,9 +20,9 @@
 
 Scaling laws describe how language model performance (measured by next-word prediction cross-entropy loss $L$ or perplexity $\text{PPL} = e^L$) improves predictably as three factors scale up in tandem:
 
-1. **Compute budget ($C$):** Total floating-point operations (FLOPs) used during training.
-2. **Dataset size ($D$):** Number of training tokens.
-3. **Model size ($N$):** Number of non-embedding parameters.
+1. **Compute budget ($C $):** Total floating-point operations (FLOPs) used during training.
+2. **Dataset size ($D $):** Number of training tokens.
+3. **Model size ($N $):** Number of non-embedding parameters.
 
 $$
 \mathcal{L}(N, D, C) \propto \text{smooth power-law decay as } N, D, C \text{ increase}
@@ -46,7 +46,7 @@ Think of building a clock versus growing a flock of starlings:
 
 - **General Computer Science** is like building a mechanical Swiss watch. Every gear has an exact tooth count and a predictable motion. If the watch suddenly starts making chirping sounds or spinning backward, that "emergent behavior" is a bug.
 - **General Deep Learning** is like a flock of thousands of starlings. Each bird only follows a tiny local rule (stay close to neighbors, match their speed, avoid collisions), yet the whole flock forms giant swirling shapes in the sky. You never programmed the sky-shapes directly; they *emerged* from simple rules.
-- **LLM Emergent Abilities** are like heating water degree by degree: the temperature rises smoothly ($97^\circ\text{C}, 98^\circ\text{C}, 99^\circ\text{C}$), and then suddenly at $100^\circ\text{C}$ it boils into steam. An LLM's word-prediction score improves smoothly as you add parameters, until suddenly at a large scale it crosses a threshold and solves three-digit addition.
+- **LLM Emergent Abilities** are like heating water degree by degree: the temperature rises smoothly ($97^\circ\text{C}, 98^\circ\text{C}, 99^\circ\text{C} $), and then suddenly at $100^\circ\text{C}$ it boils into steam. An LLM's word-prediction score improves smoothly as you add parameters, until suddenly at a large scale it crosses a threshold and solves three-digit addition.
 
 ## Worked Examples
 
@@ -64,7 +64,7 @@ $$
 3. **Numerical Comparison Across Scales:**
    - **Small Model ($1\text{B}$ params):** Per-digit probability $p = 0.15$. Per-token loss improves smoothly, but full-answer accuracy is $0.15^3 = 0.0034$ ($0.34\%$, virtually zero on a plot).
    - **Medium Model ($6.7\text{B}$ params):** Per-digit probability doubles to $p = 0.30$. Full-answer accuracy is $0.30^3 = 0.027$ ($2.7\%$, still looks flat near zero).
-   - **Large Model ($175\text{B}$ params, GPT-3):** Per-digit probability reaches $p = 0.93$. Full-answer accuracy jumps to $0.93^3 \approx 0.804$ ($80.4\%$).
+   - **Large Model ($175\text{B}$ params, GPT-3):** Per-digit probability reaches $p = 0.93$. Full-answer accuracy jumps to $0.93^3 \approx 0.804$ ($80.4\% $).
 
 This trace illustrates why smooth improvements in next-token prediction (scaling laws) can manifest as a sudden "emergent" jump on downstream task accuracy plots.
 

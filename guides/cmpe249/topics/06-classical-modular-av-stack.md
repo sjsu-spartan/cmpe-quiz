@@ -36,6 +36,10 @@ Weighing these strengths (interpretability, unit testing, safety cases) against 
 - **Error accumulation mechanism:** Strictly forward-flowing interfaces pass early misses (such as Perception under-detection) to downstream stages that have no independent raw-sensor recovery path.
 - **Open architectural question:** "Which interfaces should remain explicit, and which should be learned?"
 
+### ELI5
+
+Picture an assembly line with five workers: sensors, perception, prediction, planning, and control. Each one only sees what the worker before them hands over. That makes it easy to check each worker separately. It also means that if the perception worker misses a strange trailer, nobody downstream ever hears about it, and control happily drives toward it. Chaining stages also multiplies their success rates, so a line of good workers can still fail fairly often. The open question is which hand-offs to keep explicit and which to let a model learn.
+
 ## Worked Examples
 
 ### Tracing Error Propagation and Serial Reliability Compounding
@@ -56,7 +60,7 @@ Even though every individual module exceeds $92\%$ reliability, serial error acc
 
 $$P_{\text{sys}}' = 0.60 \times 0.92 \times 0.96 \times 0.99 \approx 0.525$$
 
-No improvement in Control ($p_4 \to 1.00$) can overcome an upstream Perception miss in a strictly serial pipeline.
+No improvement in Control ($p_4 \to 1.00 $) can overcome an upstream Perception miss in a strictly serial pipeline.
 
 ## Practice Questions
 
@@ -72,9 +76,9 @@ No improvement in Control ($p_4 \to 1.00$) can overcome an upstream Perception m
 
 > **Answer:** Benefits: clear interfaces, independent unit tests, human-readable constraints, and easier safety cases. Weaknesses: error accumulation, brittle handoffs, expensive HD-map dependence, and limited open-world semantic reasoning (alongside hand-engineered semantics and weak common-sense reasoning).
 
-**Q4.** In a strictly forward-flowing modular stack where Perception, Prediction, Planning, and Control have independent scenario success probabilities $p_1 = 0.95$, $p_2 = 0.92$, $p_3 = 0.96$, and $p_4 = 0.99$, what is the end-to-end failure rate, and what happens to $P_{\text{sys}}$ if Perception drops to $p_1 = 0.60$?
+**Q4.** In a strictly forward-flowing modular stack with independent stage success probabilities, why is end-to-end success lower than any single stage, and what happens to it if Perception recall drops sharply?
 
-> **Answer:** Baseline success is $P_{\text{sys}} = 0.95 \times 0.92 \times 0.96 \times 0.99 \approx 0.831$, giving a $16.9\%$ failure rate. If Perception drops to $0.60$, system success falls to $0.60 \times 0.92 \times 0.96 \times 0.99 \approx 0.525$ (a $47.5\%$ failure rate), illustrating upstream error accumulation.
+> **Answer:** Success requires every stage to succeed, so end-to-end success is the product of the stage probabilities, which is below each individual value. If Perception recall drops, the product falls with it, and no improvement in Control can recover the loss, because downstream stages never receive the missed object. This illustrates upstream error accumulation.
 
 **Q5.** Why is "Which interfaces should remain explicit, and which should be learned?" the central open architectural question emerging from the classical modular stack?
 

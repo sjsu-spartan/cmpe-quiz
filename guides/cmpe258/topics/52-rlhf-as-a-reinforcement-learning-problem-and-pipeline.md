@@ -10,10 +10,10 @@ In the standard four-stage alignment pipeline (popularized by InstructGPT, Ouyan
 
 ## Key Concepts
 
-- **Policy ($\pi_\theta$).** The language model being aligned. Given a prompt $x$ and previously generated tokens $y_{<t}$, it outputs a categorical probability distribution $\pi_\theta(a_t \mid s_t)$ over the vocabulary to select the next token.
-- **Action space ($\mathcal{A}$).** The discrete token vocabulary $\mathcal{V}$, commonly on the order of $50{,}000$ tokens (and up to $100{,}000+$ in newer tokenizers). Each decoding step selects one token $a_t \in \mathcal{V}$.
-- **State / observation space ($\mathcal{S}$).** At generation step $t$, the state $s_t = (x, y_{<t})$ is the prompt concatenated with all tokens emitted before step $t$. Because sequences vary over a large vocabulary, the number of possible states grows exponentially as $|\mathcal{V}|^L$.
-- **Reward signal ($R$).** The training reward combines a learned preference score $r_\phi(x, y)$ with a regularization term that penalizes policy drift from a frozen reference model (the KL divergence penalty).
+- **Policy ($\pi_\theta $).** The language model being aligned. Given a prompt $x$ and previously generated tokens $y_{<t}$, it outputs a categorical probability distribution $\pi_\theta(a_t \mid s_t)$ over the vocabulary to select the next token.
+- **Action space ($\mathcal{A} $).** The discrete token vocabulary $\mathcal{V}$, commonly on the order of $50{,}000$ tokens (and up to $100{,}000+$ in newer tokenizers). Each decoding step selects one token $a_t \in \mathcal{V}$.
+- **State / observation space ($\mathcal{S} $).** At generation step $t$, the state $s_t = (x, y_{<t})$ is the prompt concatenated with all tokens emitted before step $t$. Because sequences vary over a large vocabulary, the number of possible states grows exponentially as $|\mathcal{V}|^L$.
+- **Reward signal ($R $).** The training reward combines a learned preference score $r_\phi(x, y)$ with a regularization term that penalizes policy drift from a frozen reference model (the KL divergence penalty).
 - **Four-stage RLHF pipeline.** Alignment proceeds in four sequential stages:
   1. **Pretraining:** Next-token prediction over large text corpora to acquire broad language and world knowledge.
   2. **Supervised fine-tuning (SFT):** Imitation learning on curated prompt-response demonstrations written by human labelers so the model learns instruction-following format and style.
@@ -58,7 +58,7 @@ $$\log_{10}(V^L) = 500 \times 4.69897 = 2349.485$$
 
 $$V^L = 10^{2349.485} = 10^{0.485} \times 10^{2349} \approx 3.05 \times 10^{2349}$$
 
-This number vastly exceeds the number of atoms in the observable universe ($\sim 10^{80}$). Tabular RL methods that store a value or action distribution per state are impossible here; the policy must be a neural function approximator that generalizes across token sequences.
+This number vastly exceeds the number of atoms in the observable universe ($\sim 10^{80} $). Tabular RL methods that store a value or action distribution per state are impossible here; the policy must be a neural function approximator that generalizes across token sequences.
 
 ### Example 2: Four-Stage Pipeline Signals and Pairwise Reward Loss
 

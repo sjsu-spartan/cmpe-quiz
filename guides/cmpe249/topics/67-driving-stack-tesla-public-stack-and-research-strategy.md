@@ -24,7 +24,7 @@ This connects three closely related ideas in autonomous driving perception:
 - **Tesla public stack architecture:** Public disclosures describe 8 surround camera video streams (12-bit raw imagery) feeding a shared backbone, feature pyramid, 3D spatial queries/attention, and vector-space features that directly output 3D **occupancy and flow**, treating depth as an internal geometric ingredient rather than the final deliverable. Public safety documentation explicitly characterizes FSD as **supervised** and requiring active driver attention.
 - **Fleet multi-trip auto-labeling:** Offline pipelines aggregate multi-trip fleet video clips, perform multi-trip pose alignment and static/dynamic 3D scene reconstruction, auto-label lanes, objects, and occupancy in 3D world coordinates, and project labels back into individual camera frames via camera pose:
 
-$$\text{labels}_t = \operatorname{Project}(\text{3D\_world\_model}, \text{camera}_t, \text{pose}_t)$$
+$$\text{labels}_t = \mathrm{Project}(\text{3D\_world\_model}, \text{camera}_t, \text{pose}_t)$$
 
   Patent publications (such as US20260105765A1) serve as evidence of **disclosed methods**, not proof of exact production deployment.
 - **Label-efficient autonomy research strategy:**
@@ -44,11 +44,11 @@ A depth map tells you where the wall is. An occupancy grid also tells you that t
 
 Suppose a 1D voxel grid along a camera ray has voxel resolution $\Delta = 0.5\text{ m}$, so voxel $k$ spans the interval $[0.5k,\; 0.5(k + 1))\text{ m}$ for $k = 0, 1, 2, \dots$. Let the measured surface depth along the ray be $D = 20.2\text{ m}$.
 
-- **Free voxels ($t < D$):** Voxels $k = 0$ through $k = 39$ span $[0.0,\; 20.0)\text{ m}$. All lie strictly in front of the $20.2\text{ m}$ surface, giving **$40$ free voxels**.
-- **Occupied voxel ($t = D$):** Voxel $k = 40$ spans $[20.0,\; 20.5)\text{ m}$ and contains $D = 20.2\text{ m}$, so it is labeled **occupied**.
-- **Unknown voxels ($t > D$):** All voxels $k \ge 41$ ($[20.5, \infty)\text{ m}$) lie behind the observed surface and remain **unknown**.
+- **Free voxels ($t < D $):** Voxels $k = 0$ through $k = 39$ span $[0.0,\; 20.0)\text{ m}$. All lie strictly in front of the $20.2\text{ m}$ surface, giving **$40$ free voxels**.
+- **Occupied voxel ($t = D $):** Voxel $k = 40$ spans $[20.0,\; 20.5)\text{ m}$ and contains $D = 20.2\text{ m}$, so it is labeled **occupied**.
+- **Unknown voxels ($t > D $):** All voxels $k \ge 41$ ($[20.5, \infty)\text{ m} $) lie behind the observed surface and remain **unknown**.
 
-Changing voxel size $\Delta$ changes the integer count of free cells ($\lfloor D / \Delta \rfloor = \lfloor 20.2 / 0.5 \rfloor = 40$) without changing the ray rule.
+Changing voxel size $\Delta$ changes the integer count of free cells ($\lfloor D / \Delta \rfloor = \lfloor 20.2 / 0.5 \rfloor = 40 $) without changing the ray rule.
 
 ### 2. Projecting a Static 3D World Point Across Moving Camera Frames
 
@@ -66,7 +66,7 @@ $$u_1 = 1266 \times \frac{2.0}{20.0} + 800 = 126.6 + 800 = 926.6\text{ px}, \qqu
 
 $$u_2 = 1266 \times \frac{2.0}{18.0} + 800 = 140.67 + 800 = 940.67\text{ px}, \qquad v_2 = 1266 \times \frac{0.5}{18.0} + 450 = 35.17 + 450 = 485.17\text{ px}$$
 
-Because the vehicle's pose changes at every frame, auto-labeling requires accurate per-frame $\text{pose}_t$ inside $\operatorname{Project}(\text{3D\_world\_model}, \text{camera}_t, \text{pose}_t)$ to map each static 3D label onto its exact pixel location across all frames.
+Because the vehicle's pose changes at every frame, auto-labeling requires accurate per-frame $\text{pose}_t$ inside $\mathrm{Project}(\text{3D\_world\_model}, \text{camera}_t, \text{pose}_t)$ to map each static 3D label onto its exact pixel location across all frames.
 
 ## Practice Questions
 
@@ -78,9 +78,9 @@ Because the vehicle's pose changes at every frame, auto-labeling requires accura
 
 > **Answer:** If a monocular depth teacher's estimate shifts by even a few meters from one frame to the next, ray tracing flips border voxels back and forth between free and occupied across consecutive timesteps, giving the occupancy student noisy, contradictory supervision. Applying temporal filtering and enforcing video consistency on the depth teacher stabilizes geometry labels before ray tracing.
 
-**Q3.** With a $0.5\text{ m}$ voxel grid along a camera ray and a measured surface depth of $D = 20.2\text{ m}$, how many voxels are labeled free, which voxel index is occupied, and how are deeper voxels labeled?
+**Q3.** Along a camera ray with a measured surface depth $D$, how does the ray rule label the voxels, and what changes if the voxel size is made finer?
 
-> **Answer:** Voxels $0$ through $39$ span $[0.0, 20.0)\text{ m}$, giving $40$ free voxels strictly in front of the surface. Voxel $40$ spans $[20.0, 20.5)\text{ m}$ and contains $20.2\text{ m}$, so voxel $40$ is occupied. All voxels with index $k \ge 41$ lie behind the surface and are labeled unknown.
+> **Answer:** Voxels with distance $t < D$ are labeled free, the voxel containing $D$ is labeled occupied, and voxels beyond it are unknown. A finer voxel size changes how many free cells fit in front of the surface, but it does not change the ray rule or which side of the surface each region falls on.
 
 **Q4.** Why must a fair comparison of depth-teacher supervision hold the student backbone, head, data budget, and fine-tuning schedule identical?
 

@@ -16,8 +16,8 @@ A depth foundation model learns general-purpose scene geometry across diverse ca
 
 $$L = \sum_k \lambda_k L_k(\hat{D}, D_k)$$
 
-  where each term $L_k$ first aligns the predicted map $\hat{D}$ to dataset ground truth $D_k$ by solving for an optimal scale $s$ and shift $t$ ($s \hat{D} + t$). This trains the network to capture relative geometry (shape and depth ordering) across mixed stereo, Structure-from-Motion (SfM), LiDAR, and synthetic datasets whose units disagree. Its primary tradeoff is that the resulting model is **not a calibrated metric sensor by itself**.
-- **DINOv2 self-supervised visual features:** Trains a student and an exponential moving average (EMA) teacher (updated from student weights without backpropagation into the teacher) using global and local image crops with cross-entropy matching over softmax outputs. **Centering** and **sharpening** (for example, student temperature $\tau_s = 0.1$ and lower teacher temperature $\tau_t = 0.04$) prevent constant-output representation collapse. Depth foundation pipelines commonly use DINOv2 as a frozen or pretrained visual encoder.
+  where each term $L_k$ first aligns the predicted map $\hat{D}$ to dataset ground truth $D_k$ by solving for an optimal scale $s$ and shift $t$ ($s \hat{D} + t $). This trains the network to capture relative geometry (shape and depth ordering) across mixed stereo, Structure-from-Motion (SfM), LiDAR, and synthetic datasets whose units disagree. Its primary tradeoff is that the resulting model is **not a calibrated metric sensor by itself**.
+- **DINOv2 self-supervised visual features:** Trains a student and an exponential moving average (EMA) teacher (updated from student weights without backpropagation into the teacher) using global and local image crops with cross-entropy matching over softmax outputs. **Centering** and **sharpening** (for example, student temperature $\tau_s = 0.1$ and lower teacher temperature $\tau_t = 0.04 $) prevent constant-output representation collapse. Depth foundation pipelines commonly use DINOv2 as a frozen or pretrained visual encoder.
 - **Teacher-student pseudo-labeling pipeline:** A teacher built from DINOv2 + DPT trains on a labeled mix of $1.5\text{M}$ images and generates pseudo-labels for $62\text{M}$ unlabelled real images (about $41.3\times$ the labeled set). A student learns from those pseudo-labels under strong input perturbations (color jitter, blur, and CutMix) to improve generalization, followed by optional metric fine-tuning with camera intrinsics or a canonical camera model.
 - **Depth Anything V2 recipe:** Trains a large teacher on roughly $595\text{K}$ clean, dense synthetic depth labels, pseudo-labels $62\text{M}+$ real unlabelled images, and distills into Small, Base, and Large student models with a DPT-style dense head. Its outdoor metric variant (DA-V2-Metric-Outdoor) uses synthetic outdoor supervision (Virtual KITTI 2) with a $0$ to $80\text{ m}$ output range, though standalone outdoor metric checkpoints still face synthetic-to-real mismatch, camera intrinsic shifts, long-range scale drift, and temporal jitter.
 - **Sources of metric scale:** Turning relative depth into meters requires an external scale signal from one of three sources: camera intrinsics (focal length), sparse LiDAR points, or multi-view geometry.
@@ -29,7 +29,7 @@ $$L = \sum_k \lambda_k L_k(\hat{D}, D_k)$$
 
 $$\text{AbsRel} = \frac{1}{N} \sum_{i=1}^{N} \frac{\lvert \hat{D}_i - D_i \rvert}{D_i}$$
 
-  - **Threshold accuracy ($\delta_1$):** Fraction of pixels whose predicted-to-true depth ratio stays within $1.25$:
+  - **Threshold accuracy ($\delta_1 $):** Fraction of pixels whose predicted-to-true depth ratio stays within $1.25$:
 
 $$\delta_1 = \frac{1}{N} \sum_{i=1}^{N} \mathbb{I}\!\left(\max\!\left(\frac{\hat{D}_i}{D_i}, \frac{D_i}{\hat{D}_i}\right) < 1.25\right)$$
 
@@ -60,7 +60,7 @@ Suppose predicted depths are $\hat{\mathbf{D}} = [9, 21]\text{ m}$ and ground-tr
 
 $$\text{AbsRel} = \frac{1}{2}\left(\frac{\lvert 9 - 10 \rvert}{10} + \frac{\lvert 21 - 20 \rvert}{20}\right) = \frac{0.10 + 0.05}{2} = 0.075$$
 
-- **Threshold accuracy ($\delta_1$):**
+- **Threshold accuracy ($\delta_1 $):**
   - Pixel 1: $\max(9/10, 10/9) \approx 1.111 < 1.25$ (pass).
   - Pixel 2: $\max(21/20, 20/21) = 1.050 < 1.25$ (pass).
   - Therefore $\delta_1 = 2 / 2 = 1.0$.
@@ -68,15 +68,15 @@ $$\text{AbsRel} = \frac{1}{2}\left(\frac{\lvert 9 - 10 \rvert}{10} + \frac{\lver
 ### 3. Pseudo-Label Scaling, Focal-Length Ratio, and Voxel Impact
 
 - **Pseudo-label ratio:** $62\text{M} / 1.5\text{M} \approx 41.3\times$ more pseudo-labeled unlabelled images than labeled images.
-- **Focal-length shift (nuScenes vs. KITTI):** $f_{\text{nuScenes}} / f_{\text{KITTI}} = 1266 / 721 \approx 1.76$. Under $\text{metric} = f \cdot \text{output} / 300$, an identical network output maps to a metric depth $1.76\times$ larger on nuScenes than on KITTI. A model without focal-length conditioning cannot correct this factor internally, explaining the large raw AbsRel ($0.555$) on nuScenes.
+- **Focal-length shift (nuScenes vs. KITTI):** $f_{\text{nuScenes}} / f_{\text{KITTI}} = 1266 / 721 \approx 1.76$. Under $\text{metric} = f \cdot \text{output} / 300$, an identical network output maps to a metric depth $1.76\times$ larger on nuScenes than on KITTI. A model without focal-length conditioning cannot correct this factor internally, explaining the large raw AbsRel ($0.555 $) on nuScenes.
 - **BEV voxel impact of AbsRel:** At $D = 20\text{ m}$, a median-scaled AbsRel of $0.185$ equals an absolute radial error of $0.185 \times 20 = 3.70\text{ m}$. On a $0.4\text{ m}$ BEV voxel grid, that error spans $3.70 / 0.4 = 9.25$ voxels (over $9$ voxels of displacement), illustrating why monocular depth error remains substantial for downstream 3D grids.
 
 ### 4. Temperature Sharpening in DINOv2
 
 For two classes with a logit gap $\Delta = 0.05$, the softmax probability of the higher-scoring class is $p = \frac{1}{1 + e^{-\Delta / \tau}}$:
 
-- Student temperature ($\tau_s = 0.1$): $\Delta / \tau_s = 0.5 \implies p = \frac{1}{1 + e^{-0.5}} \approx 0.6225$.
-- Teacher temperature ($\tau_t = 0.04$): $\Delta / \tau_t = 1.25 \implies p = \frac{1}{1 + e^{-1.25}} \approx 0.7773$.
+- Student temperature ($\tau_s = 0.1 $): $\Delta / \tau_s = 0.5 \implies p = \frac{1}{1 + e^{-0.5}} \approx 0.6225$.
+- Teacher temperature ($\tau_t = 0.04 $): $\Delta / \tau_t = 1.25 \implies p = \frac{1}{1 + e^{-1.25}} \approx 0.7773$.
 
 Lowering the teacher temperature sharpens the target distribution closer to one-hot, preventing uniform collapse when paired with centering.
 
@@ -88,7 +88,7 @@ Lowering the teacher temperature sharpens the target distribution closer to one-
 
 **Q2.** On nuScenes, DA-V2-Metric achieves raw AbsRel of $0.555$ and median-scaled AbsRel of $0.185$ using a held-out half-split of LiDAR. Why is reporting only one raw global AbsRel misleading?
 
-> **Answer:** Raw AbsRel conflates global camera focal-length scale error with relative geometric shape error (KITTI's $721\text{ px}$ vs. nuScenes' $1266\text{ px}$ focal length creates a $1.76\times$ scale shift). One global average also hides steep degradation at long ranges (such as $0.030$ aligned AbsRel at $0$ to $10\text{ m}$ vs. $0.294$ at $35$ to $60\text{ m}$). Proper evaluation reports both raw metric and aligned numbers on held-out LiDAR points, broken down by range bin.
+> **Answer:** Raw AbsRel conflates global camera focal-length scale error with relative geometric shape error (KITTI's $721\text{ px}$ vs. nuScenes' $1266\text{ px}$ focal length creates a $1.76\times$ scale shift). One global average also hides steep degradation at long ranges (such as $0.030$ aligned AbsRel at $0$ to $10\text{ m}$ vs. $0.294$ at $35$ to $60\text{ m} $). Proper evaluation reports both raw metric and aligned numbers on held-out LiDAR points, broken down by range bin.
 
 **Q3.** Explain the roles of the teacher, the student, and strong input perturbations in the $1.5\text{M}$ labeled / $62\text{M}$ unlabelled pseudo-labeling pipeline.
 

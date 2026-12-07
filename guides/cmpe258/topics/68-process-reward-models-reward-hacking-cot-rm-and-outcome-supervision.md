@@ -47,7 +47,7 @@ Compare scoring objectives:
 
 1. **Pure local step PRM only:**
    - Trajectory A = `+0.20` > Trajectory B = `+0.15` -> **Hacked! Policy prefers the dead end.**
-2. **Balanced 50/50 step + trajectory objective ($R = 0.5 R_{\text{step}} + 0.5 R_{\text{traj}}$):**
+2. **Balanced 50/50 step + trajectory objective ($R = 0.5 R_{\text{step}} + 0.5 R_{\text{traj}} $):**
    - Trajectory A = $0.5(0.20) + 0.5(0.00) = 0.10$.
    - Trajectory B = $0.5(0.15) + 0.5(1.00) = 0.575$ -> **Trajectory B wins cleanly.**
 
@@ -78,8 +78,8 @@ Compare scoring objectives:
 
 > **Answer:** Traditional PRMs required expensive human experts to manually grade tens of thousands of individual reasoning steps. Outcome-Supervised Process Rewards (such as the `LCA` method) mathematically extract and project dense, step-level process rewards solely from cheap final-outcome (pass/fail) data.
 
-**Q5.** Consider a dead-end trajectory with mean local step score `0.25` and global trajectory score `0.00`, versus a valid solution with mean local step score `0.15` and global trajectory score `0.95`. Compute both scores under equal step/trajectory weighting ($0.5 R_{\text{step}} + 0.5 R_{\text{traj}}$) and explain what changes compared to step-only scoring.
+**Q5.** A dead-end trajectory has a higher mean local step score than a valid solution, but a much lower global trajectory score. Explain how equal step/trajectory weighting ($0.5 R_{\text{step}} + 0.5 R_{\text{traj}} $) changes which one is preferred compared to step-only scoring.
 
-> **Answer:** Under step-only scoring, the dead end wins (`0.25 > 0.15`). Under equal 50/50 step + trajectory weighting, the dead end scores $0.5(0.25) + 0.5(0.00) = 0.125$, while the valid solution scores $0.5(0.15) + 0.5(0.95) = 0.550$, preventing the policy from hacking local step rewards.
+> **Answer:** Under step-only scoring, the dead end wins because its local step scores are higher. Under equal 50/50 step plus trajectory weighting, the large global trajectory score of the valid solution outweighs the dead end's small step-score advantage, so the valid solution wins. This prevents the policy from hacking local step rewards with plausible but useless steps.
 
 ---

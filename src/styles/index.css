@@ -503,6 +503,37 @@ body {
 .exam-paper-label { font-weight: 700; font-size: 0.92rem; }
 .exam-paper-meta { font-size: 0.7rem; opacity: 0.85; }
 
+/* ELI5 box under an explanation or answer */
+.eli5-box {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-primary-glow);
+  border-radius: var(--radius-lg);
+}
+.eli5-title { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; margin-bottom: 4px; }
+.eli5-text { font-size: 0.92rem; line-height: 1.5; }
+.eli5-text p { margin: 0; }
+
+/* Question-type filter (practice modes) */
+.type-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.type-filter-btn {
+  padding: 8px 14px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.type-filter-btn:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-surface-3); }
+.type-filter-btn.active { border-color: var(--color-primary); background: var(--color-primary-glow); }
+.type-filter-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.type-filter-count { font-weight: 400; opacity: 0.75; margin-left: 4px; }
+.type-filter-note { margin: 8px 0 0; font-size: 0.8rem; opacity: 0.7; }
+
 /* Toggle */
 .toggle-row {
   display: flex;

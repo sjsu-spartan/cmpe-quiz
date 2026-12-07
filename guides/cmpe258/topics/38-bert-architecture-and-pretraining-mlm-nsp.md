@@ -21,7 +21,7 @@ BERT stacks **Transformer Encoder** blocks only, with no decoder and no causal a
 
 Model configurations:
 
-| Model | Layers ($L$) | Hidden Size ($H$) | Attention Heads ($A$) | Per-Head Dim ($d_k$) | FFN Inner Size ($4H$) | Total Parameters |
+| Model | Layers ($L $) | Hidden Size ($H $) | Attention Heads ($A $) | Per-Head Dim ($d_k $) | FFN Inner Size ($4H $) | Total Parameters |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **BERT-base** | 12 | 768 | 12 | 64 | 3072 | **110M** |
 | **BERT-large** | 24 | 1024 | 16 | 64 | 4096 | **340M** |
@@ -76,7 +76,7 @@ $$\mathcal{L}_{\text{BERT}} = \mathcal{L}_{\text{MLM}} + \mathcal{L}_{\text{NSP}
 
 ### 5. RoBERTa and Major BERT Derivatives
 
-**RoBERTa (Robustly Optimized BERT Approach)** (Liu et al., 2019) showed that the original BERT model was significantly undertrained and improved downstream accuracy without changing the core encoder block:
+**RoBERTa** (Liu et al., 2019) showed that the original BERT model was significantly undertrained and improved downstream accuracy without changing the core encoder block:
 
 - **Removes NSP**: Training on full-length contiguous document sequences without NSP matched or outperformed training with NSP.
 - **Dynamic masking**: Generates a fresh random 15% masking pattern every time a sequence is fed to the model, rather than static masking fixed once during offline preprocessing.
@@ -107,7 +107,7 @@ Other notable BERT derivatives:
 
 ### ELI5
 
-Think of **MLM** as a fill-in-the-blank worksheet where 15% of the words are chosen as quiz targets, and the reader uses words both before and after each blank to infer the missing word. To keep the reader from ignoring normal words and only paying attention to blanks (`[MASK]`), 10% of the chosen targets are swapped with a decoy word and 10% are left unchanged while still graded. **NSP** is a header checkbox (`[CLS]`) asking: "Did sentence B actually follow sentence A in the book, or was it pasted from a random page?"
+Think of **MLM** as a fill-in-the-blank worksheet where 15% of the words are chosen as quiz targets, and the reader uses words both before and after each blank to infer the missing word. Of the chosen targets, 80% become a blank (`[MASK]`), 10% are swapped with a decoy word, and 10% are left unchanged but still graded, so the reader cannot assume that only blanks matter. **NSP** is a header checkbox (`[CLS]`) asking: "Did sentence B actually follow sentence A in the book, or was it pasted from a random page?"
 
 ## Worked Examples
 
@@ -148,8 +148,8 @@ Consider a sequence containing 20 content tokens (excluding `[CLS]` and `[SEP]`)
 **Q3.** How is the Next Sentence Prediction (NSP) task constructed during BERT pretraining, which token's representation feeds the NSP head, and what downstream need motivated it?
 > **Answer:** For each sentence pair `(Sentence A, Sentence B)`, 50% of examples use the actual following sentence (`IsNext`) and 50% use a random sentence sampled from the corpus (`NotNext`). The final hidden state $\mathbf{C} \in \mathbb{R}^H$ of the **`[CLS]`** token passes through the pooler and a binary classifier to predict `IsNext` versus `NotNext`. NSP was introduced to encourage sentence-pair relational representations needed by downstream tasks such as Question Answering (QA) and Natural Language Inference (NLI).
 
-**Q4.** Contrast `BERT-base` and `BERT-large` in terms of encoder layers ($L$), hidden size ($H$), attention heads ($A$), per-head dimension ($d_k$), and total parameter count.
-> **Answer:** `BERT-base` has $L = 12$ layers, $H = 768$ hidden size, $A = 12$ heads ($d_k = 768 / 12 = 64$), and **110M** parameters. `BERT-large` has $L = 24$ layers, $H = 1024$ hidden size, $A = 16$ heads ($d_k = 1024 / 16 = 64$), and **340M** parameters.
+**Q4.** Contrast `BERT-base` and `BERT-large` in terms of encoder layers ($L $), hidden size ($H $), attention heads ($A $), per-head dimension ($d_k $), and total parameter count.
+> **Answer:** `BERT-base` has $L = 12$ layers, $H = 768$ hidden size, $A = 12$ heads ($d_k = 768 / 12 = 64 $), and **110M** parameters. `BERT-large` has $L = 24$ layers, $H = 1024$ hidden size, $A = 16$ heads ($d_k = 1024 / 16 = 64 $), and **340M** parameters.
 
 **Q5.** What changes did RoBERTa introduce to BERT's pretraining recipe and corpus?
 > **Answer:** RoBERTa kept the core Transformer Encoder block unchanged (using a 50K byte-level BPE vocabulary for ~125M base and ~355M large parameters) while modifying pretraining in four ways: (1) removing the Next Sentence Prediction (NSP) objective, (2) replacing static preprocessing masks with dynamic masking, (3) training longer with larger mini-batches over full-length contiguous sequences, and (4) scaling the training corpus roughly 10x to ~160 GB by adding CC-News, OpenWebText, and Stories to BooksCorpus and English Wikipedia.

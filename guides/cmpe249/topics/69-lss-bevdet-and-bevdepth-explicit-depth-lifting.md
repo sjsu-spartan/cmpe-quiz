@@ -11,7 +11,7 @@ This guide covers the progression across LSS, BEVDet, and BEVDepth, how frustum 
 ## Key Concepts
 
 - **Method lineage (LSS $\to$ BEVDet $\to$ BEVDepth).**
-  - **LSS:** The core bottom-up view transform. For each pixel, an image backbone predicts a context vector $\mathbf{c} \in \mathbb{R}^C$ and a categorical depth distribution $\boldsymbol{\alpha} = \operatorname{softmax}(\mathbf{z}) \in \mathbb{R}^D$ over $D$ discrete depth bins. The outer product $\alpha_k \mathbf{c}$ places weighted features along the camera ray (lift), and frustum points falling into the same BEV cell are sum-pooled (splat).
+  - **LSS:** The core bottom-up view transform. For each pixel, an image backbone predicts a context vector $\mathbf{c} \in \mathbb{R}^C$ and a categorical depth distribution $\boldsymbol{\alpha} = \mathrm{softmax}(\mathbf{z}) \in \mathbb{R}^D$ over $D$ discrete depth bins. The outer product $\alpha_k \mathbf{c}$ places weighted features along the camera ray (lift), and frustum points falling into the same BEV cell are sum-pooled (splat).
   - **BEVDet:** Turns LSS into an end-to-end 3D detector by adding a BEV encoder, a CenterPoint-style CenterHead, and a fast deployment-oriented BEV pooling kernel. In BEVDet, the depth network receives only implicit supervision backpropagated through the 3D detection loss.
   - **BEVDet4D:** Extends BEVDet to temporal reasoning by aligning the previous frame's BEV feature map via ego-motion and concatenating it with the current BEV map, sharply reducing velocity error (mAVE).
   - **BEVDepth:** Retains the BEVDet detector architecture and adds explicit LiDAR-projected depth supervision during training plus a camera-aware DepthNet. LiDAR is used solely for training supervision and is not required at inference.
@@ -21,7 +21,7 @@ $$i = \left\lfloor \frac{x - x_{\min}}{\Delta x} \right\rfloor, \qquad j = \left
 
   Every frustum point inside a cell receives the same $(i, j)$ index. Consequently, a small depth error near a cell edge shifts a point across the boundary into a neighboring cell.
 - **Pooling as a modeling choice.** Multiple frustum points from different cameras, heights, or depth bins land in the same BEV cell. Common aggregation choices are **sum**, **mean**, **max**, and **learned aggregation**. Each makes a different assumption about how overlapping ray features combine (sum pooling preserves total feature energy and density, whereas mean pooling normalizes for hit count).
-- **Grid resolution memory scaling.** Halving the cell width $\Delta$ along both horizontal axes of a 2D BEV grid multiplies the number of cells by $2^2 = 4$ (quadratic growth, $O(1/\Delta^2)$). Halving the resolution along all three axes of a 3D voxel grid multiplies the voxel count by $2^3 = 8$ (cubic growth, $O(1/\Delta^3)$). Feature channel count $C$ multiplies these spatial counts directly.
+- **Grid resolution memory scaling.** Halving the cell width $\Delta$ along both horizontal axes of a 2D BEV grid multiplies the number of cells by $2^2 = 4$ (quadratic growth, $O(1/\Delta^2) $). Halving the resolution along all three axes of a 3D voxel grid multiplies the voxel count by $2^3 = 8$ (cubic growth, $O(1/\Delta^3) $). Feature channel count $C$ multiplies these spatial counts directly.
 - **BEVDepth training objective.** BEVDepth adds an explicit depth loss to the standard detection loss:
 
 $$\mathcal{L} = \mathcal{L}_{\text{det}} + \lambda_{\text{depth}} \mathcal{L}_{\text{depth}}$$
@@ -29,7 +29,7 @@ $$\mathcal{L} = \mathcal{L}_{\text{det}} + \lambda_{\text{depth}} \mathcal{L}_{\
   Here $\mathcal{L}_{\text{det}}$ is the downstream 3D detection loss, $\mathcal{L}_{\text{depth}}$ compares the predicted per-pixel depth distribution against ground-truth depth bins obtained by projecting sparse LiDAR points into each camera image, and $\lambda_{\text{depth}}$ balances the two terms. Explicit depth loss regularizes the view transformation while 3D detection remains the primary objective.
 - **Camera-aware DepthNet.** BEVDepth feeds camera intrinsic parameters (focal length, principal point) and extrinsic parameters (camera-to-ego pose) into the depth prediction network. Conditioning on lens geometry allows the network to account for differing focal lengths and mounting positions across cameras instead of assuming identical imaging geometry.
 - **Depth is not velocity.** Even with exact single-frame depth, a single timestamp provides zero information about whether an object is moving or stationary. Better depth estimation cannot replace temporal fusion; recovering object velocity requires multi-frame cues such as BEVDet4D's motion-aligned BEV concatenation.
-- **Controlled attribution and the depth-loss pitfall.** Comparing models with different backbones (such as Swin-B, ConvNeXt-B, and V2-99), different test-time augmentations (TTA), or different temporal windows confounds depth supervision with backbone capacity. In addition, a lower auxiliary depth loss $\mathcal{L}_{\text{depth}}$ only proves that the depth branch fits its projected LiDAR targets; it does not guarantee improved 3D detection mAP (for example, a camera branch in a poorly calibrated or LiDAR-dominated fusion pipeline can see $\mathcal{L}_{\text{depth}}$ drop by over $50\%$ while camera-only mAP stays near zero).
+- **Controlled attribution and the depth-loss pitfall.** Comparing models with different backbones (such as Swin-B, ConvNeXt-B, and V2-99), different test-time augmentations (TTA), or different temporal windows confounds depth supervision with backbone capacity. In addition, a lower auxiliary depth loss $\mathcal{L}_{\text{depth}}$ only proves that the depth branch fits its projected LiDAR targets; it does not guarantee improved 3D detection mAP (a hypothetical case: a camera branch in a poorly calibrated or LiDAR-dominated fusion pipeline could show a large drop in $\mathcal{L}_{\text{depth}}$ with little change in camera-only mAP; no measured figure is given here).
 
 ### ELI5
 
@@ -40,7 +40,7 @@ Each camera pixel carries both what it sees (context) and a set of distance gues
 **Example 1: Expected depth versus argmax bin.** Consider four depth bins at $[4, 8, 12, 16]\text{ m}$ with raw logits $\mathbf{z} = [2.0, 1.0, 0.1, -1.0]$. Applying softmax gives:
 
 - Exponentials: $e^{2.0} = 7.3891$, $e^{1.0} = 2.7183$, $e^{0.1} = 1.1052$, $e^{-1.0} = 0.3679$, summing to $11.5804$.
-- Probabilities: $\alpha_1 = 0.6381$, $\alpha_2 = 0.2347$, $\alpha_3 = 0.0954$, $\alpha_4 = 0.0318$ (sum $= 1.0000$).
+- Probabilities: $\alpha_1 = 0.6381$, $\alpha_2 = 0.2347$, $\alpha_3 = 0.0954$, $\alpha_4 = 0.0318$ (sum $= 1.0000 $).
 
 The expected depth is:
 
@@ -75,7 +75,7 @@ Cell $124$ spans $x \in [12.0, 12.5)\text{ m}$. A $0.30\text{ m}$ shift moves th
 
 $$\mathcal{L} = 1.20 + 3.0(0.50) = 2.70$$
 
-If $\mathcal{L}_{\text{depth}}$ drops to $0.25$ while $\mathcal{L}_{\text{det}}$ remains $1.20$, the total loss drops to $1.20 + 3.0(0.25) = 1.95$ (a decrease of $0.75$). Similarly, if $\mathcal{L}_{\text{depth}}$ falls from $4.3$ to $1.8$, the relative depth-loss reduction is $(4.3 - 1.8) / 4.3 = 58.1\%$, yet downstream detection quality still depends on whether $\mathcal{L}_{\text{det}}$ and mAP improve.
+If $\mathcal{L}_{\text{depth}}$ drops to $0.25$ while $\mathcal{L}_{\text{det}}$ remains $1.20$, the total loss drops to $1.20 + 3.0(0.25) = 1.95$ (a decrease of $0.75 $). Similarly, if $\mathcal{L}_{\text{depth}}$ falls from $4.3$ to $1.8$, the relative depth-loss reduction is $(4.3 - 1.8) / 4.3 = 58.1\%$, yet downstream detection quality still depends on whether $\mathcal{L}_{\text{det}}$ and mAP improve.
 
 **Example 6: Throughput-to-latency conversion and confounded benchmark comparisons.**
 - A fast BEV detector (Fast-BEV with ResNet-50) running at $52.6\text{ FPS}$ has a per-frame time of $1000 / 52.6 = 19.0\text{ ms}$.
@@ -87,13 +87,13 @@ If $\mathcal{L}_{\text{depth}}$ drops to $0.25$ while $\mathcal{L}_{\text{det}}$
 
 > **Answer:** BEVDet supervises depth only implicitly through gradients backpropagated from the downstream 3D detection loss, which provides a noisy and indirect depth signal. BEVDepth adds an explicit depth loss $\mathcal{L}_{\text{depth}}$ computed against ground-truth depth bins generated by projecting sparse LiDAR points into each camera image. Because projected LiDAR is used strictly to compute the training loss target and is never fed as a model input, the trained DepthNet predicts depth distributions from RGB images and camera calibration parameters alone at test time.
 
-**Q2.** Using the four-bin distribution in Worked Example 1 (bins at $4, 8, 12, 16\text{ m}$ with probabilities $0.6381, 0.2347, 0.0954, 0.0318$), compute the expected depth and explain why LSS keeps the full distribution instead of taking the argmax bin.
+**Q2.** Explain how the expected depth of a pixel differs from its argmax bin, and why LSS keeps the full depth distribution instead of taking the argmax bin.
 
-> **Answer:** The expected depth is $0.6381(4) + 0.2347(8) + 0.0954(12) + 0.0318(16) = 6.08\text{ m}$, which is $2.08\text{ m}$ farther than the argmax bin at $4\text{ m}$. Keeping the full soft distribution preserves probability mass across plausible depths when monocular cues are ambiguous and keeps the lifting step differentiable with respect to depth logits during backpropagation.
+> **Answer:** The expected depth is the probability-weighted average of the bin centers, so probability mass on farther bins pulls it beyond the argmax bin (as in Worked Example 1, where the expected depth is farther than the nearest argmax bin). Keeping the full soft distribution preserves probability mass across plausible depths when monocular cues are ambiguous and keeps the lifting step differentiable with respect to depth logits during backpropagation.
 
-**Q3.** A BEV perception model halves its grid cell size from $0.5\text{ m}$ to $0.25\text{ m}$ over a $100\text{ m} \times 100\text{ m}$ area. Compute the cell count before and after, and state how the scaling changes if the model uses a 3D voxel grid instead of a 2D BEV grid.
+**Q3.** A BEV perception model halves its grid cell size. Explain how the number of cells scales for a 2D BEV grid, and how the scaling changes if the model uses a 3D voxel grid instead.
 
-> **Answer:** At $0.5\text{ m}$, the 2D BEV grid has $200 \times 200 = 40{,}000$ cells. At $0.25\text{ m}$, it has $400 \times 400 = 160{,}000$ cells, a $4\times$ (quadratic) increase that multiplies BEV feature memory by $4\times$ at fixed channel width. For a 3D voxel grid where vertical resolution is also halved, the voxel count grows by $2^3 = 8\times$ (cubic scaling).
+> **Answer:** Halving the cell size doubles the number of cells along each horizontal axis, so a 2D BEV grid grows by $2^2 = 4\times$ (quadratic), which multiplies BEV feature memory by $4\times$ at fixed channel width. For a 3D voxel grid where vertical resolution is also halved, the voxel count grows by $2^3 = 8\times$ (cubic scaling).
 
 **Q4.** To verify that BEVDepth's explicit depth loss genuinely improves detection accuracy on a new dataset, what ablation must be run and which variables must stay fixed?
 

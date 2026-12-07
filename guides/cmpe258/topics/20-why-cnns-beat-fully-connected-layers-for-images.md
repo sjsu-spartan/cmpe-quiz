@@ -41,8 +41,8 @@ Two natural properties of visual data motivate replacing dense matrix multiplica
 | Layer Type | Connectivity Scope | Weight Sharing Across Space? | Parameters for Output $H \times W \times K$ (Kernel $F \times F$, Input Channels $C$) |
 | :--- | :--- | :--- | :--- |
 | **Fully-Connected (FC)** | Global ($H \times W \times C$ per output unit) | No | $(H \cdot W \cdot C) \times (H \cdot W \cdot K)$ |
-| **Locally-Connected** | Local ($F \times F \times C$ receptive field) | No (unique weights at each $(i,j)$) | $(H \cdot W) \times (F^2 \cdot C \cdot K)$ |
-| **Convolutional (Conv)** | Local ($F \times F \times C$ receptive field) | **Yes** (same $K$ kernels slid across all $(i,j)$) | $K \times (F^2 \cdot C + 1)$ (independent of $H, W$) |
+| **Locally-Connected** | Local ($F \times F \times C$ receptive field) | No (unique weights at each $(i,j) $) | $(H \cdot W) \times (F^2 \cdot C \cdot K)$ |
+| **Convolutional (Conv)** | Local ($F \times F \times C$ receptive field) | **Yes** (same $K$ kernels slid across all $(i,j) $) | $K \times (F^2 \cdot C + 1)$ (independent of $H, W$) |
 
 - **Step 1: From Fully-Connected to Locally-Connected:**
   Instead of connecting each hidden unit to the entire image, each output unit connects only to a small local **receptive field** (e.g., $3 \times 3 \times C$). This exploits **locality** and dramatically cuts connections per neuron, though each spatial position $(i, j)$ still has its own separate weight set.
@@ -65,7 +65,7 @@ Imagine searching for the word `"cat"` in a 500-page book:
 
 ### Example 1: Parameter Count Comparison (FC vs. Locally-Connected vs. Conv)
 
-Suppose we have an input RGB image of shape $224 \times 224 \times 3$ ($H=224, W=224, C=3$).
+Suppose we have an input RGB image of shape $224 \times 224 \times 3$ ($H=224, W=224, C=3 $).
 
 **Case A: Single Fully-Connected Layer with 1,000 Output Units**
 
@@ -74,7 +74,7 @@ Suppose we have an input RGB image of shape $224 \times 224 \times 3$ ($H=224, W
 
 $$N_{\text{FC}} = 150{,}528 \times 1{,}000 = 150{,}528{,}000 \approx \mathbf{150\text{ Million parameters}}$$
 
-**Case B: Locally-Connected Layer preserving spatial size ($224 \times 224 \times 64$) with $3 \times 3$ Receptive Field**
+**Case B: Locally-Connected Layer preserving spatial size ($224 \times 224 \times 64 $) with $3 \times 3$ Receptive Field**
 
 - Suppose we produce $K = 64$ output channels at spatial resolution $224 \times 224$ ($50{,}176$ spatial locations), where each output unit looks only at a $3 \times 3 \times 3$ patch ($27$ weights + $1$ bias = $28$ parameters), without sharing weights across space:
 
@@ -86,7 +86,7 @@ $$N_{\text{Local}} = (224 \times 224 \times 64) \times (3 \times 3 \times 3 + 1)
 
 $$N_{\text{Conv}} = 64 \times (3 \times 3 \times 3 + 1) = 64 \times 28 = \mathbf{1{,}792\text{ parameters}}$$
 
-- **Comparison:** Moving from a dense layer ($150\text{M}$) to a convolutional layer ($1{,}792$) reduces the parameter count by a factor of over **$84{,}000\times$** while preserving full $224 \times 224$ spatial topology.
+- **Comparison:** Moving from a dense layer ($150\text{M} $) to a convolutional layer ($1{,}792 $) reduces the parameter count by a factor of over **$84{,}000\times$** while preserving full $224 \times 224$ spatial topology.
 
 ### Example 2: Per-Neuron Weight Scaling on a 200x200x3 Image
 
@@ -122,12 +122,9 @@ regardless of whether the input image is $200 \times 200$ or $4000 \times 4000$.
 
 > **Answer:** Both locally-connected layers and convolutional layers restrict each output unit to a small local receptive field (such as a $3 \times 3$ spatial neighborhood) instead of connecting to the entire image. However, a locally-connected layer uses separate, independent weights at every spatial location, whereas a convolutional layer shares the **exact same weights (kernel)** across all spatial positions by sweeping the filter over the image.
 
-**Q4.** Calculate and compare the number of learnable weights (ignoring biases) in: (a) a single fully-connected layer mapping a $224 \times 224 \times 3$ image to $1{,}000$ units, and (b) a convolutional layer with $32$ filters of size $3 \times 3$ operating on the same $224 \times 224 \times 3$ image.
+**Q4.** Compare what the number of learnable weights depends on in a fully-connected layer and in a convolutional layer, and explain why this matters for large images.
 
-> **Answer:**
->
-> - **(a) Fully-Connected Layer:** $224 \times 224 \times 3 \times 1{,}000 = 150{,}528 \times 1{,}000 = 150{,}528{,}000$ ($\approx 150\text{ Million}$) weights.
-> - **(b) Convolutional Layer:** Each $3 \times 3$ filter spans all $3$ input channels, requiring $3 \times 3 \times 3 = 27$ weights. For $32$ filters, the total weight count is $32 \times 27 = 864$ weights, independent of the $224 \times 224$ spatial resolution.
+> **Answer:** The weight count of a fully-connected layer is the number of input values ($H \times W \times C $) times the number of output units, so it grows with image size and quadruples when image height and width both double. The weight count of a convolutional layer is $F \times F \times C$ per filter times the number of filters $K$, which does not depend on $H$ or $W$ because the same kernels are shared across all positions. For large images the fully-connected layer therefore explodes in size and overfits, while the convolutional layer stays small.
 
 **Q5.** A student claims that because a CNN has drastically fewer parameters than an FC network, the CNN has lower capacity and must therefore achieve lower accuracy on image classification. Explain why this reasoning is flawed.
 

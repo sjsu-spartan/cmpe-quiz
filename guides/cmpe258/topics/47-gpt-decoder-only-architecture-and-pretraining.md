@@ -15,9 +15,9 @@ The GPT family replaced the encoder-decoder Transformer with a uniform stack of 
   - The GPT block drops the encoder and **cross-attention** entirely, retaining only masked multi-head self-attention and the position-wise MLP inside residual connections with LayerNorm.
   - GPT-2 popularized the **pre-LayerNorm** residual formulation, which stabilizes gradient flow in deep stacks:
 
-$$h' = h + \operatorname{MaskedMHA}(\operatorname{LN}(h))$$
+$$h' = h + \mathrm{MaskedMHA}(\mathrm{LN}(h))$$
 
-$$h_{\text{out}} = h' + \operatorname{MLP}(\operatorname{LN}(h'))$$
+$$h_{\text{out}} = h' + \mathrm{MLP}(\mathrm{LN}(h'))$$
 
   (GPT-1 used post-LayerNorm as in the original Transformer; GPT-2 moved LayerNorm before each sublayer and added a final LayerNorm after the last block.)
 - **GPT-1 two-stage training recipe.** Because task-specific labeled datasets are scarce while unlabeled text corpora are abundant, GPT-1 splits training into two stages:
@@ -27,7 +27,7 @@ $$L_1(\mathcal{U}) = \sum_{i} \log P(u_i \mid u_{i-k}, \dots, u_{i-1}; \Theta)$$
 
   - **Stage 2 (Supervised Finetuning):** Adapt the pretrained parameters $\Theta$ to a labeled dataset $\mathcal{C}$ of token sequences $x^1, \dots, x^m$ and labels $y$ by feeding the final token's hidden state $h_l^m$ into a linear classification head $W_y$:
 
-$$P(y \mid x^1, \dots, x^m) = \operatorname{softmax}(h_l^m W_y)$$
+$$P(y \mid x^1, \dots, x^m) = \mathrm{softmax}(h_l^m W_y)$$
 
 $$L_2(\mathcal{C}) = \sum_{(x, y)} \log P(y \mid x^1, \dots, x^m)$$
 
@@ -92,7 +92,7 @@ $$\frac{40\text{ GB}}{4.6\text{ GB}} \approx 8.7\times$$
 
 $$\frac{>600\text{ GB}}{40\text{ GB}} > 15\times$$
 
-Between GPT-1 and GPT-2, parameter count grew faster ($12.8\times$) than raw text volume ($8.7\times$), alongside a shift from curated books to broad web text.
+Between GPT-1 and GPT-2, parameter count grew faster ($12.8\times $) than raw text volume ($8.7\times $), alongside a shift from curated books to broad web text.
 
 ### Example 3: Parameter Overhead of the Stage 2 Classification Head
 
@@ -119,9 +119,9 @@ Virtually all model capacity remains in the shared pretrained Transformer backbo
 
 > **Answer:** Because GPT uses causal self-attention, the first token can attend only to itself and has no access to the rest of the sequence. The last token is the only position whose attention receptive field covers every preceding token $x^1, \dots, x^m$, so its final hidden state $h_l^m$ summarizes the entire input sequence.
 
-**Q4.** Between GPT-1 (117M parameters, 4.6 GB BooksCorpus) and GPT-2 (1.5B parameters, 40 GB WebText), did model size or raw text volume grow by a larger relative factor? Show the calculation.
+**Q4.** How does GPT-3's few-shot in-context learning differ from GPT-1's Stage 2 supervised finetuning in the way the model adapts to a task?
 
-> **Answer:** Model size grew by a larger factor. Parameters increased by $1{,}500 / 117 \approx 12.8\times$, whereas dataset size increased by $40 / 4.6 \approx 8.7\times$. Note that raw byte size alone does not capture the qualitative jump in topic diversity from books to curated web pages.
+> **Answer:** GPT-1 Stage 2 adapts by gradient descent: a labeled dataset updates both the new matrix $W_y$ and the pretrained decoder weights $\Theta$. GPT-3 few-shot learning places instructions and demonstrations inside the prompt and conditions generation on them in the forward pass, with all weights frozen and no gradient updates.
 
 **Q5.** Explain what "no examples and no gradient updates" excludes in GPT-2 zero-shot evaluation, and why that distinction matters when comparing GPT-2 against a finetuned GPT-1 classifier.
 

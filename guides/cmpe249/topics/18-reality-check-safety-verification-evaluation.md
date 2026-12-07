@@ -34,6 +34,10 @@ To compensate for model opacity, a deployable autonomous system requires five la
 - **Open Certification Problem:**
   - Certifying a model that simultaneously **reasons, adapts, generates data, and controls physical actions** remains an unsolved research challenge because traditional certification relies on static specifications and deterministic execution bounds.
 
+### ELI5
+
+A driving model that scores well when replaying recorded drives can still fail on the road, because on the road its own small mistakes change what it sees next. That is why safety checks need closed-loop tests, where the model's actions feed back into the simulated or real world. Simulated rare events help, but the simulator must be checked against reality first. AI agents can help engineers test and debug, but they should not make unchecked safety decisions. Because these models are hard to inspect, cars also need monitors, fallback behavior, redundancy, logging, and human release reviews.
+
 ## Worked Examples
 
 ### Example 1: Why Open-Loop Accuracy Can Mask Closed-Loop Failure

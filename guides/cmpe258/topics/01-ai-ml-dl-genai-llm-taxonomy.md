@@ -84,7 +84,7 @@ Suppose you are given three engineering tasks. We trace the "Key Essence of ML" 
 1. **Task A: Computing payroll taxes from gross income.**
    - *Does a pattern exist?* Yes.
    - *Is there an easy programmable definition?* Yes, tax brackets are exact legal formulas.
-   - *Decision:* **Traditional Programming** ($\text{Data} + \text{Program} \to \text{Output}$). Machine learning is unnecessary.
+   - *Decision:* **Traditional Programming** ($\text{Data} + \text{Program} \to \text{Output} $). Machine learning is unnecessary.
 
 2. **Task B: Predicting loan default from 8 clean tabular columns (income, debt ratio, credit score).**
    - *Does a pattern exist?* Yes.

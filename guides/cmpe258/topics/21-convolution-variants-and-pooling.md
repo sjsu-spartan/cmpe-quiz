@@ -4,7 +4,7 @@
 
 ## Overview
 
-A Convolutional Neural Network (CNN) transforms spatial feature maps across layers by controlling how kernels sweep over inputs and how spatial resolution is progressively reduced. Depending on the choice of border padding ($P$), step size or stride ($S$), and kernel spacing or dilation ($D$), a convolution can shrink, preserve, or even expand spatial dimensions, or widen its receptive field without adding parameters.
+A Convolutional Neural Network (CNN) transforms spatial feature maps across layers by controlling how kernels sweep over inputs and how spatial resolution is progressively reduced. Depending on the choice of border padding ($P $), step size or stride ($S $), and kernel spacing or dilation ($D $), a convolution can shrink, preserve, or even expand spatial dimensions, or widen its receptive field without adding parameters.
 
 Alongside convolutional layers, **pooling layers** (Max Pooling, Average Pooling, Adaptive Pooling, and Global Average Pooling) downsample feature maps independently across each channel to make representations smaller, more computationally manageable, and more invariant to small spatial shifts. Mastering the exact spatial output dimension formula and the functional trade-offs between convolution and pooling variants is essential for designing and debugging CNN architectures.
 
@@ -39,7 +39,7 @@ Let the spatial input dimension be $N$ (or $W$) and the convolutional kernel (fi
 
 In a **strided convolution**, the kernel moves along the image with a step size $S > 1$, skipping intermediate spatial positions and downsampling the output feature map.
 
-- **Unpadded Strided Formula ($P = 0$):**
+- **Unpadded Strided Formula ($P = 0 $):**
 
   $$\text{Output size} = \frac{N - F}{S} + 1$$
 
@@ -76,7 +76,7 @@ $$RF_l = RF_{l-1} + (F_l - 1) \prod_{k=1}^{l-1} S_k, \quad RF_0 = 1$$
 
 ### ELI5
 
-- **Valid vs. Same vs. Full Convolution:** Imagine mowing a lawn with a $3$-foot-wide mower ($F=3$). **Valid** mowing means keeping all wheels strictly inside the grass fence, so the path of the mower's center is narrower than the lawn ($N - F + 1$). **Same** mowing lets the outer wheels roll onto a $1$-foot paved border ($P=1$) around the grass so the mower's center covers the exact width of the lawn ($N$). **Full** mowing starts as soon as the very edge of the mower touches the grass, making the path wider than the lawn ($N + F - 1$).
+- **Valid vs. Same vs. Full Convolution:** Imagine mowing a lawn with a $3$-foot-wide mower ($F=3 $). **Valid** mowing means keeping all wheels strictly inside the grass fence, so the path of the mower's center is narrower than the lawn ($N - F + 1 $). **Same** mowing lets the outer wheels roll onto a $1$-foot paved border ($P=1 $) around the grass so the mower's center covers the exact width of the lawn ($N $). **Full** mowing starts as soon as the very edge of the mower touches the grass, making the path wider than the lawn ($N + F - 1 $).
 - **Dilated Convolution:** Instead of pressing all five fingers together to feel a tiny patch of cloth, you spread your five fingers wide apart. You still only use five fingers (same number of parameters), but you span a much wider area at once (larger receptive field).
 - **Max vs. Average Pooling vs. Global Average Pooling:** When summarizing customer reviews for a neighborhood, **Max Pooling** reports only the single loudest rave review in each block, **Average Pooling** reports the average rating per block, and **Global Average Pooling** averages the entire city into a single score per category without needing a giant spreadsheet of weights.
 
@@ -84,7 +84,7 @@ $$RF_l = RF_{l-1} + (F_l - 1) \prod_{k=1}^{l-1} S_k, \quad RF_0 = 1$$
 
 ### Example 1: Tracing a 7x7 Input with a 3x3 Filter Across Strides
 
-Given an unpadded ($P = 0$) input of spatial size $N = 7$ and a filter of size $F = 3$, apply the unpadded output formula $\text{Output size} = \frac{N - F}{S} + 1$:
+Given an unpadded ($P = 0 $) input of spatial size $N = 7$ and a filter of size $F = 3$, apply the unpadded output formula $\text{Output size} = \frac{N - F}{S} + 1$:
 
 1. **Stride $S = 1$ (Valid Convolution):**
 
@@ -102,7 +102,7 @@ Given an unpadded ($P = 0$) input of spatial size $N = 7$ and a filter of size $
 
 Using $\text{Output} = \left\lfloor \frac{W - F + 2P}{S} \right\rfloor + 1$:
 
-1. **ImageNet Stem ($W = 224, F = 7, P = 3, S = 2$):**
+1. **ImageNet Stem ($W = 224, F = 7, P = 3, S = 2 $):**
 
    $$\text{Output} = \left\lfloor \frac{224 - 7 + 2(3)}{2} \right\rfloor + 1 = \left\lfloor \frac{223}{2} \right\rfloor + 1 = \lfloor 111.5 \rfloor + 1 = 111 + 1 = \mathbf{112} \implies 112 \times 112$$
 
@@ -151,16 +151,13 @@ If we instead apply **Global Average Pooling (GAP)** to the entire $4 \times 4$ 
 
 > **Answer:**
 >
-> - **Valid Convolution ($P = 0$):** $\text{Output size} = N - F + 1$
-> - **Same Convolution ($P = \frac{F - 1}{2}$):** $\text{Output size} = N$
-> - **Full Convolution ($P = F - 1$):** $\text{Output size} = N + F - 1$
+> - **Valid Convolution ($P = 0 $):** $\text{Output size} = N - F + 1$
+> - **Same Convolution ($P = \frac{F - 1}{2} $):** $\text{Output size} = N$
+> - **Full Convolution ($P = F - 1 $):** $\text{Output size} = N + F - 1$
 
-**Q2.** Compute the spatial output dimensions for: (a) a $112 \times 112$ input with a $7 \times 7$ filter, padding $P = 3$, and stride $S = 2$; and (b) an unpadded $7 \times 7$ input with a $3 \times 3$ filter at stride $S = 3$. Explain any issue in part (b).
+**Q2.** What does a non-integer result from the output-size formula mean, and how is it handled? Use an unpadded $7 \times 7$ input with a $3 \times 3$ filter at stride $S = 3$ as the example.
 
-> **Answer:**
->
-> - **(a):** $\text{Output} = \left\lfloor \frac{112 - 7 + 2(3)}{2} \right\rfloor + 1 = \left\lfloor \frac{111}{2} \right\rfloor + 1 = \lfloor 55.5 \rfloor + 1 = 55 + 1 = 56 \implies 56 \times 56$.
-> - **(b):** Using $\frac{N - F}{S} + 1 = \frac{7 - 3}{3} + 1 = \frac{4}{3} + 1 = 2.33$. Because $3$ does not evenly divide $(7 - 3) = 4$, the exact formula yields a non-integer spatial size ($2.33$), meaning the $3 \times 3$ filter cannot land cleanly on the right/bottom border without either adding padding or truncating (flooring) the last incomplete step.
+> **Answer:** The formula $\frac{N - F}{S} + 1$ gives $\frac{7 - 3}{3} + 1 = 2.33$ in this example. Because $3$ does not evenly divide $N - F = 4$, the filter cannot land cleanly on the right and bottom border, so the last step is incomplete. A tensor dimension must be an integer, so the general formula uses a floor, $\left\lfloor \frac{W - F + 2P}{S} \right\rfloor + 1$, which drops the incomplete trailing step. Alternatively, padding can be added so that the stride fits evenly.
 
 **Q3.** What is a dilated convolution, and why is it useful in tasks like semantic segmentation or audio wave modeling?
 

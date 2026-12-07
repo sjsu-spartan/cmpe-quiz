@@ -13,7 +13,7 @@ Why do regression models minimize Mean Squared Error (MSE), why do deep networks
 - **Probability vs. Likelihood:**
   - **Probability $p(\mathcal{D} \mid \theta)$:** Treats the parameters $\theta$ as fixed and known, and views the expression as a function of the random data $\mathcal{D}$.
   - **Likelihood $\mathcal{L}(\theta \mid \mathcal{D})$:** Treats the observed dataset $\mathcal{D}$ as fixed and views the expression as a function of the variable parameters $\theta$. MLE finds $\hat{\theta}_{\text{MLE}} = \arg\max_\theta \mathcal{L}(\theta \mid \mathcal{D})$.
-- **Why Take the Log-Likelihood ($\ln \mathcal{L}(\theta \mid \mathcal{D})$):**
+- **Why Take the Log-Likelihood ($\ln \mathcal{L}(\theta \mid \mathcal{D}) $):**
   - Across $N$ i.i.d. samples, the joint likelihood is a product: $\mathcal{L}(\theta \mid \mathcal{D}) = \prod_{i=1}^N p(y_i \mid x_i; \theta)$.
   - Multiplying many probabilities $p_i \in (0, 1)$ causes **floating-point numerical underflow** and produces a product that is awkward to differentiate.
   - Because $\ln(\cdot)$ is strictly monotonically increasing, maximizing $\ln \mathcal{L}(\theta)$ yields the exact same $\hat{\theta}$ while converting the **product into a sum** $\sum_{i=1}^N \ln p(y_i \mid x_i; \theta)$ for numerical stability and tractable gradients.
@@ -51,7 +51,7 @@ $$
 
 ### 4. The XOR Problem and Linear Layer Collapse
 
-- **The XOR Problem:** For binary inputs $(x_1, x_2) \in \{(0, 0), (0, 1), (1, 0), (1, 1)\}$, XOR outputs $1$ when $x_1 \neq x_2$ and $0$ when $x_1 = x_2$. No single linear hyperplane ($w_1 x_1 + w_2 x_2 + b = 0$) can separate the positive and negative classes. This non-linear separability historically proved the limitation of single-layer perceptrons and motivated **multi-layer networks with nonlinear activations**.
+- **The XOR Problem:** For binary inputs $(x_1, x_2) \in \{(0, 0), (0, 1), (1, 0), (1, 1)\}$, XOR outputs $1$ when $x_1 \neq x_2$ and $0$ when $x_1 = x_2$. No single linear hyperplane ($w_1 x_1 + w_2 x_2 + b = 0 $) can separate the positive and negative classes. This non-linear separability historically proved the limitation of single-layer perceptrons and motivated **multi-layer networks with nonlinear activations**.
 - **Perceptron Learning Rule vs. Logistic GD:** A classical perceptron updates weights using hard $0/1$ threshold predictions: $w \leftarrow w + \eta(y - \hat{y})x$. Logistic regression uses continuous probabilities $p = \sigma(z)$ and updates via gradient descent: $w \leftarrow w - \eta(p - y)x$.
 - **Why Stacked Linear Layers Collapse Without Activations:** If we stack two linear layers $h = W_1 x + b_1$ and $y = W_2 h + b_2$ with no nonlinearity in between:
 
@@ -66,18 +66,18 @@ The composition of any number of linear transformations collapses into a **singl
 | Activation | Formula | Derivative | Strengths & Failure Modes |
 | :--- | :--- | :--- | :--- |
 | **Step (Heaviside)** | $\mathbb{1}[z \ge 0]$ | $0$ everywhere (undefined at $z = 0$) | Biologically inspired, but **unusable for backpropagation** because zero gradient everywhere blocks weight updates. |
-| **Sigmoid** | $\sigma(z) = \frac{1}{1 + e^{-z}}$ | $\sigma'(z) = \sigma(z)(1 - \sigma(z))$; **$\max = 0.25$ at $z = 0$** | Outputs $(0, 1)$ probabilities. **Weakness:** Saturates for large $\lvert z \rvert$; multiplying $\le 0.25$ across $L$ layers causes **vanishing gradients** ($0.25^L \to 0$); not zero-centered. |
-| **Tanh** | $\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}}$ | $\tanh'(z) = 1 - \tanh^2(z)$; **$\max = 1.0$ at $z = 0$** | **Zero-centered** output $(-1, 1)$ reduces zig-zagging updates. **Weakness:** Still saturates in the tails ($\lvert z \rvert \gg 0$), causing vanishing gradients in deep nets. |
+| **Sigmoid** | $\sigma(z) = \frac{1}{1 + e^{-z}}$ | $\sigma'(z) = \sigma(z)(1 - \sigma(z))$; **$\max = 0.25$ at $z = 0$** | Outputs $(0, 1)$ probabilities. **Weakness:** Saturates for large $\lvert z \rvert$; multiplying $\le 0.25$ across $L$ layers causes **vanishing gradients** ($0.25^L \to 0 $); not zero-centered. |
+| **Tanh** | $\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}}$ | $\tanh'(z) = 1 - \tanh^2(z)$; **$\max = 1.0$ at $z = 0$** | **Zero-centered** output $(-1, 1)$ reduces zig-zagging updates. **Weakness:** Still saturates in the tails ($\lvert z \rvert \gg 0 $), causing vanishing gradients in deep nets. |
 | **ReLU** | $\max(0, z)$ | $1$ if $z > 0$, else $0$ | Fast (no exponentials); non-saturating for $z > 0$ (gradient $= 1$). **Weakness (Dying ReLU):** If pre-activation $z < 0$ for all inputs, output and gradient are permanently $0$, so the unit stops learning ("dies"). |
-| **Leaky ReLU** | $\max(\alpha z, z)$ ($\alpha \approx 0.01$) | $1$ if $z > 0$, else $\alpha$ | Retains a small non-zero slope $\alpha$ for negative inputs ($z < 0$), preventing the Dying ReLU problem. |
+| **Leaky ReLU** | $\max(\alpha z, z)$ ($\alpha \approx 0.01 $) | $1$ if $z > 0$, else $\alpha$ | Retains a small non-zero slope $\alpha$ for negative inputs ($z < 0 $), preventing the Dying ReLU problem. |
 | **ELU** (Exponential Linear Unit) | $z$ if $z > 0$, else $\alpha(e^z - 1)$ | $1$ if $z > 0$, else $\alpha e^z$ | Smooth negative saturation toward $-\alpha$ pushes mean activations closer to zero, avoiding dead units at the cost of computing $e^z$. |
 | **Maxout** | $\max(w_1^T x + b_1, w_2^T x + b_2)$ | $w_1$ or $w_2$ (whichever piece is larger) | Generalizes ReLU and Leaky ReLU without saturation or dying units. **Tradeoff:** **Doubles (or multiplies by $k$) the parameter count** per neuron because it learns multiple linear sub-functions. |
 
 ### ELI5
 
-- **Gaussian MLE to MSE:** Why do we square the errors when fitting a line? Because if you assume the random measurement noise around the true line follows a standard bell curve ($\exp(-\text{error}^2)$), and you take the logarithm ($\ln$) to cancel out the $\exp$, you are left right with $-\text{error}^2$. Making the bell-curve probability as high as possible is the exact same math as making the squared error as small as possible.
-- **Linear Layer Collapse:** Stacking linear layers without nonlinear activations is like photocopying a photo at $150\%$ zoom and then photocopying that result at $200\%$ zoom. You could have just zoomed to $300\%$ in a single step ($1.5 \times 2.0 = 3.0$). Without a nonlinear "bend" (activation function) between layers, a 100-layer linear network can still only draw a single flat straight line.
-- **Dying ReLU vs. Leaky ReLU:** Standard ReLU is a one-way valve that completely shuts off ($0$ output, $0$ gradient) whenever its input is negative. If a big weight update pushes a neuron so negative that every training example lands below zero, the valve is stuck shut forever (**Dying ReLU**). **Leaky ReLU** drills a tiny pinhole ($\alpha = 0.01$) in the valve so a small gradient can always flow backward and rescue the neuron.
+- **Gaussian MLE to MSE:** Why do we square the errors when fitting a line? Because if you assume the random measurement noise around the true line follows a standard bell curve ($\exp(-\text{error}^2) $), and you take the logarithm ($\ln $) to cancel out the $\exp$, you are left with $-\text{error}^2$. Making the bell-curve probability as high as possible is the exact same math as making the squared error as small as possible.
+- **Linear Layer Collapse:** Stacking linear layers without nonlinear activations is like photocopying a photo at $150\%$ zoom and then photocopying that result at $200\%$ zoom. You could have just zoomed to $300\%$ in a single step ($1.5 \times 2.0 = 3.0 $). Without a nonlinear "bend" (activation function) between layers, a 100-layer linear network can still only draw a single flat straight line.
+- **Dying ReLU vs. Leaky ReLU:** Standard ReLU is a one-way valve that completely shuts off ($0$ output, $0$ gradient) whenever its input is negative. If a big weight update pushes a neuron so negative that every training example lands below zero, the valve is stuck shut forever (**Dying ReLU**). **Leaky ReLU** drills a tiny pinhole ($\alpha = 0.01 $) in the valve so a small gradient can always flow backward and rescue the neuron.
 
 ## Worked Examples
 
@@ -109,7 +109,7 @@ $$
 \end{aligned}
 $$
 
-4. **Under ReLU vs. Leaky ReLU ($\alpha = 0.01$) at a Negative Pre-activation ($z = -0.3$):**
+4. **Under ReLU vs. Leaky ReLU ($\alpha = 0.01 $) at a Negative Pre-activation ($z = -0.3 $):**
    - **ReLU:** $\text{ReLU}(-0.3) = \max(0, -0.3) = 0$, and $\text{ReLU}'(-0.3) = 0$ (zero gradient; unit cannot update on this sample).
    - **Leaky ReLU:** $\text{LeakyReLU}(-0.3) = \max(0.01 \times (-0.3), -0.3) = -0.003$, and $\text{LeakyReLU}'(-0.3) = 0.01 \neq 0$ (gradient preserved).
 
@@ -121,7 +121,7 @@ $$
 \prod_{l=1}^{10} \sigma'(0) = (0.25)^{10} = 9.54 \times 10^{-7} \approx 0
 $$
 
-Even under ideal non-saturated inputs, 10 sigmoid layers attenuate the gradient by a factor of a million, whereas 10 active ReLU layers ($z > 0$) preserve $\prod_{l=1}^{10} 1 = 1$.
+Even under ideal non-saturated inputs, 10 sigmoid layers attenuate the gradient by a factor of a million, whereas 10 active ReLU layers ($z > 0 $) preserve $\prod_{l=1}^{10} 1 = 1$.
 
 ## Practice Questions
 
@@ -143,6 +143,6 @@ Even under ideal non-saturated inputs, 10 sigmoid layers attenuate the gradient 
 
 **Q5.** Compare Sigmoid, ReLU, Leaky ReLU, and Maxout activations in terms of saturation, the Dying ReLU problem, and parameter overhead.
 
-> **Answer:** **Sigmoid** maps inputs to $(0, 1)$ but saturates at both tails and has a maximum derivative of only $0.25$ at $z = 0$, causing vanishing gradients in deep networks. **ReLU** ($\max(0, z)$) has a derivative of $1$ for $z > 0$ (avoiding positive saturation), but suffers from **Dying ReLU** because negative inputs yield $0$ output and $0$ gradient permanently. **Leaky ReLU** ($\max(\alpha z, z)$) fixes Dying ReLU by providing a small non-zero slope $\alpha$ for $z < 0$ with zero extra learnable parameters. **Maxout** ($\max(w_1^T x + b_1, w_2^T x + b_2)$) avoids both saturation and dying neurons by taking the maximum of multiple linear pieces, at the cost of **doubling (or multiplying) the parameter count** per unit.
+> **Answer:** **Sigmoid** maps inputs to $(0, 1)$ but saturates at both tails and has a maximum derivative of only $0.25$ at $z = 0$, causing vanishing gradients in deep networks. **ReLU** ($\max(0, z) $) has a derivative of $1$ for $z > 0$ (avoiding positive saturation), but suffers from **Dying ReLU** because negative inputs yield $0$ output and $0$ gradient permanently. **Leaky ReLU** ($\max(\alpha z, z) $) fixes Dying ReLU by providing a small non-zero slope $\alpha$ for $z < 0$ with zero extra learnable parameters. **Maxout** ($\max(w_1^T x + b_1, w_2^T x + b_2) $) avoids both saturation and dying neurons by taking the maximum of multiple linear pieces, at the cost of **doubling (or multiplying) the parameter count** per unit.
 
 ---

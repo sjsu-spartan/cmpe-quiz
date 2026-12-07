@@ -10,14 +10,14 @@ Dense Prediction Transformers (DPT, Ranftl et al., arXiv 2103.13413) keep the Vi
 
 ## Key Concepts
 
-- **Tokenization:** Converts an input image into a sequence of embeddings. DPT-Base and DPT-Large partition the image into non-overlapping patches (for example, $16 \times 16$) and apply a linear projection to each patch. DPT-Hybrid replaces linear patch projection with a ResNet-50 convolutional feature extractor whose spatial output serves as the initial tokens.
+- **Tokenization:** Converts an input image into a sequence of embeddings. DPT-Base and DPT-Large partition the image into non-overlapping patches (for example, $16 \times 16 $) and apply a linear projection to each patch. DPT-Hybrid replaces linear patch projection with a ResNet-50 convolutional feature extractor whose spatial output serves as the initial tokens.
 - **Positional embeddings and readout token:** Learned positional embeddings are added to patch embeddings so the Transformer preserves 2D spatial layout. A special patch-independent readout token (analogous to the ViT `[CLS]` token, not tied to any spatial patch) is appended to the sequence and carried through all Transformer stages.
 - **Multi-stage Transformer tap points:** Tokens pass sequentially through the Transformer encoder layers at constant spatial token resolution. Intermediate token sequences are tapped at four stages (from early fine-detail layers to deep semantic layers) and routed to four Reassemble modules.
 - **Reassemble blocks:** Convert each flat 1D token sequence back into a 2D image-like feature tensor at scale $1/s$ of the input resolution (denoted $\text{Reassemble-}s$, such as $\text{Reassemble-}4$ at $1/4$ resolution). Each block applies three steps:
   - **Read:** Combines the patch-independent readout token with the patch tokens (such as concatenating or projecting) so global context is folded into spatial tokens.
   - **Concatenate / Spatial reshape:** Reshapes the token sequence back onto a 2D spatial grid.
   - **Resample and Project:** Applies spatial resampling (upsampling or strided downsampling) and channel projection to hit the target scale $1/s$ and channel width.
-- **Progressive coarse-to-fine Fusion blocks:** Form the convolutional decoder pyramid. Each Fusion block takes the upsampled feature map from the previous (coarser) Fusion block, passes it through a Residual Convolutional Unit (RCU), and adds it to the matching-scale output from the corresponding Reassemble block. The sum passes through a second RCU, a $\text{Resample-}0.5$ step (stride $0.5$, which doubles spatial resolution by $2\times$), and a channel Project step feeding the next finer stage.
+- **Progressive coarse-to-fine Fusion blocks:** Form the convolutional decoder pyramid. Each Fusion block takes the upsampled feature map from the previous (coarser) Fusion block, passes it through a Residual Convolutional Unit (RCU), and adds it to the matching-scale output from the corresponding Reassemble block. The sum passes through a second RCU, a $\text{Resample-}0.5$ step (stride $0.5$, which doubles spatial resolution by $2\times $), and a channel Project step feeding the next finer stage.
 - **Task-specific Head:** Maps the highest-resolution fused feature map to the final per-pixel dense output (such as relative disparity, metric depth, or semantic class logits).
 - **Decoder reuse in depth foundation models:** MiDaS and DPT established reusable cross-dataset relative depth priors; Depth Anything V2 pairs a DINOv2 ViT backbone with a DPT-style dense head (and a DPT metric head in its metric outdoor variant) to fuse multi-scale features back to per-pixel depth.
 
@@ -29,7 +29,7 @@ A Vision Transformer slices a picture into a flat row of small square stickers p
 
 ### ViT Token Count, Reassemble Feature Maps, and Fusion Upsampling
 
-Consider an illustrative $384 \times 384$ input image tokenized into non-overlapping $16 \times 16$ patches ($P = 16$).
+Consider an illustrative $384 \times 384$ input image tokenized into non-overlapping $16 \times 16$ patches ($P = 16 $).
 
 1. **Token count entering the ViT encoder:**
    - The patch grid dimensions are $(384 / 16) \times (384 / 16) = 24 \times 24$.
@@ -49,11 +49,11 @@ Consider an illustrative $384 \times 384$ input image tokenized into non-overlap
    Note that the native $24 \times 24$ token grid matches $\text{Reassemble-}16$ because the patch size is $P = 16$. $\text{Reassemble-}4$ and $\text{Reassemble-}8$ upsample the token grid, whereas $\text{Reassemble-}32$ downsamples it by $2\times$.
 
 3. **Coarse-to-fine Fusion doubling:**
-   Starting from the coarsest $\text{Reassemble-}32$ map ($12 \times 12$), each Fusion block applies $\text{Resample-}0.5$ ($2\times$ spatial upsampling):
+   Starting from the coarsest $\text{Reassemble-}32$ map ($12 \times 12 $), each Fusion block applies $\text{Resample-}0.5$ ($2\times$ spatial upsampling):
 
 $$12 \times 12 \xrightarrow{\text{Resample-}0.5} 24 \times 24 \xrightarrow{\text{Resample-}0.5} 48 \times 48 \xrightarrow{\text{Resample-}0.5} 96 \times 96$$
 
-   Each upsampled output matches the spatial dimensions of the next finer Reassemble stage ($\text{Reassemble-}16$, $\text{Reassemble-}8$, and $\text{Reassemble-}4$), enabling element-wise addition inside the decoder before the task-specific head produces the final dense prediction.
+   Each upsampled output matches the spatial dimensions of the next finer Reassemble stage ($\text{Reassemble-}16$, $\text{Reassemble-}8$, and $\text{Reassemble-}4 $), enabling element-wise addition inside the decoder before the task-specific head produces the final dense prediction.
 
 ## Practice Questions
 
@@ -63,11 +63,11 @@ $$12 \times 12 \xrightarrow{\text{Resample-}0.5} 24 \times 24 \xrightarrow{\text
 
 **Q2.** What does DPT's decoder gain by tapping and fusing four Transformer stages at multiple spatial scales rather than decoding only the final Transformer layer?
 
-> **Answer:** Earlier Transformer stages preserve finer local spatial detail and edge structure, whereas deeper stages capture broader high-level semantics and global scene geometry. Progressively fusing four tapped stages from coarse ($1/32$) to fine ($1/4$) combines global scene consistency with sharp object boundaries.
+> **Answer:** Earlier Transformer stages preserve finer local spatial detail and edge structure, whereas deeper stages capture broader high-level semantics and global scene geometry. Progressively fusing four tapped stages from coarse ($1/32 $) to fine ($1/4 $) combines global scene consistency with sharp object boundaries.
 
-**Q3.** A $384 \times 384$ image is tokenized with non-overlapping $16 \times 16$ patches. How many total tokens enter the ViT encoder when the readout token is included, and which Reassemble stride matches the native patch grid?
+**Q3.** Why does the native ViT token grid match Reassemble-16 when the patch size is $16$, and what do Reassemble-4, Reassemble-8, and Reassemble-32 do to that grid?
 
-> **Answer:** The patch grid is $(384 / 16) \times (384 / 16) = 24 \times 24 = 576$ patch tokens. Adding the single readout token yields $577$ tokens. Because the patch size is $16$, the native $24 \times 24$ token grid matches Reassemble-16 ($384 / 16 = 24$).
+> **Answer:** With patch size $P = 16$, the token grid has $(H/16) \times (W/16)$ positions, which is the $1/16$ scale, so Reassemble-16 needs no spatial resizing. Reassemble-4 and Reassemble-8 upsample the token grid to finer scales, while Reassemble-32 downsamples it. The readout token is one extra token and is not part of the spatial grid.
 
 **Q4.** A student claims the readout token is an extra image patch cropped around the border of the input image. Why is that incorrect?
 
