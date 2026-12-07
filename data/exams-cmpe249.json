@@ -49,6 +49,7 @@
             "explanation": "Compressing incoming neck channels (e.g., to $256$) with a shared $1 \\times 1$ conv before splitting keeps decoupled head latency low for real-time inference. Two branches of convolutions cost more than one shared stack. The reduction layer cuts the width before the split, which offsets part of the extra cost. The mistaken view is that decoupling is free.",
             "lectureReference": "Part 48: Decoupled Head",
             "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -239,6 +240,7 @@
             "explanation": "Label assignment and loss computation run strictly during training (requiring ground-truth boxes), whereas NMS filters overlapping detections at inference. At test time there is no ground truth to assign or compare against, so those stages cannot run. The tempting mix-up is to treat the loss as a filter, but the loss only produces a training signal for the weights and never removes any box.",
             "lectureReference": "Part 36: Anatomy of a Modern Detector (Backbone/Neck/Head/Loss/NMS)",
             "studyGuideFile": "guides/cmpe249/topics/36-anatomy-of-modern-detector-backbone-neck-head-loss-nms.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -265,6 +267,7 @@
             "explanation": "Compressing channels to $256$ via a $1 \\times 1$ conv and using two $3 \\times 3$ convs per branch balances accuracy gains against minimal millisecond overhead. Shrinking the width first makes each of the two branches cheaper. The tempting wrong choices cut the work in ways that break the detector. Dropping regression convolutions, alternating branches by frame, or keeping only P5 would lose accuracy or small objects.",
             "lectureReference": "Part 48: Decoupled Head",
             "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -400,6 +403,7 @@
             "explanation": "In the two-stage variant the encoder scores its tokens as region proposals and the top-$K$ proposals initialize the decoder queries, so queries start from informative spatial priors rather than random values. Two separate ResNet-50 runs would only double the backbone cost. Selective Search is a hand-built proposal method that is not used here. Random Gaussian noise is the opposite of an informed start.",
             "lectureReference": "Part 55: Deformable DETR",
             "studyGuideFile": "guides/cmpe249/topics/55-deformable-detr.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -561,6 +565,7 @@
             "answerText": "Standard convolution costs $\\text{MAC}_{\\text{std}} = H W K^2 C_{\\text{in}} C_{\\text{out}}$, whereas grouped convolution with $G$ groups costs $\\text{MAC}_{\\text{grp}} = (H W K^2 C_{\\text{in}} C_{\\text{out}}) / G$. Each group is $1/G^2$ as costly, but there are $G$ of them, so the total falls by $G$. Increasing $G$ reduces compute and weights proportionally, but isolates channels into smaller disjoint groups and weakens cross-channel interaction. Backbones such as RegNet and ResNeXt compensate by pairing grouped $3 \\times 3$ layers with full-width $1 \\times 1$ pointwise convolutions that remix features across all channels.\n\nFor example, with $56 \\times 56$ maps and 256 channels, $G = 8$ cuts about 1.85 GMACs to about 0.231 GMACs. Adding the $1 \\times 1$ mix (about 0.206 GMACs) gives about 0.437 GMACs, still over $4\\times$ cheaper. A common mistake is to stop at the grouped layer and forget the mixing cost.",
             "lectureReference": "Part 26: CNN Backbones: RegNet, Grouped Convolution, and Squeeze-and-Excitation",
             "studyGuideFile": "guides/cmpe249/topics/26-cnn-backbones-regnet-se.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -734,6 +739,7 @@
             "explanation": "Auxiliary heads execute strictly during training (\"trainable bag-of-freebies\") to strengthen intermediate-layer supervision and are completely removed at inference. Their job is to give the middle layers a direct learning signal, not to vote on the result. Keeping them would add inference cost, which would defeat the idea of a freebie. The final boxes come from the lead head alone.",
             "lectureReference": "Part 45: YOLOv7 Architecture",
             "studyGuideFile": "guides/cmpe249/topics/45-yolov7-architecture.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -981,6 +987,7 @@
             "lectureReference": "Part 49: Label Assignment (TaskAlignedAssigner, TAL)",
             "eli5": "If you add the scores, a runner who is fast but runs the wrong course still scores well. If you multiply, running the wrong course ruins the result.",
             "studyGuideFile": "guides/cmpe249/topics/49-label-assignment-task-aligned-assigner.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -1374,6 +1381,7 @@
             "explanation": "The cost of a convolution scales with input channels times output channels times kernel area. Compressing to $C/4$ before the $3 \\times 3$ filter cuts that term by $4 \\times 4 = 16$ times. The second $1 \\times 1$ layer restores width so the block can add its output to the skip tensor. The $1 \\times 1$ layers are cheap, so the total is far lower than a full-width $3 \\times 3$ layer.",
             "lectureReference": "Part 25: CNN Backbones: ResNet (Residual Learning and the Bottleneck Block)",
             "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -1454,6 +1462,7 @@
             "explanation": "Every one of the $N + 1$ tokens, patches plus `[CLS]`, gets its own $D$-dimensional position vector, so the table is $(N + 1) \\times D$, for example $197 \\times 768$. An $N \\times N$ shape would pair tokens with tokens, which is an attention-matrix shape. A single $1 \\times D$ vector would add the same offset everywhere and carry no location. A $D \\times D$ matrix is a weight shape, not a table indexed by position.",
             "lectureReference": "Part 52: Vision Transformer (ViT)",
             "studyGuideFile": "guides/cmpe249/topics/52-vision-transformer-vit.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -1666,6 +1675,7 @@
             "explanation": "YOLOX attaches the $1$-channel IoU/objectness prediction to the regression branch because object presence/overlap aligns closely with geometric localization cues. The tempting wrong choice of the classification branch fits the idea that objectness is about the class, but it is a measure of whether and how well a box covers an object. A Transformer decoder branch or the input stem has no place in this head.",
             "lectureReference": "Part 48: Decoupled Head",
             "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -1685,6 +1695,7 @@
             "explanation": "The chain rule gives the upstream gradient times the sum of the branch derivative and the identity. That sum is why a direct additive path exists. Even if the branch term is small, the identity term keeps the gradient from vanishing. The version with a product of the two terms is the tempting wrong choice, because it is how a plain layer behaves, and it multiplies many small factors across depth. The version with subtraction and the one that freezes weights are not what the chain rule gives.",
             "lectureReference": "Part 25: CNN Backbones: ResNet (Residual Learning and the Bottleneck Block)",
             "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -1923,6 +1934,7 @@
             "explanation": "Detection DINO (Zhang et al., 2022) is a transformer detector in the DETR family. Self-supervised DINO (Caron et al., 2021) is a label-free way to pretrain ViT features and has no detection decoder or box loss. They share only the name. Mixing them up leads people to treat a backbone pretraining method as if it were a detector, or the other way around.",
             "lectureReference": "Part 56: DINO (DETR with Improved deNoising anchOr boxes) and the DETR Improvement Lineage",
             "studyGuideFile": "guides/cmpe249/topics/56-dino-detr-improvement-lineage.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -2039,6 +2051,7 @@
             "explanation": "The target $3.4$ is $0.4$ of the way from bin $3$ to bin $4$, so the nearer bin $3$ receives the larger weight, $4 - 3.4 = 0.6$, and bin $4$ receives $3.4 - 3 = 0.4$. Check: $0.6 \\times 3 + 0.4 \\times 4 = 3.4$. The swapped weights are the tempting error, because it is easy to attach each weight to the farther bin. Putting all weight on bin $3$ would give an expectation of $3$, not $3.4$.",
             "lectureReference": "Part 50: Distribution Focal Loss (DFL)",
             "studyGuideFile": "guides/cmpe249/topics/50-distribution-focal-loss.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -2604,6 +2617,7 @@
             "lectureReference": "Part 48: Decoupled Head",
             "eli5": "Two judges score separately. One may love a performance that the other finds sloppy. TAL makes them agree on which performances count.",
             "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -2988,6 +3002,7 @@
             "lectureReference": "Part 47: Anchor-Free Detection",
             "eli5": "A fixed set of cookie cutters fits the cookies you planned for. Measuring each edge by hand fits any shape, even a very thin one.",
             "studyGuideFile": "guides/cmpe249/topics/47-anchor-free-detection.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -3108,6 +3123,7 @@
             "explanation": "The PSA attention keeps the $(B, C, H, W)$ layout. It makes $Q$, $K$, and $V$ with convolutions and a positional term, and only reshapes briefly for the matrix multiply of attention. It then restores the 4D shape. A text Transformer flattens to a 1D sequence and uses linear layers, which is the picture this statement wrongly borrows.",
             "lectureReference": "Part 51: YOLO11 (C3k2, C2PSA, and Attention)",
             "studyGuideFile": "guides/cmpe249/topics/51-yolo11-c3k2-c2psa-attention.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -3224,6 +3240,7 @@
             "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
             "eli5": "A coach who gives feedback after every drill, not only after the final game, helps players improve at each step.",
             "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -3339,6 +3356,7 @@
             "lectureReference": "Part 50: Distribution Focal Loss (DFL)",
             "eli5": "Many different pairs of numbers can average to the same value. Asking the network to bet only on the two neighbors of the answer stops it from using two far-apart bets that merely balance out.",
             "studyGuideFile": "guides/cmpe249/topics/50-distribution-focal-loss.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -3570,6 +3588,7 @@
             "lectureReference": "Part 50: Distribution Focal Loss (DFL)",
             "eli5": "When a friend is unsure how tall a doorway is, they say \"somewhere between 6 and 7 feet.\" A confident friend says \"6 feet 8.\" The spread tells you how sure they are.",
             "studyGuideFile": "guides/cmpe249/topics/50-distribution-focal-loss.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -3741,6 +3760,7 @@
             "explanation": "An unmatched query is trained with classification loss only, toward the \"no object\" class. The box loss is gated by $\\mathbb{1}_{\\{c_i \\neq \\varnothing\\}}$, which is zero for empty slots. If a box loss were applied against an empty zero box, the network would be pushed to shrink real predictions for no reason. Empty slots only need to learn to say \"nothing here.\"",
             "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
             "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -3767,6 +3787,7 @@
             "explanation": "In cross-attention the object queries ask the questions and the encoder's image memory supplies the keys and values, so each query pulls the appearance and boundary features of its object. If all three came from the queries, no image information would enter the decoder. Swapping roles would make the image ask the queries. Raw pixels and the box MLP head are not sources for attention in this layer.",
             "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
             "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -4048,6 +4069,7 @@
             "answerText": "Even without anchor templates, a ground-truth object covers dozens or hundreds of spatial feature cells across pyramid levels, and cells near outer corners sit largely on background and produce weak boxes. Naive assignment of every in-box cell degrades precision. Modern anchor-free detectors solve this by restricting candidates to cells inside the box (or near its center) and applying dynamic quality-aware label assigners such as SimOTA or TAL, which pick positives using live classification confidence and box CIoU quality.\n\nAnchors used to answer the question of who is responsible for an object by an overlap test between anchors and boxes. With no anchors, that test is gone, but the question stays. A large vehicle can cover $12 \\times 20 = 240$ cells on P3, and many of them are poor choices. Center sampling cuts the candidates, and dynamic assigners then rank what is left by how well each cell currently predicts. The common mistake is to assume that removing anchors also removes the need for an assignment rule. It moves the rule into the assignment step.",
             "lectureReference": "Part 47: Anchor-Free Detection",
             "studyGuideFile": "guides/cmpe249/topics/47-anchor-free-detection.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -4151,6 +4173,7 @@
             "lectureReference": "Part 44: Degradation Problem and ELAN/CSPNet Motivation",
             "eli5": "Adding more students to a message chain can make the message worse, not just slower. The extra length itself garbles it.",
             "studyGuideFile": "guides/cmpe249/topics/44-degradation-problem-elan-cspnet-motivation.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -4290,6 +4313,7 @@
             "lectureReference": "Part 55: Deformable DETR",
             "eli5": "A student who checks four useful pages in a book instead of all of them still writes the same number of answers. Only the reading got shorter.",
             "studyGuideFile": "guides/cmpe249/topics/55-deformable-detr.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -4524,6 +4548,7 @@
             "lectureReference": "Part 27: CNN Backbones: Feature Pyramids (FPN, PANet, BiFPN)",
             "eli5": "Before gluing pieces together you sand them to the same thickness, so they fit.",
             "studyGuideFile": "guides/cmpe249/topics/27-cnn-backbones-feature-pyramids.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -4543,6 +4568,7 @@
             "explanation": "Combining live class score, live box overlap, and spatial proximity inside the target aligns supervision with both tasks. These are classification confidence, localization quality, and a center prior. The tempting wrong choices list training settings (learning rate, weight decay, batch size) or architecture sizes, which control how the model trains but do not rate how good a candidate cell is.",
             "lectureReference": "Part 49: Label Assignment (TaskAlignedAssigner, TAL)",
             "studyGuideFile": "guides/cmpe249/topics/49-label-assignment-task-aligned-assigner.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -4855,6 +4881,7 @@
             "lectureReference": "Part 50: Distribution Focal Loss (DFL)",
             "eli5": "If a class votes on a height, you do not report the single most popular guess. You average all the votes, so the answer can land between the guesses.",
             "studyGuideFile": "guides/cmpe249/topics/50-distribution-focal-loss.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -4890,6 +4917,7 @@
             "explanation": "`C2PSA` exists to add global spatial context at the end of the backbone, which helps with occluded and small objects, while keeping real-time speed. It is an architecture change that alters the features the network learns, not an export convenience. The false claim sounds plausible because the production focus of YOLO11 is about deployment, but attention is a modeling choice and does change accuracy.",
             "lectureReference": "Part 51: YOLO11 (C3k2, C2PSA, and Attention)",
             "studyGuideFile": "guides/cmpe249/topics/51-yolo11-c3k2-c2psa-attention.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -4953,6 +4981,7 @@
             "lectureReference": "Part 27: CNN Backbones: Feature Pyramids (FPN, PANet, BiFPN)",
             "eli5": "It is a shortcut hallway for details. Instead of walking through every room, fine location information goes straight upstairs to where the big-picture rooms are.",
             "studyGuideFile": "guides/cmpe249/topics/27-cnn-backbones-feature-pyramids.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -5090,6 +5119,7 @@
             "lectureReference": "Part 54: DETR Limitations",
             "eli5": "A search party with no starting location has to comb the whole forest. One that begins at a likely clearing finds the target sooner.",
             "studyGuideFile": "guides/cmpe249/topics/54-detr-limitations.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -5320,6 +5350,7 @@
             "lectureReference": "Part 49: Label Assignment (TaskAlignedAssigner, TAL)",
             "eli5": "Imagine a grade where the neatness of the answer counts much more than the confidence in the answer. A neat answer with modest confidence beats a sloppy answer shouted loudly.",
             "studyGuideFile": "guides/cmpe249/topics/49-label-assignment-task-aligned-assigner.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -5373,6 +5404,7 @@
             "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
             "eli5": "A meeting with the few team leads is quick and useful. A meeting with every employee costs a day and adds little.",
             "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -5560,6 +5592,7 @@
             "explanation": "AIFI is attention on $S_5$, and CCFF is convolutional cross-scale fusion. FPN and PAN are classic feature-fusion necks and are not the pair named for the RT-DETR hybrid encoder. DN-DETR and DINO are DETR training improvements, and CSP and C2f are YOLO-style convolution blocks.",
             "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
             "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -5734,6 +5767,7 @@
             "lectureReference": "Part 50: Distribution Focal Loss (DFL)",
             "eli5": "A ruler marked in \"steps\" covers more ground when each step is a giant stride than when it is a small shuffle. Big objects get the giant-stride ruler.",
             "studyGuideFile": "guides/cmpe249/topics/50-distribution-focal-loss.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -5818,6 +5852,7 @@
             "lectureReference": "Part 43: YOLO Family Timeline (2020-2025)",
             "eli5": "One model is like a better toolbox for the same job. The other redesigns the job: it drops the pre-cut templates, gives two workers two tasks, and picks teams by who actually does well.",
             "studyGuideFile": "guides/cmpe249/topics/43-yolo-family-timeline-2020-2025.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
