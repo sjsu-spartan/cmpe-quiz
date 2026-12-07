@@ -1,6 +1,6 @@
 import { renderMarkdown } from '../utils/markdown';
 import { useState, useCallback, useEffect, useRef } from 'react';
-import type { Question, Answer } from '../types';
+import type { Question, Answer, QuestionType } from '../types';
 import { QuestionCard } from './QuestionCard';
 import { SACard } from './SACard';
 import { ExamSACard } from './ExamSACard';
@@ -17,6 +17,11 @@ interface QuizScreenProps {
    * correct/wrong, no explanation) to simulate real exam conditions. Short-answer
    * questions switch to a free-text capture flow instead of reveal+self-grade. */
   isExamMode?: boolean;
+  /** Practice mode: every question in the session (before the type filter), used for the counts. */
+  sessionPool?: Question[];
+  typeFilter?: QuestionType | 'all';
+  /** Practice mode: narrow the session to one type. Restarts the narrowed list from question 1. */
+  onTypeFilterChange?: (t: QuestionType | 'all') => void;
   onSelectAnswer: (selected: string, timeSpent: number) => void;
   onSelfGrade: (isCorrect: boolean, timeSpent: number) => void;
   onRecordExamSAResponse: (response: string, timeSpent: number) => void;
@@ -28,6 +33,13 @@ interface QuizScreenProps {
 
 import { typesetMath } from '../utils/mathjax';
 
+const TYPE_OPTIONS: { id: QuestionType | 'all'; label: string }[] = [
+  { id: 'all', label: 'All types' },
+  { id: 'tf', label: 'True/False' },
+  { id: 'mcq', label: 'Multiple choice' },
+  { id: 'sa', label: 'Short answer' },
+];
+
 export function QuizScreen({
   questions,
   currentIndex,
@@ -36,6 +48,9 @@ export function QuizScreen({
   answered,
   elapsed,
   isExamMode = false,
+  sessionPool = [],
+  typeFilter = 'all',
+  onTypeFilterChange,
   onSelectAnswer,
   onSelfGrade,
   onRecordExamSAResponse,
@@ -73,6 +88,20 @@ export function QuizScreen({
       questionStartRef.current = Date.now();
     }
   }, [currentIndex, prevAnswer]);
+
+  // Changing the type filter swaps the question list and clears answers while currentIndex can stay 0,
+  // so the index effect above would not fire. Reset the per-question state here as well.
+  const firstFilterRun = useRef(true);
+  useEffect(() => {
+    if (firstFilterRun.current) {
+      firstFilterRun.current = false;
+      return;
+    }
+    setHasAnswered(false);
+    setSaRevealed(false);
+    setExamSAText('');
+    questionStartRef.current = Date.now();
+  }, [typeFilter]);
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -120,6 +149,30 @@ export function QuizScreen({
 
   return (
     <div className="screen-content" ref={containerRef}>
+      {!isExamMode && onTypeFilterChange && (
+        <div className="type-filter type-filter-quiz" role="group" aria-label="Question type">
+          {TYPE_OPTIONS.map((t) => {
+            const count = t.id === 'all' ? sessionPool.length : sessionPool.filter((x) => (x.type ?? 'mcq') === t.id).length;
+            const active = typeFilter === t.id;
+            return (
+              <button
+                key={t.id}
+                className={`type-filter-btn ${active ? 'active' : ''}`}
+                aria-pressed={active}
+                disabled={count === 0}
+                onClick={() => {
+                  if (active) return;
+                  if (answered > 0 && !confirm('Changing the question type restarts this set from question 1 and clears your answers so far. Continue?')) return;
+                  onTypeFilterChange(t.id);
+                }}
+              >
+                {t.label} <span className="type-filter-count">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="quiz-header">
         <div className="quiz-progress-text">
           <span>Question {currentIndex + 1} of {total}</span>

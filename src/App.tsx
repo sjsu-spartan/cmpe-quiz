@@ -12,7 +12,7 @@ import { QuizScreen } from './components/QuizScreen';
 import { SummaryScreen } from './components/SummaryScreen';
 import { FormulaSheet } from './components/FormulaSheet';
 import { StudyGuide, type DirectGuideTarget } from './components/StudyGuide';
-import type { ExamPaper, Question, QuestionType, Screen } from './types';
+import type { ExamPaper, Question, Screen } from './types';
 
 export default function App() {
   const { config, loading: configLoading, error: configError } = useConfig();
@@ -22,8 +22,6 @@ export default function App() {
   const quiz = useQuiz();
 
   const [screen, setScreen] = useState<Screen>('course');
-  /** Practice-mode filter by question type. 'all' keeps every type. Mock exams ignore it. */
-  const [typeFilter, setTypeFilter] = useState<QuestionType | 'all'>('all');
   const [showFormula, setShowFormula] = useState(false);
   const [showStudyGuide, setShowStudyGuide] = useState(false);
   const [directStudyGuide, setDirectStudyGuide] = useState<DirectGuideTarget | null>(null);
@@ -65,15 +63,13 @@ export default function App() {
 
   const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true, parts?: string[], filterLabel?: string) => {
     if (!quiz.courseId) return;
-    const bank = allQuestions[quiz.courseId];
-    if (!bank || bank.length === 0) return;
-    const allQ = typeFilter === 'all' ? bank : bank.filter((q) => (q.type ?? 'mcq') === typeFilter);
-    if (allQ.length === 0) return;
+    const allQ = allQuestions[quiz.courseId];
+    if (!allQ || allQ.length === 0) return;
     const quizMode = (part || (parts && parts.length > 0)) ? 'part' : tier ? 'tier' : count >= allQ.length ? 'all' : 'quick';
     quiz.initQuiz(quiz.courseId, allQ, count, quizMode, shouldShuffle, tier, part, parts, filterLabel);
     timer.start();
     setScreen('quiz');
-  }, [quiz, allQuestions, timer, typeFilter]);
+  }, [quiz, allQuestions, timer]);
 
   const handleStartExam = useCallback((paper: ExamPaper) => {
     if (!quiz.courseId) return;
@@ -143,7 +139,8 @@ export default function App() {
         ? quiz.tierFilter
         : undefined;
       const restartPart = quiz.mode === 'part' ? quiz.moduleFilter : undefined;
-      quiz.initQuiz(quiz.courseId, allQ, quiz.questions.length, quiz.mode, true, restartTier, restartPart);
+      // sessionPool is the session as started, before any in-quiz type filter, so a restart keeps its size.
+      quiz.initQuiz(quiz.courseId, allQ, quiz.sessionPool.length, quiz.mode, true, restartTier, restartPart);
       timer.start();
       setScreen('quiz');
     }
@@ -278,8 +275,6 @@ export default function App() {
           questions={allQuestions[quiz.courseId] || []}
           examPapers={exams[quiz.courseId]}
           examModules={quiz.courseId ? examModules[quiz.courseId] : undefined}
-          typeFilter={typeFilter}
-          onTypeFilterChange={setTypeFilter}
           onStartQuiz={handleStartQuiz}
           onStartExam={handleStartExam}
           onBack={handleBackToCourses}
@@ -295,6 +290,9 @@ export default function App() {
           answered={quiz.answered}
           elapsed={timer.elapsed}
           isExamMode={quiz.mode === 'exam'}
+          sessionPool={quiz.sessionPool}
+          typeFilter={quiz.typeFilter}
+          onTypeFilterChange={quiz.setTypeFilter}
           onSelectAnswer={handleSelectAnswer}
           onSelfGrade={handleSelfGrade}
           onRecordExamSAResponse={handleRecordExamSAResponse}

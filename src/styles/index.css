@@ -532,6 +532,7 @@ body {
 .type-filter-btn.active { border-color: var(--color-primary); background: var(--color-primary-glow); }
 .type-filter-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .type-filter-count { font-weight: 400; opacity: 0.75; margin-left: 4px; }
+.type-filter-quiz { margin-bottom: 12px; }
 .type-filter-note { margin: 8px 0 0; font-size: 0.8rem; opacity: 0.7; }
 
 /* Toggle */

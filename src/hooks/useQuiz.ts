@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { Question, Answer, QuizState, QuizMode, ExamPaper } from '../types';
+import type { Question, Answer, QuizState, QuizMode, ExamPaper, QuestionType } from '../types';
 import { shuffle } from '../utils/shuffle';
 
 const initial: Omit<QuizState, 'courseId'> = {
@@ -16,6 +16,10 @@ const initial: Omit<QuizState, 'courseId'> = {
 export function useQuiz() {
   const [courseId, setCourseId] = useState<string | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
+  /** The session's full question list as started (shuffled once). The type filter narrows this
+   * without re-sampling, so switching back to 'all' restores the same order. */
+  const [sessionPool, setSessionPool] = useState<Question[]>([]);
+  const [typeFilter, setTypeFilterState] = useState<QuestionType | 'all'>('all');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(0);
@@ -62,6 +66,8 @@ export function useQuiz() {
     const hasPartScope = !!(part || (parts && parts.length > 0));
     setCourseId(cId);
     setQuestions(selected);
+    setSessionPool(selected);
+    setTypeFilterState('all');
     setCurrentIndex(0);
     setScore(0);
     setAnswered(0);
@@ -73,6 +79,20 @@ export function useQuiz() {
     setStartTime(Date.now());
   }, []);
 
+  /** Practice mode only: narrow the session to one question type (or back to all). Starts the
+   * narrowed list from its first question and clears answers, because answers are keyed by
+   * position in the list and positions change. Mock exams never call this. */
+  const setTypeFilter = useCallback((t: QuestionType | 'all') => {
+    const next = t === 'all' ? sessionPool : sessionPool.filter((q) => (q.type ?? 'mcq') === t);
+    if (next.length === 0) return;
+    setTypeFilterState(t);
+    setQuestions(next);
+    setCurrentIndex(0);
+    setScore(0);
+    setAnswered(0);
+    setAnswers([]);
+  }, [sessionPool]);
+
   /** Starts a fixed-composition mock-exam paper (sections in their generated order,
    * optionally shuffled within the full question list). Unlike initQuiz, there is no
    * subset selection: the paper's questions are used exactly as generated. */
@@ -81,6 +101,8 @@ export function useQuiz() {
     const selected = shouldShuffle ? shuffle(allQ) : allQ;
     setCourseId(cId);
     setQuestions(selected);
+    setSessionPool(selected);
+    setTypeFilterState('all');
     setCurrentIndex(0);
     setScore(0);
     setAnswered(0);
@@ -171,6 +193,8 @@ export function useQuiz() {
   return {
     courseId,
     questions,
+    sessionPool,
+    typeFilter,
     currentIndex,
     score,
     answered,
@@ -185,6 +209,7 @@ export function useQuiz() {
     totalElapsed,
     initQuiz,
     initExam,
+    setTypeFilter,
     selectAnswer,
     selfGradeAnswer,
     recordExamSAResponse,

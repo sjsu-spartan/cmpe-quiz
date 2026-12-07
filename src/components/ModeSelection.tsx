@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import type { ExamModulesInfo, ExamPaper, Question, QuestionType } from '../types';
+import type { ExamModulesInfo, ExamPaper, Question } from '../types';
 
 interface ModeSelectionProps {
   courseId: string;
@@ -8,9 +8,6 @@ interface ModeSelectionProps {
   examPapers?: ExamPaper[];
   /** The instructor's final-exam module weights (CMPE 249 and CMPE 258 only). */
   examModules?: ExamModulesInfo;
-  /** Practice-mode question-type filter, held in App so the session start applies it. */
-  typeFilter: QuestionType | 'all';
-  onTypeFilterChange: (t: QuestionType | 'all') => void;
   onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string) => void;
   onStartExam: (paper: ExamPaper) => void;
   onBack: () => void;
@@ -206,25 +203,7 @@ function getPartTierLabel(courseId: string, part: string, partTiers: string[], p
   return dominant.replace(/^Tier \S+ — /, '');
 }
 
-const TYPE_OPTIONS: { id: QuestionType | 'all'; label: string }[] = [
-  { id: 'all', label: 'All types' },
-  { id: 'tf', label: 'True/False' },
-  { id: 'mcq', label: 'Multiple choice' },
-  { id: 'sa', label: 'Short answer' },
-];
-
-export function ModeSelection({ courseId, courseTitle, questions: bankQuestions, examPapers, examModules, typeFilter, onTypeFilterChange, onStartQuiz, onStartExam, onBack }: ModeSelectionProps) {
-  // Every count and list below is computed from the type-filtered questions, so a button's
-  // count always matches the session it starts (App applies the same filter at start).
-  const questions = useMemo(
-    () => (typeFilter === 'all' ? bankQuestions : bankQuestions.filter((q) => (q.type ?? 'mcq') === typeFilter)),
-    [bankQuestions, typeFilter]
-  );
-  const typeCounts = useMemo(() => {
-    const c: Record<string, number> = { all: bankQuestions.length, tf: 0, mcq: 0, sa: 0 };
-    for (const q of bankQuestions) c[q.type ?? 'mcq'] += 1;
-    return c;
-  }, [bankQuestions]);
+export function ModeSelection({ courseId, courseTitle, questions, examPapers, examModules, onStartQuiz, onStartExam, onBack }: ModeSelectionProps) {
   const [shuffle, setShuffle] = useState(true);
   const [customCount, setCustomCount] = useState(Math.min(30, Math.floor(questions.length / 2)));
   const tiers = useMemo(() => getAvailableTiers(questions), [questions]);
@@ -352,26 +331,6 @@ export function ModeSelection({ courseId, courseTitle, questions: bankQuestions,
           <button className="back-btn" onClick={onBack}>← Back</button>
           <h2>{courseTitle}</h2>
           <p className="mode-subtitle">{total} questions available</p>
-        </div>
-
-        <div className="mode-section">
-          <h3 className="mode-section-title">Question type (practice modes)</h3>
-          <div className="type-filter" role="group" aria-label="Question type">
-            {TYPE_OPTIONS.map((t) => (
-              <button
-                key={t.id}
-                className={`type-filter-btn ${typeFilter === t.id ? 'active' : ''}`}
-                aria-pressed={typeFilter === t.id}
-                disabled={typeCounts[t.id] === 0}
-                onClick={() => onTypeFilterChange(t.id)}
-              >
-                {t.label} <span className="type-filter-count">{typeCounts[t.id]}</span>
-              </button>
-            ))}
-          </div>
-          {typeFilter !== 'all' && examPapers && examPapers.length > 0 && (
-            <p className="type-filter-note">Mock exams always use their own mix of all three types.</p>
-          )}
         </div>
 
         {examModules && (
