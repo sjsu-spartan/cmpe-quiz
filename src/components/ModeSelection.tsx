@@ -8,7 +8,7 @@ interface ModeSelectionProps {
   examPapers?: ExamPaper[];
   /** The instructor's final-exam module weights (CMPE 249 and CMPE 258 only). */
   examModules?: ExamModulesInfo;
-  onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string) => void;
+  onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string, focus?: boolean) => void;
   onStartExam: (paper: ExamPaper) => void;
   onBack: () => void;
 }
@@ -212,6 +212,17 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
   const [selectedGroupId, setSelectedGroupId] = useState('');
   const [showIndividualParts, setShowIndividualParts] = useState(false);
   const total = questions.length;
+  const focusCount = useMemo(() => questions.filter((q) => q.focus).length, [questions]);
+  /** Questions in the pre-midterm module's Parts, and its share of the final, for the focus section text. */
+  const preModule = useMemo(() => examModules?.modules.filter((m) => m.phase === 'pre') ?? [], [examModules]);
+  const preWeight = preModule.reduce((a, m) => a + m.weight, 0);
+  const preModuleCount = useMemo(() => {
+    const nums = new Set(preModule.flatMap((m) => m.parts));
+    return questions.filter((q) => {
+      const n = q.lectureReference?.match(/^Part (\d+):/);
+      return !!n && nums.has(parseInt(n[1], 10));
+    }).length;
+  }, [questions, preModule]);
 
   const coarseGroups = COARSE_GROUPS_BY_COURSE[courseId];
   const partByNum = useMemo(() => {
@@ -332,6 +343,24 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           <h2>{courseTitle}</h2>
           <p className="mode-subtitle">{total} questions available</p>
         </div>
+
+        {focusCount > 0 && (
+          <div className="mode-section focus-section">
+            <h3 className="mode-section-title">Pre-midterm focus</h3>
+            <p className="mode-section-hint">
+              {focusCount} of {preModuleCount} questions from the pre-midterm module
+              {preWeight > 0 ? `, which is ${Math.round(preWeight * 100)}% of the final` : ''}.
+              Near-duplicates and minor recall items are left out. The full question set is unchanged.
+            </p>
+            <button
+              className="mode-preset-btn mode-preset-all"
+              onClick={() => onStartQuiz(focusCount, undefined, undefined, shuffle, undefined, 'Pre-midterm focus', true)}
+            >
+              <span className="preset-icon">🎯</span>
+              <span className="preset-label">Start focus set ({focusCount})</span>
+            </button>
+          </div>
+        )}
 
         {examModules && (
           <div className="mode-section exam-weights">

@@ -46,7 +46,9 @@ export function useQuiz() {
     // First narrow down to the relevant subset of questions: group parts list,
     // exact single part, tier, or a random sample of `count` questions.
     let subset: Question[];
-    if (parts && parts.length > 0) {
+    if (quizMode === 'focus') {
+      subset = allQ.filter((q) => q.focus);
+    } else if (parts && parts.length > 0) {
       const partSet = new Set(parts);
       subset = allQ.filter((q) => !!q.lectureReference && partSet.has(q.lectureReference) && (!tier || q.tier === tier));
     } else if (part && tier) {

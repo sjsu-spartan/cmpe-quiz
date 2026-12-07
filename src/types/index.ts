@@ -10,6 +10,8 @@ export interface Question {
   /** Required for 'mcq'/'tf' questions; the correct option letter. */
   answer?: string;
   explanation?: string;
+  /** True when the question is in the pre-midterm focus set (the shorter review set for Module 1). */
+  focus?: boolean;
   /** Optional plain-language retelling of the explanation, shown in its own box. */
   eli5?: string;
   /** Required for 'sa' (short-answer) questions; the worked answer/approach shown on reveal. */
@@ -131,7 +133,7 @@ export interface Answer {
   pendingSelfGrade?: boolean;
 }
 
-export type QuizMode = 'all' | 'quick' | 'tier' | 'part' | 'custom' | 'exam';
+export type QuizMode = 'all' | 'quick' | 'tier' | 'part' | 'custom' | 'exam' | 'focus';
 
 export interface QuizState {
   courseId: string;

@@ -61,11 +61,11 @@ export default function App() {
     setScreen('mode');
   }, [quiz]);
 
-  const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true, parts?: string[], filterLabel?: string) => {
+  const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true, parts?: string[], filterLabel?: string, focus = false) => {
     if (!quiz.courseId) return;
     const allQ = allQuestions[quiz.courseId];
     if (!allQ || allQ.length === 0) return;
-    const quizMode = (part || (parts && parts.length > 0)) ? 'part' : tier ? 'tier' : count >= allQ.length ? 'all' : 'quick';
+    const quizMode = focus ? 'focus' : (part || (parts && parts.length > 0)) ? 'part' : tier ? 'tier' : count >= allQ.length ? 'all' : 'quick';
     quiz.initQuiz(quiz.courseId, allQ, count, quizMode, shouldShuffle, tier, part, parts, filterLabel);
     timer.start();
     setScreen('quiz');
@@ -140,7 +140,7 @@ export default function App() {
         : undefined;
       const restartPart = quiz.mode === 'part' ? quiz.moduleFilter : undefined;
       // sessionPool is the session as started, before any in-quiz type filter, so a restart keeps its size.
-      quiz.initQuiz(quiz.courseId, allQ, quiz.sessionPool.length, quiz.mode, true, restartTier, restartPart);
+      quiz.initQuiz(quiz.courseId, allQ, quiz.sessionPool.length, quiz.mode, true, restartTier, restartPart, undefined, quiz.mode === 'focus' ? quiz.moduleFilter : undefined);
       timer.start();
       setScreen('quiz');
     }

@@ -107,6 +107,7 @@
             "lectureReference": "Part 8: Chain Rule, Backpropagation, and the Jacobian",
             "eli5": "In a bucket line passing water back from a fire, each person only needs to know what they were handed and their own pouring rule. The total effect is built up step by step.",
             "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -248,6 +249,7 @@
             "explanation": "Nearby pixels are strongly correlated (locality), so edges, corners and textures can be found by looking at a small patch. Meaningful visual patterns can also occur anywhere in the image (translation invariance), so one detector is useful at every position. Convolution builds both facts into the architecture through local receptive fields and weight sharing, which a fully-connected layer does not do.",
             "lectureReference": "Part 20: Why CNNs Beat Fully-Connected Layers for Images",
             "studyGuideFile": "guides/cmpe258/topics/20-why-cnns-beat-fully-connected-layers-for-images.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -447,6 +449,7 @@
             "explanation": "$F_{\\text{sq}}$ pools the $28 \\times 28 \\times 128$ input to $1 \\times 1 \\times 128$. The first excitation layer cuts the channels by $r = 8$ to $128/8 = 16$, giving $1 \\times 1 \\times 16$, and the second layer restores $1 \\times 1 \\times 128$. The scale step multiplies those weights across $U$, so the output is $28 \\times 28 \\times 128$. The sequence that starts with $28 \\times 28 \\times 16$ squeezes the wrong axis. The one with $14 \\times 14$ and $7 \\times 7$ maps treats the block as pooling in stages. The one that ends in $1 \\times 1 \\times 16$ drops the original spatial size, which the block always keeps.",
             "lectureReference": "Part 27: Efficient-CNN Architecture Zoo - SqueezeNet and Squeeze-and-Excitation (SE-Net)",
             "studyGuideFile": "guides/cmpe258/topics/27-efficient-cnn-squeezenet-and-se-net.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -466,6 +469,7 @@
             "explanation": "Gradient accumulation runs several forward and backward passes, dividing each loss by $N$, and lets `.grad` add up before a single `optimizer.step()` and `optimizer.zero_grad()`. The step then reflects $N$ mini-batches, simulating a larger batch within the memory of a small one. Dropout does not shrink what a forward pass must store. Batch normalization does not make a small batch behave like a large one, and weight decay changes weight size and not optimizer memory. Only accumulation delays the update.",
             "lectureReference": "Part 16: Adam - Mechanism, Bias Correction, and Variants (AdaMax, Nadam, AdaBelief)",
             "studyGuideFile": "guides/cmpe258/topics/16-adam-mechanism-bias-correction-and-variants.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -525,6 +529,7 @@
             "lectureReference": "Part 18: Dropout Mechanism (Train vs. Test Time)",
             "eli5": "A pipe that has been shut for this round lets no water through in either direction, so nothing flows back through it.",
             "studyGuideFile": "guides/cmpe258/topics/18-dropout-mechanism-train-vs-test-time.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -584,6 +589,7 @@
             "lectureReference": "Part 14: SGD, SGD with Momentum, and Nesterov Momentum",
             "eli5": "Plain SGD is a hiker who only feels the ground under their boots. Momentum keeps walking the way they were already going. Nesterov peeks a few steps ahead before choosing how hard to push.",
             "studyGuideFile": "guides/cmpe258/topics/14-sgd-sgd-with-momentum-and-nesterov-momentum.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -787,6 +793,7 @@
             "lectureReference": "Part 5: MLE Framework and Gaussian to MSE Derivation",
             "eli5": "You already found a footprint in the mud. Likelihood asks which animal most likely made it, instead of asking what footprint a known animal would leave.",
             "studyGuideFile": "guides/cmpe258/topics/05-mle-framework-and-gaussian-to-mse-derivation.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -1075,6 +1082,7 @@
             "explanation": "$Q K^T$ multiplies a $4 \\times 8$ matrix by an $8 \\times 6$ matrix, so $A$ is $4 \\times 6$, one row of weights per query over the $6$ keys. Then $A V$ multiplies $4 \\times 6$ by $6 \\times 10$, giving $Y$ as $4 \\times 10$, one output of size $d_v$ per query. The tempting wrong choices use the key dimension, such as $8 \\times 8$, but the inner dimension $d_k$ is summed away in $Q K^T$. A choice with $A$ as $6 \\times 4$ flips queries and keys. The number of rows in the output always equals the number of queries.",
             "lectureReference": "Part 35: Attention Mechanism and the Bottleneck Problem",
             "studyGuideFile": "guides/cmpe258/topics/35-attention-mechanism-and-the-bottleneck-problem.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -1267,6 +1275,7 @@
             "explanation": "The forget gate, the input gate, the candidate cell, and the output gate each have their own weight matrix of shape $[d_h, d_h + d_x]$ and a bias of shape $[d_h]$. That is four such blocks, so an LSTM has about $4\\times$ as many recurrent parameters as a vanilla RNN of the same hidden size. The gates only share the same concatenated input $[h_{t-1}, x_t]$. The misconception is that sharing the input means sharing the weights.",
             "lectureReference": "Part 33: LSTM (Gates, Cell State, Gradient Flow)",
             "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -1284,6 +1293,7 @@
             "explanation": "The order is reversed in the statement. NAG first takes the tentative step $\\rho v_{t-1}$ along the stored velocity, and only then measures the gradient at that look-ahead point. Classical momentum is the method that measures the gradient at the current position. The misconception is that the two methods differ only in name. The different evaluation point is what lets NAG see an opposing slope before it arrives there.",
             "lectureReference": "Part 14: SGD, SGD with Momentum, and Nesterov Momentum",
             "studyGuideFile": "guides/cmpe258/topics/14-sgd-sgd-with-momentum-and-nesterov-momentum.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -1471,6 +1481,7 @@
             "lectureReference": "Part 14: SGD, SGD with Momentum, and Nesterov Momentum",
             "eli5": "A shopping cart keeps rolling in the direction you pushed it, and each new push only nudges it. The cart's motion remembers the earlier pushes.",
             "studyGuideFile": "guides/cmpe258/topics/14-sgd-sgd-with-momentum-and-nesterov-momentum.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -1529,6 +1540,7 @@
             "explanation": "The shortcut already supplies $+x$, so if the best the block can do is leave the signal alone, the branch only needs to output zero. Driving the weights of $\\mathcal{F}(x)$ toward $0$ gives $y = 0 + x = x$. That is much easier than making a stack of non-linear layers copy their input exactly. The claim of an orthogonal permutation matrix describes learning a rearrangement, which is not the identity and is not needed. The claim that the weights must grow toward infinity would swamp the shortcut. The claim that the shortcut weight should be $0$ removes the identity path that makes this easy.",
             "lectureReference": "Part 24: ResNet and Skip Connections",
             "studyGuideFile": "guides/cmpe258/topics/24-resnet-and-skip-connections.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -1843,6 +1855,7 @@
             "explanation": "With no padding, the kernel can only sit where it fits entirely inside the input. Along one dimension of length $N$ and a kernel of length $F$, the first position is index $0$ and the last is $N - F$, which gives $N - F + 1$ positions. For example, a $7$ wide input and a $3$ wide kernel give $5$ outputs. The cost is that the map shrinks at every layer.",
             "lectureReference": "Part 21: Convolution Variants (Valid, Full, Same, Strided) and Pooling",
             "studyGuideFile": "guides/cmpe258/topics/21-convolution-variants-and-pooling.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -1915,6 +1928,7 @@
             "lectureReference": "Part 31: RNN Fundamentals (Motivation, Hidden State, Unrolling, Computational Graphs)",
             "eli5": "A cook who follows one recipe card for every dish still has one card, however many dishes are cooked in a day.",
             "studyGuideFile": "guides/cmpe258/topics/31-rnn-fundamentals.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -2217,6 +2231,7 @@
             "explanation": "AdaBelief treats $m_t$ as the predicted gradient and tracks how far the observed gradient lands from it, $(g_t - m_t)^2$, instead of the raw $g_t^2$. The tempting wrong choice is the claim that it removes $m_t$ and uses only the current gradient magnitude. It is the opposite, because $m_t$ is used inside the second moment as well as in the numerator. The claim of a fixed global learning rate ignores that it still divides by $\\sqrt{s_t}$. Batch size is not adjusted by anything in the update.",
             "lectureReference": "Part 16: Adam - Mechanism, Bias Correction, and Variants (AdaMax, Nadam, AdaBelief)",
             "studyGuideFile": "guides/cmpe258/topics/16-adam-mechanism-bias-correction-and-variants.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -2328,6 +2343,7 @@
             "lectureReference": "Part 36: The Transformer Architecture (Scaled Dot-Product Attention, Positional Encoding, Multi-Head, Encoder/Decoder)",
             "eli5": "A band mixes several instruments, each playing its own part. A mixer blends them into one song, and the whole band is no bigger than one big instrument.",
             "studyGuideFile": "guides/cmpe258/topics/36-the-transformer-architecture.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -2537,6 +2553,7 @@
             "lectureReference": "Part 18: Dropout Mechanism (Train vs. Test Time)",
             "eli5": "If a team practiced with half its members each day, on game day the full team needs to pace itself, or it must have practiced harder, so the total effort is the same.",
             "studyGuideFile": "guides/cmpe258/topics/18-dropout-mechanism-train-vs-test-time.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -2554,6 +2571,7 @@
             "explanation": "GLU computes $(xW + b) \\otimes \\sigma(xV + c) $, allowing the gate path to dynamically pass or suppress content features. The two paths use separate learned projections of the same input. The gate gives a value between $0$ and $1$ for each feature, and multiplying it with the content decides how much of each feature goes through. The gate depends on the input, so the filtering changes from token to token.",
             "lectureReference": "Part 6: Swish, GLU, and SwiGLU",
             "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -2653,6 +2671,7 @@
             "explanation": "A weight matrix has shape (output size) by (input size) in the column-vector form. $W_{xh}$ maps $50$ inputs to $128$ hidden units, so it is $128 \\times 50$. $W_{hh}$ maps $128$ to $128$, so it is $128 \\times 128$. $W_{hy}$ maps $128$ to $1000$, so it is $1000 \\times 128$. The tempting wrong choice has the dimensions flipped for the input and output, which would not multiply with the vectors. The shapes where every matrix is $128 \\times 128$ ignore that the input is $50$ and the output is $1000$.",
             "lectureReference": "Part 31: RNN Fundamentals (Motivation, Hidden State, Unrolling, Computational Graphs)",
             "studyGuideFile": "guides/cmpe258/topics/31-rnn-fundamentals.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -2850,6 +2869,7 @@
             "lectureReference": "Part 7: Softmax, Cross-Entropy, and Logistic Regression",
             "eli5": "The best way to guess is to know exactly how the world works. If your guesses match the real odds, you cannot be less surprised than that.",
             "studyGuideFile": "guides/cmpe258/topics/07-softmax-cross-entropy-and-logistic-regression.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -2923,6 +2943,7 @@
             "lectureReference": "Part 7: Softmax, Cross-Entropy, and Logistic Regression",
             "eli5": "Probabilities live between zero and one, but a straight line keeps going forever. Log-odds stretch that small range into an endless one, and the sigmoid squeezes the line's answer back into a probability.",
             "studyGuideFile": "guides/cmpe258/topics/07-softmax-cross-entropy-and-logistic-regression.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -3250,6 +3271,7 @@
             "explanation": "Softmax divides each exponentiated score by the sum over all positions. Raising one score $e_{t,i}$ raises its exponent and its share, and since the shares add up to $1$, the other weights must fall. The tempting wrong choice, that $a_{t,i}$ falls because the sum grows, ignores that the numerator grows too and by a larger relative amount. The claim that the others stay unchanged would break the sum of $1$. Softmax depends on the values and not only on the ranking, since a larger gap gives a sharper distribution.",
             "lectureReference": "Part 35: Attention Mechanism and the Bottleneck Problem",
             "studyGuideFile": "guides/cmpe258/topics/35-attention-mechanism-and-the-bottleneck-problem.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -3288,6 +3310,7 @@
             "explanation": "LeNet-5 used saturating Tanh and Sigmoid, which flatten out in the tails and slow learning in deeper nets. ReLU, $\\max(0, x) $, does not saturate for positive inputs, so training was simpler and several times faster. The claim that AlexNet moved to Sigmoid is backwards, since Sigmoid is the older choice it replaced. The claim that it removed all non-linearities is wrong, because a stack of purely linear layers could not learn complex features, and AlexNet kept ReLU after its layers.",
             "lectureReference": "Part 22: CNN History - LeNet, AlexNet, and VGGNet",
             "studyGuideFile": "guides/cmpe258/topics/22-cnn-history-lenet-alexnet-and-vggnet.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -3307,6 +3330,7 @@
             "explanation": "Padding adds `[PAD]` tokens, so it makes a short sequence longer. It cannot shrink a 700-token input toward 512, which makes it the one invalid strategy. The other three work on long inputs. Truncation keeps only the first 512 tokens, a sliding window splits the text into overlapping chunks, and long-context models such as Longformer or BigBird reduce the cost of attending over long text.",
             "lectureReference": "Part 37: Transformer Decoder, Causal Masking, and PyTorch Attention",
             "studyGuideFile": "guides/cmpe258/topics/37-transformer-decoder-and-pytorch-attention.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -3637,6 +3661,7 @@
             "lectureReference": "Part 28: Efficient-CNN Architecture Zoo - MobileNet V1 and V2",
             "eli5": "First each ingredient is chopped on its own board. Only afterward does a mixer blend them together.",
             "studyGuideFile": "guides/cmpe258/topics/28-efficient-cnn-mobilenet-v1-and-v2.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -4105,6 +4130,7 @@
             "lectureReference": "Part 32: BPTT, Teacher Forcing, and Vanishing/Exploding Gradients",
             "eli5": "Passing a whisper down a long line of people, each one a bit quieter, leaves nothing by the end. If each one gets a bit louder, it ends as a shout.",
             "studyGuideFile": "guides/cmpe258/topics/32-bptt-teacher-forcing-and-vanishing-exploding-gradients.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -4211,6 +4237,7 @@
             "explanation": "The statement gets the default wrong. `nn.MultiheadAttention` expects `(Seq_Len, Batch, Embed_Dim)` unless `batch_first=True` is passed. The `(Batch, Seq_Len, Embed_Dim)` layout is what many people expect, which is the misconception, and passing batch-first data without the flag silently treats the batch axis as the sequence axis.",
             "lectureReference": "Part 37: Transformer Decoder, Causal Masking, and PyTorch Attention",
             "studyGuideFile": "guides/cmpe258/topics/37-transformer-decoder-and-pytorch-attention.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -4366,6 +4393,7 @@
             "explanation": "In PyTorch, `p` is the probability of zeroing an element, so the keep probability is $1 - p$. With `nn.Dropout(0.3)`, about $30\\%$ of elements are zeroed. The misconception comes from the original paper of Srivastava et al., which defined $p$ as the keep probability. Modern libraries flipped the meaning, so reading $p$ as the keep rate would reverse how strong the regularization is.",
             "lectureReference": "Part 18: Dropout Mechanism (Train vs. Test Time)",
             "studyGuideFile": "guides/cmpe258/topics/18-dropout-mechanism-train-vs-test-time.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -4488,6 +4516,7 @@
             "lectureReference": "Part 37: Transformer Decoder, Causal Masking, and PyTorch Attention",
             "eli5": "If a classroom doubles in size, the number of pairs of students more than doubles, because each new student pairs with everyone already there.",
             "studyGuideFile": "guides/cmpe258/topics/37-transformer-decoder-and-pytorch-attention.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -4567,6 +4596,7 @@
             "explanation": "For softmax followed by cross-entropy with a one-hot target, the logit gradient simplifies to $\\hat{p} - y$: $[0.1 - 0, 0.7 - 1, 0.2 - 0]^T = [+0.1, -0.3, +0.2]^T$. The sign pattern is meaningful. The true class gets a negative gradient, so gradient descent raises its logit, and the wrong classes get positive gradients, so their logits fall. The tempting reversed signs come from computing $y - \\hat{p}$, which would push the model in the wrong direction. The all-ones vector and the vector that keeps only $0.7$ do not follow from the formula.",
             "lectureReference": "Part 8: Chain Rule, Backpropagation, and the Jacobian",
             "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -4587,6 +4617,7 @@
             "lectureReference": "Part 19: Dropout Variants (Gaussian, DropConnect, Variational, Attention, DropBlock, etc.)",
             "eli5": "In a group discussion, you sometimes mute one speaker's voice at random, so the listeners learn not to depend on one person only.",
             "studyGuideFile": "guides/cmpe258/topics/19-dropout-variants.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -4710,6 +4741,7 @@
             "lectureReference": "Part 12: PyTorch Loss Functions - L1, MSE, and Smooth L1",
             "eli5": "Brake gently when you are close to the stop line, but do not let one huge bump in the road throw the steering wheel out of your hands. Smooth L1 does both.",
             "studyGuideFile": "guides/cmpe258/topics/12-pytorch-loss-functions-l1-mse-and-smooth-l1.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -4960,6 +4992,7 @@
             "explanation": "The update uses the retained velocity $\\rho v_{t-1}$ plus the current gradient term. If the current gradient is zero, the velocity is still non-zero, so the step is $\\rho v_{t-1}$ and the parameters keep moving in the old direction. Vanilla SGD would stop, because its whole step is proportional to the current gradient. The velocity then decays by $\\rho$ each step, so the coasting fades out gradually.",
             "lectureReference": "Part 14: SGD, SGD with Momentum, and Nesterov Momentum",
             "studyGuideFile": "guides/cmpe258/topics/14-sgd-sgd-with-momentum-and-nesterov-momentum.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -5004,6 +5037,7 @@
             "explanation": "Dividing by the root of the accumulated squared gradient gives a smaller step along axes with a history of large gradients and a relatively larger step along axes with weak gradients. The effect is to equalize step sizes across directions. The claim that it normalizes the gradient into a probability distribution mixes it up with softmax, since the division is per parameter and nothing sums to one. The claim that it guarantees the global minimum is false, because rescaling steps does not remove saddle points.",
             "lectureReference": "Part 15: Adagrad, RMSprop, and the Adaptive Learning Rate Problem",
             "studyGuideFile": "guides/cmpe258/topics/15-adagrad-rmsprop-and-the-adaptive-learning-rate-problem.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -5377,6 +5411,7 @@
             "explanation": "BiT goes the other way. It revisits and scales up supervised pre-training on a very large dataset, then fine-tunes on each target task with a simple, clean recipe. The claim sounds plausible because \"scaling up\" is often read as \"train bigger models from scratch.\" In BiT, the large pre-training step is what makes the downstream step cheap, and it is what lets the model work with as little as 1 labeled example per class.",
             "lectureReference": "Part 29: Efficient-CNN Architecture Zoo - EfficientNet, RegNet, and BiT",
             "studyGuideFile": "guides/cmpe258/topics/29-efficient-cnn-efficientnet-regnet-and-bit.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -5730,6 +5765,7 @@
             "explanation": "The stride-1 block expands with a $1 \\times 1$ convolution (BN and ReLU6), filters with a $3 \\times 3$ depthwise convolution (BN and ReLU6), projects with a $1 \\times 1$ convolution (BN, no activation) and adds the input shortcut. The ordering that squeezes first and uses a standard $3 \\times 3$ convolution is the ResNet bottleneck. The ordering with only depthwise then pointwise and no residual describes the MobileNetV1 block. The ordering with a linear expand, a Sigmoid and a concatenated shortcut puts the activations in the wrong places and joins the shortcut by concatenation, not addition.",
             "lectureReference": "Part 28: Efficient-CNN Architecture Zoo - MobileNet V1 and V2",
             "studyGuideFile": "guides/cmpe258/topics/28-efficient-cnn-mobilenet-v1-and-v2.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -5890,6 +5926,7 @@
             "answerText": "A **Transformer Encoder block** has 2 sub-layers: (1) unmasked Multi-Head Self-Attention, where every source token attends to all source tokens in parallel, and (2) a Position-Wise Feed-Forward Network (FFN). A **Transformer Decoder block** has 3 sub-layers. (1) **Masked Multi-Head Self-Attention** sets scores for future positions ($j > t$) to $-\\infty$ before softmax, so each target position sees only past and present tokens ($\\le t$) and cannot cheat. (2) **Encoder-Decoder Multi-Head Cross-Attention** takes queries $Q$ from the decoder and keys and values $K, V$ from the encoder's output context vectors $c$. It is not self-attention, and it is how the decoder reads the source. (3) A Position-Wise FFN. Every sub-layer in both blocks is wrapped as $\\text{LayerNorm}(x + \\text{Sublayer}(x)) $. The residual path lets each sub-layer add a correction to its input, and the normalization standardizes the sum across features.",
             "lectureReference": "Part 36: The Transformer Architecture (Scaled Dot-Product Attention, Positional Encoding, Multi-Head, Encoder/Decoder)",
             "studyGuideFile": "guides/cmpe258/topics/36-the-transformer-architecture.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
