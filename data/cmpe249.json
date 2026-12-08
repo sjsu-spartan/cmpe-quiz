@@ -7462,7 +7462,8 @@
     "explanation": "Strided convolutions and pooling shrink the feature map while growing each unit's receptive field. Each unit sees more of the image and can respond to higher-level patterns, so the semantics get stronger. The same shrinking leaves fewer cells to locate objects, so spatial detail drops. This is the tradeoff that drives multi-scale detection.",
     "lectureReference": "Part 25: CNN Backbones: ResNet (Residual Learning and the Bottleneck Block)",
     "eli5": "Standing farther from a painting lets you tell what the picture shows, but you can no longer see small brushstrokes. Up close, you see the strokes but not the whole scene.",
-    "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md"
+    "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md",
+    "focus": true
   },
   {
     "num": 501,
@@ -7572,7 +7573,8 @@
     "answer": "D",
     "explanation": "The standard export is $C_3$, $C_4$, and $C_5$, at strides 8, 16, and 32, which gives the neck features at three scales. The claim of only $C_1$ and $C_2$ would give maps too early in the network to carry much semantics. The claim of $C_5$ and the softmax vector keeps only one scale and a vector with no spatial layout. The claim of the stem output and the global average pool also lacks multi-scale spatial maps.",
     "lectureReference": "Part 25: CNN Backbones: ResNet (Residual Learning and the Bottleneck Block)",
-    "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md"
+    "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md",
+    "focus": true
   },
   {
     "num": 508,
@@ -7768,8 +7770,7 @@
     "answer": "D",
     "explanation": "Addition needs matching shapes. When a stage halves the spatial size and doubles the channels, $x$ no longer matches $F(x) $, so a stride-2 $1 \\times 1$ projection on the shortcut fixes both. The claim that global average pooling squashes both to vectors would destroy the spatial maps. The claim that the skip is replaced by dropout removes the gradient path. The claim that $F(x) $ is padded with zeros gives the wrong direction, since $F(x) $ is already the output size.",
     "lectureReference": "Part 25: CNN Backbones: ResNet (Residual Learning and the Bottleneck Block)",
-    "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md"
   },
   {
     "num": 520,
@@ -11078,7 +11079,8 @@
     "answer": "C",
     "explanation": "Low-level layers hold crisp edge and boundary cues, but in a top-down FPN those cues travel a long way to reach the coarse heads. The bottom-up shortcut shortens that route so fine localization detail reaches the medium and coarse heads cleanly. The claim that PAN removes the need for multiple heads fails because the P3, P4, and P5 heads are still used. The claim that it blocks high-level semantics from the fine maps is backwards: FPN already sends those down, and PAN adds the other direction.",
     "lectureReference": "Part 35: YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)",
-    "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md"
+    "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md",
+    "focus": true
   },
   {
     "num": 737,
@@ -11195,8 +11197,7 @@
     "answer": "B",
     "explanation": "SPP concatenates the input feature map with parallel $5 \\times 5$, $9 \\times 9$, and $13 \\times 13$ max-pooled maps, which expands the effective receptive field at low cost without changing the spatial size. DropBlock and Mosaic only act during training. CIoU is a loss function, so it also exists only in training and has nothing to do with receptive field size.",
     "lectureReference": "Part 35: YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)",
-    "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md"
   },
   {
     "num": 744,
@@ -11233,7 +11234,8 @@
     "answerText": "Plain IoU loss ($1 - \\text{IoU} $) produces zero gradient whenever boxes do not overlap ($\\text{IoU} = 0 $), stalling optimization. GIoU fixes zero-overlap gradients by subtracting the empty fraction of the smallest enclosing box $C$, but converges slowly and collapses back to plain IoU when one box strictly contains the other. DIoU directly subtracts the normalized squared center distance $\\rho^2 / c^2$, speeding up convergence and maintaining gradients under containment. CIoU adds an aspect-ratio consistency penalty $\\alpha v$ on top of DIoU, jointly optimizing overlap area, center alignment, and box shape.\n\nEach step answers one concrete failure. With no overlap, IoU is flat, so GIoU looks at the enclosing box and rewards moving the boxes closer. When one box sits inside another, the enclosing box equals the outer box, so the GIoU penalty carries no information about where the inner box is, which is why DIoU measures center distance directly. Two boxes can share a center and area yet differ in shape, which CIoU's aspect-ratio term catches. The common mistake is to treat the four as unrelated alternatives, when each is a patch on the previous one.",
     "lectureReference": "Part 35: YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)",
     "eli5": "It is like fixing a map app step by step. First it only tells you whether you arrived, then it adds a pointer toward the goal, then the exact distance, and finally the direction you should face.",
-    "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md"
+    "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md",
+    "focus": true
   },
   {
     "num": 747,
@@ -11404,8 +11406,7 @@
     "answer": "A",
     "explanation": "The backbone produces raw hierarchical feature maps at several strides, and the neck blends semantic and spatial information across those scales. The pairings that give the backbone the job of suppressing duplicate boxes or decoding coordinates fail because those are NMS and head or decode tasks. The pairing that has the neck compute classification losses fails because losses are computed on head outputs. Resizing and normalizing raw inputs is preprocessing, not the neck.",
     "lectureReference": "Part 36: Anatomy of a Modern Detector (Backbone/Neck/Head/Loss/NMS)",
-    "studyGuideFile": "guides/cmpe249/topics/36-anatomy-of-modern-detector-backbone-neck-head-loss-nms.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/36-anatomy-of-modern-detector-backbone-neck-head-loss-nms.md"
   },
   {
     "num": 758,
@@ -11522,7 +11523,8 @@
     "answer": "D",
     "explanation": "Label assignment decides which candidate anchors or grid cells serve as positive targets for each ground-truth object, and the rest become negatives. Among thousands of dense predictions, this rule defines what the loss actually measures. The claim that it chooses detections to suppress describes NMS, which runs at inference. The claims about discarding validation frames or freezing layers for TensorRT export are data and deployment decisions with no link to training targets.",
     "lectureReference": "Part 36: Anatomy of a Modern Detector (Backbone/Neck/Head/Loss/NMS)",
-    "studyGuideFile": "guides/cmpe249/topics/36-anatomy-of-modern-detector-backbone-neck-head-loss-nms.md"
+    "studyGuideFile": "guides/cmpe249/topics/36-anatomy-of-modern-detector-backbone-neck-head-loss-nms.md",
+    "focus": true
   },
   {
     "num": 765,
@@ -11620,7 +11622,8 @@
     "answer": "B",
     "explanation": "The neck takes the backbone's hierarchical feature maps as input and produces fused maps for the head, so it must sit between them. The claim that the backbone emits only one scale until the head splits it fails because the backbone exports several strides itself. The claim that the neck follows NMS fails because NMS works on boxes, not feature maps. The claim that the head outputs raw pixels fails because the head outputs scores and box parameters.",
     "lectureReference": "Part 36: Anatomy of a Modern Detector (Backbone/Neck/Head/Loss/NMS)",
-    "studyGuideFile": "guides/cmpe249/topics/36-anatomy-of-modern-detector-backbone-neck-head-loss-nms.md"
+    "studyGuideFile": "guides/cmpe249/topics/36-anatomy-of-modern-detector-backbone-neck-head-loss-nms.md",
+    "focus": true
   },
   {
     "num": 771,
@@ -11843,7 +11846,8 @@
     "answer": "A",
     "explanation": "SPP or SPPF at the end of the backbone aggregates wide spatial context through multi-scale max pooling without changing feature-map resolution, which strengthens detection of large objects and scene context. The claim that it downsamples stride $32$ to stride $64$ fails because the pooling keeps the spatial size. The claim that it runs Hard NMS before the neck fails because NMS works on boxes after the head, not on features. The claim that it normalizes coordinates into $[0, 1]$ confuses feature pooling with box decoding.",
     "lectureReference": "Part 37: YOLOv5 Building Blocks (Focus, C3, SPP/SPPF, PAN Head)",
-    "studyGuideFile": "guides/cmpe249/topics/37-yolov5-building-blocks.md"
+    "studyGuideFile": "guides/cmpe249/topics/37-yolov5-building-blocks.md",
+    "focus": true
   },
   {
     "num": 786,
@@ -12061,8 +12065,7 @@
     "answer": "B",
     "explanation": "Exporting to ONNX creates a portable graph that standardizes the computation, while INT8 quantization maps FP32 tensors to $8$-bit integers (typically with calibration) to cut latency and memory. So export changes the format and quantization changes the numeric precision. The claim that ONNX export discards the PAN neck fails because the whole graph is exported. The claim that both do the same serialization ignores that only quantization changes precision. INT8 acts on weights and activations inside the network, not on confidence scores after NMS.",
     "lectureReference": "Part 37: YOLOv5 Building Blocks (Focus, C3, SPP/SPPF, PAN Head)",
-    "studyGuideFile": "guides/cmpe249/topics/37-yolov5-building-blocks.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/37-yolov5-building-blocks.md"
   },
   {
     "num": 799,
@@ -14207,7 +14210,8 @@
     "tier": "Tier 1 — High Probability",
     "answerText": "The 2022 releases emphasized industrial hardware throughput and training-time enhancements: YOLOv6 and PP-YOLOE promoted RepVGG-style deployment, anchor-free decoupled/ET-heads, and Task-Aligned Learning (TAL), while YOLOv7 introduced E-ELAN gradient-path scaling and trainable bag-of-freebies (planned re-parameterization and auxiliary lead-head supervision). YOLOv8 (2023) consolidated these advances into a unified multi-task Ultralytics framework featuring C2f blocks, an anchor-free objectness-free decoupled head, TAL assignment, and Distribution Focal Loss (DFL) plus CIoU.\n\nThe link between the two years is that the 2022 releases supplied the parts and YOLOv8 packaged them. The task-aligned head and TAL from PP-YOLOE and YOLOv6 appear again in YOLOv8, while the bag-of-freebies idea of paying cost only at training time carried over as a general design habit. The difference is scope. The 2022 models each targeted speed on production hardware, and YOLOv8 aimed at one framework that covers detection, segmentation, pose, oriented boxes and classification. A common mistake is to treat YOLOv8 as a brand new design.",
     "lectureReference": "Part 43: YOLO Family Timeline (2020-2025)",
-    "studyGuideFile": "guides/cmpe249/topics/43-yolo-family-timeline-2020-2025.md"
+    "studyGuideFile": "guides/cmpe249/topics/43-yolo-family-timeline-2020-2025.md",
+    "focus": true
   },
   {
     "num": 940,
@@ -14217,8 +14221,7 @@
     "answerText": "YOLOv9 (Wang et al.) addressed deep-network information loss through Programmable Gradient Information (PGI) and Generalized ELAN (GELAN). YOLOv10 (Tsinghua) eliminated inference-time NMS latency via consistent dual assignments (combining one-to-many training supervision with a one-to-one NMS-free inference head). YOLO11 (Ultralytics) succeeded YOLOv8 with C3k2 custom-kernel blocks and C2PSA parallel spatial attention, improving accuracy and global context reasoning with fewer parameters.\n\nEach release attacks a different problem. YOLOv9 works on training: deep layers lose information, so PGI gives them cleaner gradient supervision and GELAN uses parameters efficiently. YOLOv10 works on inference: removing NMS cuts a post-processing step, and the dense training head still gives rich supervision. YOLO11 works on the blocks: larger kernels where useful, plus a spatial attention block for wider context at a lower parameter count. A common mistake is to credit NMS-free detection to YOLOv9 or attention to YOLOv10.",
     "lectureReference": "Part 43: YOLO Family Timeline (2020-2025)",
     "eli5": "One fixes how the model learns, one fixes the last step where duplicates are removed, and one swaps in better building blocks. Three different jobs on the same car.",
-    "studyGuideFile": "guides/cmpe249/topics/43-yolo-family-timeline-2020-2025.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/43-yolo-family-timeline-2020-2025.md"
   },
   {
     "num": 941,
@@ -14248,7 +14251,8 @@
     "answer": "B",
     "explanation": "Residual skip connections were invented to mitigate degradation by providing identity gradient highways across blocks. The skip lets the gradient travel straight through, which eases the vanishing-gradient part of the problem. The misconception comes from seeing skips in very deep models that still degrade. The note says skips reduce the problem but do not remove optimization difficulty and information loss.",
     "lectureReference": "Part 44: Degradation Problem and ELAN/CSPNet Motivation",
-    "studyGuideFile": "guides/cmpe249/topics/44-degradation-problem-elan-cspnet-motivation.md"
+    "studyGuideFile": "guides/cmpe249/topics/44-degradation-problem-elan-cspnet-motivation.md",
+    "focus": true
   },
   {
     "num": 943,
@@ -15812,7 +15816,8 @@
     "answer": "B",
     "explanation": "Dedicated classification convolutions learn translation-invariant semantic patterns that distinguish categories such as `Car`, `Truck`, and `Bus`. The branch answers what the object is. The tempting wrong choice of exact pixel offsets to the four box edges describes the regression job. Camera intrinsics and NMS thresholds are not features learned by a head branch.",
     "lectureReference": "Part 48: Decoupled Head",
-    "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md"
+    "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md",
+    "focus": true
   },
   {
     "num": 1044,
@@ -15862,7 +15867,8 @@
     "answer": "A",
     "explanation": "YOLOX replaced YOLO's traditional coupled head with a lightweight decoupled head alongside anchor-free prediction and SimOTA. The tempting wrong choice of YOLOv5 is close in time but kept the coupled head. YOLOv4 and YOLOv3 are earlier anchor-based designs with coupled heads.",
     "lectureReference": "Part 48: Decoupled Head",
-    "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md"
+    "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md",
+    "focus": true
   },
   {
     "num": 1047,
@@ -15961,8 +15967,7 @@
     "answer": "C",
     "explanation": "YOLOX attaches the $1$-channel IoU/objectness prediction to the regression branch because object presence/overlap aligns closely with geometric localization cues. The tempting wrong choice of the classification branch fits the idea that objectness is about the class, but it is a measure of whether and how well a box covers an object. A Transformer decoder branch or the input stem has no place in this head.",
     "lectureReference": "Part 48: Decoupled Head",
-    "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md"
   },
   {
     "num": 1053,
@@ -17028,7 +17033,8 @@
     "answer": "B",
     "explanation": "YOLO11 stays a convolutional detector. It swaps C2f for `C3k2` and adds one attention block, `C2PSA`, at the end of the backbone, so convolutions still do the local work cheaply. The misconception is that adding attention means going all the way to a Vision Transformer. The attention-centric release is YOLOv12, not YOLO11.",
     "lectureReference": "Part 51: YOLO11 (C3k2, C2PSA, and Attention)",
-    "studyGuideFile": "guides/cmpe249/topics/51-yolo11-c3k2-c2psa-attention.md"
+    "studyGuideFile": "guides/cmpe249/topics/51-yolo11-c3k2-c2psa-attention.md",
+    "focus": true
   },
   {
     "num": 1122,
@@ -17086,8 +17092,7 @@
     "answer": "B",
     "explanation": "`C2PSA` exists to add global spatial context at the end of the backbone, which helps with occluded and small objects, while keeping real-time speed. It is an architecture change that alters the features the network learns, not an export convenience. The false claim sounds plausible because the production focus of YOLO11 is about deployment, but attention is a modeling choice and does change accuracy.",
     "lectureReference": "Part 51: YOLO11 (C3k2, C2PSA, and Attention)",
-    "studyGuideFile": "guides/cmpe249/topics/51-yolo11-c3k2-c2psa-attention.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/51-yolo11-c3k2-c2psa-attention.md"
   },
   {
     "num": 1126,
@@ -17961,7 +17966,8 @@
     "answer": "D",
     "explanation": "Object queries are learned embeddings that act as candidate object slots. Each one cross-attends to the encoder memory and produces one class-and-box prediction. Copying ground-truth boxes at test time would leak labels. Random crops are not part of the input. Tiled $k$-means templates describe anchor priors, the very thing DETR removes.",
     "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
-    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md"
+    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
+    "focus": true
   },
   {
     "num": 1182,
@@ -18080,7 +18086,8 @@
     "answer": "C",
     "explanation": "A $1 \\times 1$ convolution shrinks channels from $2048$ to $d = 256$, the $(H', W') $ grid is flattened into $H' W'$ tokens, and 2D positional encodings put the location information back. Global average pooling would collapse the image into one token and lose all spatial detail. Slicing raw pixels into patches is ViT's route, which skips the backbone. Running an RPN is the Faster R-CNN approach.",
     "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
-    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md"
+    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
+    "focus": true
   },
   {
     "num": 1189,
@@ -18147,8 +18154,7 @@
     "explanation": "A matching loss after every decoder layer is deep supervision. Each layer receives a direct training signal, so queries refine boxes step by step from the first layer to the sixth, which helps convergence and final AP. At inference, predictions from only the final layer are used, so there is no merging with Hard NMS. The loss does not reduce the query count and does not remove the \"no object\" classification loss.",
     "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
     "eli5": "A coach who gives feedback after every drill, not only after the final game, helps players improve at each step.",
-    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md"
   },
   {
     "num": 1193,
@@ -18181,8 +18187,7 @@
     "explanation": "Most slots are empty, so the \"no object\" class would dominate the classification gradient. Down-weighting its log-probability loss, for example by a factor of $0.1$, balances the foreground and background terms. Dropping all unmatched queries from the loss would stop empty slots from learning to say \"nothing,\" and duplicates would not be penalized. Raising $N$ to $10{,}000$ would worsen the imbalance. A Smooth L1 loss is not a classification loss.",
     "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
     "eli5": "If a class has 95 empty chairs and 5 students, grading the empty chairs equally would drown out the students. Turning the empty-chair part down keeps the balance.",
-    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md"
   },
   {
     "num": 1195,
@@ -18199,7 +18204,8 @@
     "explanation": "Flattening the $(H', W') $ grid into a sequence discards where each token sat, and attention treats tokens as an unordered set. Adding 2D positional encodings restores the $(x, y) $ location. Reducing channels from $2{,}048$ to $256$ is the job of the $1 \\times 1$ convolution. Positional encodings do not enforce one-to-one matching or convert box units.",
     "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
     "eli5": "If you tear a map into strips and shuffle them, you need a number on each strip to know where it goes. The positional encodings are those numbers.",
-    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md"
+    "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
+    "focus": true
   },
   {
     "num": 1196,
@@ -18712,7 +18718,8 @@
     "explanation": "Dense global attention is costly at high resolution, which keeps fine stride-$8$ maps out of reach, and its diffuse start makes queries sift through thousands of uninformative pixels early on. That one root explains both slow convergence and weak small-object AP. The query count, a different box loss, or the down-weighting of the \"no object\" class are small settings that do not link the two problems.",
     "lectureReference": "Part 55: Deformable DETR",
     "eli5": "If checking one answer meant reading the whole library, nobody would check carefully or often. That one cost is the common cause behind both problems.",
-    "studyGuideFile": "guides/cmpe249/topics/55-deformable-detr.md"
+    "studyGuideFile": "guides/cmpe249/topics/55-deformable-detr.md",
+    "focus": true
   },
   {
     "num": 1230,
@@ -18863,8 +18870,7 @@
     "explanation": "With iterative refinement each decoder layer predicts a residual update to the previous layer's box and updates the reference point, so deeper layers place their sampling points more tightly around the evolving box. Re-running Hard NMS at every layer is not part of the method. Predicting absolute boxes from scratch would waste earlier work, and freezing the box from layer $1$ would mean no refinement.",
     "lectureReference": "Part 55: Deformable DETR",
     "eli5": "Like sketching a drawing in stages, each pass nudges the lines a little closer to the final shape instead of redrawing from nothing.",
-    "studyGuideFile": "guides/cmpe249/topics/55-deformable-detr.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/55-deformable-detr.md"
   },
   {
     "num": 1239,
@@ -19186,7 +19192,8 @@
     "answer": "B",
     "explanation": "Deformable DETR first introduced sparse multi-scale deformable attention, which handled the quadratic cost and small objects, and DINO and later real-time DETRs inherit it. Original DETR is the model with the problem. DAB-DETR and DN-DETR came later and target queries and early matching, not the attention cost.",
     "lectureReference": "Part 56: DINO (DETR with Improved deNoising anchOr boxes) and the DETR Improvement Lineage",
-    "studyGuideFile": "guides/cmpe249/topics/56-dino-detr-improvement-lineage.md"
+    "studyGuideFile": "guides/cmpe249/topics/56-dino-detr-improvement-lineage.md",
+    "focus": true
   },
   {
     "num": 1260,
@@ -19202,8 +19209,7 @@
     "answer": "C",
     "explanation": "In Look Forward Twice, the box loss of layer $i + 1$ also sends gradients back through the box parameters of layer $i$, so neighboring layers are refined together. Deformable DETR's standard refinement stops that flow, so each layer trains separately. Detaching all gradients across layers would be closer to that older behavior. Running layers twice at inference would double latency and is not what the name means.",
     "lectureReference": "Part 56: DINO (DETR with Improved deNoising anchOr boxes) and the DETR Improvement Lineage",
-    "studyGuideFile": "guides/cmpe249/topics/56-dino-detr-improvement-lineage.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/56-dino-detr-improvement-lineage.md"
   },
   {
     "num": 1261,
@@ -30504,8 +30510,7 @@
     "explanation": "AIFI applies one transformer layer on the coarsest map, $S_5$ at stride 32, only. Attention on lower-level maps adds cost but little accuracy, and cross-scale fusion is done by convolution (CCFF). The misconception is that more attention always means a better detector. Here the cheap, coarse map gives most of the benefit.",
     "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
     "eli5": "A meeting with the few team leads is quick and useful. A meeting with every employee costs a day and adds little.",
-    "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md"
   },
   {
     "num": 2018,
@@ -30519,7 +30524,8 @@
     "answer": "A",
     "explanation": "Uncertainty-minimal selection picks tokens whose class score and box quality agree, which the deck reports as $+138$ percent more high-quality initial queries than score-only selection. A token with a high class score but a poorly placed box would be a bad starting guess. Requiring agreement between the two filters these out before the decoder begins.",
     "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
-    "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md"
+    "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
+    "focus": true
   },
   {
     "num": 2019,
@@ -30686,7 +30692,8 @@
     "answer": "C",
     "explanation": "Attention on the coarsest map is cheap because it has the fewest tokens, and it gives most of the accuracy benefit. Attention on all three scales is what the design avoids, because the extra cost on low-level maps buys little. A stride-8 map has the most tokens, so it is the most expensive place to apply it. The decoder output is not where AIFI sits.",
     "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
-    "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md"
+    "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
+    "focus": true
   },
   {
     "num": 2030,
@@ -30867,8 +30874,7 @@
     "answer": "B",
     "explanation": "DEIM uses dense one-to-one matching for more positives and a matchability-aware loss, so it needs far fewer epochs. Box edges as distributions describes D-FINE, the DINOv2 backbone with architecture search describes RF-DETR, and the discrete sampling operator describes RT-DETRv2.",
     "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
-    "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md"
   },
   {
     "num": 2041,

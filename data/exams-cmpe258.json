@@ -107,7 +107,6 @@
             "lectureReference": "Part 8: Chain Rule, Backpropagation, and the Jacobian",
             "eli5": "In a bucket line passing water back from a fire, each person only needs to know what they were handed and their own pouring rule. The total effect is built up step by step.",
             "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md",
-            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -449,7 +448,6 @@
             "explanation": "$F_{\\text{sq}}$ pools the $28 \\times 28 \\times 128$ input to $1 \\times 1 \\times 128$. The first excitation layer cuts the channels by $r = 8$ to $128/8 = 16$, giving $1 \\times 1 \\times 16$, and the second layer restores $1 \\times 1 \\times 128$. The scale step multiplies those weights across $U$, so the output is $28 \\times 28 \\times 128$. The sequence that starts with $28 \\times 28 \\times 16$ squeezes the wrong axis. The one with $14 \\times 14$ and $7 \\times 7$ maps treats the block as pooling in stages. The one that ends in $1 \\times 1 \\times 16$ drops the original spatial size, which the block always keeps.",
             "lectureReference": "Part 27: Efficient-CNN Architecture Zoo - SqueezeNet and Squeeze-and-Excitation (SE-Net)",
             "studyGuideFile": "guides/cmpe258/topics/27-efficient-cnn-squeezenet-and-se-net.md",
-            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -653,6 +651,7 @@
             "lectureReference": "Part 33: LSTM (Gates, Cell State, Gradient Flow)",
             "eli5": "A conveyor belt runs straight through the factory, and small gates decide what to take off and what to put on. Most items just ride along untouched.",
             "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -1928,7 +1927,6 @@
             "lectureReference": "Part 31: RNN Fundamentals (Motivation, Hidden State, Unrolling, Computational Graphs)",
             "eli5": "A cook who follows one recipe card for every dish still has one card, however many dishes are cooked in a day.",
             "studyGuideFile": "guides/cmpe258/topics/31-rnn-fundamentals.md",
-            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -2015,6 +2013,7 @@
             "explanation": "A highly flexible model, such as a very high-degree polynomial, has enough freedom to pass through every training point, including the random noise in them. A different sample of noise would give a very different fit, which is what high variance means, and the result is poor performance on unseen data. The misconception is that fitting the training set better always means a better model. Past a certain flexibility, extra fit is mostly noise.",
             "lectureReference": "Part 17: AdamW vs Adam+L2, L1 vs L2 Regularization, Early Stopping, Label Smoothing",
             "studyGuideFile": "guides/cmpe258/topics/17-adamw-vs-adam-l2-regularization-early-stopping-label-smoothing.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -2571,7 +2570,6 @@
             "explanation": "GLU computes $(xW + b) \\otimes \\sigma(xV + c) $, allowing the gate path to dynamically pass or suppress content features. The two paths use separate learned projections of the same input. The gate gives a value between $0$ and $1$ for each feature, and multiplying it with the content decides how much of each feature goes through. The gate depends on the input, so the filtering changes from token to token.",
             "lectureReference": "Part 6: Swish, GLU, and SwiGLU",
             "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md",
-            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -3154,6 +3152,7 @@
             "lectureReference": "Part 8: Chain Rule, Backpropagation, and the Jacobian",
             "eli5": "A multiplication table has one cell for every pair of a row and a column. The weight gradient is like that table, not a single total.",
             "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -3207,6 +3206,7 @@
             "lectureReference": "Part 37: Transformer Decoder, Causal Masking, and PyTorch Attention",
             "eli5": "Softmax hands out slices of a pie, and a score of zero still earns a real slice. To give someone no pie at all, you have to push their score far below everyone else's.",
             "studyGuideFile": "guides/cmpe258/topics/37-transformer-decoder-and-pytorch-attention.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -3732,6 +3732,7 @@
             "explanation": "The loss is $-\\ln(\\hat{p}_y)$, which gets smaller as $\\hat{p}_y$ gets larger, so a lower loss means the model assigns a higher probability to the ground-truth class. The loss reaches $0$ only when $\\hat{p}_y = 1$. The misconception is reading a loss as a score to maximize. It is a cost, and the optimizer pushes it down by pushing the correct class probability up.",
             "lectureReference": "Part 13: PyTorch Loss Functions - CrossEntropy, NLL, BCE, and BCEWithLogits",
             "studyGuideFile": "guides/cmpe258/topics/13-pytorch-loss-functions-crossentropy-nll-bce-and-bcewithlogits.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Optimization, regularization, and losses"
@@ -4237,7 +4238,6 @@
             "explanation": "The statement gets the default wrong. `nn.MultiheadAttention` expects `(Seq_Len, Batch, Embed_Dim)` unless `batch_first=True` is passed. The `(Batch, Seq_Len, Embed_Dim)` layout is what many people expect, which is the misconception, and passing batch-first data without the flag silently treats the batch axis as the sequence axis.",
             "lectureReference": "Part 37: Transformer Decoder, Causal Masking, and PyTorch Attention",
             "studyGuideFile": "guides/cmpe258/topics/37-transformer-decoder-and-pytorch-attention.md",
-            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Sequence models and the Transformer"
@@ -4818,6 +4818,7 @@
             "lectureReference": "Part 25: Normalization Layers - BatchNorm vs. LayerNorm vs. InstanceNorm vs. GroupNorm",
             "eli5": "Grading a student's subjects either one at a time or all together are the two extremes. Grouping them into departments is the middle choice.",
             "studyGuideFile": "guides/cmpe258/topics/25-normalization-layers-batchnorm-layernorm-instancenorm-groupnorm.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "Activations and CNN architectures"
@@ -5349,6 +5350,7 @@
             "lectureReference": "Part 25: Normalization Layers - BatchNorm vs. LayerNorm vs. InstanceNorm vs. GroupNorm",
             "eli5": "During practice the coach adjusts the scale using the whole team, and keeps a running record. On match day the coach uses that old record, even if today's player looks very different.",
             "studyGuideFile": "guides/cmpe258/topics/25-normalization-layers-batchnorm-layernorm-instancenorm-groupnorm.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "Activations and CNN architectures"
