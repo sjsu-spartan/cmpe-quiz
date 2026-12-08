@@ -1675,7 +1675,6 @@
             "explanation": "YOLOX attaches the $1$-channel IoU/objectness prediction to the regression branch because object presence/overlap aligns closely with geometric localization cues. The tempting wrong choice of the classification branch fits the idea that objectness is about the class, but it is a measure of whether and how well a box covers an object. A Transformer decoder branch or the input stem has no place in this head.",
             "lectureReference": "Part 48: Decoupled Head",
             "studyGuideFile": "guides/cmpe249/topics/48-decoupled-head.md",
-            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "Anchor-free detection and label assignment"
@@ -1917,6 +1916,7 @@
             "explanation": "YOLO11 stays a convolutional detector. It swaps C2f for `C3k2` and adds one attention block, `C2PSA`, at the end of the backbone, so convolutions still do the local work cheaply. The misconception is that adding attention means going all the way to a Vision Transformer. The attention-centric release is YOLOv12, not YOLO11.",
             "lectureReference": "Part 51: YOLO11 (C3k2, C2PSA, and Attention)",
             "studyGuideFile": "guides/cmpe249/topics/51-yolo11-c3k2-c2psa-attention.md",
+            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -2263,6 +2263,7 @@
             "explanation": "Low-level layers hold crisp edge and boundary cues, but in a top-down FPN those cues travel a long way to reach the coarse heads. The bottom-up shortcut shortens that route so fine localization detail reaches the medium and coarse heads cleanly. The claim that PAN removes the need for multiple heads fails because the P3, P4, and P5 heads are still used. The claim that it blocks high-level semantics from the fine maps is backwards: FPN already sends those down, and PAN adds the other direction.",
             "lectureReference": "Part 35: YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)",
             "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -2810,6 +2811,7 @@
             "explanation": "Attention on the coarsest map is cheap because it has the fewest tokens, and it gives most of the accuracy benefit. Attention on all three scales is what the design avoids, because the extra cost on low-level maps buys little. A stride-8 map has the most tokens, so it is the most expensive place to apply it. The decoder output is not where AIFI sits.",
             "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
             "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -3240,7 +3242,6 @@
             "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
             "eli5": "A coach who gives feedback after every drill, not only after the final game, helps players improve at each step.",
             "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
-            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -3472,6 +3473,7 @@
             "lectureReference": "Part 35: YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)",
             "eli5": "It is like fixing a map app step by step. First it only tells you whether you arrived, then it adds a pointer toward the goal, then the exact distance, and finally the direction you should face.",
             "studyGuideFile": "guides/cmpe249/topics/35-yolov4-systems-recipe.md",
+            "focus": true,
             "points": 5,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -4917,7 +4919,6 @@
             "explanation": "`C2PSA` exists to add global spatial context at the end of the backbone, which helps with occluded and small objects, while keeping real-time speed. It is an architecture change that alters the features the network learns, not an export convenience. The false claim sounds plausible because the production focus of YOLO11 is about deployment, but attention is a modeling choice and does change accuracy.",
             "lectureReference": "Part 51: YOLO11 (C3k2, C2PSA, and Attention)",
             "studyGuideFile": "guides/cmpe249/topics/51-yolo11-c3k2-c2psa-attention.md",
-            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -5404,7 +5405,6 @@
             "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
             "eli5": "A meeting with the few team leads is quick and useful. A meeting with every employee costs a day and adds little.",
             "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
-            "focus": true,
             "points": 2,
             "module": "m1",
             "topic": "DETR family and RT-DETR"

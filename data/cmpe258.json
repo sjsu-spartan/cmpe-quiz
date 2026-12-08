@@ -722,7 +722,8 @@
     "explanation": "For $N$ i.i.d. samples the likelihood is a product of many probabilities in $(0, 1)$, which underflows in floating point and is awkward to differentiate. The logarithm turns the product into a sum and, because it is strictly increasing, the maximizing $\\hat{\\theta}$ does not change. The tempting claim that independent probabilities cannot be multiplied is false: the product is the correct joint likelihood, and the log is used for stability. The log does not shrink $\\hat{\\theta}$ or make the problem discrete.",
     "lectureReference": "Part 5: MLE Framework and Gaussian to MSE Derivation",
     "eli5": "Multiplying a thousand tiny fractions gives a number too small to write down. Adding their logs gives a number you can handle, and the best answer stays the same.",
-    "studyGuideFile": "guides/cmpe258/topics/05-mle-framework-and-gaussian-to-mse-derivation.md"
+    "studyGuideFile": "guides/cmpe258/topics/05-mle-framework-and-gaussian-to-mse-derivation.md",
+    "focus": true
   },
   {
     "num": 50,
@@ -739,7 +740,8 @@
     "explanation": "A mini-batch gradient is a noisy estimate of the full gradient, and that noise shakes the parameters so they are less likely to stay stuck at poor local minima or saddle points. It also tends to favor wider, flatter basins. The tempting claim of guaranteed convergence to the global minimum on any non-convex surface is false, since nothing guarantees that. Removing stochasticity is the opposite of what happens: different runs follow different paths.",
     "lectureReference": "Part 5: MLE Framework and Gaussian to MSE Derivation",
     "eli5": "If you roll a marble across a bumpy tray and give the tray small shakes, the marble is less likely to rest in a shallow dent and can roll on to a better spot.",
-    "studyGuideFile": "guides/cmpe258/topics/05-mle-framework-and-gaussian-to-mse-derivation.md"
+    "studyGuideFile": "guides/cmpe258/topics/05-mle-framework-and-gaussian-to-mse-derivation.md",
+    "focus": true
   },
   {
     "num": 51,
@@ -809,8 +811,7 @@
     "explanation": "Since $\\sigma'(z) = \\sigma(z)(1 - \\sigma(z)) $, the derivative is largest at $z = 0$ where it equals $0.25$, and it shrinks in the tails. Backpropagation multiplies one such factor per layer, so even in the best case ten layers give $(0.25)^{10} \\approx 9.54 \\times 10^{-7}$. That is vanishing gradients. The tempting claim of a maximum of $1.0$ and exploding gradients is wrong, because the maximum is $0.25$, and a factor below one shrinks products instead of growing them.",
     "lectureReference": "Part 5: MLE Framework and Gaussian to MSE Derivation",
     "eli5": "Each layer passes on only a quarter of the message, like a whisper repeated down a long line. By the end it is almost silent.",
-    "studyGuideFile": "guides/cmpe258/topics/05-mle-framework-and-gaussian-to-mse-derivation.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/05-mle-framework-and-gaussian-to-mse-derivation.md"
   },
   {
     "num": 55,
@@ -863,7 +864,8 @@
     "explanation": "As $\\beta \\to 0$, $\\sigma(\\beta x) \\to 0.5$, so $\\text{Swish}_\\beta(x)$ behaves like a linear function $0.5x$; it converges to ReLU as $\\beta \\to \\infty$. The gate $\\sigma(\\beta x)$ gets sharper as $\\beta$ grows, until it acts like a hard step at zero, which is exactly ReLU. With $\\beta$ near zero the gate is a constant half for every input, so there is no switching. The misconception is reversing the direction of the limit.",
     "lectureReference": "Part 6: Swish, GLU, and SwiGLU",
     "eli5": "A dimmer switch turned all the way down to a constant half-light never really switches. Turned to its sharpest setting it becomes a plain on-off switch, which is what ReLU does.",
-    "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md"
+    "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md",
+    "focus": true
   },
   {
     "num": 59,
@@ -877,8 +879,7 @@
     "answer": "A",
     "explanation": "GLU computes $(xW + b) \\otimes \\sigma(xV + c) $, allowing the gate path to dynamically pass or suppress content features. The two paths use separate learned projections of the same input. The gate gives a value between $0$ and $1$ for each feature, and multiplying it with the content decides how much of each feature goes through. The gate depends on the input, so the filtering changes from token to token.",
     "lectureReference": "Part 6: Swish, GLU, and SwiGLU",
-    "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md"
   },
   {
     "num": 60,
@@ -892,7 +893,8 @@
     "answer": "B",
     "explanation": "Top-$k$ sparse routing selects only a small subset ($k $) of experts per input token so that total parameter capacity can scale up without proportionally increasing per-token compute. The router scores all experts but only the top $k$ run for that token, for example $k = 2$ out of $64$. The false statement sounds right because the layer holds all experts. Holding them is not the same as running them, and that is the point of the design.",
     "lectureReference": "Part 6: Swish, GLU, and SwiGLU",
-    "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md"
+    "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md",
+    "focus": true
   },
   {
     "num": 61,
@@ -909,7 +911,8 @@
     "explanation": "A SwiGLU block gates a content projection with a Swish-activated second projection. Swish keeps a smooth, non-monotonic gradient for small negative inputs, and the gate makes the feature selection depend on the input. Together they consistently beat plain ReLU feed-forward blocks at equal compute. The tempting claim that its activations lie in $(0, 1) $ and never vanish is wrong, since the content path is unbounded and no activation guarantees that at any depth. It also does not remove matrix multiplications or replace attention.",
     "lectureReference": "Part 6: Swish, GLU, and SwiGLU",
     "eli5": "A plain ReLU block is a door that is either open or shut. A gated block is a smart dimmer that decides, feature by feature, how much light to let through.",
-    "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md"
+    "studyGuideFile": "guides/cmpe258/topics/06-swish-glu-and-swiglu.md",
+    "focus": true
   },
   {
     "num": 62,
@@ -1044,7 +1047,8 @@
     "explanation": "High entropy means outcomes are spread out and less predictable (high uncertainty), whereas low entropy means outcomes are concentrated and more predictable. Entropy measures the intrinsic uncertainty of a distribution. A nearly uniform distribution has the most uncertainty, since any outcome is about equally likely. A distribution piled on one outcome has little, since you can usually guess it. The statement mixes up the two ends of the scale.",
     "lectureReference": "Part 7: Softmax, Cross-Entropy, and Logistic Regression",
     "eli5": "A fair die could land on anything, so it is hard to guess. A die loaded to show six almost every time is easy to guess.",
-    "studyGuideFile": "guides/cmpe258/topics/07-softmax-cross-entropy-and-logistic-regression.md"
+    "studyGuideFile": "guides/cmpe258/topics/07-softmax-cross-entropy-and-logistic-regression.md",
+    "focus": true
   },
   {
     "num": 71,
@@ -1181,7 +1185,8 @@
     "answerText": "Applying MSE on top of a nonlinear sigmoid or softmax output creates a **non-convex** loss landscape with flat saturation regions where gradients vanish even when predictions are completely wrong. In contrast, Cross-Entropy loss is derived directly as the **negative log-likelihood (NLL)** of a Bernoulli (for sigmoid) or Categorical (for softmax) distribution under MLE. For logistic regression, Cross-Entropy produces a strictly **convex** loss surface and simplifies the backward gradient to $(\\hat{p} - y) $, avoiding saturation stall.\n\nThe gradient shows the difference. With MSE, the gradient with respect to the logit is $(\\hat{p} - y)\\hat{p}(1 - \\hat{p})$. If the model is confidently wrong, such as $y = 1$ and $\\hat{p} \\approx 0$, the factor $\\hat{p}(1 - \\hat{p})$ is near zero and learning stalls. With cross-entropy, the loss has a $1/\\hat{p}$ factor that cancels the sigmoid derivative, leaving $\\hat{p} - y$, which is large exactly when the error is large. Binary cross-entropy is the Bernoulli negative log-likelihood, so training with it is maximum likelihood. A common mistake is to think the choice is only a matter of convention.",
     "lectureReference": "Part 7: Softmax, Cross-Entropy, and Logistic Regression",
     "eli5": "A student who is certain of a wrong answer and is graded by a flat scale feels no pressure to change. A grader who penalizes confident mistakes heavily gives a clear push to correct it.",
-    "studyGuideFile": "guides/cmpe258/topics/07-softmax-cross-entropy-and-logistic-regression.md"
+    "studyGuideFile": "guides/cmpe258/topics/07-softmax-cross-entropy-and-logistic-regression.md",
+    "focus": true
   },
   {
     "num": 80,
@@ -1196,8 +1201,7 @@
     "explanation": "Multiplying local derivatives along the forward computation path is the mathematical foundation of backpropagation. A loss that sits many layers after a weight depends on it through a chain of functions, so its derivative is the product of each step's local derivative. Backpropagation computes those products from the output backward and reuses them, so each layer only needs its own local derivative and the gradient arriving from ahead.",
     "lectureReference": "Part 8: Chain Rule, Backpropagation, and the Jacobian",
     "eli5": "In a bucket line passing water back from a fire, each person only needs to know what they were handed and their own pouring rule. The total effect is built up step by step.",
-    "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md"
   },
   {
     "num": 81,
@@ -1212,7 +1216,8 @@
     "explanation": "The weight gradient $\\frac{\\partial \\mathcal{L}}{\\partial W}$ is the outer product $\\delta \\, x^T \\in \\mathbb{R}^{m \\times n}$, matching the matrix dimensions of $W$. Every entry $W_{ij}$ affects the loss through output $i$ only, scaled by input $j$, so its gradient is $\\delta_i x_j$. That gives one number per weight, which is a matrix. An inner product of mismatched sizes would collapse everything to a single scalar and lose that structure. The confusion is mixing up the two products.",
     "lectureReference": "Part 8: Chain Rule, Backpropagation, and the Jacobian",
     "eli5": "A multiplication table has one cell for every pair of a row and a column. The weight gradient is like that table, not a single total.",
-    "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md"
+    "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md",
+    "focus": true
   },
   {
     "num": 82,
@@ -1226,7 +1231,8 @@
     "answer": "B",
     "explanation": "Propagating the gradient backward to the layer's input requires multiplying by the transpose of the weight matrix, $\\frac{\\partial \\mathcal{L}}{\\partial a_1} = W_2^T \\delta_2$. The forward step $z_2 = W_2 a_1 + b_2$ maps $\\mathbb{R}^{n}$ to $\\mathbb{R}^{m}$. The backward step must map a gradient in $\\mathbb{R}^{m}$ back to $\\mathbb{R}^{n}$, which requires a matrix of shape $n \\times m$, the transpose. Without it, the shapes do not match, and each input would not collect the contributions of the outputs it fed.",
     "lectureReference": "Part 8: Chain Rule, Backpropagation, and the Jacobian",
-    "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md"
+    "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md",
+    "focus": true
   },
   {
     "num": 83,
@@ -1365,7 +1371,8 @@
     "answerText": "First, **numerical stability**: subtracting $c = \\max_j z_j$ inside $\\text{Softmax}(z)_k = \\frac{e^{z_k - c}}{\\sum_j e^{z_j - c}}$ prevents floating-point overflow in $e^{z_k}$ without changing the probabilities, and fusing $\\log(\\text{Softmax}(z))$ via log-sum-exp prevents $\\ln(0)$ underflow. Second, **algebraic gradient simplification**: when the target $y$ is one-hot encoded, only the true-class term survives in the cross-entropy sum, and differentiating through the combined expression cancels the intermediate Softmax Jacobian terms to yield the clean gradient $\\frac{\\partial \\mathcal{L}}{\\partial z} = \\hat{p} - y$.\n\nThe shift is safe because $e^{-c}$ appears in both the numerator and the denominator and cancels. After shifting, the largest exponent is $e^0 = 1$ and the rest are at most $1$, so nothing overflows, whereas $e^{1000}$ would be infinite. Computing softmax first and then the log can give $\\ln(0) = -\\infty$ when a probability underflows, and the fused form $\\ln \\hat{p}_k = (z_k - c) - \\ln\\sum_j e^{z_j - c}$ avoids that. A common mistake is to treat the fusion as only a speed-up.",
     "lectureReference": "Part 8: Chain Rule, Backpropagation, and the Jacobian",
     "eli5": "Dividing a huge pile of numbers by the same big number leaves every share the same but keeps the numbers small enough to handle. Doing the division and the grading in one step also avoids a messy hand-off in the middle.",
-    "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md"
+    "studyGuideFile": "guides/cmpe258/topics/08-chain-rule-backpropagation-and-the-jacobian.md",
+    "focus": true
   },
   {
     "num": 92,
@@ -2073,7 +2080,8 @@
     "answer": "B",
     "explanation": "The loss is $-\\ln(\\hat{p}_y)$, which gets smaller as $\\hat{p}_y$ gets larger, so a lower loss means the model assigns a higher probability to the ground-truth class. The loss reaches $0$ only when $\\hat{p}_y = 1$. The misconception is reading a loss as a score to maximize. It is a cost, and the optimizer pushes it down by pushing the correct class probability up.",
     "lectureReference": "Part 13: PyTorch Loss Functions - CrossEntropy, NLL, BCE, and BCEWithLogits",
-    "studyGuideFile": "guides/cmpe258/topics/13-pytorch-loss-functions-crossentropy-nll-bce-and-bcewithlogits.md"
+    "studyGuideFile": "guides/cmpe258/topics/13-pytorch-loss-functions-crossentropy-nll-bce-and-bcewithlogits.md",
+    "focus": true
   },
   {
     "num": 140,
@@ -2123,7 +2131,8 @@
     "answer": "A",
     "explanation": "`nn.BCEWithLogitsLoss` takes one raw logit per binary decision and applies Sigmoid and BCE together in a numerically stable step. The tempting wrong choice is `nn.CrossEntropyLoss`, which expects $C$ logits per sample with integer class targets. With a single logit, softmax over one entry is always $1$, so the loss would not learn anything useful. `nn.NLLLoss` needs log-probabilities, which a raw logit is not.",
     "lectureReference": "Part 13: PyTorch Loss Functions - CrossEntropy, NLL, BCE, and BCEWithLogits",
-    "studyGuideFile": "guides/cmpe258/topics/13-pytorch-loss-functions-crossentropy-nll-bce-and-bcewithlogits.md"
+    "studyGuideFile": "guides/cmpe258/topics/13-pytorch-loss-functions-crossentropy-nll-bce-and-bcewithlogits.md",
+    "focus": true
   },
   {
     "num": 143,
@@ -2212,7 +2221,8 @@
     "answerText": "The Binary Cross-Entropy loss for a single sample is $\\mathcal{L} = -\\left[y \\ln(\\hat{y}) + (1 - y)\\ln(1 - \\hat{y})\\right]$, where $\\hat{y} = \\sigma(z) = \\frac{1}{1 + e^{-z}}$. Differentiating $\\mathcal{L}$ with respect to $\\hat{y}$ gives:\n\n$$\n\\frac{\\partial \\mathcal{L}}{\\partial \\hat{y}} = -\\frac{y}{\\hat{y}} + \\frac{1 - y}{1 - \\hat{y}} = \\frac{-y(1 - \\hat{y}) + (1 - y)\\hat{y}}{\\hat{y}(1 - \\hat{y})} = \\frac{\\hat{y} - y}{\\hat{y}(1 - \\hat{y})}\n$$\n\nThe derivative of the sigmoid activation with respect to $z$ is $\\frac{\\partial \\hat{y}}{\\partial z} = \\sigma(z)(1 - \\sigma(z)) = \\hat{y}(1 - \\hat{y})$. By the chain rule, multiplying the two factors cancels $\\hat{y}(1 - \\hat{y})$ in the numerator and denominator:\n\n$$\n\\frac{\\partial \\mathcal{L}}{\\partial z} = \\frac{\\partial \\mathcal{L}}{\\partial \\hat{y}} \\cdot \\frac{\\partial \\hat{y}}{\\partial z} = \\frac{\\hat{y} - y}{\\hat{y}(1 - \\hat{y})} \\cdot \\hat{y}(1 - \\hat{y}) = \\hat{y} - y\n$$\n\nThe cancellation matters because each factor misbehaves alone. The factor $\\frac{\\partial \\mathcal{L}}{\\partial \\hat{y}}$ blows up when $\\hat{y}$ is near $0$ or $1$, and $\\frac{\\partial \\hat{y}}{\\partial z}$ shrinks to near $0$ in the same region. Their product is finite and equals the prediction error. For a positive sample with a very negative logit, $\\hat{y} \\approx 0$ and the gradient is close to $-1$, a strong push. For a confident correct prediction the gradient is close to $0$. A common mistake is to drop the sigmoid derivative factor. With $z = 1.5$ and $y = 1$, $\\hat{y} = 0.8176$ and the gradient is $0.8176 - 1 = -0.1824$.",
     "lectureReference": "Part 13: PyTorch Loss Functions - CrossEntropy, NLL, BCE, and BCEWithLogits",
     "eli5": "One step of a staircase gets very steep exactly where the next one gets very flat, so together they make an even ramp. The ramp's height is simply how far off the prediction is.",
-    "studyGuideFile": "guides/cmpe258/topics/13-pytorch-loss-functions-crossentropy-nll-bce-and-bcewithlogits.md"
+    "studyGuideFile": "guides/cmpe258/topics/13-pytorch-loss-functions-crossentropy-nll-bce-and-bcewithlogits.md",
+    "focus": true
   },
   {
     "num": 149,
@@ -2844,7 +2854,8 @@
     "answer": "B",
     "explanation": "Because $\\beta_1 = 0.9$ and $\\beta_2 = 0.999$ are both below $1$, $\\beta^t \\to 0$ as $t$ grows, so $1 - \\beta^t \\to 1$. Dividing by something close to $1$ changes almost nothing, so the correction fades away. The misconception is reading the denominator as shrinking toward zero. It is the power $\\beta^t$ that shrinks. The correction matters most in the early steps and is nearly gone later.",
     "lectureReference": "Part 16: Adam - Mechanism, Bias Correction, and Variants (AdaMax, Nadam, AdaBelief)",
-    "studyGuideFile": "guides/cmpe258/topics/16-adam-mechanism-bias-correction-and-variants.md"
+    "studyGuideFile": "guides/cmpe258/topics/16-adam-mechanism-bias-correction-and-variants.md",
+    "focus": true
   },
   {
     "num": 190,
@@ -3121,8 +3132,7 @@
     "explanation": "The statement swaps the two. L1 adds a constant pull $\\lambda \\, \\text{sign}(w)$ toward zero, which drives small weights all the way to exact zero and gives sparsity. L2 adds a pull $\\lambda w$ that shrinks as the weight shrinks, so weights get small but rarely reach zero. The misconception is that the squared penalty is the stronger one. Its pull fades near zero, which is why it does not zero weights out.",
     "lectureReference": "Part 17: AdamW vs Adam+L2, L1 vs L2 Regularization, Early Stopping, Label Smoothing",
     "eli5": "L1 is a hand that keeps pulling with the same strength until the weight is gone. L2 is a hand that pulls more gently as the weight gets smaller, so a little always remains.",
-    "studyGuideFile": "guides/cmpe258/topics/17-adamw-vs-adam-l2-regularization-early-stopping-label-smoothing.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/17-adamw-vs-adam-l2-regularization-early-stopping-label-smoothing.md"
   },
   {
     "num": 208,
@@ -3136,7 +3146,8 @@
     "answer": "A",
     "explanation": "A highly flexible model, such as a very high-degree polynomial, has enough freedom to pass through every training point, including the random noise in them. A different sample of noise would give a very different fit, which is what high variance means, and the result is poor performance on unseen data. The misconception is that fitting the training set better always means a better model. Past a certain flexibility, extra fit is mostly noise.",
     "lectureReference": "Part 17: AdamW vs Adam+L2, L1 vs L2 Regularization, Early Stopping, Label Smoothing",
-    "studyGuideFile": "guides/cmpe258/topics/17-adamw-vs-adam-l2-regularization-early-stopping-label-smoothing.md"
+    "studyGuideFile": "guides/cmpe258/topics/17-adamw-vs-adam-l2-regularization-early-stopping-label-smoothing.md",
+    "focus": true
   },
   {
     "num": 209,
@@ -3415,7 +3426,8 @@
     "answer": "A",
     "explanation": "In training, each unit's output is zeroed with probability $p$ using a fresh random mask on every forward pass. A zeroed unit sends nothing forward, and it receives no gradient on that pass, so it is temporarily cut out together with its connections. The misconception is that dropout deletes units for good. The mask is resampled on every pass, so a different thinned network is trained each time.",
     "lectureReference": "Part 18: Dropout Mechanism (Train vs. Test Time)",
-    "studyGuideFile": "guides/cmpe258/topics/18-dropout-mechanism-train-vs-test-time.md"
+    "studyGuideFile": "guides/cmpe258/topics/18-dropout-mechanism-train-vs-test-time.md",
+    "focus": true
   },
   {
     "num": 227,
@@ -3755,7 +3767,8 @@
     "explanation": "Inverted dropout multiplies survivors by $\\frac{1}{1 - p}$ during training, so the expected activation equals the original and test time is a plain identity pass. Classical dropout leaves training alone and rescales at inference instead. The claim that it drops weights is a description of DropConnect. The claim about masking only the final logits is wrong, since the layer sits on hidden activations. The claim about alternating two fixed masks removes the randomness that makes dropout regularize.",
     "lectureReference": "Part 19: Dropout Variants (Gaussian, DropConnect, Variational, Attention, DropBlock, etc.)",
     "eli5": "Instead of asking everyone to slow down on exam day, you ask the people who showed up for practice to work a bit harder, so nothing has to change at the exam.",
-    "studyGuideFile": "guides/cmpe258/topics/19-dropout-variants.md"
+    "studyGuideFile": "guides/cmpe258/topics/19-dropout-variants.md",
+    "focus": true
   },
   {
     "num": 249,
@@ -3823,8 +3836,7 @@
     "explanation": "Neighboring positions in a feature map have overlapping receptive fields and carry nearly the same information. If one pixel is zeroed, its neighbors still pass on the same local feature, so the dropout accomplishes little. A contiguous block removes the whole patch together, so the network has to rely on other regions. The claim that feature maps lack spatial structure is the reverse of the truth. The claim that DropBlock skips backpropagation is not part of the method. The claim that standard dropout cannot run on 4D tensors is false.",
     "lectureReference": "Part 19: Dropout Variants (Gaussian, DropConnect, Variational, Attention, DropBlock, etc.)",
     "eli5": "If you poke tiny holes in a photo, your brain fills them in from the pixels next to them. A big sticky note over a whole patch makes you find the object from its other parts.",
-    "studyGuideFile": "guides/cmpe258/topics/19-dropout-variants.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/19-dropout-variants.md"
   },
   {
     "num": 253,
@@ -3983,7 +3995,8 @@
     "explanation": "Flattening turns the $H \\times W \\times C$ tensor into one long vector. Once flattened, a pixel and its right-hand neighbor are just two indices, and the layer has no way to tell they were adjacent, so it treats them like pixels at opposite corners. The claim that FC layers normalize pixel values is wrong because value scaling does not remove neighborhood structure. The claim that they sum the RGB channels first is wrong because the weights act on every channel value separately.",
     "lectureReference": "Part 20: Why CNNs Beat Fully-Connected Layers for Images",
     "eli5": "Cutting a photo into strips and laying them in one long line removes the clue about which pieces sat next to each other.",
-    "studyGuideFile": "guides/cmpe258/topics/20-why-cnns-beat-fully-connected-layers-for-images.md"
+    "studyGuideFile": "guides/cmpe258/topics/20-why-cnns-beat-fully-connected-layers-for-images.md",
+    "focus": true
   },
   {
     "num": 264,
@@ -4051,8 +4064,7 @@
     "explanation": "Doubling $H$ and $W$ gives $2 \\times 2 = 4$ times as many input values, and an FC layer needs one weight per input value per unit, so it quadruples (from about $150$ million to about $600$ million for $1{,}000$ units). A convolutional layer stores $F \\times F \\times C \\times K$ weights, with no $H$ or $W$ in the formula, so the count does not change. The claim that both quadruple forgets that the kernels are reused at every position. The claim that neither changes forgets that the FC layer sees every pixel.",
     "lectureReference": "Part 20: Why CNNs Beat Fully-Connected Layers for Images",
     "eli5": "A bigger wall needs more bricks, but the single brick-laying tool stays the same size however big the wall gets.",
-    "studyGuideFile": "guides/cmpe258/topics/20-why-cnns-beat-fully-connected-layers-for-images.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/20-why-cnns-beat-fully-connected-layers-for-images.md"
   },
   {
     "num": 268,
@@ -4167,7 +4179,8 @@
     "answer": "B",
     "explanation": "Setting $P = (F - 1)/2$ solves the size equation only when the stride is $1$. With a larger stride the kernel jumps $S$ positions at a time, so the output is roughly $1/S$ of the input along each dimension, however much padding is added. Padding preserves size only together with stride $1$. A common mistake is to treat \"same\" padding as a property of the padding value alone, when it also depends on the step size.",
     "lectureReference": "Part 21: Convolution Variants (Valid, Full, Same, Strided) and Pooling",
-    "studyGuideFile": "guides/cmpe258/topics/21-convolution-variants-and-pooling.md"
+    "studyGuideFile": "guides/cmpe258/topics/21-convolution-variants-and-pooling.md",
+    "focus": true
   },
   {
     "num": 276,
@@ -4184,7 +4197,8 @@
     "explanation": "In a strided convolution the kernel moves $S > 1$ positions between evaluations, so it skips positions and the output has lower resolution than at stride $1$. The claim that it inserts gaps between kernel weights describes dilated convolution, which spreads the weights but still moves one step at a time. The claim that it pads to increase resolution is wrong, because stride reduces the output size while padding only offsets the border loss.",
     "lectureReference": "Part 21: Convolution Variants (Valid, Full, Same, Strided) and Pooling",
     "eli5": "Walking along a path by taking big strides, you touch fewer spots than if you took small steps. A kernel that skips positions does the same.",
-    "studyGuideFile": "guides/cmpe258/topics/21-convolution-variants-and-pooling.md"
+    "studyGuideFile": "guides/cmpe258/topics/21-convolution-variants-and-pooling.md",
+    "focus": true
   },
   {
     "num": 277,
@@ -4312,7 +4326,8 @@
     "answerText": "Setting $\\text{Output} = W$ and $S = 1$ in the general formula gives:\n\n$$W = \\frac{W - F + 2P}{1} + 1 \\implies W - 1 = W - F + 2P \\implies 2P = F - 1 \\implies P = \\frac{F - 1}{2}$$\n\nWhen $F$ is an odd integer (such as $3, 5,$ or $7$), $F - 1$ is even, so $P = (F - 1)/2$ is an exact integer ($1, 2,$ or $3$), allowing symmetric zero-padding of $P$ pixels on both the left/right and top/bottom borders. If $F$ were even, $(F - 1)/2$ would be a half-integer, requiring asymmetric padding. An odd kernel also has a single center cell, so each output lines up with one input pixel. The padding just replaces the $F - 1$ pixels the kernel would otherwise lose, split equally between the two sides. A common mistake is to apply this formula with a stride above $1$, where the formula no longer gives the same size.",
     "lectureReference": "Part 21: Convolution Variants (Valid, Full, Same, Strided) and Pooling",
     "eli5": "A wide mower needs the same strip of extra ground on its left and its right so it stays centered, and that only splits evenly when the mower has a middle.",
-    "studyGuideFile": "guides/cmpe258/topics/21-convolution-variants-and-pooling.md"
+    "studyGuideFile": "guides/cmpe258/topics/21-convolution-variants-and-pooling.md",
+    "focus": true
   },
   {
     "num": 285,
@@ -4451,7 +4466,8 @@
     "answer": "D",
     "explanation": "VGGNet replaced the large $11 \\times 11$ and $5 \\times 5$ filters with a uniform stack of $3 \\times 3$ convolutions. Stacking keeps the same reach, adds more non-linearities, and keeps the convolutional weights compact. The claim that it used $11 \\times 11$ and $9 \\times 9$ kernels everywhere reverses the design. The claim that it used only $1 \\times 1$ filters is wrong because those cannot look at spatial neighbors, and the claim of several sizes in parallel inside each layer describes a different design, not VGG's uniform stack.",
     "lectureReference": "Part 22: CNN History - LeNet, AlexNet, and VGGNet",
-    "studyGuideFile": "guides/cmpe258/topics/22-cnn-history-lenet-alexnet-and-vggnet.md"
+    "studyGuideFile": "guides/cmpe258/topics/22-cnn-history-lenet-alexnet-and-vggnet.md",
+    "focus": true
   },
   {
     "num": 294,
@@ -4602,7 +4618,8 @@
     "explanation": "In a $22$ layer network without skip connections, the gradient from the final loss shrinks on its way back to early layers. Auxiliary classifiers add extra losses at the middle of the network during training, which send a stronger gradient directly into those layers. The claim that they allow early exit at inference is wrong because they are removed at test time. The claim that they form an ensemble at test time is wrong for the same reason, and they do not downsample, since that is the job of pooling.",
     "lectureReference": "Part 23: GoogLeNet and the Inception Bottleneck",
     "eli5": "In a tall building, a shout from the roof fades before the lower floors hear it, so a manager on a middle floor repeats the feedback during training.",
-    "studyGuideFile": "guides/cmpe258/topics/23-googlenet-and-the-inception-bottleneck.md"
+    "studyGuideFile": "guides/cmpe258/topics/23-googlenet-and-the-inception-bottleneck.md",
+    "focus": true
   },
   {
     "num": 304,
@@ -4701,7 +4718,8 @@
     "answer": "B",
     "explanation": "Each $1 \\times 1$ filter spans all $C_{\\text{in}}$ channels, and there are $C_{\\text{out}}$ of them, so the weight count is $C_{\\text{in}} \\times C_{\\text{out}}$. The same filters are reused at every pixel, so height and width do not appear. For example, reducing $256$ channels to $64$ needs $256 \\times 64 = 16{,}384$ weights regardless of whether the map is $28 \\times 28$ or larger. The claim that each pixel has its own weights describes a locally-connected layer. The claim that only $C_{\\text{out}}$ matters is wrong because each filter reads all input channels.",
     "lectureReference": "Part 23: GoogLeNet and the Inception Bottleneck",
-    "studyGuideFile": "guides/cmpe258/topics/23-googlenet-and-the-inception-bottleneck.md"
+    "studyGuideFile": "guides/cmpe258/topics/23-googlenet-and-the-inception-bottleneck.md",
+    "focus": true
   },
   {
     "num": 310,
@@ -4737,7 +4755,8 @@
     "explanation": "ResNet adds the two tensors element by element, $\\text{output} = \\mathcal{F}(x) + x$, so the output has the same shape as the input and no new channels appear. Concatenation along the channel axis is what Inception and DenseNet do, and it makes the output deeper. The misconception is to mix up the two ways of joining paths. Addition keeps the shape and gives the identity term in the gradient. Concatenation grows the depth.",
     "lectureReference": "Part 24: ResNet and Skip Connections",
     "eli5": "Pouring a second cup of water into the same jug keeps one jug. Putting two jugs side by side gives you two.",
-    "studyGuideFile": "guides/cmpe258/topics/24-resnet-and-skip-connections.md"
+    "studyGuideFile": "guides/cmpe258/topics/24-resnet-and-skip-connections.md",
+    "focus": true
   },
   {
     "num": 313,
@@ -4936,7 +4955,8 @@
     "explanation": "GN splits the $C$ channels of one sample into $G$ groups and normalizes within each group over $(C/G, H, W) $. With $G = C$ every channel is its own group, which is Instance Normalization. With $G = 1$ all channels share one group, which is Layer Normalization. Values of $G$ in between mix the two. Because the statistics stay inside one sample, GN does not depend on the batch size.",
     "lectureReference": "Part 25: Normalization Layers - BatchNorm vs. LayerNorm vs. InstanceNorm vs. GroupNorm",
     "eli5": "Grading a student's subjects either one at a time or all together are the two extremes. Grouping them into departments is the middle choice.",
-    "studyGuideFile": "guides/cmpe258/topics/25-normalization-layers-batchnorm-layernorm-instancenorm-groupnorm.md"
+    "studyGuideFile": "guides/cmpe258/topics/25-normalization-layers-batchnorm-layernorm-instancenorm-groupnorm.md",
+    "focus": true
   },
   {
     "num": 326,
@@ -4965,8 +4985,7 @@
     "answer": "B",
     "explanation": "LN works out the mean and variance from the features of the one sample it is given, so a single test sample is enough and the formula is the same at training and test time. No running averages are kept. The misconception is that this belongs to LN, when it is BatchNorm that needs frozen running averages at test time, because its statistics come from other samples in the batch.",
     "lectureReference": "Part 25: Normalization Layers - BatchNorm vs. LayerNorm vs. InstanceNorm vs. GroupNorm",
-    "studyGuideFile": "guides/cmpe258/topics/25-normalization-layers-batchnorm-layernorm-instancenorm-groupnorm.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/25-normalization-layers-batchnorm-layernorm-instancenorm-groupnorm.md"
   },
   {
     "num": 328,
@@ -5122,7 +5141,8 @@
     "answerText": "During training, BatchNorm computes the mean $\\mu_{\\mathcal{B}}$ and variance $\\sigma_{\\mathcal{B}}^2$ dynamically from the current mini-batch of $N$ samples, while maintaining running exponential moving averages ($\\mu_{\\text{EMA}}, \\sigma_{\\text{EMA}}^2 $) across training iterations. At test time, BatchNorm does not compute statistics from the test batch (which may have $N = 1$, where variance across the batch is zero/undefined); instead, it normalizes test activations using the frozen training-set running averages $(\\mu_{\\text{EMA}}, \\sigma_{\\text{EMA}}^2) $. If a single test image comes from a shifted domain (e.g., unusual lighting or contrast compared to the training distribution), the frozen training statistics may not center or scale its activations accurately.\n\nUsing the frozen averages makes inference deterministic, so one image gives the same output whatever else is in the batch. The cost is that the layer cannot adapt to a test image whose statistics differ from training, so its activations can be off-center or mis-scaled. A common mistake is to think BN recomputes statistics at test time. It uses the stored ones.",
     "lectureReference": "Part 25: Normalization Layers - BatchNorm vs. LayerNorm vs. InstanceNorm vs. GroupNorm",
     "eli5": "During practice the coach adjusts the scale using the whole team, and keeps a running record. On match day the coach uses that old record, even if today's player looks very different.",
-    "studyGuideFile": "guides/cmpe258/topics/25-normalization-layers-batchnorm-layernorm-instancenorm-groupnorm.md"
+    "studyGuideFile": "guides/cmpe258/topics/25-normalization-layers-batchnorm-layernorm-instancenorm-groupnorm.md",
+    "focus": true
   },
   {
     "num": 338,
@@ -5152,7 +5172,8 @@
     "explanation": "DenseNet feeds each layer the feature maps of all earlier layers in the block, $x_0, \\dots, x_{\\ell-1}$, and sends its own output on to every later layer. Only a plain chain such as VGG passes data from one layer to the next. The misconception is that stacking layers one after another is the only feed-forward layout. In DenseNet each layer can read every earlier result directly, which is what allows feature reuse.",
     "lectureReference": "Part 26: Efficient-CNN Architecture Zoo - ResNeXt and DenseNet",
     "eli5": "In a plain chain each person only hears from the one before. In DenseNet everyone in the room hears what all earlier speakers said.",
-    "studyGuideFile": "guides/cmpe258/topics/26-efficient-cnn-resnext-and-densenet.md"
+    "studyGuideFile": "guides/cmpe258/topics/26-efficient-cnn-resnext-and-densenet.md",
+    "focus": true
   },
   {
     "num": 340,
@@ -5182,7 +5203,8 @@
     "answer": "A",
     "explanation": "From Inception, ResNeXt takes split-transform-merge: the input goes to several narrower branches, each transforms it, and the results are merged. From VGG and ResNet it takes the habit of repeating one design, so all branches are identical. That removes the per-branch tuning of kernel sizes that Inception needs. The claim about auxiliary classifiers and VGG's dense layers copies parts of other designs and not the branching idea. The claim of removing all skip connections is wrong, because ResNeXt keeps the ResNet skip. The claim of plain convolutions with Global Average Pooling has no branches at all.",
     "lectureReference": "Part 26: Efficient-CNN Architecture Zoo - ResNeXt and DenseNet",
-    "studyGuideFile": "guides/cmpe258/topics/26-efficient-cnn-resnext-and-densenet.md"
+    "studyGuideFile": "guides/cmpe258/topics/26-efficient-cnn-resnext-and-densenet.md",
+    "focus": true
   },
   {
     "num": 342,
@@ -5199,8 +5221,7 @@
     "explanation": "DenseNet stacks earlier feature maps along the channel axis, so $[x_0, \\dots, x_{\\ell-1}]$ keeps every earlier tensor intact, while ResNet adds the new result into the existing tensor, $\\mathcal{F}(x) + x$, which mixes them in the same channels. The claim that both sum differs only in where BatchNorm sits is wrong, since the joining operation itself differs. The claim that DenseNet multiplies like gating is wrong, and the claim that ResNet concatenates and DenseNet sums swaps the two methods.",
     "lectureReference": "Part 26: Efficient-CNN Architecture Zoo - ResNeXt and DenseNet",
     "eli5": "Writing new notes on top of the old page erases some of it. Stapling new pages behind the old ones keeps everything.",
-    "studyGuideFile": "guides/cmpe258/topics/26-efficient-cnn-resnext-and-densenet.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/26-efficient-cnn-resnext-and-densenet.md"
   },
   {
     "num": 343,
@@ -5415,7 +5436,8 @@
     "explanation": "The excitation step passes the $1 \\times 1 \\times C$ summary through a two-layer bottleneck: a layer down to $C/r$ with ReLU, then back up to $C$ with a Sigmoid. This gives $C$ weights between $0$ and $1$ that depend on the current input and that $F_{\\text{scale}}$ applies to the channels. The claim of pruning the lowest half of the channels is wrong, since nothing is removed. The claim of upsampling with transposed convolutions is wrong, since the scaling is a per-channel multiplication. The claim of averaging over the batch would make the weights static and the same for every sample.",
     "lectureReference": "Part 27: Efficient-CNN Architecture Zoo - SqueezeNet and Squeeze-and-Excitation (SE-Net)",
     "eli5": "A small panel listens to the summary of each track and decides, for this particular song, how loud each track should be.",
-    "studyGuideFile": "guides/cmpe258/topics/27-efficient-cnn-squeezenet-and-se-net.md"
+    "studyGuideFile": "guides/cmpe258/topics/27-efficient-cnn-squeezenet-and-se-net.md",
+    "focus": true
   },
   {
     "num": 357,
@@ -5483,8 +5505,7 @@
     "answer": "D",
     "explanation": "$F_{\\text{sq}}$ pools the $28 \\times 28 \\times 128$ input to $1 \\times 1 \\times 128$. The first excitation layer cuts the channels by $r = 8$ to $128/8 = 16$, giving $1 \\times 1 \\times 16$, and the second layer restores $1 \\times 1 \\times 128$. The scale step multiplies those weights across $U$, so the output is $28 \\times 28 \\times 128$. The sequence that starts with $28 \\times 28 \\times 16$ squeezes the wrong axis. The one with $14 \\times 14$ and $7 \\times 7$ maps treats the block as pooling in stages. The one that ends in $1 \\times 1 \\times 16$ drops the original spatial size, which the block always keeps.",
     "lectureReference": "Part 27: Efficient-CNN Architecture Zoo - SqueezeNet and Squeeze-and-Excitation (SE-Net)",
-    "studyGuideFile": "guides/cmpe258/topics/27-efficient-cnn-squeezenet-and-se-net.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/27-efficient-cnn-squeezenet-and-se-net.md"
   },
   {
     "num": 361,
@@ -5781,8 +5802,7 @@
     "explanation": "Compound scaling ties depth, width, and resolution to one coefficient $\\phi$ as $d = \\alpha^\\phi $, $w = \\beta^\\phi $, $r = \\gamma^\\phi $. The constants $\\alpha, \\beta, \\gamma$ come from a small grid search on B0 and satisfy $\\alpha \\cdot \\beta^2 \\cdot \\gamma^2 \\approx 2$, so FLOPs grow by about $2^\\phi$. The tempting wrong choice, scaling only depth, ignores that the three dimensions interact, so accuracy saturates. Scaling batch size and learning rate changes training settings, not the network's size, so it is not what compound scaling means.",
     "lectureReference": "Part 29: Efficient-CNN Architecture Zoo - EfficientNet, RegNet, and BiT",
     "eli5": "Instead of making only one part of a machine bigger, you turn one master dial that makes every part bigger by the right amount.",
-    "studyGuideFile": "guides/cmpe258/topics/29-efficient-cnn-efficientnet-regnet-and-bit.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/29-efficient-cnn-efficientnet-regnet-and-bit.md"
   },
   {
     "num": 381,
@@ -5798,7 +5818,8 @@
     "answer": "B",
     "explanation": "RegNet changes the object of search. Instead of finding one network, it defines parameterized design spaces (populations of simple, regular networks), shrinks them step by step, and reads off rules that hold across compute budgets. The tempting wrong choice, hand-tuning one network for one mobile CPU, is the single-instance approach that RegNet moves away from. Maximizing parameter count is not a design principle, and swapping all convolutions for patch-based self-attention is a different research direction.",
     "lectureReference": "Part 29: Efficient-CNN Architecture Zoo - EfficientNet, RegNet, and BiT",
-    "studyGuideFile": "guides/cmpe258/topics/29-efficient-cnn-efficientnet-regnet-and-bit.md"
+    "studyGuideFile": "guides/cmpe258/topics/29-efficient-cnn-efficientnet-regnet-and-bit.md",
+    "focus": true
   },
   {
     "num": 382,
@@ -5919,7 +5940,8 @@
     "answerText": "Instead of searching for a single optimal network instance, RegNet designs parameterized **design spaces** (populations of regular networks) to uncover general design principles that hold across compute budgets. The point is that a rule learned from a whole population transfers to new budgets, while one searched network answers only one setting. Its key mathematical insight is that the stage widths and depths of effective networks follow a **quantized linear function**. In the model naming scheme, `regnet_x_400mf` uses the standard RegNetX block ($1 \\times 1$ conv $\\to$ $3 \\times 3$ group conv $\\to$ $1 \\times 1$ conv) at an approximate budget of $400\\text{ MFLOPs}$ ($0.4\\text{ GFLOPs} $), whereas `regnet_y_8gf` is a RegNetY variant that adds Squeeze-and-Excitation (SE) channel attention blocks at an approximate budget of $8\\text{ GFLOPs}$. So the letter says whether SE is added, and the number says the compute regime, from mobile and edge to server.",
     "lectureReference": "Part 29: Efficient-CNN Architecture Zoo - EfficientNet, RegNet, and BiT",
     "eli5": "Instead of hand-crafting one special race car, write a simple recipe that can stamp out good, regular cars of any size.",
-    "studyGuideFile": "guides/cmpe258/topics/29-efficient-cnn-efficientnet-regnet-and-bit.md"
+    "studyGuideFile": "guides/cmpe258/topics/29-efficient-cnn-efficientnet-regnet-and-bit.md",
+    "focus": true
   },
   {
     "num": 390,
@@ -6095,7 +6117,8 @@
     "answer": "A",
     "explanation": "In the recurrent loop, $h_t$ is multiplied by $W_{hh}$ again at every step. ReLU has no upper bound, so a positive hidden state can grow a little more at each step and explode over many time steps. $\\tanh$ keeps the state between $-1$ and $1$, which stops that growth. The misconception is that ReLU is always the better activation because it works well in feedforward networks. The recurrence is what changes the picture.",
     "lectureReference": "Part 31: RNN Fundamentals (Motivation, Hidden State, Unrolling, Computational Graphs)",
-    "studyGuideFile": "guides/cmpe258/topics/31-rnn-fundamentals.md"
+    "studyGuideFile": "guides/cmpe258/topics/31-rnn-fundamentals.md",
+    "focus": true
   },
   {
     "num": 402,
@@ -6110,8 +6133,7 @@
     "explanation": "The same $W_{hh}$ is reused at every time step, so its parameter count does not depend on the sequence length $T$. Unrolling creates $T$ copies of the computation, not $T$ sets of weights. What grows with $T$ is the size of the unrolled graph and the memory for stored activations. The misconception is to confuse the number of computation steps with the number of weights.",
     "lectureReference": "Part 31: RNN Fundamentals (Motivation, Hidden State, Unrolling, Computational Graphs)",
     "eli5": "A cook who follows one recipe card for every dish still has one card, however many dishes are cooked in a day.",
-    "studyGuideFile": "guides/cmpe258/topics/31-rnn-fundamentals.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/31-rnn-fundamentals.md"
   },
   {
     "num": 403,
@@ -6454,7 +6476,8 @@
     "explanation": "Going back from step $T$ to step $1$ multiplies the step Jacobian $\\text{diag}(\\tanh'(z_j)) W_{hh}$ about $T - 1$ times, always with the same $W_{hh}$. A product of the same factor behaves like a power, so it grows or shrinks exponentially with the distance, depending on whether the effective factor is above or below $1$. The misconception is to blame the depth of the network or the learning rate. The cause is the repeated shared factor.",
     "lectureReference": "Part 32: BPTT, Teacher Forcing, and Vanishing/Exploding Gradients",
     "eli5": "Photocopying a photocopy again and again either fades the picture to blank or, if the machine boosts contrast, blows it out. The same machine applied many times is the problem.",
-    "studyGuideFile": "guides/cmpe258/topics/32-bptt-teacher-forcing-and-vanishing-exploding-gradients.md"
+    "studyGuideFile": "guides/cmpe258/topics/32-bptt-teacher-forcing-and-vanishing-exploding-gradients.md",
+    "focus": true
   },
   {
     "num": 425,
@@ -6468,8 +6491,7 @@
     "answer": "B",
     "explanation": "A shared weight appears at every time step, and each use contributes its own piece of the gradient. By the multivariable chain rule, the total gradient for $W_{hh}$ is the sum over all the steps where it is used. Dropping steps $1, \\dots, T-1$ would throw away most of the learning signal. The misconception is that sharing weights means only one copy, and so one gradient, counts.",
     "lectureReference": "Part 32: BPTT, Teacher Forcing, and Vanishing/Exploding Gradients",
-    "studyGuideFile": "guides/cmpe258/topics/32-bptt-teacher-forcing-and-vanishing-exploding-gradients.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/32-bptt-teacher-forcing-and-vanishing-exploding-gradients.md"
   },
   {
     "num": 426,
@@ -6750,7 +6772,8 @@
     "explanation": "The cell state $C_t$ runs through time with only an elementwise scale by the forget gate and an additive write from the input gate, with no dense matrix multiplication or squashing on the main path. Information and gradients can therefore travel across many steps with little distortion. The sigmoid gates decide how much to keep and how much to write. The misconception is that the gates themselves carry the memory. The cell state carries it, and the gates only control it.",
     "lectureReference": "Part 33: LSTM (Gates, Cell State, Gradient Flow)",
     "eli5": "A conveyor belt runs straight through the factory, and small gates decide what to take off and what to put on. Most items just ride along untouched.",
-    "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md"
+    "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md",
+    "focus": true
   },
   {
     "num": 444,
@@ -6764,8 +6787,7 @@
     "answer": "B",
     "explanation": "All three gates use the sigmoid, whose output is between $0$ and $1$. A gate is a soft switch: $0$ means closed or forget, and $1$ means open or keep. ReLU is unbounded above, so it could not express a fraction of the memory to keep, and it could amplify the cell state. The misconception is that retaining memory needs large outputs. Retaining memory only needs a value near $1$, which sigmoid provides.",
     "lectureReference": "Part 33: LSTM (Gates, Cell State, Gradient Flow)",
-    "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md"
   },
   {
     "num": 445,
@@ -6929,7 +6951,8 @@
     "explanation": "A forget gate near $1$ keeps the old value, and an input gate near $0$ blocks new writes, so $C_t \\approx C_{t-1}$. The entry is copied through. That copy-through is how the cell holds information, and gradients, across many steps. The tempting wrong choice, that a small input gate erases the stored value, mixes up the gates. Erasing is done by a forget gate near $0$. The entry is not overwritten by the candidate, since the input gate is near $0$. The cell state is not passed through $\\tanh$ inside the update.",
     "lectureReference": "Part 33: LSTM (Gates, Cell State, Gradient Flow)",
     "eli5": "If you do not erase a slot and you do not write on it, the item is still there the next time you look.",
-    "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md"
+    "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md",
+    "focus": true
   },
   {
     "num": 455,
@@ -6946,8 +6969,7 @@
     "explanation": "A gate multiplies a signal, so it should be a fraction between $0$ and $1$ that says how much to pass or block. The candidate is added to the cell, so it needs both positive and negative values to increase or decrease memory, and $\\tanh$ gives that range. The tempting wrong choice says sigmoid always has a larger derivative than $\\tanh$. It does not, since the maximum derivative is $0.25$ for sigmoid and $1.0$ for $\\tanh$. $\\tanh$ is bounded, not unbounded, and the two functions are not interchangeable, since the range matters for each role.",
     "lectureReference": "Part 33: LSTM (Gates, Cell State, Gradient Flow)",
     "eli5": "A dimmer switch goes from off to fully on, so it only needs values between zero and one. A scoreboard that can go up or down needs positive and negative numbers.",
-    "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/33-lstm-gates-cell-state-gradient-flow.md"
   },
   {
     "num": 456,
@@ -7351,7 +7373,8 @@
     "explanation": "Each hidden state $h_t$ depends on $h_{t-1}$, so step $t$ cannot start until step $t-1$ has finished. That sequential chain cannot be collapsed into one matrix operation across positions, and it becomes a bottleneck on long sequences, where memory limits also restrict batching across examples. The misconception is that GPUs can parallelize anything. They can parallelize across examples in a batch, but not along the time axis of a recurrent chain.",
     "lectureReference": "Part 35: Attention Mechanism and the Bottleneck Problem",
     "eli5": "In a relay race, the second runner cannot start until the first hands over the baton, however many runners you have.",
-    "studyGuideFile": "guides/cmpe258/topics/35-attention-mechanism-and-the-bottleneck-problem.md"
+    "studyGuideFile": "guides/cmpe258/topics/35-attention-mechanism-and-the-bottleneck-problem.md",
+    "focus": true
   },
   {
     "num": 483,
@@ -7380,8 +7403,7 @@
     "answer": "B",
     "explanation": "The scores come from comparing Queries with Keys, $Q K^T$. The softmax of those scores gives weights, and the weights then multiply the Values. The false statement swaps the roles of the Keys and Values. Keys are for matching, and Values are the content that gets returned. If the dot product used $V$, the matching would be done on the payload and not on an index built for matching.",
     "lectureReference": "Part 35: Attention Mechanism and the Bottleneck Problem",
-    "studyGuideFile": "guides/cmpe258/topics/35-attention-mechanism-and-the-bottleneck-problem.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/35-attention-mechanism-and-the-bottleneck-problem.md"
   },
   {
     "num": 485,
@@ -7916,7 +7938,8 @@
     "answerText": "The formula is $\\text{Attention}(Q, K, V) = \\text{softmax}\\!\\left(\\frac{Q K^T}{\\sqrt{d_k}}\\right) V$. With $Q, K \\in \\mathbb{R}^{n \\times d_k}$ and $V \\in \\mathbb{R}^{n \\times d_v}$, the product $Q K^T$ has shape $[n, n]$, one score per pair of positions. Row-wise softmax keeps that shape, and multiplying by $V$ gives an output of shape $[n, d_v]$. Scaling matters because a dot product is a sum of $d_k$ terms. If the entries have mean $0$ and variance $1$, the sum has variance $d_k$ and standard deviation $\\sqrt{d_k}$. For $d_k = 64$ that is a spread of $8$. Large scores saturate softmax, so one weight approaches $1$ and the gradients vanish. Dividing by $\\sqrt{d_k}$ restores unit variance. Common mistake: dividing by $d_k$ over-shrinks the variance to $1/d_k$ and flattens the weights toward uniform.",
     "lectureReference": "Part 36: The Transformer Architecture (Scaled Dot-Product Attention, Positional Encoding, Multi-Head, Encoder/Decoder)",
     "eli5": "Adding up 64 coin flips swings more than adding up 4. Dividing by the right amount keeps the swing the same size no matter how many flips you add.",
-    "studyGuideFile": "guides/cmpe258/topics/36-the-transformer-architecture.md"
+    "studyGuideFile": "guides/cmpe258/topics/36-the-transformer-architecture.md",
+    "focus": true
   },
   {
     "num": 519,
@@ -7968,7 +7991,8 @@
     "explanation": "Masking has to make the weight exactly zero, but a raw score of `0` still goes through the exponential, and $\\exp(0) = 1$, so that position keeps a positive share of the attention. It is a neutral score, not a blocked one. Setting the score to $-\\infty$ (or `-1e9`) gives $\\exp(-\\infty) = 0$, which removes the position. The misconception is treating a zero score as a zero weight.",
     "lectureReference": "Part 37: Transformer Decoder, Causal Masking, and PyTorch Attention",
     "eli5": "Softmax hands out slices of a pie, and a score of zero still earns a real slice. To give someone no pie at all, you have to push their score far below everyone else's.",
-    "studyGuideFile": "guides/cmpe258/topics/37-transformer-decoder-and-pytorch-attention.md"
+    "studyGuideFile": "guides/cmpe258/topics/37-transformer-decoder-and-pytorch-attention.md",
+    "focus": true
   },
   {
     "num": 523,
@@ -8012,8 +8036,7 @@
     "answer": "B",
     "explanation": "The statement gets the default wrong. `nn.MultiheadAttention` expects `(Seq_Len, Batch, Embed_Dim)` unless `batch_first=True` is passed. The `(Batch, Seq_Len, Embed_Dim)` layout is what many people expect, which is the misconception, and passing batch-first data without the flag silently treats the batch axis as the sequence axis.",
     "lectureReference": "Part 37: Transformer Decoder, Causal Masking, and PyTorch Attention",
-    "studyGuideFile": "guides/cmpe258/topics/37-transformer-decoder-and-pytorch-attention.md",
-    "focus": true
+    "studyGuideFile": "guides/cmpe258/topics/37-transformer-decoder-and-pytorch-attention.md"
   },
   {
     "num": 526,
