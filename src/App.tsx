@@ -140,7 +140,10 @@ export default function App() {
         : undefined;
       const restartPart = quiz.mode === 'part' ? quiz.moduleFilter : undefined;
       // sessionPool is the session as started, before any in-quiz type filter, so a restart keeps its size.
-      quiz.initQuiz(quiz.courseId, allQ, quiz.sessionPool.length, quiz.mode, true, restartTier, restartPart, undefined, quiz.mode === 'focus' ? quiz.moduleFilter : undefined);
+      const focusParts = quiz.mode === 'focus'
+        ? [...new Set(quiz.sessionPool.map((q) => q.lectureReference).filter((r): r is string => !!r))]
+        : undefined;
+      quiz.initQuiz(quiz.courseId, allQ, quiz.sessionPool.length, quiz.mode, true, restartTier, restartPart, focusParts, quiz.mode === 'focus' ? quiz.moduleFilter : undefined);
       timer.start();
       setScreen('quiz');
     }

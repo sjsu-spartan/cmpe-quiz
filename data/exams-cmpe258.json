@@ -71,6 +71,7 @@
             "lectureReference": "Part 65: LLM Development Phases and the Current Status of RL in LLMs",
             "eli5": "A strict answer key lets you grade a math quiz automatically. There is no answer key for deciding whether a poem is good.",
             "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "LLM stages, multi-round RL, and PRMs"
@@ -124,6 +125,7 @@
             "explanation": "BERT keeps only the Transformer encoder stack and has no decoder and no causal mask, so every token attends to everything on its left and its right at every layer. That two-sided view is why BERT suits understanding tasks. The misconception is that every Transformer must mask the future. Only decoders that generate text left to right need that mask.",
             "lectureReference": "Part 38: BERT Architecture, Pretraining (MLM and NSP), and RoBERTa",
             "studyGuideFile": "guides/cmpe258/topics/38-bert-architecture-and-pretraining-mlm-nsp.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -142,6 +144,7 @@
             "lectureReference": "Part 58: Do We Need a Reward LLM? Rule-Based Rewards in the DeepSeek-R1 Approach",
             "eli5": "A calculator can mark a sum right or wrong, but nothing can mark a poem right or wrong in the same way.",
             "studyGuideFile": "guides/cmpe258/topics/58-do-we-need-a-reward-llm-and-deepseek-r1-alignment.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -160,6 +163,7 @@
             "lectureReference": "Part 64: MOPD and the DeepSeek-V4 Two-Stage Post-Training Pipeline",
             "eli5": "Learning French and then Spanish on the same notebook pages, scribbling over the French notes as you go. By the end you remember the Spanish and little of the French.",
             "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -178,6 +182,7 @@
             "lectureReference": "Part 54: PPO Clipped Objective, KL Penalty, and Reward Hacking",
             "eli5": "A leash that tugs at every step keeps a dog close. A leash that only tightens at the end of the walk does not.",
             "studyGuideFile": "guides/cmpe258/topics/54-ppo-clipped-objective-kl-penalty-and-reward-hacking.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -275,6 +280,7 @@
             "explanation": "With a very small group, one unusual response moves both the group mean and the standard deviation a lot, so the advantages become noisy from batch to batch. Small groups do not force zero advantage, since the rewards can still differ. They do not bring back the Value LLM or switch off the KL term, which are separate parts of the method.",
             "lectureReference": "Part 56: Do We Need a Value LLM? The GRPO Group Baseline",
             "studyGuideFile": "guides/cmpe258/topics/56-do-we-need-a-value-llm-and-grpo-group-baseline.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -333,6 +339,7 @@
             "lectureReference": "Part 45: BART and T5: Text-to-Text Encoder-Decoder Pretraining",
             "eli5": "Filling in a few blanks takes less time than copying out the whole page again.",
             "studyGuideFile": "guides/cmpe258/topics/45-bart-and-t5-text-to-text-pretraining.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Encoder-decoder vs decoder-only models"
@@ -390,6 +397,7 @@
             "explanation": "Average cross-entropy in nats takes the natural log of each true-token probability, sums them, flips the sign, and divides by N. The sum without the division is a total, so it grows with sequence length. A sum of raw probabilities is not a log-loss. The version with log base 2 gives bits per token, not nats, so it would need a base-2 exponential to get perplexity.",
             "lectureReference": "Part 50: Perplexity and Cross-Entropy for Evaluating Language Models",
             "studyGuideFile": "guides/cmpe258/topics/50-perplexity-and-cross-entropy-evaluation.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Evaluation metrics"
@@ -410,6 +418,7 @@
             "lectureReference": "Part 63: Top-K Token Distributions, the GPU Bubble, and Rollout Engineering",
             "eli5": "A small workshop with one workbench. The same people saw the wood in the morning and sand it in the afternoon, instead of hiring a second crew that would stand idle half the day.",
             "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "RLHF systems and rollout efficiency"
@@ -487,6 +496,7 @@
             "explanation": "In PPO the adjusted reward is $r_\\phi(x, y) - \\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$, which penalizes drift from the frozen reference. In DPO the same quantity, scaled by $\\beta$, serves as the reward inside the Bradley-Terry comparison. The log-ratio is therefore a penalty in one method and the reward itself in the other. It is not a clipping range and it is not a length normalizer, and neither method uses it to train the critic or the reward model.",
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -507,6 +517,7 @@
             "lectureReference": "Part 52: RLHF as a Reinforcement Learning Problem and Pipeline",
             "eli5": "You start coaching someone who already writes decently, not someone who has never held a pen.",
             "studyGuideFile": "guides/cmpe258/topics/52-rlhf-as-a-reinforcement-learning-problem-and-pipeline.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -548,6 +559,7 @@
             "lectureReference": "Part 38: BERT Architecture, Pretraining (MLM and NSP), and RoBERTa",
             "eli5": "Same student, same textbook. RoBERTa just studied from a much bigger library, for longer, with a fresh set of practice blanks each time.",
             "studyGuideFile": "guides/cmpe258/topics/38-bert-architecture-and-pretraining-mlm-nsp.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -561,6 +573,7 @@
             "lectureReference": "Part 53: PPO in RLHF: The Four Models and the Training Loop",
             "eli5": "A writer drafts, a keeper of the day-one style keeps the writer from wandering off, a grader scores the finished piece, and a guesser predicts the score word by word. Only the writer and the guesser learn.",
             "studyGuideFile": "guides/cmpe258/topics/53-ppo-four-models-and-the-training-loop.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -574,6 +587,7 @@
             "lectureReference": "Part 47: GPT: Decoder-Only Architecture and Two-Stage Pretraining",
             "eli5": "First the model reads a huge pile of ordinary books to learn the language. Then it gets a short practice course on the exact job, and a small new answer card at the end for picking the label.",
             "studyGuideFile": "guides/cmpe258/topics/47-gpt-decoder-only-architecture-and-pretraining.md",
+            "focus": true,
             "points": 5,
             "module": "m3",
             "topic": "Encoder-decoder vs decoder-only models"
@@ -669,6 +683,7 @@
             "explanation": "In a synchronous loop the training step cannot start until the inference engine finishes the whole global batch of rollouts. Training GPUs sit idle while waiting for rollouts, and inference GPUs sit idle during weight updates. The hardware is not slow. It is waiting on the strict order of the two phases, which is why the idle time is called a bubble.",
             "lectureReference": "Part 63: Top-K Token Distributions, the GPU Bubble, and Rollout Engineering",
             "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "RLHF systems and rollout efficiency"
@@ -686,6 +701,7 @@
             "explanation": "Removing the critic removes its loss weighting, its learning rate, the GAE settings, and the risk of the critic diverging. That leaves fewer things to tune, not more. GRPO adds no second learning rate. The misconception is that removing a network must add a new knob. The group mean replaces the learned value baseline, and it has nothing to train.",
             "lectureReference": "Part 59: Why GRPO Works: Difficulty Calibration, Zero-Signal Groups, and the Memory Trade",
             "studyGuideFile": "guides/cmpe258/topics/59-grpo-why-it-works-zero-signal-groups-and-hardware-fit.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -703,6 +719,7 @@
             "explanation": "The statement ignores the rest of the batch. With explicit hard negatives, anchor $A_1$ is compared against its own $HN_1$ and also against every other positive $P_j$ and every other hard negative $HN_j$. That gives $2B - 1$ negatives per anchor, a $B \\times 2B$ similarity matrix. The misconception is that explicit hard negatives replace in-batch negatives, when they are added on top.",
             "lectureReference": "Part 43: Hard Negative Mining and Multiple Negatives Ranking Loss (MNRL)",
             "studyGuideFile": "guides/cmpe258/topics/43-hard-negative-mining-and-mnrl.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -721,6 +738,7 @@
             "lectureReference": "Part 73: Greedy Decoding and Beam Search",
             "eli5": "Taking the closest-looking road at every junction can lead to a long detour, while a road that looked worse at the start would have been a shortcut.",
             "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "Decoding strategies"
@@ -738,6 +756,7 @@
             "explanation": "The deck's table shows ratios of about 290 for Llama 2 7B, about 1,900 for Llama 3 8B, and about 60,000 for Qwen3-0.6B. These are far above Chinchilla's 20. The misconception is that the compute-optimal ratio is what practitioners follow. Chinchilla's recipe minimizes loss for a training budget, but a deployed model also pays for serving.",
             "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
             "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "Scaling laws and data engineering"
@@ -756,6 +775,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "Beta is how short the rubber band is that ties you to your starting spot. A shorter band keeps you near home.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -774,6 +794,7 @@
             "lectureReference": "Part 55: The Value Model, Advantage, and On-Policy vs. Off-Policy Learning",
             "eli5": "The scoreboard looks small, but the coach who updates it every play is a full staff, and a full staff needs a full payroll.",
             "studyGuideFile": "guides/cmpe258/topics/55-value-model-advantage-and-on-vs-off-policy.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -845,6 +866,7 @@
             "explanation": "The loss is computed only at the 15% of positions chosen as targets. The other 85% are labeled `-100`, which `CrossEntropyLoss` ignores. The model has no answer to learn at those positions, since the input there is the true token. The misconception is that language-model loss always covers every token, as it does in next-token prediction.",
             "lectureReference": "Part 38: BERT Architecture, Pretraining (MLM and NSP), and RoBERTa",
             "studyGuideFile": "guides/cmpe258/topics/38-bert-architecture-and-pretraining-mlm-nsp.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -909,6 +931,7 @@
             "explanation": "LoRA assumes that the change needed to adapt a model to a new task has a low intrinsic rank, so it can be written as $BA$ with $r \\ll \\min(d, k)$. The claim that pre-trained weights are diagonal is not part of the idea, and $W_0$ is left frozen and dense. The claim about Adam's variance buffer confuses the optimizer with the update structure. Exposure bias is an unrelated topic from agent training.",
             "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
             "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "LoRA"
@@ -947,6 +970,7 @@
             "explanation": "For a similar pair, $y = 1$ keeps the squared distance term, which pulls the pair together. For a dissimilar pair, $y = 0$ keeps the hinge term, which pushes the pair apart until the distance reaches the margin $m$. The version with $y$ and $1 - y$ swapped would push similar pairs apart and pull dissimilar ones together. The expression with just a distance minus $m$ has no label and no clamp. The three-point max expression is the triplet loss, not a pairwise loss.",
             "lectureReference": "Part 42: SBERT Training Loss Functions and High-Dimensional Cosine Similarity",
             "studyGuideFile": "guides/cmpe258/topics/42-sbert-loss-functions-and-cosine-similarity.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -985,6 +1009,7 @@
             "explanation": "With k successes out of G, the mean is k over G and the population standard deviation is the square root of k times G minus k, divided by G. A success is 1 minus k over G, which is G minus k over G, above the mean. Dividing gives the square root of G minus k over k. The version with k over G in the root is the failure magnitude, with a minus sign. The plain ratios k over G and G minus k over G are the mean and the deviation, not the normalized value.",
             "lectureReference": "Part 59: Why GRPO Works: Difficulty Calibration, Zero-Signal Groups, and the Memory Trade",
             "studyGuideFile": "guides/cmpe258/topics/59-grpo-why-it-works-zero-signal-groups-and-hardware-fit.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -1004,6 +1029,7 @@
             "explanation": "The pseudocode uses `loss = (loss_i + loss_t)/2`, an average of the image-to-text loss and the text-to-image loss. Using only the image-to-text loss would train one direction. A product would be dominated by the smaller loss and would not be a cross-entropy. The larger of the two would update on one direction at a time and ignore the other.",
             "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
             "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "CLIP and contrastive learning"
@@ -1042,6 +1068,7 @@
             "explanation": "Serving equals training when $D_{\\text{served}} = 3D_{\\text{train}}$, regardless of model size. With $D_{\\text{train}} = 2\\text{T}$ this gives $6\\text{T}$ tokens. The value 2T would hold if serving and training cost the same per token, but serving costs $2N$ per token and training costs $6N$ per token, so it takes three times as many served tokens to match.",
             "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
             "studyGuideFile": "guides/cmpe258/topics/71-inference-aware-over-training-and-the-token-to-parameter-ratio.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Scaling laws and data engineering"
@@ -1062,6 +1089,7 @@
             "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
             "eli5": "Picture dots on a rubber band. Stretching it keeps the dots in the same order but pushes them further apart, so the front dot pulls further ahead.",
             "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Decoding strategies"
@@ -1120,6 +1148,7 @@
             "explanation": "`last_hidden_state` keeps one 768-wide vector for every token, so its shape is `(8, 64, 768)`. `pooler_output` takes only the `[CLS]` vector and passes it through a linear layer and tanh, giving one vector per sequence, `(8, 768)`. The swapped shapes reverse which output has a sequence axis. The choices with `30522` or `512` mix up the vocabulary size and the maximum length with the hidden size, and `BertModel` has no classification head to give `(8, 2)` or `(8, 12)`.",
             "lectureReference": "Part 39: BERT Fine-Tuning (Token/Sequence Classification) and Extractive Question Answering",
             "studyGuideFile": "guides/cmpe258/topics/39-bert-fine-tuning-and-extractive-qa.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -1140,6 +1169,7 @@
             "lectureReference": "Part 60: GRPO Limits: Pass@k, Entropy Collapse, Sparse Credit, and Rollout Cost",
             "eli5": "If every student hands in the same answer, the teacher has nothing to compare. If the teacher gives only one grade for a whole essay, the student cannot tell which paragraph helped.",
             "studyGuideFile": "guides/cmpe258/topics/60-grpo-limits-pass-at-k-entropy-collapse-sparse-credit-rollout-cost.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -1165,6 +1195,7 @@
             "answerText": "For an $H \\times W$ image and patch size $P$ there are $(H/P)(W/P)$ patches, plus one classification token, so a smaller patch size gives more tokens. Self-attention compares every pair of tokens, so the attention matrix grows with the square of the token count. Halving the patch size therefore roughly quadruples the tokens and multiplies the attention cost by about 16, in exchange for finer detail per image.\n\nExample from the note on a $224 \\times 224$ image: patch size 32 gives 49 patches (50 tokens), and patch size 16 gives 196 patches (197 tokens). The attention matrix goes from $50^2$ to $197^2$ entries, about 15.5 times more. The reason it is not exactly 16 is the one extra classification token. A common mistake is to say the cost doubles when the patch size is halved, which counts only the side of the grid.",
             "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
             "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md",
+            "focus": true,
             "points": 5,
             "module": "m6",
             "topic": "ViT and visual attention grounding"
@@ -1178,6 +1209,7 @@
             "lectureReference": "Part 64: MOPD and the DeepSeek-V4 Two-Stage Post-Training Pipeline",
             "eli5": "First train separate tutors for math, coding and writing so each gets very good. Then a single student writes practice answers in every subject and the matching tutor grades each one word by word.",
             "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md",
+            "focus": true,
             "points": 5,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -1310,6 +1342,7 @@
             "explanation": "The teacher branch gets the ground-truth answer or reference solution in its prompt, together with the student's prefix. With that privileged information the same model can produce stronger next-token targets along the student's rollout than the student branch can, which gives the student something worth matching. The student branch never sees the answer, so it matches test-time inference.",
             "lectureReference": "Part 62: On-Policy Distillation (OPD) and On-Policy Self-Distillation (OPSD)",
             "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -1346,6 +1379,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "A tutor spends more time on the questions a student keeps missing than on the ones already answered right.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -1364,6 +1398,7 @@
             "lectureReference": "Part 47: GPT: Decoder-Only Architecture and Two-Stage Pretraining",
             "eli5": "GPT reads a sentence through a slot that only lets it see the words already spoken. BERT gets the whole sentence laid out on the table.",
             "studyGuideFile": "guides/cmpe258/topics/47-gpt-decoder-only-architecture-and-pretraining.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "Encoder-decoder vs decoder-only models"
@@ -1381,6 +1416,7 @@
             "explanation": "When the advantage is positive and the ratio is already above 1 plus epsilon, the clipped term is smaller than the unclipped one, so the minimum picks the clipped term. That term is a constant with respect to the policy, so its gradient is zero. The update stops pushing that token's probability higher in this batch. This limits how far one batch can move the policy.",
             "lectureReference": "Part 54: PPO Clipped Objective, KL Penalty, and Reward Hacking",
             "studyGuideFile": "guides/cmpe258/topics/54-ppo-clipped-objective-kl-penalty-and-reward-hacking.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -1398,6 +1434,7 @@
             "explanation": "Vanilla BERT was pretrained with MLM and NSP, not to make sentence vectors whose cosine similarity reflects meaning. Taking the `[CLS]` vector or pooling the token vectors without fine-tuning therefore gives poorly calibrated sentence embeddings, which the note says can fall below simple GloVe averages on STS benchmarks. That gap is why SBERT fine-tunes a Siamese setup for similarity.",
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -1433,6 +1470,7 @@
             "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
             "eli5": "Once you copy the sticky-note edits onto the page, you read one page, not a page plus a note.",
             "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "LoRA"
@@ -1500,6 +1538,7 @@
             "explanation": "In micro-batch pipeline overlap the backward update of one micro-batch runs while the forward generation of the next micro-batch is under way. That keeps the hardware busy instead of alternating between phases. The other choices pair operations that have no producer and consumer relationship, such as pretraining with DPO, scoring the same prompt twice, or running unit tests while training a tokenizer.",
             "lectureReference": "Part 63: Top-K Token Distributions, the GPU Bubble, and Rollout Engineering",
             "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "RLHF systems and rollout efficiency"
@@ -1579,6 +1618,7 @@
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "eli5": "One sculptor builds a statue by adding clay. Another starts with a big block and chips away what is not needed.",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -1598,6 +1638,7 @@
             "explanation": "CLIP trains an image encoder and a text encoder together so that matching pairs land close together in one embedding space. A single classifier over a fixed label set is what standard vision models do, and it is the approach CLIP replaces with natural-language supervision. CLIP also does not generate images, because it only compares embeddings, and it has no speech component.",
             "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
             "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "CLIP and contrastive learning"
@@ -1618,6 +1659,7 @@
             "lectureReference": "Part 55: The Value Model, Advantage, and On-Policy vs. Off-Policy Learning",
             "eli5": "Practicing live scrimmages with your current team is on-policy. Studying old game tapes is off-policy.",
             "studyGuideFile": "guides/cmpe258/topics/55-value-model-advantage-and-on-vs-off-policy.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -1637,6 +1679,7 @@
             "explanation": "Standard OPD minimizes $D_{\\text{KL}}(\\pi_\\theta(\\cdot \\mid x, y_{<t}) \\Vert \\pi_{\\text{teacher}}(\\cdot \\mid x, y_{<t}))$ on student rollouts, so the student is the first argument. The tempting alternative is forward KL with the teacher first. That is the form that would be evaluated on teacher-distribution samples, but OPD evaluates the divergence at states the student itself visits. Hidden-state mean squared error and binary cross-entropy over preference labels are not used in this objective.",
             "lectureReference": "Part 62: On-Policy Distillation (OPD) and On-Policy Self-Distillation (OPSD)",
             "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -1676,6 +1719,7 @@
             "lectureReference": "Part 43: Hard Negative Mining and Multiple Negatives Ranking Loss (MNRL)",
             "eli5": "Picking the right word from 8 choices is easy if the other 7 are random. Picking from 2048 forces you to deal with several near-synonyms.",
             "studyGuideFile": "guides/cmpe258/topics/43-hard-negative-mining-and-mnrl.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -1695,6 +1739,7 @@
             "explanation": "The loss is the negative sum of log probabilities of each token given only the tokens before it, which is the negated log of the autoregressive factorization. A plain sum of probabilities is not a likelihood and does not penalize low probability on the true token. The squared-error form is a regression loss for numbers, not tokens. Conditioning on the tokens after position i would use future text, which a causal model must not see.",
             "lectureReference": "Part 49: Causal Language Modeling: Objective, Per-Token Loss, and the Shift Trick",
             "studyGuideFile": "guides/cmpe258/topics/49-causal-lm-objective-and-shift-trick.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Evaluation metrics"
@@ -1715,6 +1760,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "An on-policy coach watches your swing today. An off-policy coach reviews video recorded earlier, which may not look like how you swing now.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -1748,6 +1794,7 @@
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "eli5": "A flashcard always says the same thing for the word bat. A reader who looks at the whole scene decides whether you mean the animal or the baseball bat.",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -1774,6 +1821,7 @@
             "lectureReference": "Part 63: Top-K Token Distributions, the GPU Bubble, and Rollout Engineering",
             "eli5": "To compare two crowds, you only record the biggest groups and then rescale so the groups add to the whole crowd. You save a lot of paper, but you lose track of the stragglers.",
             "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md",
+            "focus": true,
             "points": 5,
             "module": "m5",
             "topic": "RLHF systems and rollout efficiency"
@@ -1837,6 +1885,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "Betting odds on a race depend on the gap between two runners, not on how fast either one is alone. A bigger gap makes the favorite a safer bet.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -1873,6 +1922,7 @@
             "lectureReference": "Part 63: Top-K Token Distributions, the GPU Bubble, and Rollout Engineering",
             "eli5": "If you keep only the biggest slices of a pie, the slices no longer add up to a whole pie. You have to scale them up so they do.",
             "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "RLHF systems and rollout efficiency"
@@ -1909,6 +1959,7 @@
             "lectureReference": "Part 49: Causal Language Modeling: Objective, Per-Token Loss, and the Shift Trick",
             "eli5": "A teacher who grades every guess along the page gives far more feedback than one who grades only the last word.",
             "studyGuideFile": "guides/cmpe258/topics/49-causal-lm-objective-and-shift-trick.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "Evaluation metrics"
@@ -1944,6 +1995,7 @@
             "explanation": "It is the other way around. PPO updates the language model policy (and the critic), and the reward model is trained earlier and then frozen. A frozen reward model gives the policy a stable scoring rule to chase. If the scorer moved while the policy was learning, the target would keep shifting. The misconception is that PPO retrains the judge as well as the writer.",
             "lectureReference": "Part 52: RLHF as a Reinforcement Learning Problem and Pipeline",
             "studyGuideFile": "guides/cmpe258/topics/52-rlhf-as-a-reinforcement-learning-problem-and-pipeline.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -1979,6 +2031,7 @@
             "explanation": "SFT ignores reward entirely and maximizes the probability of every single $y$ equally, assuming every step in the trace was perfect. There is no multiplier that distinguishes a key fix from a minor setup step, because SFT has no reward to weight with. Weighting steps by how much they helped is what RL-style or process-reward methods try to do. The misconception is that SFT can tell important steps from routine ones.",
             "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing",
             "studyGuideFile": "guides/cmpe258/topics/67-multi-round-rl-credit-assignment-and-trajectory-slicing.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "LLM stages, multi-round RL, and PRMs"
@@ -2031,6 +2084,7 @@
             "explanation": "The loss is computed only at the 15% of positions chosen as targets. The other 85% are labeled `-100`, which `CrossEntropyLoss` ignores. The model has no answer to learn at those positions, since the input there is the true token. The misconception is that language-model loss always covers every token, as it does in next-token prediction.",
             "lectureReference": "Part 38: BERT Architecture, Pretraining (MLM and NSP), and RoBERTa",
             "studyGuideFile": "guides/cmpe258/topics/38-bert-architecture-and-pretraining-mlm-nsp.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -2057,6 +2111,7 @@
             "explanation": "Encoding $N$ candidates once is $O(N)$ encoder passes. A new query takes one encoder pass, so $O(1)$. Scoring then compares the query with all $N$ stored vectors, which is $O(N)$ cheap dot products, not Transformer passes. The choice with offline $O(N^2)$ treats offline work like the cross-encoder's pair comparison. Putting query encoding at $O(N)$ confuses the encoder pass with the dot-product scoring.",
             "lectureReference": "Part 41: Sentence Embeddings, SBERT, and RAG Retrieval",
             "studyGuideFile": "guides/cmpe258/topics/41-sentence-embeddings-and-sbert.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -2077,6 +2132,7 @@
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "eli5": "Building blocks sized between sand grains and finished statues let you make anything without carrying too many pieces.",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -2096,6 +2152,7 @@
             "explanation": "NSP builds its own labels with no human annotation. For half of the pairs, Sentence B is the real next sentence (`IsNext`), and for the other half it is a random corpus sentence (`NotNext`). The balance keeps a model from scoring well by always guessing one label. The 90/10 split would reward always guessing `IsNext`. Paragraph-index labels and three-way NLI labels need human annotation, which is the opposite of this self-supervised setup.",
             "lectureReference": "Part 38: BERT Architecture, Pretraining (MLM and NSP), and RoBERTa",
             "studyGuideFile": "guides/cmpe258/topics/38-bert-architecture-and-pretraining-mlm-nsp.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -2154,6 +2211,7 @@
             "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
             "eli5": "Squeeze the input through a narrow doorway of width $r$ and then spread it back out. The doorway has to fit the room on both sides.",
             "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "LoRA"
@@ -2173,6 +2231,7 @@
             "explanation": "A vocabulary of V tokens and sequences of length L give V to the power L possible states. For a 50,000 token vocabulary and 500 tokens, that is far too many to list in a table. A neural network is needed so that what is learned from some contexts carries over to unseen ones. PPO does not need continuous actions. Transformers work with discrete token indices, and reward values are not limited to integers.",
             "lectureReference": "Part 52: RLHF as a Reinforcement Learning Problem and Pipeline",
             "studyGuideFile": "guides/cmpe258/topics/52-rlhf-as-a-reinforcement-learning-problem-and-pipeline.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -2309,6 +2368,7 @@
             "explanation": "The decoder swaps bidirectional self-attention for causal self-attention, so each token sees only the earlier ones. Causal masking is needed for autoregressive generation, since the model must not look at words it has not yet written. The claim that it has no cross-attention is wrong, because the decoder shares the cross-attention layers with the encoder and uses them to see the image. It does not use convolutions, and it does not process only the image.",
             "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
             "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "BLIP, BLIP-2, Flamingo, and modern VLMs"
@@ -2329,6 +2389,7 @@
             "lectureReference": "Part 41: Sentence Embeddings, SBERT, and RAG Retrieval",
             "eli5": "Reading every pair of resumes together takes forever. Writing one summary card per resume and comparing cards is quick.",
             "studyGuideFile": "guides/cmpe258/topics/41-sentence-embeddings-and-sbert.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -2355,6 +2416,7 @@
             "answerText": "The RLHF objective maximizes $\\mathbb{E}[r(x, y)] - \\beta\\, \\mathrm{KL}(\\pi \\,\\|\\, \\pi_{\\text{ref}})$. Its optimal policy is $\\pi^*(y \\mid x) = \\pi_{\\text{ref}}(y \\mid x) \\exp(r(x, y) / \\beta) / Z(x)$. Solving for the reward gives $r(x, y) = \\beta \\log(\\pi^*(y \\mid x) / \\pi_{\\text{ref}}(y \\mid x)) + \\beta \\log Z(x)$. The Bradley-Terry model says $P(y_w \\succ y_l \\mid x) = \\sigma(r(x, y_w) - r(x, y_l))$. Substituting the reward, the $\\beta \\log Z(x)$ terms cancel in the difference, leaving $\\sigma(\\beta \\log(\\pi_\\theta(y_w \\mid x) / \\pi_{\\text{ref}}(y_w \\mid x)) - \\beta \\log(\\pi_\\theta(y_l \\mid x) / \\pi_{\\text{ref}}(y_l \\mid x)))$. Taking the negative log-likelihood over the labeled pairs gives the DPO loss. The frozen reference enters through the log-ratios and $\\beta$ is the KL weight that scales the margin. Because the reward is expressed through the policy itself and the labels are already in the dataset, no separate reward model is trained and no responses are sampled during training.\n\nThe reasoning is that the reward is rewritten in terms of the policy, so the policy can be trained directly on the labels. The only intractable piece, $Z(x)$, depends on the prompt and so appears in both rewards of a pair. That is why it cancels and never has to be estimated. A common mistake is to say that DPO has no reward at all. It has an implicit reward, $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$ up to the prompt term, and it still needs the frozen reference to compute it.",
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -2368,6 +2430,7 @@
             "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
             "eli5": "A louder volume knob makes the winner of a talent show stand out more. Whoever was already ahead gets all the applause, and close rivals are heard clearly as the main competition.",
             "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md",
+            "focus": true,
             "points": 5,
             "module": "m6",
             "topic": "CLIP and contrastive learning"
@@ -2448,6 +2511,7 @@
             "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
             "eli5": "Once you copy the sticky-note edits onto the page, you read one page, not a page plus a note.",
             "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "LoRA"
@@ -2483,6 +2547,7 @@
             "lectureReference": "Part 73: Greedy Decoding and Beam Search",
             "eli5": "Taking the closest-looking road at every junction can lead to a long detour, while a road that looked worse at the start would have been a shortcut.",
             "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "Decoding strategies"
@@ -2587,6 +2652,7 @@
             "explanation": "Vanilla BERT was pretrained with MLM and NSP, not to make sentence vectors whose cosine similarity reflects meaning. Taking the `[CLS]` vector or pooling the token vectors without fine-tuning therefore gives poorly calibrated sentence embeddings, which the note says can fall below simple GloVe averages on STS benchmarks. That gap is why SBERT fine-tunes a Siamese setup for similarity.",
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -2605,6 +2671,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "Beta is how short the rubber band is that ties you to your starting spot. A shorter band keeps you near home.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -2623,6 +2690,7 @@
             "lectureReference": "Part 56: Do We Need a Value LLM? The GRPO Group Baseline",
             "eli5": "Firing the person who guesses the score in advance does not remove the person who gives the final grade.",
             "studyGuideFile": "guides/cmpe258/topics/56-do-we-need-a-value-llm-and-grpo-group-baseline.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -2650,6 +2718,7 @@
             "lectureReference": "Part 38: BERT Architecture, Pretraining (MLM and NSP), and RoBERTa",
             "eli5": "If a teacher only ever quizzed the blank spots, you could ignore the rest of the sentence. If any word might be quizzed, you have to read it all carefully.",
             "studyGuideFile": "guides/cmpe258/topics/38-bert-architecture-and-pretraining-mlm-nsp.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -2748,6 +2817,7 @@
             "lectureReference": "Part 47: GPT: Decoder-Only Architecture and Two-Stage Pretraining",
             "eli5": "If there is no second book to look things up in, you do not need the lookup step. You only need to reread what you have already written.",
             "studyGuideFile": "guides/cmpe258/topics/47-gpt-decoder-only-architecture-and-pretraining.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Encoder-decoder vs decoder-only models"
@@ -2768,6 +2838,7 @@
             "lectureReference": "Part 62: On-Policy Distillation (OPD) and On-Policy Self-Distillation (OPSD)",
             "eli5": "A tutor who already knows the final answer may nudge you toward a step that only makes sense if you could see the answer. The step looks like a leap from where you stand.",
             "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -2788,6 +2859,7 @@
             "lectureReference": "Part 57: The GRPO Objective, Group Advantage, and the KL Term",
             "eli5": "Of all the parts, only the speed limit stops sudden jumps. The others add things up or keep you near the start.",
             "studyGuideFile": "guides/cmpe258/topics/57-grpo-objective-group-advantage-and-kl-term.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -2827,6 +2899,7 @@
             "lectureReference": "Part 63: Top-K Token Distributions, the GPU Bubble, and Rollout Engineering",
             "eli5": "A small workshop with one workbench. The same people saw the wood in the morning and sand it in the afternoon, instead of hiring a second crew that would stand idle half the day.",
             "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "RLHF systems and rollout efficiency"
@@ -2847,6 +2920,7 @@
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "eli5": "A sentence written with no gaps between words can still be cut into useful pieces by looking at the whole string. A tool that only knows how to cut at gaps finds nothing to cut.",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -2888,6 +2962,7 @@
             "lectureReference": "Part 53: PPO in RLHF: The Four Models and the Training Loop",
             "eli5": "Two teammates practice and improve, while the day-one example and the grader stay fixed.",
             "studyGuideFile": "guides/cmpe258/topics/53-ppo-four-models-and-the-training-loop.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -2928,6 +3003,7 @@
             "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
             "eli5": "If a friend gives you the numbers one after another, you can write them all down or notice that each is double the last. The rule lets you answer for any number, and it fits on one line.",
             "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md",
+            "focus": true,
             "points": 5,
             "module": "m3",
             "topic": "Scaling laws and data engineering"
@@ -2955,6 +3031,7 @@
             "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision",
             "eli5": "A teacher who only writes \"7 out of 10\" teaches little. A teacher who explains first what is right and wrong gives a fairer grade.",
             "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md",
+            "focus": true,
             "points": 5,
             "module": "m5",
             "topic": "LLM stages, multi-round RL, and PRMs"
@@ -2968,6 +3045,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "At the start you and your old self are identical twins, so a contest between you is a tie. The more you pull ahead on the good example, the less the loss.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -3170,6 +3248,7 @@
             "explanation": "In a synchronous loop the training step cannot start until the inference engine finishes the whole global batch of rollouts. Training GPUs sit idle while waiting for rollouts, and inference GPUs sit idle during weight updates. The hardware is not slow. It is waiting on the strict order of the two phases, which is why the idle time is called a bubble.",
             "lectureReference": "Part 63: Top-K Token Distributions, the GPU Bubble, and Rollout Engineering",
             "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "RLHF systems and rollout efficiency"
@@ -3188,6 +3267,7 @@
             "lectureReference": "Part 39: BERT Fine-Tuning (Token/Sequence Classification) and Extractive Question Answering",
             "eli5": "A trained chef who joins a new restaurant keeps cooking in the same style but adjusts every dish to the new menu. Only learning the new menu name would leave the cooking unchanged.",
             "studyGuideFile": "guides/cmpe258/topics/39-bert-fine-tuning-and-extractive-qa.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -3252,6 +3332,7 @@
             "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
             "eli5": "Squeeze the input through a narrow doorway of width $r$ and then spread it back out. The doorway has to fit the room on both sides.",
             "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "LoRA"
@@ -3291,6 +3372,7 @@
             "explanation": "The pseudocode uses `loss = (loss_i + loss_t)/2`, an average of the image-to-text loss and the text-to-image loss. Using only the image-to-text loss would train one direction. A product would be dominated by the smaller loss and would not be a cross-entropy. The larger of the two would update on one direction at a time and ignore the other.",
             "lectureReference": "Part 77: InfoNCE and the Symmetric Contrastive Loss",
             "studyGuideFile": "guides/cmpe258/topics/77-infonce-and-the-symmetric-contrastive-loss.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "CLIP and contrastive learning"
@@ -3370,6 +3452,7 @@
             "lectureReference": "Part 45: BART and T5: Text-to-Text Encoder-Decoder Pretraining",
             "eli5": "One person reads the whole damaged page and takes notes. A second person writes the missing parts one word at a time while glancing at those notes.",
             "studyGuideFile": "guides/cmpe258/topics/45-bart-and-t5-text-to-text-pretraining.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Encoder-decoder vs decoder-only models"
@@ -3389,6 +3472,7 @@
             "explanation": "Greedy takes the single most probable token at each time step, which is the arg-max of the next-token distribution. A sum over the distribution would equal one, a minimum picks the least likely token, and sampling from a uniform distribution ignores the model's probabilities. None of those choose the best token.",
             "lectureReference": "Part 73: Greedy Decoding and Beam Search",
             "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Decoding strategies"
@@ -3409,6 +3493,7 @@
             "lectureReference": "Part 52: RLHF as a Reinforcement Learning Problem and Pipeline",
             "eli5": "The judge learns by being told which of two drafts is better, and it adjusts until the better draft gets the higher mark.",
             "studyGuideFile": "guides/cmpe258/topics/52-rlhf-as-a-reinforcement-learning-problem-and-pipeline.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -3428,6 +3513,7 @@
             "explanation": "The denominator is $\\log_2(i + 1) $. At rank $1$ that is $\\log_2(2) = 1$, so the top result gets full credit. At rank $3$ it is $\\log_2(4) = 2$, so a relevant document there counts half. The $+1$ matters because $\\log_2(1) = 0$ would divide by zero at rank $1$. Using $i$ in place of $i + 1$ gives that error, and using $1$ and $3$ or $2$ and $4$ as plain denominators would not be a logarithm.",
             "lectureReference": "Part 44: RAG Retrieval Metrics, IR Benchmarks, and Encoder-Decoder Seq2Seq",
             "studyGuideFile": "guides/cmpe258/topics/44-rag-retrieval-metrics-benchmarks-and-seq2seq.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -3486,6 +3572,7 @@
             "explanation": "The optimal KL-constrained policy defines the reward in closed form through the log-ratio against the reference, plus a term $\\beta \\log Z(x)$ that depends only on the prompt. In pairwise differences that term cancels, so the language model itself acts as the reward model. The claims about a separate critic or a frozen classifier fail because DPO trains no extra network. A code verifier is a rule-based reward used in RLVR, not in DPO.",
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -3505,6 +3592,7 @@
             "explanation": "SQuAD v2.0 has questions with no answer in the passage. The model needs a way to say so using the same start and end outputs, so the target for those questions is the `[CLS]` token at index `0` for both start and end. The model can then compare that no-answer score with the best passage span. A reversed span, an exception, and `NaN` logits are not trained targets and would break the loss.",
             "lectureReference": "Part 39: BERT Fine-Tuning (Token/Sequence Classification) and Extractive Question Answering",
             "studyGuideFile": "guides/cmpe258/topics/39-bert-fine-tuning-and-extractive-qa.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -3525,6 +3613,7 @@
             "lectureReference": "Part 42: SBERT Training Loss Functions and High-Dimensional Cosine Similarity",
             "eli5": "In a huge crowd where everyone seems about equally far away, asking who is closest does not help. Asking who is facing the same direction as you still does.",
             "studyGuideFile": "guides/cmpe258/topics/42-sbert-loss-functions-and-cosine-similarity.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -3564,6 +3653,7 @@
             "lectureReference": "Part 55: The Value Model, Advantage, and On-Policy vs. Off-Policy Learning",
             "eli5": "A coach watches each play and guesses the final score. After the game, each move is judged by how much better or worse it turned out than the coach guessed, and the coach also learns from the miss.",
             "studyGuideFile": "guides/cmpe258/topics/55-value-model-advantage-and-on-vs-off-policy.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -3680,6 +3770,7 @@
             "lectureReference": "Part 45: BART and T5: Text-to-Text Encoder-Decoder Pretraining",
             "eli5": "It is a worksheet with numbered blanks. You write only the missing phrases next to the right number, not the whole page again.",
             "studyGuideFile": "guides/cmpe258/topics/45-bart-and-t5-text-to-text-pretraining.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "Encoder-decoder vs decoder-only models"
@@ -3698,6 +3789,7 @@
             "lectureReference": "Part 39: BERT Fine-Tuning (Token/Sequence Classification) and Extractive Question Answering",
             "eli5": "A trained chef who joins a new restaurant keeps cooking in the same style but adjusts every dish to the new menu. Only learning the new menu name would leave the cooking unchanged.",
             "studyGuideFile": "guides/cmpe258/topics/39-bert-fine-tuning-and-extractive-qa.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -3751,6 +3843,7 @@
             "lectureReference": "Part 53: PPO in RLHF: The Four Models and the Training Loop",
             "eli5": "Counting only the weights is like counting only the ingredients and forgetting the pots, the counter space, and the leftovers while you cook.",
             "studyGuideFile": "guides/cmpe258/topics/53-ppo-four-models-and-the-training-loop.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -3768,6 +3861,7 @@
             "explanation": "The statement swaps the roles. The encoder reads the whole source at once, so it uses bidirectional self-attention. The decoder produces the target one token at a time, so it needs causal masking to avoid looking at future outputs, and it adds cross-attention to read the encoder's output. Bidirectional attention in the decoder would let it see the answer it is supposed to generate.",
             "lectureReference": "Part 44: RAG Retrieval Metrics, IR Benchmarks, and Encoder-Decoder Seq2Seq",
             "studyGuideFile": "guides/cmpe258/topics/44-rag-retrieval-metrics-benchmarks-and-seq2seq.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -3785,6 +3879,7 @@
             "explanation": "The extra learnable token is prepended to the patch sequence and passes through the encoder like any other token. Through self-attention it can gather information from every patch, so its output at the end is a summary of the image that a classifier can use. The deck says this is the standard approach. The token is not a patch of the image, it is a learned slot added only to hold the summary.",
             "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
             "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md",
+            "focus": true,
             "points": 2,
             "module": "m6",
             "topic": "ViT and visual attention grounding"
@@ -3820,6 +3915,7 @@
             "lectureReference": "Part 57: The GRPO Objective, Group Advantage, and the KL Term",
             "eli5": "It is a speed limit on how much one practice session may change the writer's habits.",
             "studyGuideFile": "guides/cmpe258/topics/57-grpo-objective-group-advantage-and-kl-term.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -3847,6 +3943,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "An on-policy coach watches your swing today. An off-policy coach reviews video recorded earlier, which may not look like how you swing now.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -3867,6 +3964,7 @@
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "eli5": "One sculptor builds a statue by adding clay. Another starts with a big block and chips away what is not needed.",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -3887,6 +3985,7 @@
             "lectureReference": "Part 54: PPO Clipped Objective, KL Penalty, and Reward Hacking",
             "eli5": "A student who learns what the grader likes to see, such as long answers, can get high marks without understanding the subject.",
             "studyGuideFile": "guides/cmpe258/topics/54-ppo-clipped-objective-kl-penalty-and-reward-hacking.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -3945,6 +4044,7 @@
             "lectureReference": "Part 49: Causal Language Modeling: Objective, Per-Token Loss, and the Shift Trick",
             "eli5": "It is like a sheet with a staircase-shaped cover. Every line can be graded at once, and each line can only see the words above it.",
             "studyGuideFile": "guides/cmpe258/topics/49-causal-lm-objective-and-shift-trick.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Evaluation metrics"
@@ -4022,6 +4122,7 @@
             "explanation": "The patch sequence plus position embeddings is the standard transformer input. Cutting the image into patches gives a sequence of tokens, and position embeddings restore where each patch came from. Running a CNN and feeding only the class label throws away the spatial content that the transformer is meant to read. OCR turns text into text and does not apply to an image of an object. Sampling single pixels would discard most of the image.",
             "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
             "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "ViT and visual attention grounding"
@@ -4079,6 +4180,7 @@
             "explanation": "Standard OPD minimizes $D_{\\text{KL}}(\\pi_\\theta(\\cdot \\mid x, y_{<t}) \\Vert \\pi_{\\text{teacher}}(\\cdot \\mid x, y_{<t}))$ on student rollouts, so the student is the first argument. The tempting alternative is forward KL with the teacher first. That is the form that would be evaluated on teacher-distribution samples, but OPD evaluates the divergence at states the student itself visits. Hidden-state mean squared error and binary cross-entropy over preference labels are not used in this objective.",
             "lectureReference": "Part 62: On-Policy Distillation (OPD) and On-Policy Self-Distillation (OPSD)",
             "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -4118,6 +4220,7 @@
             "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
             "eli5": "A volume dial that rescales as you add more speakers so the total loudness stays about the same. At the start, one speaker is switched off so the room sounds exactly as before.",
             "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md",
+            "focus": true,
             "points": 5,
             "module": "m5",
             "topic": "LoRA"
@@ -4145,6 +4248,7 @@
             "lectureReference": "Part 58: Do We Need a Reward LLM? Rule-Based Rewards in the DeepSeek-R1 Approach",
             "eli5": "A teacher who marks only the final answer on the answer line gives full marks even if your scratch paper shows a wrong first try. The whole piece of work gets the same mark.",
             "studyGuideFile": "guides/cmpe258/topics/58-do-we-need-a-reward-llm-and-deepseek-r1-alignment.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -4158,6 +4262,7 @@
             "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
             "eli5": "One worker does three jobs. First, sort photos and words into rough piles. Second, double-check a specific pair. Third, write a caption from scratch.",
             "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md",
+            "focus": true,
             "points": 5,
             "module": "m6",
             "topic": "BLIP, BLIP-2, Flamingo, and modern VLMs"
@@ -4255,6 +4360,7 @@
             "explanation": "When the advantage is positive and the ratio is already above 1 plus epsilon, the clipped term is smaller than the unclipped one, so the minimum picks the clipped term. That term is a constant with respect to the policy, so its gradient is zero. The update stops pushing that token's probability higher in this batch. This limits how far one batch can move the policy.",
             "lectureReference": "Part 54: PPO Clipped Objective, KL Penalty, and Reward Hacking",
             "studyGuideFile": "guides/cmpe258/topics/54-ppo-clipped-objective-kl-penalty-and-reward-hacking.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -4358,6 +4464,7 @@
             "explanation": "The statement describes Triplet Loss. Contrastive Loss sees only two embeddings at a time and a binary label that says whether they are similar. It either pulls the pair together or pushes it apart, never both in the same update. Triplet Loss takes an anchor, a positive and a negative together. The misconception comes from mixing up the two losses because both use a margin.",
             "lectureReference": "Part 42: SBERT Training Loss Functions and High-Dimensional Cosine Similarity",
             "studyGuideFile": "guides/cmpe258/topics/42-sbert-loss-functions-and-cosine-similarity.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -4412,6 +4519,7 @@
             "lectureReference": "Part 62: On-Policy Distillation (OPD) and On-Policy Self-Distillation (OPSD)",
             "eli5": "One student does both jobs. First they solve the problem blind, then they look at the answer key to mark their own work.",
             "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -4438,6 +4546,7 @@
             "explanation": "$A \\in \\mathbb{R}^{r \\times k}$ holds $rk$ values and $B \\in \\mathbb{R}^{d \\times r}$ holds $dr$ values, so together they hold $r(d + k)$, which is linear in $r$. For $r \\ll \\min(d, k)$ this is far below the $dk$ of a dense update. For a $4096 \\times 4096$ layer at $r = 16$, the note counts $131{,}072$ against $16{,}777{,}216$. The claim that the count scales with $r \\cdot dk$ would make LoRA bigger than full fine-tuning. The count does not scale with $r^2$ because the matrices are not square, and $\\alpha$ does not set the count.",
             "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
             "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "LoRA"
@@ -4457,6 +4566,7 @@
             "explanation": "With only one token allowed, the most probable token is always chosen, which is the definition of greedy decoding. Nucleus sampling with $p = 1$ goes the opposite way, because it keeps essentially the whole distribution. Uniform random sampling ignores the probabilities altogether, while top-$k$ with $k = 1$ uses them only to find the largest.",
             "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
             "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Decoding strategies"
@@ -4496,6 +4606,7 @@
             "explanation": "With k successes out of G, the mean is k over G and the population standard deviation is the square root of k times G minus k, divided by G. A success is 1 minus k over G, which is G minus k over G, above the mean. Dividing gives the square root of G minus k over k. The version with k over G in the root is the failure magnitude, with a minus sign. The plain ratios k over G and G minus k over G are the mean and the deviation, not the normalized value.",
             "lectureReference": "Part 59: Why GRPO Works: Difficulty Calibration, Zero-Signal Groups, and the Memory Trade",
             "studyGuideFile": "guides/cmpe258/topics/59-grpo-why-it-works-zero-signal-groups-and-hardware-fit.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -4537,6 +4648,7 @@
             "lectureReference": "Part 62: On-Policy Distillation (OPD) and On-Policy Self-Distillation (OPSD)",
             "eli5": "A tutor who already knows the final answer may nudge you toward a step that only makes sense if you could see the answer. The step looks like a leap from where you stand.",
             "studyGuideFile": "guides/cmpe258/topics/62-on-policy-distillation-opd-and-self-distillation-opsd.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -4557,6 +4669,7 @@
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "eli5": "Building blocks sized between sand grains and finished statues let you make anything without carrying too many pieces.",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -4638,6 +4751,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "It is like installing a steering wheel backward. The car still responds, but turning left now sends you right, and every correction takes you farther from where you want to go.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -4657,6 +4771,7 @@
             "explanation": "SQuAD v2.0 has questions with no answer in the passage. The model needs a way to say so using the same start and end outputs, so the target for those questions is the `[CLS]` token at index `0` for both start and end. The model can then compare that no-answer score with the best passage span. A reversed span, an exception, and `NaN` logits are not trained targets and would break the loss.",
             "lectureReference": "Part 39: BERT Fine-Tuning (Token/Sequence Classification) and Extractive Question Answering",
             "studyGuideFile": "guides/cmpe258/topics/39-bert-fine-tuning-and-extractive-qa.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -4676,6 +4791,7 @@
             "explanation": "For unit vectors the dot product equals the cosine similarity, which depends only on direction, so it lies between -1 and 1 and is 1 for identical directions. Vector length no longer matters after normalization, which rules out the claim that a larger vector scores higher. The claim that it is always non-negative is wrong because two vectors that point in opposite directions give $-1$. The batch size does not enter a dot product of two vectors.",
             "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
             "studyGuideFile": "guides/cmpe258/topics/76-clip-contrastive-language-image-pre-training.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "CLIP and contrastive learning"
@@ -4715,6 +4831,7 @@
             "lectureReference": "Part 39: BERT Fine-Tuning (Token/Sequence Classification) and Extractive Question Answering",
             "eli5": "One stamp for the whole book, one sticker per word, or two highlighters for the first and last word of the answer. Each task picks the tool that matches the shape of its answer.",
             "studyGuideFile": "guides/cmpe258/topics/39-bert-fine-tuning-and-extractive-qa.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -4728,6 +4845,7 @@
             "lectureReference": "Part 64: MOPD and the DeepSeek-V4 Two-Stage Post-Training Pipeline",
             "eli5": "First train separate tutors for math, coding and writing so each gets very good. Then a single student writes practice answers in every subject and the matching tutor grades each one word by word.",
             "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md",
+            "focus": true,
             "points": 5,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -4755,6 +4873,7 @@
             "lectureReference": "Part 48: Why Decoder-Only Models Won for General-Purpose Assistants",
             "eli5": "The rule that you only write forward in the notebook is what makes the training practice match real use. It is also what lets you keep sticky tabs on old pages, because those pages never change.",
             "studyGuideFile": "guides/cmpe258/topics/48-why-decoder-only-models-won.md",
+            "focus": true,
             "points": 5,
             "module": "m3",
             "topic": "Encoder-decoder vs decoder-only models"
@@ -4836,6 +4955,7 @@
             "explanation": "A small $\\tau$ makes the gaps between logits very large, so the exponential of the largest logit dwarfs all the others and its probability approaches 1. Greedy decoding always takes the most probable token, so the two behaviors meet in the limit. The note shows logits $[2, 1, 0.5]$ giving $0.993$ to the top token at $\\tau = 0.2$. The ranking of tokens is the same at every temperature, only the spread changes.",
             "lectureReference": "Part 74: Sampling: Temperature, Top-k, and Top-p",
             "studyGuideFile": "guides/cmpe258/topics/74-sampling-temperature-top-k-and-top-p.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "Decoding strategies"
@@ -4888,6 +5008,7 @@
             "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
             "eli5": "ViT cuts a picture into squares like a jigsaw and lays the pieces out in a row. A reader then looks at all pieces together instead of sliding a small window across the picture.",
             "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md",
+            "focus": true,
             "points": 2,
             "module": "m6",
             "topic": "ViT and visual attention grounding"
@@ -4940,6 +5061,7 @@
             "lectureReference": "Part 54: PPO Clipped Objective, KL Penalty, and Reward Hacking",
             "eli5": "A leash that tugs at every step keeps a dog close. A leash that only tightens at the end of the walk does not.",
             "studyGuideFile": "guides/cmpe258/topics/54-ppo-clipped-objective-kl-penalty-and-reward-hacking.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -4958,6 +5080,7 @@
             "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
             "eli5": "Kaplan said spend most of the extra money on a bigger brain. Chinchilla said buy books and brain together.",
             "studyGuideFile": "guides/cmpe258/topics/70-scaling-laws-kaplan-and-chinchilla.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "Scaling laws and data engineering"
@@ -4976,6 +5099,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "Betting odds on a race depend on the gap between two runners, not on how fast either one is alone. A bigger gap makes the favorite a safer bet.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -5012,6 +5136,7 @@
             "lectureReference": "Part 63: Top-K Token Distributions, the GPU Bubble, and Rollout Engineering",
             "eli5": "If you keep only the biggest slices of a pie, the slices no longer add up to a whole pie. You have to scale them up so they do.",
             "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "RLHF systems and rollout efficiency"
@@ -5117,6 +5242,7 @@
             "lectureReference": "Part 65: LLM Development Phases and the Current Status of RL in LLMs",
             "eli5": "SFT is like teaching someone who already knows the material how to write neat answers on the exam sheet. They already did the studying.",
             "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "LLM stages, multi-round RL, and PRMs"
@@ -5155,6 +5281,7 @@
             "explanation": "The denominator is $\\log_2(i + 1) $. At rank $1$ that is $\\log_2(2) = 1$, so the top result gets full credit. At rank $3$ it is $\\log_2(4) = 2$, so a relevant document there counts half. The $+1$ matters because $\\log_2(1) = 0$ would divide by zero at rank $1$. Using $i$ in place of $i + 1$ gives that error, and using $1$ and $3$ or $2$ and $4$ as plain denominators would not be a logarithm.",
             "lectureReference": "Part 44: RAG Retrieval Metrics, IR Benchmarks, and Encoder-Decoder Seq2Seq",
             "studyGuideFile": "guides/cmpe258/topics/44-rag-retrieval-metrics-benchmarks-and-seq2seq.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -5175,6 +5302,7 @@
             "lectureReference": "Part 55: The Value Model, Advantage, and On-Policy vs. Off-Policy Learning",
             "eli5": "To stay safe, you judge yourself by the worse of two scores, so you cannot get credit for a risky jump.",
             "studyGuideFile": "guides/cmpe258/topics/55-value-model-advantage-and-on-vs-off-policy.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -5195,6 +5323,7 @@
             "lectureReference": "Part 72: Pre-Training Data Engineering: Pipeline, Mixtures, and Decontamination",
             "eli5": "Giving a student the exam questions beforehand makes the grade useless as a measure of what they know.",
             "studyGuideFile": "guides/cmpe258/topics/72-pre-training-data-engineering-pipeline-mixtures-and-decontamination.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Scaling laws and data engineering"
@@ -5234,6 +5363,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "To tell how far you have walked, you need a starting mark that stays put. If the mark moves with you, it always says you have not gone anywhere.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -5253,6 +5383,7 @@
             "explanation": "The deviations from the mean add up to zero by definition of the mean. Dividing each one by the same positive standard deviation scales every term equally, so the sum stays at zero. The sum is therefore not G, not sigma, and not one. This also means that in any group, the reinforced and suppressed responses balance each other exactly.",
             "lectureReference": "Part 57: The GRPO Objective, Group Advantage, and the KL Term",
             "studyGuideFile": "guides/cmpe258/topics/57-grpo-objective-group-advantage-and-kl-term.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -5273,6 +5404,7 @@
             "lectureReference": "Part 38: BERT Architecture, Pretraining (MLM and NSP), and RoBERTa",
             "eli5": "If 15 of 100 seats are marked and 8 in 10 marked seats get a blank card, then 12 seats overall are blank. The 80 is a share of the marked seats, not of the whole room.",
             "studyGuideFile": "guides/cmpe258/topics/38-bert-architecture-and-pretraining-mlm-nsp.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "BERT and RoBERTa"
@@ -5292,6 +5424,7 @@
             "explanation": "Average cross-entropy in nats takes the natural log of each true-token probability, sums them, flips the sign, and divides by N. The sum without the division is a total, so it grows with sequence length. A sum of raw probabilities is not a log-loss. The version with log base 2 gives bits per token, not nats, so it would need a base-2 exponential to get perplexity.",
             "lectureReference": "Part 50: Perplexity and Cross-Entropy for Evaluating Language Models",
             "studyGuideFile": "guides/cmpe258/topics/50-perplexity-and-cross-entropy-evaluation.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Evaluation metrics"
@@ -5312,6 +5445,7 @@
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "eli5": "First sort the mail into piles, then cut each long word into reusable pieces, then look each piece up in a catalog to get its number.",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -5500,6 +5634,7 @@
             "explanation": "Only the output matrix $W_y$ is new, but full supervised finetuning in GPT-1 backpropagates through the pretrained decoder too, so the body weights $\\Theta$ are updated as well. The misconception is that new means the only trainable part. The correct claim is that $W_y$ is the only newly added parameter matrix, while every pretrained weight is also adapted during Stage 2.",
             "lectureReference": "Part 47: GPT: Decoder-Only Architecture and Two-Stage Pretraining",
             "studyGuideFile": "guides/cmpe258/topics/47-gpt-decoder-only-architecture-and-pretraining.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "Encoder-decoder vs decoder-only models"
@@ -5569,6 +5704,7 @@
             "lectureReference": "Part 60: GRPO Limits: Pass@k, Entropy Collapse, Sparse Credit, and Rollout Cost",
             "eli5": "Pass@1 is a free throw you get one shot at. Pass@k is a free throw contest where you get several shots and only need to sink one.",
             "studyGuideFile": "guides/cmpe258/topics/60-grpo-limits-pass-at-k-entropy-collapse-sparse-credit-rollout-cost.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "GRPO, DeepSeek-R1, and RLVR"
@@ -5586,6 +5722,7 @@
             "explanation": "Outcome-Supervised Process Rewards, such as the LCA method, extract dense step-level rewards using only cheap final pass/fail data. This bypasses the older bottleneck of paying human experts to grade tens of thousands of individual steps. The common mistake is to assume every PRM needs hand-labeled steps.",
             "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision",
             "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "LLM stages, multi-round RL, and PRMs"
@@ -5631,6 +5768,7 @@
             "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
             "eli5": "At the start the model is a coin flip between \"better\" and \"worse\" for every pair. The loss measures how surprised it is, and a fair coin has a fixed amount of surprise.",
             "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "DPO and on-policy vs off-policy"
@@ -5670,6 +5808,7 @@
             "explanation": "Greedy takes the single most probable token at each time step, which is the arg-max of the next-token distribution. A sum over the distribution would equal one, a minimum picks the least likely token, and sampling from a uniform distribution ignores the model's probabilities. None of those choose the best token.",
             "lectureReference": "Part 73: Greedy Decoding and Beam Search",
             "studyGuideFile": "guides/cmpe258/topics/73-greedy-decoding-and-beam-search.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "Decoding strategies"
@@ -5690,6 +5829,7 @@
             "lectureReference": "Part 64: MOPD and the DeepSeek-V4 Two-Stage Post-Training Pipeline",
             "eli5": "Three chefs each perfected a recipe on their own. Mixing the three finished dishes in one pot rarely tastes good, so instead you let an apprentice cook and have each chef taste the part they know best.",
             "studyGuideFile": "guides/cmpe258/topics/64-mopd-multi-teacher-distillation-and-deepseek-v4-post-training.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "OPD, OPSD, and MOPD"
@@ -5709,6 +5849,7 @@
             "explanation": "The pipeline runs in the order in which the pieces become available. Documents are chunked first and encoded into vectors offline in an index. When a question arrives it is encoded with the same model, and cosine similarity gives the Top-K chunks that go into the LLM prompt. Putting the whole corpus into the prompt skips retrieval, and cosine similarity on raw strings has no vectors to compare.",
             "lectureReference": "Part 41: Sentence Embeddings, SBERT, and RAG Retrieval",
             "studyGuideFile": "guides/cmpe258/topics/41-sentence-embeddings-and-sbert.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "SBERT and RAG metrics"
@@ -5787,6 +5928,7 @@
             "explanation": "A cross-encoder reads both sentences together, so every unordered pair needs its own full pass. The number of pairs is $\\binom{n}{2} = \\frac{n(n-1)}{2} = \\frac{10{,}000 \\times 9{,}999}{2} = 49{,}995{,}000$, about 50 million. Nothing can be cached, because attention mixes the tokens of both sentences inside every layer. The cost comes from the pair count, not from a number of attention heads, a subword count, or gradient steps.",
             "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
             "studyGuideFile": "guides/cmpe258/topics/40-subword-tokenization-and-word-embeddings.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "Tokenization and embeddings"
@@ -5883,6 +6025,7 @@
             "explanation": "LoRA assumes that the change needed to adapt a model to a new task has a low intrinsic rank, so it can be written as $BA$ with $r \\ll \\min(d, k)$. The claim that pre-trained weights are diagonal is not part of the idea, and $W_0$ is left frozen and dense. The claim about Adam's variance buffer confuses the optimizer with the update structure. Exposure bias is an unrelated topic from agent training.",
             "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
             "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "LoRA"
@@ -5903,6 +6046,7 @@
             "lectureReference": "Part 50: Perplexity and Cross-Entropy for Evaluating Language Models",
             "eli5": "A model that guesses with no clue picks blindly among every word in the dictionary. Its perplexity is the size of the dictionary.",
             "studyGuideFile": "guides/cmpe258/topics/50-perplexity-and-cross-entropy-evaluation.md",
+            "focus": true,
             "points": 5,
             "module": "m3",
             "topic": "Evaluation metrics"
@@ -5916,6 +6060,7 @@
             "lectureReference": "Part 53: PPO in RLHF: The Four Models and the Training Loop",
             "eli5": "A writer drafts, a keeper of the day-one style keeps the writer from wandering off, a grader scores the finished piece, and a guesser predicts the score word by word. Only the writer and the guesser learn.",
             "studyGuideFile": "guides/cmpe258/topics/53-ppo-four-models-and-the-training-loop.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "RLHF and PPO"
@@ -5942,6 +6087,7 @@
             "lectureReference": "Part 63: Top-K Token Distributions, the GPU Bubble, and Rollout Engineering",
             "eli5": "To compare two crowds, you only record the biggest groups and then rescale so the groups add to the whole crowd. You save a lot of paper, but you lose track of the stragglers.",
             "studyGuideFile": "guides/cmpe258/topics/63-top-k-distillation-gpu-bubble-and-rollout-engineering.md",
+            "focus": true,
             "points": 5,
             "module": "m5",
             "topic": "RLHF systems and rollout efficiency"

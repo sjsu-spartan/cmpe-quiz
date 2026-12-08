@@ -212,17 +212,21 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
   const [selectedGroupId, setSelectedGroupId] = useState('');
   const [showIndividualParts, setShowIndividualParts] = useState(false);
   const total = questions.length;
-  const focusCount = useMemo(() => questions.filter((q) => q.focus).length, [questions]);
-  /** Questions in the pre-midterm module's Parts, and its share of the final, for the focus section text. */
-  const preModule = useMemo(() => examModules?.modules.filter((m) => m.phase === 'pre') ?? [], [examModules]);
-  const preWeight = preModule.reduce((a, m) => a + m.weight, 0);
-  const preModuleCount = useMemo(() => {
-    const nums = new Set(preModule.flatMap((m) => m.parts));
-    return questions.filter((q) => {
-      const n = q.lectureReference?.match(/^Part (\d+):/);
-      return !!n && nums.has(parseInt(n[1], 10));
-    }).length;
-  }, [questions, preModule]);
+  /** Focus sets: one shorter review set per exam module that has flagged questions. */
+  const focusModules = useMemo(() => {
+    if (!examModules) return [];
+    return examModules.modules
+      .map((m) => {
+        const nums = new Set(m.parts);
+        const inModule = questions.filter((q) => {
+          const n = q.lectureReference?.match(/^Part (\d+):/);
+          return !!n && nums.has(parseInt(n[1], 10));
+        });
+        const refs = new Set(inModule.filter((q) => q.focus).map((q) => q.lectureReference as string));
+        return { m, focus: inModule.filter((q) => q.focus).length, total: inModule.length, refs: [...refs] };
+      })
+      .filter((x) => x.focus > 0);
+  }, [questions, examModules]);
 
   const coarseGroups = COARSE_GROUPS_BY_COURSE[courseId];
   const partByNum = useMemo(() => {
@@ -344,21 +348,31 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           <p className="mode-subtitle">{total} questions available</p>
         </div>
 
-        {focusCount > 0 && (
+        {focusModules.length > 0 && (
           <div className="mode-section focus-section">
-            <h3 className="mode-section-title">Pre-midterm focus</h3>
+            <h3 className="mode-section-title">Focus sets</h3>
             <p className="mode-section-hint">
-              {focusCount} of {preModuleCount} questions from the pre-midterm module
-              {preWeight > 0 ? `, which is ${Math.round(preWeight * 100)}% of the final` : ''}.
-              Near-duplicates and minor recall items are left out. The full question set is unchanged.
+              A shorter review set for each module: the questions that cover its important concepts, with
+              near-duplicates and low-value items left out. The full question set is unchanged.
             </p>
-            <button
-              className="mode-preset-btn mode-preset-all"
-              onClick={() => onStartQuiz(focusCount, undefined, undefined, shuffle, undefined, 'Pre-midterm focus', true)}
-            >
-              <span className="preset-icon">🎯</span>
-              <span className="preset-label">Start focus set ({focusCount})</span>
-            </button>
+            <div className="focus-list">
+              {focusModules.map(({ m, focus, total: modTotal, refs }) => (
+                <div key={m.id} className="focus-row">
+                  <div className="focus-row-text">
+                    <span className="focus-row-title">Module {m.number}: {m.name}</span>
+                    <span className="focus-row-meta">
+                      {Math.round(m.weight * 100)}% of the final, {m.phase === 'pre' ? 'pre-midterm' : 'post-midterm'}, {focus} of {modTotal} questions
+                    </span>
+                  </div>
+                  <button
+                    className="exam-weight-practice"
+                    onClick={() => onStartQuiz(focus, undefined, undefined, shuffle, refs, `Module ${m.number} focus`, true)}
+                  >
+                    Start ({focus})
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

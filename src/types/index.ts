@@ -10,7 +10,7 @@ export interface Question {
   /** Required for 'mcq'/'tf' questions; the correct option letter. */
   answer?: string;
   explanation?: string;
-  /** True when the question is in the pre-midterm focus set (the shorter review set for Module 1). */
+  /** True when the question is in its module's focus set (the shorter review set). */
   focus?: boolean;
   /** Optional plain-language retelling of the explanation, shown in its own box. */
   eli5?: string;
