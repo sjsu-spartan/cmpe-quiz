@@ -67,6 +67,7 @@
             "explanation": "A detector that predicts no velocity or attributes has $\\text{AVE}$ and $\\text{AAE}$ saturate at the clip ceiling of $1.0$. Their scores then become $0$, which removes $2$ of the $5$ true-positive terms. Because $\\text{mAP}$ matches only by BEV center distance and class, it does not see this loss, so NDS falls below mAP even though detection is unchanged. In the worked example, losing both terms would take NDS from $0.605$ to $0.455$.",
             "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
             "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "3D detection benchmarks and metrics"
@@ -84,6 +85,7 @@
             "explanation": "The deck defines the label as the $z$ coordinate of $X_{\\text{cam}}$, the distance along the optical axis. Euclidean range $\\sqrt{x^2+y^2+z^2}$ is larger for any point off the axis, so using it would not match the depth a network predicts for that pixel. The common mistake is to treat \"distance\" as the straight-line range from the sensor.",
             "lectureReference": "Part 98: LiDAR-to-Depth Ground Truth, Depth Metrics, and Depth to Occupancy",
             "studyGuideFile": "guides/cmpe249/topics/98-lidar-to-depth-ground-truth-depth-metrics-and-depth-to-occupancy.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Projective geometry and depth ground truth"
@@ -154,6 +156,7 @@
             "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
             "eli5": "If you shout at a cliff and hear the echo after 2 seconds, the cliff is only 1 second of sound away.",
             "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "LiDAR time-of-flight sensing"
@@ -288,6 +291,7 @@
             "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
             "eli5": "Each extra pebble thrown at a window makes a hit more likely, but once a hit is almost certain more pebbles add little.",
             "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "LiDAR time-of-flight sensing"
@@ -384,6 +388,7 @@
             "explanation": "A lower IoU threshold suppresses a box even when it overlaps the kept box only a little. That removes more duplicates, but it can also remove a real neighbor that is standing close, such as one of two pedestrians walking side by side. The tempting wrong choice says recall on dense pedestrians improves, but the effect goes the other way. Keeping more duplicates is what a higher threshold does. NMS threshold has no effect on the score filtering step.",
             "lectureReference": "Part 60: PointPillars Loss, Training Loop, and NMS Inference",
             "studyGuideFile": "guides/cmpe249/topics/60-pointpillars-loss-training-and-nms-inference.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -424,6 +429,7 @@
             "lectureReference": "Part 62: 3D Data Representations and LiDAR Detector Families",
             "eli5": "A stencil with fixed holes only works on a paper with a regular grid of dots. A scatter of random dots does not line up with the holes.",
             "studyGuideFile": "guides/cmpe249/topics/62-lidar-3d-representations-and-detector-families.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "3D representations and segmentation losses"
@@ -463,6 +469,7 @@
             "lectureReference": "Part 42: KITTI Coordinate Frames and Calibration Chain",
             "eli5": "A bug that crashes is easy to find. This one gives a clean-looking picture with the dots slightly off, so you may trust it when you should not.",
             "studyGuideFile": "guides/cmpe249/topics/42-kitti-coordinate-frames-calibration.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Projective geometry and depth ground truth"
@@ -520,6 +527,7 @@
             "explanation": "The SSIM term carries alpha/2 = 0.425 because of the factor of one half in the formula, and L1 carries 1 - alpha = 0.15. The tempting 0.85 on (1 - SSIM) forgets the one half. The deck calls the combination heavily SSIM-weighted, which still holds since 0.425 is nearly three times 0.15. The two weights do not sum to 1, which also rules out the equal split.",
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
@@ -540,6 +548,7 @@
             "lectureReference": "Part 12: Why End-to-End Driving Came Back",
             "eli5": "A recipe-free chef may cook better dishes, but nobody can tell what went wrong when one fails. A kitchen with a taste-tester keeps both.",
             "studyGuideFile": "guides/cmpe249/topics/12-why-end-to-end-driving-came-back.md",
+            "focus": true,
             "points": 5,
             "module": "m6",
             "topic": "End-to-end driving and UniAD"
@@ -553,6 +562,7 @@
             "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
             "eli5": "Saying \"I ran fast\" means something different on a short sprint than on a marathon. A score only makes sense once you say which race it came from.",
             "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md",
+            "focus": true,
             "points": 5,
             "module": "m3",
             "topic": "3D detection benchmarks and metrics"
@@ -578,6 +588,7 @@
             "answerText": "905 nm NIR uses silicon APD, SPAD, or SiPM detectors from a mature CMOS-compatible supply chain, so it is low cost and common in ADAS, but it has a lower maximum permissible exposure and more ambient sunlight sensitivity. 1550 nm SWIR uses InGaAs or coherent receivers, allows higher eye-safe transmit power and long range, and is compatible with FMCW, but detector and laser cost and integration complexity are higher. The deck's takeaway is that passenger-car ADAS favors cost and manufacturability (905 nm), while robotaxi and long-range highway systems may justify 1550 nm for range, redundancy, and velocity.\n\nThe two choices are linked by the detector. The wavelength decides which detector family works, and that family decides the cost. The eye-safety limit then decides how much power can be sent, which decides range. A common mistake is to call 1550 nm simply better, when it trades cost for range.",
             "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
             "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "LiDAR time-of-flight sensing"
@@ -653,6 +664,7 @@
             "explanation": "$\\text{RQ} = |TP| / (|TP| + \\tfrac12|FP| + \\tfrac12|FN|)$, which is the F1 score. For $TP = 3$, $FP = 1$, $FN = 2$, precision is 0.75, recall is 0.60, and both routes give about 0.667. RQ therefore measures how well segments are found, without false alarms or misses, and says nothing about how neat the outlines are.",
             "lectureReference": "Part 93: Panoptic Segmentation: Things, Stuff, and Panoptic Quality",
             "studyGuideFile": "guides/cmpe249/topics/93-panoptic-segmentation-things-stuff-and-panoptic-quality.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "Panoptic segmentation and PQ"
@@ -774,6 +786,7 @@
             "explanation": "CenterPoint is anchor-free. It predicts one Gaussian center heatmap per class and reads the box from features at each peak, so it needs no anchor sizes, yaw priors, or IoU matching thresholds. The misconception is that every dense 3D detector must start from pre-drawn box templates. That is a property of anchor-based heads such as PointPillars, which place several class-specific, rotated boxes at every BEV cell. CenterPoint replaces those hand-tuned priors with a Gaussian target radius.",
             "lectureReference": "Part 61: CenterPoint: Heatmap Detection and Box Regression",
             "studyGuideFile": "guides/cmpe249/topics/61-centerpoint-heatmap-and-box-regression.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -791,6 +804,7 @@
             "explanation": "Fusion runs from coarse to fine. It starts at the $1/32$ map and upsamples by $2\\times$ at each stage until it reaches the $1/4$ map. Doing it this way lets the global, blurry features guide the finer ones, with each stage adding the matching-scale Reassemble map. The false version reverses the direction. The decoder produces a dense prediction at high resolution, so it cannot downsample to $1/32$.",
             "lectureReference": "Part 65: DPT: Vision Transformer for Dense Prediction",
             "studyGuideFile": "guides/cmpe249/topics/65-dpt-vision-transformer-for-dense-prediction.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Visual foundation models for depth"
@@ -808,6 +822,7 @@
             "explanation": "Map, motion, occupancy, and planning heads share BEV features, and auxiliary task losses shape those features. A head can therefore help planning through the shared features without sitting in the planning path. The deck's takeaway is that an output absent from the planning path does not mean the module was useless in training.",
             "lectureReference": "Part 100: Planning Action Distributions: Regression Averaging, Vocabulary Scoring, and Diffusion Training",
             "studyGuideFile": "guides/cmpe249/topics/100-planning-action-distributions-regression-vocabulary-and-diffusion.md",
+            "focus": true,
             "points": 2,
             "module": "m6",
             "topic": "Post-UniAD planning paradigms"
@@ -826,6 +841,7 @@
             "lectureReference": "Part 14: LLM-Style Architectures in Autonomous Driving (Waymo EMMA, MindVLA)",
             "eli5": "A student who practices reading maps, counting cars, and planning routes in one notebook gets better at all three, because the skills overlap.",
             "studyGuideFile": "guides/cmpe249/topics/14-llm-style-architectures-emma-mindvla.md",
+            "focus": true,
             "points": 2,
             "module": "m6",
             "topic": "Multimodal LLM and VLA driving"
@@ -1084,6 +1100,7 @@
             "explanation": "Homogeneous representation packs affine rotation-plus-translation into a single $4 \\times 4$ matrix, allowing $P_2 R_{0,\\text{rect}} T_{\\text{velo}}^{\\text{cam}}$ to be pre-multiplied into one $3 \\times 4$ matrix. The tempting claim that it removes the depth division is wrong. The division by $z'$ still happens at the end. The fourth entry is a constant 1 and does not hold intensity.",
             "lectureReference": "Part 42: KITTI Coordinate Frames and Calibration Chain",
             "studyGuideFile": "guides/cmpe249/topics/42-kitti-coordinate-frames-calibration.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Projective geometry and depth ground truth"
@@ -1220,6 +1237,7 @@
             "lectureReference": "Part 65: DPT: Vision Transformer for Dense Prediction",
             "eli5": "In a ViT everyone in the room can talk to everyone at once. In a CNN, a message passes only to neighbors and takes many rounds to cross the room.",
             "studyGuideFile": "guides/cmpe249/topics/65-dpt-vision-transformer-for-dense-prediction.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Visual foundation models for depth"
@@ -1238,6 +1256,7 @@
             "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks",
             "eli5": "Li Auto kept the old reliable driver in the seat and added two helpers beside it, instead of firing the driver.",
             "studyGuideFile": "guides/cmpe249/topics/86-industry-shift-to-end-to-end-and-vla-stacks.md",
+            "focus": true,
             "points": 2,
             "module": "m6",
             "topic": "End-to-end driving and UniAD"
@@ -1328,6 +1347,7 @@
             "lectureReference": "Part 79: MonoScene (FLoSP) and TPVFormer (Tri-Perspective View)",
             "eli5": "To describe one spot, you add up the clues from the top map, the side map, and the front map instead of multiplying them.",
             "studyGuideFile": "guides/cmpe249/topics/79-monoscene-flosp-and-tpvformer-tri-perspective-memory.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "3D occupancy networks"
@@ -1346,6 +1366,7 @@
             "lectureReference": "Part 77: BEV Error Sources, Depth Supervision, and Camera-LiDAR Fusion",
             "eli5": "Adding a second flashlight to a room that is already bright barely helps. It helps in the dark corners.",
             "studyGuideFile": "guides/cmpe249/topics/77-bev-error-sources-depth-supervision-and-camera-lidar-fusion.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "Multi-camera BEV paradigms"
@@ -1417,6 +1438,7 @@
             "lectureReference": "Part 96: VoxelNet and SECOND: Voxel Feature Encoding and Sparse 3D Convolution",
             "eli5": "Each student keeps their own notes and also gets a copy of the class summary stapled to them, instead of handing in the notes and keeping only the summary.",
             "studyGuideFile": "guides/cmpe249/topics/96-voxelnet-and-second-voxel-feature-encoding-and-sparse-convolution.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -1443,6 +1465,7 @@
             "explanation": "Auxiliary heads give extra training signal that regularizes the shared representation, without breaking the single-network inference path. The tempting wrong idea is that these heads feed boxes into the planner. They do not, since in a monolithic stack they only shape the backbone during training. Blocking planning gradients from the visual encoder would defeat end-to-end training, and replacing gradient descent with rule search or turning trajectories into pixels has nothing to do with them.",
             "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs",
             "studyGuideFile": "guides/cmpe249/topics/87-four-driving-stack-paradigms-and-e2e-tradeoffs.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "End-to-end driving and UniAD"
@@ -1482,6 +1505,7 @@
             "explanation": "A dense voxel grid has $N_x \\times N_y \\times N_z$ cells, so doubling the resolution in all three directions multiplies the memory by $2^3 = 8$. That is why practical detectors use sparse convolutions. Pillars and the BEV grid have one vertical cell, so memory grows only with the two horizontal dimensions. The range image is a 2D matrix, so it does not have a third axis to multiply.",
             "lectureReference": "Part 62: 3D Data Representations and LiDAR Detector Families",
             "studyGuideFile": "guides/cmpe249/topics/62-lidar-3d-representations-and-detector-families.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "3D representations and segmentation losses"
@@ -1599,6 +1623,7 @@
             "lectureReference": "Part 57: PointPillars: Pillarization and the Pillar Feature Net",
             "eli5": "It is like an egg carton with a fixed number of slots. Every carton has the same shape so machines can handle it, extra eggs are left out, and empty slots stay empty.",
             "studyGuideFile": "guides/cmpe249/topics/57-pointpillars-pillarization-and-pfn.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -1637,6 +1662,7 @@
             "explanation": "Point-wise semantic segmentation labels what each observed point is, so it is good for static scene understanding. That serves HD maps, drivable surfaces, and static masks. The tempting wrong pick is direct cost-map planning with occlusion, but segmentation does not mark free space or hidden regions. Identity tracking needs object states over time, and counting overlapping vehicles needs instance IDs, which plain semantic labels lack.",
             "lectureReference": "Part 84: Choosing a Perception Output: Detection, Segmentation, Panoptic, Occupancy, and Method Maturity",
             "studyGuideFile": "guides/cmpe249/topics/84-choosing-perception-outputs-and-method-maturity.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "Panoptic segmentation and PQ"
@@ -1728,6 +1754,7 @@
             "lectureReference": "Part 62: 3D Data Representations and LiDAR Detector Families",
             "eli5": "A pillar is a quick one-line summary of a tall building. A voxel grid is a floor-by-floor plan. The plan is more detailed but takes much more paper.",
             "studyGuideFile": "guides/cmpe249/topics/62-lidar-3d-representations-and-detector-families.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "3D representations and segmentation losses"
@@ -1741,6 +1768,7 @@
             "lectureReference": "Part 61: CenterPoint: Heatmap Detection and Box Regression",
             "eli5": "Marking a lost hiker's location with a single pin makes any search a hair to the side count as wrong. Shading a soft area around the pin lets nearby guesses count as nearly right.",
             "studyGuideFile": "guides/cmpe249/topics/61-centerpoint-heatmap-and-box-regression.md",
+            "focus": true,
             "points": 5,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -1754,6 +1782,7 @@
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "eli5": "A photo of a dollhouse taken up close looks like a photo of a real house taken from far away. You need a ruler in the picture to know which is which.",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
@@ -1830,6 +1859,7 @@
             "lectureReference": "Part 66: Depth Foundation Models: Losses, Data, and Metric Depth",
             "eli5": "Measuring a room in feet or in meters gives different numbers, but the room has the same shape. Converting the units first removes the difference.",
             "studyGuideFile": "guides/cmpe249/topics/66-depth-foundation-models-losses-data-and-metric-depth.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Visual foundation models for depth"
@@ -1952,6 +1982,7 @@
             "explanation": "A dense heatmap does not fire on one cell. Several neighboring cells around a center activate, and each gives a candidate box, so the output has overlapping duplicates. The detector decodes the top-$K$ peaks and uses NMS to remove them. The detectors that avoid NMS are the query-based ones, where one-to-one matching teaches the network to emit a single box per object.",
             "lectureReference": "Part 72: DETR3D: Sparse 3D Object Queries",
             "studyGuideFile": "guides/cmpe249/topics/72-detr3d-sparse-3d-object-queries.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "Multi-camera BEV paradigms"
@@ -2006,6 +2037,7 @@
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "eli5": "Smooth a wall with a trowel, but leave the crease where two walls meet.",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
@@ -2032,6 +2064,7 @@
             "explanation": "PETR back-projects each pixel across a set of discrete depth hypotheses using the intrinsics and extrinsics, and does this without LiDAR. The tempting wrong choice is a static lookup table of 3D coordinates, which sounds cheaper, but a fixed table ignores the calibration of each camera, so the 3D coordinates would be wrong for any rig that differs from the table. LiDAR point clouds and optical flow are not used for the coordinates.",
             "lectureReference": "Part 74: PETR and StreamPETR: Position Embedding and Temporal Memory",
             "studyGuideFile": "guides/cmpe249/topics/74-petr-and-streampetr-position-embedding-and-temporal-memory.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "Multi-camera BEV paradigms"
@@ -2071,6 +2104,7 @@
             "explanation": "TransFuser decodes 4 waypoints via a GRU tracked by PID and regularizes the shared network with L1 plus auxiliary depth, semantic, and detection losses. The AgentRNN heatmap design is ChauffeurNet. Bicycle-model sampling with max-margin loss is ST-P3. A diffusion action expert with language cross-entropy belongs to later VLA-style systems.",
             "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)",
             "studyGuideFile": "guides/cmpe249/topics/88-early-end-to-end-driving-2018-to-2022.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "End-to-end driving and UniAD"
@@ -2091,6 +2125,7 @@
             "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
             "eli5": "Two drawings of a shape overlap in some area. IoU asks how big the shared part is compared with everything either drawing covers.",
             "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "3D detection benchmarks and metrics"
@@ -2186,6 +2221,7 @@
             "explanation": "KITTI requires $\\text{IoU} \\ge 0.7$ for cars, so the predicted 3D box must overlap the true one tightly in position, size, and yaw. The tempting wrong choice of $0.5$ is the cutoff for pedestrians and cyclists, which are smaller and harder to localize. A value of $0.25$ is not used by KITTI, and $0.9$ would be stricter than any threshold this benchmark applies.",
             "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
             "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "3D detection benchmarks and metrics"
@@ -2205,6 +2241,7 @@
             "explanation": "The deck gives $x = R\\cos\\theta\\cos\\varphi$, $y = R\\cos\\theta\\sin\\varphi$, and $z = R\\sin\\theta$. The cosine of elevation first projects the ray onto the horizontal plane, and the sine of azimuth then takes the sideways part. The expression with $\\cos\\varphi$ is the $x$ coordinate and the one with only $\\sin\\theta$ is the $z$ coordinate. The option with $\\sin\\theta\\sin\\varphi$ mixes the vertical and horizontal parts.",
             "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
             "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "LiDAR time-of-flight sensing"
@@ -2303,6 +2340,7 @@
             "lectureReference": "Part 93: Panoptic Segmentation: Things, Stuff, and Panoptic Quality",
             "eli5": "If two non-overlapping stickers each had to cover more than half of the same spot, they would not both fit, so at most one sticker can claim it.",
             "studyGuideFile": "guides/cmpe249/topics/93-panoptic-segmentation-things-stuff-and-panoptic-quality.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "Panoptic segmentation and PQ"
@@ -2417,6 +2455,7 @@
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "eli5": "A toy town seen from close up looks the same as a real town seen from far away, so the photos alone cannot tell you the real size.",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
@@ -2435,6 +2474,7 @@
             "lectureReference": "Part 78: Semantic Occupancy: Definition and Label Generation",
             "eli5": "A weather map should show \"no data\" over a region with no sensors, not \"clear skies.\"",
             "studyGuideFile": "guides/cmpe249/topics/78-semantic-occupancy-definition-and-label-generation.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "3D occupancy networks"
@@ -2522,6 +2562,7 @@
             "explanation": "This is the deck's definition: the overlap (TP) divided by the union of the predicted and true point sets. FP and FN both sit in the denominator, so over-labeling a class and missing points of a class each lower the score. A common mistake is to think only misses matter, which would turn IoU into recall.",
             "lectureReference": "Part 95: LiDAR Segmentation: mIoU, Class Imbalance, and Loss Functions",
             "studyGuideFile": "guides/cmpe249/topics/95-lidar-segmentation-metrics-and-losses.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "3D representations and segmentation losses"
@@ -2557,6 +2598,7 @@
             "lectureReference": "Part 42: KITTI Coordinate Frames and Calibration Chain",
             "eli5": "Rotating a point is a multiply, but sliding it is an add. The extra 1 turns the add into a multiply too, so every step becomes the same kind of move and you can combine them into one.",
             "studyGuideFile": "guides/cmpe249/topics/42-kitti-coordinate-frames-calibration.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Projective geometry and depth ground truth"
@@ -2574,6 +2616,7 @@
             "explanation": "Robotics VLA and driving research share four pillars: reusable representations, action tokens, world models, and simulation-to-real transfer. The goal behind them is generalist embodied intelligence. Both fields want one model whose skills carry across tasks and bodies, and each pillar serves that aim. The common mistake is to treat driving and robotics as separate research areas with separate tools.",
             "lectureReference": "Part 16: Driving as Vision-Language-Action (VLA), and VLA + Robotics",
             "studyGuideFile": "guides/cmpe249/topics/16-driving-as-vla-and-vla-robotics.md",
+            "focus": true,
             "points": 2,
             "module": "m6",
             "topic": "Multimodal LLM and VLA driving"
@@ -2677,6 +2720,7 @@
             "explanation": "KITTI requires $\\text{IoU} \\ge 0.7$ for cars, so the predicted 3D box must overlap the true one tightly in position, size, and yaw. The tempting wrong choice of $0.5$ is the cutoff for pedestrians and cyclists, which are smaller and harder to localize. A value of $0.25$ is not used by KITTI, and $0.9$ would be stricter than any threshold this benchmark applies.",
             "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
             "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "3D detection benchmarks and metrics"
@@ -2696,6 +2740,7 @@
             "explanation": "The deck gives $x = R\\cos\\theta\\cos\\varphi$, $y = R\\cos\\theta\\sin\\varphi$, and $z = R\\sin\\theta$. The cosine of elevation first projects the ray onto the horizontal plane, and the sine of azimuth then takes the sideways part. The expression with $\\cos\\varphi$ is the $x$ coordinate and the one with only $\\sin\\theta$ is the $z$ coordinate. The option with $\\sin\\theta\\sin\\varphi$ mixes the vertical and horizontal parts.",
             "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
             "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "LiDAR time-of-flight sensing"
@@ -2851,6 +2896,7 @@
             "lectureReference": "Part 62: 3D Data Representations and LiDAR Detector Families",
             "eli5": "A photo tells you which direction something is in, but not how far. It is like pointing at a star and not knowing its distance.",
             "studyGuideFile": "guides/cmpe249/topics/62-lidar-3d-representations-and-detector-families.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "3D representations and segmentation losses"
@@ -2870,6 +2916,7 @@
             "explanation": "Relative depth has no units, so something external must supply the scale. The three sources are camera intrinsics such as focal length, sparse LiDAR points, and multi-view geometry. The tempting wrong choices list training or architecture quantities, such as batch normalization statistics, EMA momentum, or token counts. These are internal settings of the network and carry no information about real meters.",
             "lectureReference": "Part 66: Depth Foundation Models: Losses, Data, and Metric Depth",
             "studyGuideFile": "guides/cmpe249/topics/66-depth-foundation-models-losses-data-and-metric-depth.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Visual foundation models for depth"
@@ -2928,6 +2975,7 @@
             "lectureReference": "Part 65: DPT: Vision Transformer for Dense Prediction",
             "eli5": "A photo is cut into stickers and each is read by all the others. The stickers are then laid back on several grids, from blurry and wide to sharp and fine, and merged until the picture is rebuilt at full detail.",
             "studyGuideFile": "guides/cmpe249/topics/65-dpt-vision-transformer-for-dense-prediction.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "Visual foundation models for depth"
@@ -3057,6 +3105,7 @@
             "lectureReference": "Part 62: 3D Data Representations and LiDAR Detector Families",
             "eli5": "Squash a stack of pancakes into one flat sheet and you can use a regular rolling pin. The tall stack would need a different tool.",
             "studyGuideFile": "guides/cmpe249/topics/62-lidar-3d-representations-and-detector-families.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "3D representations and segmentation losses"
@@ -3074,6 +3123,7 @@
             "explanation": "Fusion runs from coarse to fine. It starts at the $1/32$ map and upsamples by $2\\times$ at each stage until it reaches the $1/4$ map. Doing it this way lets the global, blurry features guide the finer ones, with each stage adding the matching-scale Reassemble map. The false version reverses the direction. The decoder produces a dense prediction at high resolution, so it cannot downsample to $1/32$.",
             "lectureReference": "Part 65: DPT: Vision Transformer for Dense Prediction",
             "studyGuideFile": "guides/cmpe249/topics/65-dpt-vision-transformer-for-dense-prediction.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Visual foundation models for depth"
@@ -3091,6 +3141,7 @@
             "explanation": "A detector that predicts no velocity or attributes has $\\text{AVE}$ and $\\text{AAE}$ saturate at the clip ceiling of $1.0$. Their scores then become $0$, which removes $2$ of the $5$ true-positive terms. Because $\\text{mAP}$ matches only by BEV center distance and class, it does not see this loss, so NDS falls below mAP even though detection is unchanged. In the worked example, losing both terms would take NDS from $0.605$ to $0.455$.",
             "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
             "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "3D detection benchmarks and metrics"
@@ -3160,6 +3211,7 @@
             "explanation": "The ratio is $25/20 = 1.25$. The test is strict ($< 1.25 $), so the pixel fails $\\delta_1$. It passes $\\delta_2$, since $1.25 < 1.5625$, and also $\\delta_3$. The slip is to read the test as \"at most 1.25\", but a ratio of exactly 1.25 sits on the boundary and is rejected.",
             "lectureReference": "Part 98: LiDAR-to-Depth Ground Truth, Depth Metrics, and Depth to Occupancy",
             "studyGuideFile": "guides/cmpe249/topics/98-lidar-to-depth-ground-truth-depth-metrics-and-depth-to-occupancy.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Projective geometry and depth ground truth"
@@ -3203,6 +3255,7 @@
             "explanation": "The four categories are object boxes, vector maps, occupancy, and flow or future occupancy. Together they cover agents, road topology, free space, and dynamics. The tempting wrong choice, 2D boxes, keypoints, depth maps, and optical flow, are image-level outputs, not scene-level categories. The list of RGB frames, LiDAR intensity, radar cross-section, and GPS pose names raw sensor inputs, and the classifier logits list names detector internals.",
             "lectureReference": "Part 11: BEV as a Representation Layer (Design-Space Tradeoffs)",
             "studyGuideFile": "guides/cmpe249/topics/11-bev-as-representation-layer.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "Multi-camera BEV paradigms"
@@ -3222,6 +3275,7 @@
             "explanation": "$\\text{mAPH}$ weights each true positive by how accurate its heading is, so a box that points the wrong way, such as a $180^\\circ$ flip, earns little credit even if it overlaps well. The tempting wrong choice is the Easy, Moderate, and Hard tiers, which belong to KITTI. Waymo uses $\\text{L1}$ and $\\text{L2}$ levels instead. Forty-point recall integration is also a KITTI detail, and BEV center-distance matching is the nuScenes rule.",
             "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
             "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "3D detection benchmarks and metrics"
@@ -3318,6 +3372,7 @@
             "explanation": "Road is amorphous and uncounted, so it is stuff. Pedestrians, cyclists, and cones are countable things. The tempting wrong picks are the objects that are small or static, such as the traffic cone, but what matters is whether you can count individual items. A cone can be counted, so it is a thing.",
             "lectureReference": "Part 93: Panoptic Segmentation: Things, Stuff, and Panoptic Quality",
             "studyGuideFile": "guides/cmpe249/topics/93-panoptic-segmentation-things-stuff-and-panoptic-quality.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "Panoptic segmentation and PQ"
@@ -3377,6 +3432,7 @@
             "explanation": "Underneath the primary end-to-end neural engine, FSD v12 to v14 keeps a modular safety structure with a separate occupancy network and vector lane networks. These supply structured inputs and guardrails, so it is a hybrid. The tempting wrong choice, switching between a C++ stack on highways and a black box in parking lots, invents a mode split that the note does not describe. The options with cloud planning or simulation-only neural inference contradict the local onboard design.",
             "lectureReference": "Part 12: Why End-to-End Driving Came Back",
             "studyGuideFile": "guides/cmpe249/topics/12-why-end-to-end-driving-came-back.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "End-to-end driving and UniAD"
@@ -3487,6 +3543,7 @@
             "lectureReference": "Part 12: Why End-to-End Driving Came Back",
             "eli5": "First each student gets separate grades. Next the grades count only if they help the team win. Finally only the team result is scored.",
             "studyGuideFile": "guides/cmpe249/topics/12-why-end-to-end-driving-came-back.md",
+            "focus": true,
             "points": 5,
             "module": "m6",
             "topic": "End-to-end driving and UniAD"
@@ -3500,6 +3557,7 @@
             "lectureReference": "Part 58: PointPillars BEV Backbone and Anchor Head",
             "eli5": "Each cell holds a few pre-cut paper templates in typical sizes and two turns. The network only says how to nudge and resize a template to fit the real object, instead of drawing the box from scratch.",
             "studyGuideFile": "guides/cmpe249/topics/58-pointpillars-bev-backbone-and-anchor-head.md",
+            "focus": true,
             "points": 5,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -3513,6 +3571,7 @@
             "lectureReference": "Part 93: Panoptic Segmentation: Things, Stuff, and Panoptic Quality",
             "eli5": "One grade says how neatly you colored the shapes you found, and the other says how many of the real shapes you found without inventing extras.",
             "studyGuideFile": "guides/cmpe249/topics/93-panoptic-segmentation-things-stuff-and-panoptic-quality.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "Panoptic segmentation and PQ"
@@ -3572,6 +3631,7 @@
             "lectureReference": "Part 61: CenterPoint: Heatmap Detection and Box Regression",
             "eli5": "Hitting the bullseye ring next to the exact center still counts as nearly right. Hitting the far side of the target board counts as a real miss.",
             "studyGuideFile": "guides/cmpe249/topics/61-centerpoint-heatmap-and-box-regression.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -3659,6 +3719,7 @@
             "explanation": "The anchor footprint diagonal $d_a = \\sqrt{l_a^2 + w_a^2}$ measures how large the anchor is on the ground plane. Dividing the center offset by it gives a dimensionless residual. For the example car anchor, $d_a \\approx 4.2154\\text{ m}$, so an offset of $0.8\\text{ m}$ gives $t_x \\approx 0.1898$. A common slip is to normalize by length alone, which would make the target depend on the anchor orientation.",
             "lectureReference": "Part 59: Anchor Target Assignment and Residual Box Coding",
             "studyGuideFile": "guides/cmpe249/topics/59-anchor-target-assignment-and-residual-box-coding.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -3710,6 +3771,7 @@
             "explanation": "PoseNet takes the target frame and a source frame stacked as 6 channels (two RGB images) and predicts the relative 6-DoF pose between them. There is no world map in the method. A single frame cannot give relative motion, so the second image is required. Confusing relative pose with absolute localization is the common mistake.",
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
@@ -3727,6 +3789,7 @@
             "explanation": "This is the contrast stated on the X-Mind slide. X-World generates observations for a simulator, used for development and evaluation, while X-Mind supplies a compact predicted future that the planner reads. The two mark different roles for generative models, so one should not be mistaken for the other.",
             "lectureReference": "Part 102: Driving World Models, Simulators, and the Onboard Latency Budget",
             "studyGuideFile": "guides/cmpe249/topics/102-driving-world-models-simulators-and-onboard-latency-budget.md",
+            "focus": true,
             "points": 2,
             "module": "m6",
             "topic": "Multimodal LLM and VLA driving"
@@ -3745,6 +3808,7 @@
             "lectureReference": "Part 83: Efficient Occupancy: Lift-Splat Occupancy, BEVDet-Occ, FlashOcc, and PanoOcc",
             "eli5": "Squashing a stack of pancakes flat into one thick pancake loses the layers. You can only get them back if the stack was written down in the thickness.",
             "studyGuideFile": "guides/cmpe249/topics/83-efficient-occupancy-lift-splat-bevdet-occ-flashocc-and-panoocc.md",
+            "focus": true,
             "points": 2,
             "module": "m5",
             "topic": "3D occupancy networks"
@@ -3867,6 +3931,7 @@
             "lectureReference": "Part 16: Driving as Vision-Language-Action (VLA), and VLA + Robotics",
             "eli5": "The rule is like the sign on the road. Seeing the sign is one job, reading what it says is another, and braking is a third.",
             "studyGuideFile": "guides/cmpe249/topics/16-driving-as-vla-and-vla-robotics.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "Multimodal LLM and VLA driving"
@@ -3943,6 +4008,7 @@
             "explanation": "nuScenes averages precision over center-distance cutoffs of $0.5$, $1$, $2$, and $4\\text{ m}$ in the BEV plane. The tempting wrong choice with $0.1$ to $1.0\\text{ m}$ is too tight, and the other two sets run to $5\\text{ m}$ or $16\\text{ m}$, which are looser than the benchmark uses. Using several cutoffs rewards detectors that are close and also those that are very close.",
             "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
             "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "3D detection benchmarks and metrics"
@@ -3962,6 +4028,7 @@
             "explanation": "The mask uses a strict inequality between the warped and unwarped minima, so a tie gives mu = 0. With a static camera the warp changes nothing and depth cannot affect it, so these pixels carry no depth signal and should add nothing. The claim that equal errors keep the pixel reads the inequality as non-strict. The mask has no absolute error threshold such as 0.05, so a low error alone does not keep a pixel.",
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
@@ -4000,6 +4067,7 @@
             "explanation": "The threshold is $1.25^k$, which grows with $k$, so a pixel that passes the tight test also passes the looser ones, and $\\delta_1 \\le \\delta_2 \\le \\delta_3$. The claim that they are disjoint bins is the tempting mistake, since each is a cumulative count. The largest $k$ is the loosest test and not the strictest. All three use the same valid pixels.",
             "lectureReference": "Part 98: LiDAR-to-Depth Ground Truth, Depth Metrics, and Depth to Occupancy",
             "studyGuideFile": "guides/cmpe249/topics/98-lidar-to-depth-ground-truth-depth-metrics-and-depth-to-occupancy.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Projective geometry and depth ground truth"
@@ -4019,6 +4087,7 @@
             "explanation": "When a predicted box does not overlap the target at all, the IoU is zero and gives no direction, so the $L_1$ distance still tells the match how far off the box is. The IoU term adds scale invariance, so large objects do not dominate the error. The tempting wrong choice is that $L_1$ handles classification and IoU handles velocity, which assigns the wrong jobs. Classification is its own cross-entropy term, and velocity is not in the matching cost.",
             "lectureReference": "Part 73: Hungarian Matching: Training Without NMS",
             "studyGuideFile": "guides/cmpe249/topics/73-hungarian-matching-training-without-nms.md",
+            "focus": true,
             "points": 4,
             "module": "m5",
             "topic": "Multi-camera BEV paradigms"
@@ -4039,6 +4108,7 @@
             "lectureReference": "Part 84: Choosing a Perception Output: Detection, Segmentation, Panoptic, Occupancy, and Method Maturity",
             "eli5": "Looking at a bridge from straight above, you cannot tell whether a truck fits under it. You need the side view.",
             "studyGuideFile": "guides/cmpe249/topics/84-choosing-perception-outputs-and-method-maturity.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "Panoptic segmentation and PQ"
@@ -4059,6 +4129,7 @@
             "lectureReference": "Part 67: Driving Stack: Depth to Occupancy, Tesla Public Stack, and Research Strategy",
             "eli5": "Shine a flashlight at a wall. The lit path is clear, the spot on the wall is solid, and the dark space behind the wall is a question mark.",
             "studyGuideFile": "guides/cmpe249/topics/67-driving-stack-tesla-public-stack-and-research-strategy.md",
+            "focus": true,
             "points": 5,
             "module": "m5",
             "topic": "3D occupancy networks"
@@ -4098,6 +4169,7 @@
             "lectureReference": "Part 66: Depth Foundation Models: Losses, Data, and Metric Depth",
             "eli5": "The model learns which things are nearer and which are farther, like a map with no scale bar. A ruler, such as the camera's focal length or a few LiDAR hits, tells you how many meters each step is.",
             "studyGuideFile": "guides/cmpe249/topics/66-depth-foundation-models-losses-data-and-metric-depth.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "Visual foundation models for depth"
@@ -4157,6 +4229,7 @@
             "lectureReference": "Part 57: PointPillars: Pillarization and the Pillar Feature Net",
             "eli5": "A pillar is like a whole stack of pancakes described by one note. A voxel grid writes a separate note for each pancake, so it knows more about each level.",
             "studyGuideFile": "guides/cmpe249/topics/57-pointpillars-pillarization-and-pfn.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -4193,6 +4266,7 @@
             "explanation": "It applies the calibrated rigid-body rotation and translation between the roof-mounted Velodyne and reference camera 0. The output is still the unrectified camera 0 frame, so `R0_rect` and `P2` come after it. The tempting mistake is to think this one matrix already gives image pixels. It only changes the frame of the 3D point and never touches the image plane.",
             "lectureReference": "Part 42: KITTI Coordinate Frames and Calibration Chain",
             "studyGuideFile": "guides/cmpe249/topics/42-kitti-coordinate-frames-calibration.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Projective geometry and depth ground truth"
@@ -4297,6 +4371,7 @@
             "explanation": "A language model learns patterns of text, so a fluent and confident answer says nothing about turning radius, braking distance, 3D geometry, or collision clearance. Language priors are not physical guarantees, and that is why grounding language, geometry, dynamics, and safety together is the next frontier. The misconception is that a convincing explanation implies a physically feasible plan. Fluency and feasibility are separate properties.",
             "lectureReference": "Part 15: Why LLM Maturity Changed Autonomous Driving (Scale, Reasoning, Interfaces, Data Engines, Agents)",
             "studyGuideFile": "guides/cmpe249/topics/15-why-llm-maturity-changed-av.md",
+            "focus": true,
             "points": 2,
             "module": "m6",
             "topic": "Multimodal LLM and VLA driving"
@@ -4377,6 +4452,7 @@
             "explanation": "The deck places SfMLearner and Monodepth2 as the self-supervised video generation, trained without depth labels. Eigen and AdaBins use direct supervision such as LiDAR. MiDaS and DPT are zero-shot relative models. ZoeDepth and Depth Pro are zero-shot metric. Pairs from the other groups are tempting because they are also well-known depth models, but they are trained differently.",
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
@@ -4396,6 +4472,7 @@
             "explanation": "The deck says noise levels index generation while waypoint timestamps index future driving, so k is the noise level and says how corrupted the training trajectory is. The waypoint timestamp reading is the tempting mistake, since both are indices, but they are different axes. Every waypoint of a flattened trajectory shares the same k in one training pair. It is not a network layer or a camera frame.",
             "lectureReference": "Part 100: Planning Action Distributions: Regression Averaging, Vocabulary Scoring, and Diffusion Training",
             "studyGuideFile": "guides/cmpe249/topics/100-planning-action-distributions-regression-vocabulary-and-diffusion.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "Post-UniAD planning paradigms"
@@ -4416,6 +4493,7 @@
             "lectureReference": "Part 57: PointPillars: Pillarization and the Pillar Feature Net",
             "eli5": "It is like an egg carton with a fixed number of slots. Every carton has the same shape so machines can handle it, extra eggs are left out, and empty slots stay empty.",
             "studyGuideFile": "guides/cmpe249/topics/57-pointpillars-pillarization-and-pfn.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -4660,6 +4738,7 @@
             "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
             "eli5": "The LiDAR times an echo with a very fast stopwatch. If the stopwatch is off by a tiny bit, the distance is off by a lot, because light moves so quickly.",
             "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
+            "focus": true,
             "points": 5,
             "module": "m2",
             "topic": "LiDAR time-of-flight sensing"
@@ -4686,6 +4765,7 @@
             "lectureReference": "Part 98: LiDAR-to-Depth Ground Truth, Depth Metrics, and Depth to Occupancy",
             "eli5": "A teacher grades only the answers a student wrote down, not the blank lines, because grading blanks would reward or punish guesses.",
             "studyGuideFile": "guides/cmpe249/topics/98-lidar-to-depth-ground-truth-depth-metrics-and-depth-to-occupancy.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "Projective geometry and depth ground truth"
@@ -4744,6 +4824,7 @@
             "explanation": "This is the random sampling step on the deck's page 22. A voxel with more than T points keeps only T chosen at random, which bounds the work and the tensor size per voxel. Voxels with fewer than T points are not sampled down, so they keep every point. A common mistake is to think T is padded up or that every voxel is cut to exactly T.",
             "lectureReference": "Part 96: VoxelNet and SECOND: Voxel Feature Encoding and Sparse 3D Convolution",
             "studyGuideFile": "guides/cmpe249/topics/96-voxelnet-and-second-voxel-feature-encoding-and-sparse-convolution.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -4830,6 +4911,7 @@
             "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
             "eli5": "Timing the echo is easy. Aiming a flashlight quickly at thousands of spots without blinding anyone is the hard part.",
             "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "LiDAR time-of-flight sensing"
@@ -5022,6 +5104,7 @@
             "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
             "eli5": "Each extra pebble thrown at a window makes a hit more likely, but once a hit is almost certain more pebbles add little.",
             "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "LiDAR time-of-flight sensing"
@@ -5042,6 +5125,7 @@
             "lectureReference": "Part 42: KITTI Coordinate Frames and Calibration Chain",
             "eli5": "A camera only sees what is in front of it. Without this check, things behind you get drawn into the picture as if they were ahead.",
             "studyGuideFile": "guides/cmpe249/topics/42-kitti-coordinate-frames-calibration.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Projective geometry and depth ground truth"
@@ -5080,6 +5164,7 @@
             "explanation": "nuScenes averages precision over center-distance cutoffs of $0.5$, $1$, $2$, and $4\\text{ m}$ in the BEV plane. The tempting wrong choice with $0.1$ to $1.0\\text{ m}$ is too tight, and the other two sets run to $5\\text{ m}$ or $16\\text{ m}$, which are looser than the benchmark uses. Using several cutoffs rewards detectors that are close and also those that are very close.",
             "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
             "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "3D detection benchmarks and metrics"
@@ -5198,6 +5283,7 @@
             "explanation": "DPT taps tokens at four intermediate Transformer stages, so it can build a four-level pyramid that runs from early fine-detail layers to deep semantic layers. Each tapped stage goes to its own Reassemble module, so four stages give four scales: $1/4$, $1/8$, $1/16$, and $1/32$. The tempting wrong choice of three or two would give too few scales for that pyramid.",
             "lectureReference": "Part 65: DPT: Vision Transformer for Dense Prediction",
             "studyGuideFile": "guides/cmpe249/topics/65-dpt-vision-transformer-for-dense-prediction.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Visual foundation models for depth"
@@ -5217,6 +5303,7 @@
             "explanation": "After scatter, the feature map is a 2D image, so standard 2D convolutions replace costly 3D convolutions over voxels. That change in operator is the main saving. Dropping intensity or batch normalization changes little by comparison. An anchor-free heatmap head is also not the reason, since this part of PointPillars uses an anchor-based head.",
             "lectureReference": "Part 57: PointPillars: Pillarization and the Pillar Feature Net",
             "studyGuideFile": "guides/cmpe249/topics/57-pointpillars-pillarization-and-pfn.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -5248,6 +5335,7 @@
             "answerText": "RT-2 turns robotic actions into discrete tokens so web-scale visual-language knowledge transfers directly to robotic control. Open X-Embodiment (RT-X) standardizes demonstration datasets across diverse robot embodiments to enable transferable generalist policies. OpenVLA is an open-source 7B-parameter VLA model pretrained on 970k real-world demonstrations from Open X-Embodiment that supports fine-tuning to new robot setups. Together with autonomous driving, these efforts converge on a shared frontier of reusable representations, action tokens, world models, and simulation-to-real transfer aimed at generalist embodied intelligence.\n\nThe three differ by kind. RT-2 is a model idea (actions as tokens). RT-X is a data and policy effort that pools demonstrations from many robots. OpenVLA is an open model that is pretrained on that data and then fine-tuned. A common mistake is to treat all three as one system. Driving connects because it needs the same ingredients: action tokens, reusable representations, and world models.",
             "lectureReference": "Part 16: Driving as Vision-Language-Action (VLA), and VLA + Robotics",
             "studyGuideFile": "guides/cmpe249/topics/16-driving-as-vla-and-vla-robotics.md",
+            "focus": true,
             "points": 5,
             "module": "m6",
             "topic": "Multimodal LLM and VLA driving"
@@ -5261,6 +5349,7 @@
             "lectureReference": "Part 60: PointPillars Loss, Training Loop, and NMS Inference",
             "eli5": "A classroom has ninety-nine students who already know the answer and one who is stuck. Focal loss lowers the volume of the ones who know it, so the teacher can hear the one who needs help.",
             "studyGuideFile": "guides/cmpe249/topics/60-pointpillars-loss-training-and-nms-inference.md",
+            "focus": true,
             "points": 5,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -5369,6 +5458,7 @@
             "explanation": "PoseNet takes the target frame and a source frame stacked as 6 channels (two RGB images) and predicts the relative 6-DoF pose between them. There is no world map in the method. A single frame cannot give relative motion, so the second image is required. Confusing relative pose with absolute localization is the common mistake.",
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 2,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
@@ -5387,6 +5477,7 @@
             "lectureReference": "Part 60: PointPillars Loss, Training Loop, and NMS Inference",
             "eli5": "A teacher who spends class time on the students who are struggling, not on those who already know the answer, is turning the same dial up. The higher the dial, the less time goes to the easy cases.",
             "studyGuideFile": "guides/cmpe249/topics/60-pointpillars-loss-training-and-nms-inference.md",
+            "focus": true,
             "points": 2,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -5439,6 +5530,7 @@
             "explanation": "SQ is the mean IoU over matched segments only, which is why SQ and RQ are not independent. An unmatched ground-truth segment has no matching prediction to compare with, so it cannot have an IoU to average. Missed objects are counted in RQ instead. The misconception is that SQ also penalizes missed objects.",
             "lectureReference": "Part 93: Panoptic Segmentation: Things, Stuff, and Panoptic Quality",
             "studyGuideFile": "guides/cmpe249/topics/93-panoptic-segmentation-things-stuff-and-panoptic-quality.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "Panoptic segmentation and PQ"
@@ -5510,6 +5602,7 @@
             "lectureReference": "Part 91: LiDAR Semantic Segmentation: Range-Image and Polar Methods",
             "eli5": "Unroll the scan into a flat picture, color it in with a normal image tool, then group the same-colored dots into things.",
             "studyGuideFile": "guides/cmpe249/topics/91-lidar-semantic-segmentation-range-image-and-polar-methods.md",
+            "focus": true,
             "points": 2,
             "module": "m2",
             "topic": "3D representations and segmentation losses"
@@ -5669,6 +5762,7 @@
             "explanation": "Both d and mean(d) scale by 3, so d* is identical and so is L_s. The normalization removes the global scale from the regularizer. The claim that L_s grows by 3 forgets that the mean grows by the same factor. The map is not flattened, since only the overall level is divided out and the relative shape remains. The smoothness weight therefore does not need retuning if the network output scale drifts.",
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
@@ -5689,6 +5783,7 @@
             "lectureReference": "Part 86: Industry Shift to End-to-End Driving and VLA/VLM Stacks",
             "eli5": "Perception hands the planner a map showing where space is taken, where the lanes run, and which things are on the road.",
             "studyGuideFile": "guides/cmpe249/topics/86-industry-shift-to-end-to-end-and-vla-stacks.md",
+            "focus": true,
             "points": 4,
             "module": "m6",
             "topic": "End-to-end driving and UniAD"
@@ -5747,6 +5842,7 @@
             "lectureReference": "Part 65: DPT: Vision Transformer for Dense Prediction",
             "eli5": "If you shuffle a pile of puzzle pieces, you lose where each one goes. A tiny label on each piece with its position lets you rebuild the picture.",
             "studyGuideFile": "guides/cmpe249/topics/65-dpt-vision-transformer-for-dense-prediction.md",
+            "focus": true,
             "points": 4,
             "module": "m4",
             "topic": "Visual foundation models for depth"
@@ -5787,6 +5883,7 @@
             "explanation": "The range view uses azimuth and elevation and can cover 360 degrees, while camera projection covers only the camera field of view. Camera projection drops points outside the image and is used for fusion and depth supervision, while the range view is used for LiDAR-only segmentation and needs no camera calibration. The claim that both cover 360 degrees is wrong for camera projection, and the other two options swap which one needs calibration and which one is used for which job.",
             "lectureReference": "Part 91: LiDAR Semantic Segmentation: Range-Image and Polar Methods",
             "studyGuideFile": "guides/cmpe249/topics/91-lidar-semantic-segmentation-range-image-and-polar-methods.md",
+            "focus": true,
             "points": 4,
             "module": "m2",
             "topic": "3D representations and segmentation losses"
@@ -5806,6 +5903,7 @@
             "explanation": "For $t_l > 0$, $e^{t_l} > 1$, so the decoded length is the anchor length multiplied by a number above one, which makes it longer. The exponential is always positive, so sizes cannot become zero or negative whatever the network outputs. The tempting wrong choice, adding $t_l$ to $l_a$, applies a linear update that the log-ratio coding does not use. A smaller length would need a negative residual, and equality needs $t_l = 0$.",
             "lectureReference": "Part 59: Anchor Target Assignment and Residual Box Coding",
             "studyGuideFile": "guides/cmpe249/topics/59-anchor-target-assignment-and-residual-box-coding.md",
+            "focus": true,
             "points": 4,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -5826,6 +5924,7 @@
             "lectureReference": "Part 81: Occupancy Metrics: Voxel mIoU, Geo-IoU, RayIoU, and Tail-IoU",
             "eli5": "One grader checks every brick of a Lego street, and another shines a laser from the driver's seat to see whether each beam hits the right thing at about the right distance.",
             "studyGuideFile": "guides/cmpe249/topics/81-occupancy-metrics-voxel-miou-geo-iou-rayiou-tail-iou.md",
+            "focus": true,
             "points": 5,
             "module": "m5",
             "topic": "3D occupancy networks"
@@ -5839,6 +5938,7 @@
             "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)",
             "eli5": "One fix practices recovering by starting slightly off course. The other lets a student copy a teacher who saw the answer key.",
             "studyGuideFile": "guides/cmpe249/topics/88-early-end-to-end-driving-2018-to-2022.md",
+            "focus": true,
             "points": 5,
             "module": "m6",
             "topic": "End-to-end driving and UniAD"
@@ -5866,6 +5966,7 @@
             "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
             "eli5": "Draw a point from the first photo into 3D space using a guessed distance, step forward with the camera, and look where that point lands in the new photo. If the guess is right, the colors match.",
             "studyGuideFile": "guides/cmpe249/topics/97-monodepth2-self-supervised-depth-from-video.md",
+            "focus": true,
             "points": 5,
             "module": "m4",
             "topic": "Self-supervised monocular depth"
