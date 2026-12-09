@@ -24,7 +24,26 @@ export interface SavedAnswerRecord {
   pendingSelfGrade?: boolean;
 }
 
+export interface AttemptHistoryEntry {
+  id: string;
+  courseId: string;
+  mode: QuizMode;
+  label: string;
+  correct: number;
+  total: number;
+  pct: number;
+  elapsed: number;
+  completedAt: number;
+}
+
+export interface CourseStats {
+  answered: number;
+  correct: number;
+  byModule: Record<string, { answered: number; correct: number }>;
+}
+
 export interface SavedSession {
+  sessionId?: string;
   screen: 'quiz' | 'summary';
   courseId: string;
   mode: QuizMode;
@@ -45,6 +64,8 @@ export interface PersistedAppState {
   prefs: QuizPrefs;
   completedExams: Record<string, Record<string, CompletedExamRecord>>;
   missedIds: Record<string, number[]>;
+  history: AttemptHistoryEntry[];
+  stats: Record<string, CourseStats>;
   session: SavedSession | null;
 }
 
@@ -63,6 +84,8 @@ export function createDefaultState(): PersistedAppState {
     prefs: { ...DEFAULT_PREFS },
     completedExams: {},
     missedIds: {},
+    history: [],
+    stats: {},
     session: null,
   };
 }
@@ -79,6 +102,8 @@ export function loadLocalState(): PersistedAppState {
       prefs: { ...DEFAULT_PREFS, ...(parsed.prefs || {}) },
       completedExams: parsed.completedExams || {},
       missedIds: parsed.missedIds || {},
+      history: Array.isArray(parsed.history) ? parsed.history : [],
+      stats: parsed.stats || {},
       session: parsed.session ?? null,
     };
   } catch {
@@ -110,12 +135,25 @@ export function mergeStates(local: PersistedAppState, remote: PersistedAppState 
     }
   }
 
+  const historyMap = new Map<string, AttemptHistoryEntry>();
+  for (const h of [...(secondary.history || []), ...(primary.history || [])]) {
+    const prev = historyMap.get(h.id);
+    if (!prev || h.completedAt >= prev.completedAt) {
+      historyMap.set(h.id, h);
+    }
+  }
+  const history = [...historyMap.values()]
+    .sort((a, b) => b.completedAt - a.completedAt)
+    .slice(0, 60);
+
   return {
     version: 1,
     updatedAt: Math.max(local.updatedAt, remote.updatedAt),
     prefs: primary.prefs,
     completedExams,
     missedIds: primary.missedIds,
+    history,
+    stats: primary.stats || secondary.stats || {},
     session: primary.session,
   };
 }

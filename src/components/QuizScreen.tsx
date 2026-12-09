@@ -38,7 +38,6 @@ const TYPE_OPTIONS: { id: TypeFilter; label: string }[] = [
   { id: 'tf_mcq', label: 'T/F + MCQ' },
   { id: 'tf', label: 'True/False' },
   { id: 'mcq', label: 'Multiple choice' },
-  { id: 'sa', label: 'Short answer' },
 ];
 
 export function QuizScreen({
@@ -161,11 +160,40 @@ export function QuizScreen({
               </button>
             );
           })}
-          {onOpenShortAnswers && sessionPool.some((x) => x.type === 'sa') && (
-            <button type="button" className="type-filter-btn" onClick={onOpenShortAnswers}>
-              📖 View All Short Answers <span className="type-filter-count">{sessionPool.filter((x) => x.type === 'sa').length}</span>
-            </button>
-          )}
+          {(() => {
+            const saCount = sessionPool.filter((x) => matchesTypeFilter(x, 'sa')).length;
+            const saActive = typeFilter === 'sa';
+            if (saCount === 0 && !onTypeFilterChange) return null;
+            return (
+              <div className={`type-filter-split ${saActive ? 'active' : ''}`}>
+                {onTypeFilterChange && (
+                  <button
+                    type="button"
+                    className="type-filter-split-main"
+                    aria-pressed={saActive}
+                    disabled={saCount === 0}
+                    onClick={() => {
+                      if (saActive) return;
+                      if (answered > 0 && !confirm('Changing the question type restarts this set from question 1 and clears your answers so far. Continue?')) return;
+                      onTypeFilterChange('sa');
+                    }}
+                  >
+                    Short answer <span className="type-filter-count">{saCount}</span>
+                  </button>
+                )}
+                {onOpenShortAnswers && saCount > 0 && (
+                  <button
+                    type="button"
+                    className="type-filter-split-all"
+                    onClick={onOpenShortAnswers}
+                    title="View all short answers at once"
+                  >
+                    📖 All
+                  </button>
+                )}
+              </div>
+            );
+          })()}
         </div>
       )}
 

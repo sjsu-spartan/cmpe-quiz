@@ -13,6 +13,7 @@ import { SummaryScreen } from './components/SummaryScreen';
 import { FormulaSheet } from './components/FormulaSheet';
 import { ShortAnswerSheet } from './components/ShortAnswerSheet';
 import { SyncModal, type DriveSyncStatus } from './components/SyncModal';
+import { StatsModal } from './components/StatsModal';
 import { StudyGuide, type DirectGuideTarget } from './components/StudyGuide';
 import {
   loadLocalState,
@@ -48,6 +49,7 @@ export default function App() {
   const [showShortAnswers, setShowShortAnswers] = useState(false);
   const [showStudyGuide, setShowStudyGuide] = useState(false);
   const [showSyncModal, setShowSyncModal] = useState(false);
+  const [showStatsModal, setShowStatsModal] = useState(false);
   const [directStudyGuide, setDirectStudyGuide] = useState<DirectGuideTarget | null>(null);
 
   const [persisted, setPersisted] = useState<PersistedAppState>(() => loadLocalState());
@@ -57,6 +59,7 @@ export default function App() {
   const [clientId, setClientId] = useState<string>(() => getStoredClientId());
   const hydratedRef = useRef(false);
   const autoDriveSyncRef = useRef(false);
+  const sessionRunIdRef = useRef<string>(`run-${Date.now()}`);
   const driveSaveTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -119,6 +122,7 @@ export default function App() {
     const missedSet = new Set(persisted.missedIds[quiz.courseId] || []);
     const subset = allQ.filter((q) => missedSet.has(q.num));
     if (subset.length === 0) return;
+    sessionRunIdRef.current = `run-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     quiz.restoreQuiz({
       courseId: quiz.courseId,
       pool: shouldShuffle ? [...subset].sort(() => Math.random() - 0.5) : subset,
@@ -140,6 +144,7 @@ export default function App() {
     const allQ = allQuestions[quiz.courseId];
     if (!allQ || allQ.length === 0) return;
     const quizMode = focus ? 'focus' : (part || (parts && parts.length > 0)) ? 'part' : tier ? 'tier' : count >= allQ.length ? 'all' : 'quick';
+    sessionRunIdRef.current = `run-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     quiz.initQuiz(quiz.courseId, allQ, count, quizMode, shouldShuffle, tier, part, parts, filterLabel);
     timer.start();
     setScreen('quiz');
@@ -147,6 +152,7 @@ export default function App() {
 
   const handleStartExam = useCallback((paper: ExamPaper) => {
     if (!quiz.courseId) return;
+    sessionRunIdRef.current = `run-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     quiz.initExam(quiz.courseId, paper, true);
     timer.start();
     setScreen('quiz');
@@ -197,6 +203,7 @@ export default function App() {
   const handleRestart = useCallback(() => {
     timer.reset();
     if (!quiz.courseId) return;
+    sessionRunIdRef.current = `run-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     if (quiz.mode === 'exam') {
       if (quiz.examPaper) {
         quiz.initExam(quiz.courseId, quiz.examPaper, true);
@@ -287,6 +294,7 @@ export default function App() {
           s.mode === 'exam' && s.examPaperNum != null
             ? exams[s.courseId]?.find((p) => p.paperNum === s.examPaperNum) ?? null
             : null;
+        sessionRunIdRef.current = s.sessionId || `run-${Date.now()}`;
         quiz.restoreQuiz({
           courseId: s.courseId,
           pool,
@@ -322,6 +330,7 @@ export default function App() {
       const nextSession =
         (screen === 'quiz' || screen === 'summary') && quiz.courseId && quiz.sessionPool.length > 0
           ? {
+              sessionId: sessionRunIdRef.current,
               screen,
               courseId: quiz.courseId,
               mode: quiz.mode,
@@ -364,11 +373,75 @@ export default function App() {
         }
       }
 
+      let nextHistory = prev.history || [];
+      const nextStats = { ...(prev.stats || {}) };
+      if (screen === 'summary' && quiz.courseId && quiz.questions.length > 0) {
+        const runId = sessionRunIdRef.current;
+        const graded = quiz.answers.filter((a) => !a.pendingSelfGrade);
+        const correctCount = graded.filter((a) => a.isCorrect).length;
+        const pct =
+          quiz.mode === 'exam' && quiz.pointsTotal > 0
+            ? Math.round((quiz.pointsEarned / quiz.pointsTotal) * 100)
+            : Math.round((correctCount / quiz.questions.length) * 100);
+        const label = quiz.examPaper
+          ? `Mock Exam ${quiz.examPaper.paperNum}`
+          : quiz.moduleFilter || (quiz.mode === 'all' ? 'All Questions' : 'Practice');
+        const existingIdx = nextHistory.findIndex((h) => h.id === runId);
+        if (existingIdx === -1) {
+          nextHistory = [
+            {
+              id: runId,
+              courseId: quiz.courseId,
+              mode: quiz.mode,
+              label,
+              correct: correctCount,
+              total: quiz.questions.length,
+              pct,
+              elapsed: quiz.totalElapsed,
+              completedAt: Date.now(),
+            },
+            ...nextHistory,
+          ].slice(0, 60);
+          const prevCourse = nextStats[quiz.courseId] || { answered: 0, correct: 0, byModule: {} };
+          const nextByMod = { ...prevCourse.byModule };
+          for (const a of graded) {
+            const modKey = a.question.lectureReference || 'General';
+            const curMod = nextByMod[modKey] || { answered: 0, correct: 0 };
+            nextByMod[modKey] = {
+              answered: curMod.answered + 1,
+              correct: curMod.correct + (a.isCorrect ? 1 : 0),
+            };
+          }
+          nextStats[quiz.courseId] = {
+            answered: prevCourse.answered + graded.length,
+            correct: prevCourse.correct + correctCount,
+            byModule: nextByMod,
+          };
+        } else {
+          const prevEntry = nextHistory[existingIdx];
+          if (prevEntry.correct !== correctCount || prevEntry.pct !== pct) {
+            const deltaCorrect = correctCount - prevEntry.correct;
+            nextHistory = nextHistory.map((h, idx) =>
+              idx === existingIdx ? { ...h, correct: correctCount, pct } : h
+            );
+            const prevCourse = nextStats[quiz.courseId];
+            if (prevCourse && deltaCorrect !== 0) {
+              nextStats[quiz.courseId] = {
+                ...prevCourse,
+                correct: Math.max(0, prevCourse.correct + deltaCorrect),
+              };
+            }
+          }
+        }
+      }
+
       const next: PersistedAppState = {
         ...prev,
         updatedAt: Date.now(),
         completedExams: nextCompleted,
         missedIds: nextMissed,
+        history: nextHistory,
+        stats: nextStats,
         session: nextSession,
       };
       saveLocalState(next);
@@ -451,6 +524,19 @@ export default function App() {
     setShowSyncModal(false);
   }, []);
 
+  const handleClearHistory = useCallback(() => {
+    setPersisted((prev) => {
+      const next: PersistedAppState = {
+        ...prev,
+        updatedAt: Date.now(),
+        history: [],
+        stats: {},
+      };
+      saveLocalState(next);
+      return next;
+    });
+  }, []);
+
   useEffect(() => {
     if (configLoading || dataLoading || autoDriveSyncRef.current) return;
     const cid = clientId || getStoredClientId(config?.googleClientId);
@@ -524,6 +610,7 @@ export default function App() {
         showExit={screen === 'quiz'}
         syncStatus={driveStatus}
         onSync={() => setShowSyncModal(true)}
+        onStats={() => setShowStatsModal(true)}
       />
 
       {screen === 'course' && config && (
@@ -635,6 +722,15 @@ export default function App() {
           state={persisted}
           onImportState={handleImportState}
           onClose={() => setShowSyncModal(false)}
+        />
+      )}
+      {showStatsModal && config && (
+        <StatsModal
+          courses={config.courses}
+          activeCourseId={quiz.courseId}
+          state={persisted}
+          onClearHistory={handleClearHistory}
+          onClose={() => setShowStatsModal(false)}
         />
       )}
     </div>

@@ -20,6 +20,7 @@ interface HeaderProps {
   gradient?: string;
   syncStatus?: DriveSyncStatus;
   onSync?: () => void;
+  onStats?: () => void;
 }
 
 export function Header({
@@ -41,6 +42,7 @@ export function Header({
   gradient,
   syncStatus,
   onSync,
+  onStats,
 }: HeaderProps) {
   const hasGrad = !minimal && !!gradient;
   const style = hasGrad ? { background: gradient } as React.CSSProperties : undefined;
@@ -83,6 +85,11 @@ export function Header({
         )}
         {showTimer && (
           <span className="header-timer">{formatTime(elapsed)}</span>
+        )}
+        {onStats && (
+          <button className="header-btn" onClick={onStats} title="Stats &amp; History">
+            📊
+          </button>
         )}
         {onSync && (
           <button
