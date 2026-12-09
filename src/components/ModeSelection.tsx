@@ -313,15 +313,6 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
         {activeTab === 'modules' && examModules && (
           <div className="mode-section exam-weights">
             <h3 className="mode-section-title">📊 Final Exam Weights</h3>
-            <p className="mode-section-hint">{examModules.note}</p>
-            <p className="mode-section-hint">
-              Topic weights are an equal split of each module across the instructor's outline bullets (an assumption; the instructor gave module weights only).
-            </p>
-            <p className="mode-section-hint">
-              Stated split: about {Math.round(examModules.statedSplit.pre * 100)}% pre-midterm and{' '}
-              {Math.round(examModules.statedSplit.post * 100)}% post-midterm. The six module weights add to{' '}
-              {Math.round(examModules.moduleSplit.pre * 100)}% and {Math.round(examModules.moduleSplit.post * 100)}%.
-            </p>
             <div className="exam-weight-list">
               {examModules.modules.map((m) => {
                 const refs = new Set(m.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p));
@@ -663,6 +654,20 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                 Go 🎲
               </button>
             </div>
+          </div>
+        )}
+
+        {examModules && (
+          <div className="mode-footer-notes">
+            <p>{examModules.note}</p>
+            <p>
+              Topic weights are an equal split of each module across the instructor's outline bullets (an assumption; the instructor gave module weights only).
+            </p>
+            <p>
+              Stated split: about {Math.round(examModules.statedSplit.pre * 100)}% pre-midterm and{' '}
+              {Math.round(examModules.statedSplit.post * 100)}% post-midterm. The six module weights add to{' '}
+              {Math.round(examModules.moduleSplit.pre * 100)}% and {Math.round(examModules.moduleSplit.post * 100)}%.
+            </p>
           </div>
         )}
       </div>
