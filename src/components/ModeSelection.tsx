@@ -222,6 +222,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
     setShowIndividualParts(false);
   }, [courseId, examModules]);
   const total = questions.length;
+  const allFocusQuestions = useMemo(() => questions.filter((q) => q.focus), [questions]);
 
   const coarseGroups = COARSE_GROUPS_BY_COURSE[courseId];
   const partByNum = useMemo(() => {
@@ -530,6 +531,26 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                 <span className="preset-icon">📋</span>
                 <span className="preset-label">All {total}</span>
               </button>
+              {allFocusQuestions.length > 0 && (
+                <button
+                  className="mode-preset-btn mode-preset-focus"
+                  onClick={() =>
+                    onStartQuiz(
+                      allFocusQuestions.length,
+                      undefined,
+                      undefined,
+                      shuffle,
+                      undefined,
+                      'Focus Set (All Modules)',
+                      true
+                    )
+                  }
+                  title="Shorter review set covering key concepts across all modules"
+                >
+                  <span className="preset-icon">⭐</span>
+                  <span className="preset-label">Focus {allFocusQuestions.length}</span>
+                </button>
+              )}
             </div>
           </div>
         )}
