@@ -513,7 +513,7 @@ export function ModeSelection({
             </div>
             <div className="mode-tiers">
               <button
-                className="mode-tier-btn"
+                className="mode-tier-btn tier-high"
                 onClick={() =>
                   onStartQuiz(
                     probPool.length,
@@ -550,7 +550,7 @@ export function ModeSelection({
                 return (
                   <button
                     key={tier}
-                    className={`mode-tier-btn ${isHigh ? 'tier-high' : ''}`}
+                    className="mode-tier-btn"
                     onClick={() =>
                       onStartQuiz(
                         count,
