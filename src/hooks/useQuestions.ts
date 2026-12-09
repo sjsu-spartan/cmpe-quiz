@@ -13,9 +13,17 @@ export function useQuestions(config: AppConfig | null) {
     let cancelled = false;
 
     const questionFetches = config.courses.map(async (c) => {
-      const r = await fetch(c.questionFile, { cache: 'no-cache' });
-      if (!r.ok) throw new Error(`Failed to load ${c.questionFile}`);
-      return ['q', c.id, await r.json()] as const;
+      const files = c.questionFiles?.length ? c.questionFiles : c.questionFile ? [c.questionFile] : [];
+      if (files.length === 0) throw new Error(`No question files configured for ${c.id}`);
+      const parts = await Promise.all(
+        files.map(async (f) => {
+          const r = await fetch(f, { cache: 'no-cache' });
+          if (!r.ok) throw new Error(`Failed to load ${f}`);
+          return (await r.json()) as Question[];
+        }),
+      );
+      const merged = parts.flat().sort((a, b) => a.num - b.num);
+      return ['q', c.id, merged] as const;
     });
     const formulaFetches = config.courses.filter((c) => c.formulaFile).map(async (c) => {
       const r = await fetch(c.formulaFile!, { cache: 'no-cache' });

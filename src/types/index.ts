@@ -105,7 +105,8 @@ export interface Course {
   code: string;
   name: string;
   description: string;
-  questionFile: string;
+  questionFile?: string;
+  questionFiles?: string[];
   formulaFile?: string;
   /** Path to an exams-<course>.json file of pre-generated mock-exam papers
    * (see tools/scripts/generate_mock_exams.py in the spartan-msai repo).
