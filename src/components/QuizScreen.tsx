@@ -140,9 +140,9 @@ export function QuizScreen({
 
   return (
     <div className="screen-content">
-      {!isExamMode && onTypeFilterChange && (
+      {!isExamMode && (onTypeFilterChange || (onOpenShortAnswers && sessionPool.some((x) => x.type === 'sa'))) && (
         <div className="type-filter type-filter-quiz" role="group" aria-label="Question type">
-          {TYPE_OPTIONS.map((t) => {
+          {onTypeFilterChange && TYPE_OPTIONS.map((t) => {
             const count = sessionPool.filter((x) => matchesTypeFilter(x, t.id)).length;
             const active = typeFilter === t.id;
             return (
@@ -161,14 +161,11 @@ export function QuizScreen({
               </button>
             );
           })}
-        </div>
-      )}
-
-      {!isExamMode && onOpenShortAnswers && sessionPool.some((x) => x.type === 'sa') && (
-        <div className="quiz-sa-bar">
-          <button type="button" className="sa-view-all-btn" onClick={onOpenShortAnswers}>
-            📖 View All Short Answers ({sessionPool.filter((x) => x.type === 'sa').length})
-          </button>
+          {onOpenShortAnswers && sessionPool.some((x) => x.type === 'sa') && (
+            <button type="button" className="type-filter-btn" onClick={onOpenShortAnswers}>
+              📖 View All Short Answers <span className="type-filter-count">{sessionPool.filter((x) => x.type === 'sa').length}</span>
+            </button>
+          )}
         </div>
       )}
 
