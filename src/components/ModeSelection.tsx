@@ -295,7 +295,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
     questions.filter((q) => q.lectureReference === selectedPart && q.tier === tier).length;
 
   const presets = useMemo(() => {
-    const preferred = [10, 25, 50, 100];
+    const preferred = [25, 50, 100];
     return preferred.filter((n) => n < total && n <= total * 0.7);
   }, [total]);
 
