@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 "Emergence" describes complex system-level behaviors that arise from interactions among simple components without being explicitly programmed into any individual component. Comparing how general computer science views emergence against how deep learning relies on emergence clarifies a core philosophical shift: traditional software engineering treats emergent behavior as an unintended bug to eliminate, whereas deep learning treats emergence as the fundamental mechanism through which neural networks acquire every capability they possess. In modern Large Language Models (LLMs), "emergent abilities" also takes on a scale-specific meaning tied to sudden capability jumps alongside smooth scaling laws.

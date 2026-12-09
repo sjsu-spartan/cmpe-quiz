@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Decoding strategies, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="Decoding strategies" | weight=15.0% -->
+
 ## Overview
 
 A trained language model gives a probability for every possible next token. Decoding is the rule that turns those probabilities into text. Lecture 20 starts with the two deterministic rules: greedy decoding, which picks the single most likely token at each step, and beam search, which keeps the best $k$ partial sequences. Both are shown on the Hugging Face GPT-2 example. This topic follows Part 72 and comes before the sampling methods in Part 74.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Scaling laws and data engineering, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="Scaling laws and data engineering" | weight=15.0% -->
+
 ## Overview
 
 Chinchilla tells you how to spend a training budget. It says nothing about what happens after training, when the model is served. Lecture 20 argues that this changes the answer: training cost is paid once, while inference cost is paid on every token, forever. So a team that expects heavy use should deliberately over-train a smaller model on far more tokens than the Chinchilla ratio suggests. This topic follows Part 70 and ends the scaling-law material before pre-training data engineering (Part 72).

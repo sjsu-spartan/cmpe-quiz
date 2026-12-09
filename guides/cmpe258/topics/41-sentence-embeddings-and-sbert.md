@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 2, Encoder-Only Models, Tokenization, Sentence Embeddings and RAG: **15% of the exam** (post-midterm), the instructor's figure. Topic: SBERT and RAG metrics, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M2 | phase=post | topic="SBERT and RAG metrics" | weight=15.0% -->
+
 ## Overview
 
 Token-level encoders such as vanilla BERT produce one contextualized vector per input token rather than a single calibrated vector for an entire sentence. Comparing thousands or millions of sentences for semantic similarity, clustering, or dense retrieval with vanilla BERT fails on two fronts: uncalibrated pooled vectors yield weak similarity scores, and cross-encoding sentence pairs requires $O(N^2)$ full Transformer forward passes ($\frac{N(N-1)}{2} \approx 50\text{M}$ passes for $N = 10{,}000$ sentences).

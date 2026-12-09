@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Activations and CNN architectures, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Activations and CNN architectures" | weight=25.0% -->
+
 ## Overview
 
 The modern deep learning era in computer vision evolved through a clear sequence of milestone Convolutional Neural Network (CNN) architectures. **LeNet-5 (1998)** established the foundational template of stacking Convolutional, Pooling (subsampling), and Fully-Connected layers trained end-to-end with gradient descent for document and handwritten digit recognition. Fourteen years later, **AlexNet (2012)** scaled this paradigm to high-resolution natural images on the ImageNet Large Scale Visual Recognition Challenge (ILSVRC), winning by a historic margin and igniting the modern deep learning boom through ReLU activations, Dropout regularization, multi-GPU training, and heavy data augmentation.

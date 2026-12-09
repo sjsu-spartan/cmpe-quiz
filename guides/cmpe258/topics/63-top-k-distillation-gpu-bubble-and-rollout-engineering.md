@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, On-Policy Distillation, Agentic RL, PRMs and LoRA: **15% of the exam** (post-midterm), the instructor's figure. Topic: RLHF systems and rollout efficiency, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="RLHF systems and rollout efficiency" | weight=15.0% -->
+
 ## Overview
 
 Scaling dense on-policy distillation and reinforcement learning requires solving two systems bottlenecks. First, comparing next-token distributions across modern vocabularies of 128,000 or more tokens creates heavy memory and network transfer overhead unless distributions are compressed via Top-K truncation and re-normalization. Second, synchronous on-policy loops create severe hardware idling known as the GPU bubble, because training nodes wait for full global batches of rollouts before updating weights. Modern post-training stacks address this bubble through time-sharing colocation, asynchronous ring buffers, and micro-batch pipeline overlap.

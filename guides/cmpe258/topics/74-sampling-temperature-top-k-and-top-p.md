@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Decoding strategies, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="Decoding strategies" | weight=15.0% -->
+
 ## Overview
 
 For open-ended text, the most likely string is not what a human would write. Holtzman et al. (ICLR 2020) showed that the most likely string fails to match the uncertainty of human text, and the fix is to sample instead of searching. Lecture 20 covers the three knobs used in practice: top-k, top-p (nucleus), and temperature. This topic follows Part 73 and finishes the decoding bullet of the outline.

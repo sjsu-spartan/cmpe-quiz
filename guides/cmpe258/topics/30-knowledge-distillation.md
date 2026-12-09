@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Modern deep learning achieves state-of-the-art accuracy with massive models or ensembles containing hundreds of millions or billions of parameters. However, deploying such giant models in latency-sensitive or memory-constrained production environments is often infeasible. **Knowledge Distillation (KD)** (Hinton et al., 2015) addresses this gap by training a smaller, faster **student** network to mimic the behavior of a larger, pre-trained **teacher** network, allowing the compact student to approach the teacher's accuracy at a fraction of the computational cost.

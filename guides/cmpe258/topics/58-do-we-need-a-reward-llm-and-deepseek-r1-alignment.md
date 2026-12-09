@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: GRPO, DeepSeek-R1, and RLVR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M4 | phase=post | topic="GRPO, DeepSeek-R1, and RLVR" | weight=20.0% -->
+
 ## Overview
 
 Standard PPO-RLHF requires four full LLMs in memory: Actor, Reference, Reward, and Value. Core GRPO eliminates the Value LLM via group normalization, leaving three models. DeepSeek-R1 (DeepSeek-AI, 2025) takes the next step for reasoning tasks: when a problem's solution can be verified programmatically, deterministic rule-based verifiers replace the learned Reward LLM as well. This note covers how rule-based rewards work inside GRPO, which domains support them, and what engineering failure modes verifiers introduce.

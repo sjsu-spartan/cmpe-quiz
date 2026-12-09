@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Sequence models and the Transformer, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Sequence models and the Transformer" | weight=25.0% -->
+
 ## Overview
 
 In *"Attention Is All You Need"* (Vaswani et al., 2017), researchers asked a foundational architectural question: **"Do we even need the RNN?"** Their answer was the **Transformer**, a sequence transduction architecture that abandons recurrence and convolution, relying entirely on **self-attention** and position-wise feed-forward networks.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: RLHF and PPO, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M4 | phase=post | topic="RLHF and PPO" | weight=20.0% -->
+
 ## Overview
 
 Reinforcement learning from human feedback (RLHF) frames language model alignment as a sequential decision-making problem. An autoregressive language model serves as the policy, each generated token is an action, a finished response is a trajectory, and a learned reward model supplies the scalar feedback that approximates human preference.

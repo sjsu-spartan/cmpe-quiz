@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
+
 ## Overview
 
 While advanced optimizers like Adam rapidly reduce **training loss**, minimizing error on unseen test data requires closing the **generalization gap** between training and validation performance. High-capacity (highly flexible) models can bend and wiggle to memorize training-set noise, leading to high variance and **overfitting**. Deep learning combats overfitting through complementary regularization interventions: **L1 and L2 weight penalties**, **decoupled weight decay in AdamW**, **Early Stopping**, and **Label Smoothing** (output target noise injection). Understanding why standard L2 regularization breaks inside Adam and how AdamW fixes it is one of the most frequently tested concepts in modern deep learning.

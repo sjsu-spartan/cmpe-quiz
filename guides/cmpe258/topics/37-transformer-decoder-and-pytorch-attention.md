@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Sequence models and the Transformer, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Sequence models and the Transformer" | weight=25.0% -->
+
 ## Overview
 
 The **Transformer Decoder** extends the encoder-decoder Transformer architecture through **causal look-ahead masking**, **parallel teacher-forced training** versus **sequential autoregressive inference**, the quadratic **$O(n^2)$ sequence-length bottleneck**, and three levels of PyTorch attention implementation (manual `scaled_dot_product_attention`, `nn.MultiheadAttention`, and `nn.Transformer`).

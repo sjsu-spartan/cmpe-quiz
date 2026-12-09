@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
+
 ## Overview
 
 In both vanilla SGD and SGD with Momentum, a single scalar learning rate $\eta$ is shared across every parameter in the network. In practice (such as natural language processing or recommender systems with sparse feature embeddings), some features are **rare (sparse)** and require large updates whenever they occur, while other features are **frequent (dense)** and require smaller, finer updates to avoid oscillation. Different layers and axes of the loss surface also exhibit vastly different gradient magnitudes. **Adagrad** and **RMSprop** introduce **per-parameter adaptive learning rates** by scaling each parameter's update inversely by the square root of its historical squared gradients.

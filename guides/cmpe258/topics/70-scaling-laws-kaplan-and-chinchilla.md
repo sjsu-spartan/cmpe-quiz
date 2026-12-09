@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Scaling laws and data engineering, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="Scaling laws and data engineering" | weight=15.0% -->
+
 ## Overview
 
 Scaling laws answer a planning question: given a fixed training budget, how big should the model be and how many tokens should it see? Lecture 20 presents two answers. Kaplan et al. (OpenAI, 2020) found smooth power laws and recommended growing parameters much faster than data. Chinchilla (Hoffmann et al., 2022) corrected the recipe and found that parameters and tokens should grow together, at about 20 tokens per parameter. This topic follows the evaluation metrics (Parts 49 to 51) and leads into inference-aware over-training (Part 71).

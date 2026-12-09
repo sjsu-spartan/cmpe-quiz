@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Activations and CNN architectures, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Activations and CNN architectures" | weight=25.0% -->
+
 ## Overview
 
 When processing low-resolution tabular vectors or tiny grayscale digits, a Multi-Layer Perceptron (MLP) composed of Fully-Connected (FC) layers can achieve reasonable performance. However, applying FC layers directly to realistic natural images fails catastrophically as image resolution grows. Flattening a 2D or 3D image tensor into a 1D vector destroys spatial neighborhood structure, causes a massive explosion in learnable parameters, wastes compute, and leaves the model sensitive to tiny spatial shifts of objects.

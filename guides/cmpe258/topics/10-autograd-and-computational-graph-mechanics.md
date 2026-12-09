@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Automatic differentiation (`torch.autograd`) is the core engine that powers neural network training in PyTorch. Rather than requiring practitioners to manually derive and code partial derivatives for every layer and loss function, autograd dynamically constructs a directed acyclic graph (DAG) during the forward pass and traverses it in reverse during the backward pass to compute exact gradients via the chain rule. Understanding how leaf tensors, root tensors, gradient accumulation, and vector-Jacobian products (VJPs) operate is essential for debugging training loops, freezing pretrained backbones during transfer learning, and optimizing memory consumption at inference time.

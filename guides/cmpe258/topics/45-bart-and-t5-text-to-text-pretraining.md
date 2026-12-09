@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Encoder-decoder vs decoder-only models, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="Encoder-decoder vs decoder-only models" | weight=15.0% -->
+
 ## Overview
 
 A central goal in modern NLP is training a single pretrained model that handles many diverse tasks without maintaining separate task-specific architectures. **BART** (Lewis et al., 2019, Facebook AI) and **T5** (Raffel et al., 2020, Google) are two foundational **Encoder-Decoder** Transformer models that pursue this goal through different self-supervised pretraining objectives. **BART** pretrains as a **denoising autoencoder**: it corrupts an input document using several noising transformations and trains an autoregressive decoder to reconstruct the full original text. **T5** casts every NLP problem into a unified **text-to-text** format selected by natural-language task prefixes and pretrains with **span corruption**, decoding only the removed spans delimited by unique sentinel tokens. Both architectures bridge encoder-only models (BERT-style bidirectional representation) and decoder-only models (GPT-style autoregressive generation).

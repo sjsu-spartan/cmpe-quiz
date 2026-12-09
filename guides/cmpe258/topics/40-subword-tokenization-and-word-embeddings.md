@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 2, Encoder-Only Models, Tokenization, Sentence Embeddings and RAG: **15% of the exam** (post-midterm), the instructor's figure. Topic: Tokenization and embeddings, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M2 | phase=post | topic="Tokenization and embeddings" | weight=15.0% -->
+
 ## Overview
 
 Before a neural network can process raw text, a two-stage pipeline converts characters into dense vectors: **tokenization** segments text into discrete units mapped to integer IDs, and **embedding** maps those IDs to numerical vectors.
