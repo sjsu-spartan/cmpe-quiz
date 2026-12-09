@@ -15,8 +15,8 @@
         "data/cmpe249/mcq.json",
         "data/cmpe249/sa.json"
       ],
-      "formulaFile": "data/formulas-cmpe249.json",
-      "examFile": "data/exams-cmpe249.json",
+      "formulaFile": "data/cmpe249/formulas.json",
+      "examFile": "data/cmpe249/exams.json",
       "enableShuffle": true,
       "studyGuides": [
         {
@@ -99,8 +99,8 @@
         "data/cmpe258/mcq.json",
         "data/cmpe258/sa.json"
       ],
-      "formulaFile": "data/formulas-cmpe258.json",
-      "examFile": "data/exams-cmpe258.json",
+      "formulaFile": "data/cmpe258/formulas.json",
+      "examFile": "data/cmpe258/exams.json",
       "enableShuffle": true,
       "studyGuides": [
         {
@@ -190,8 +190,8 @@
         "data/cmpe253/mcq.json",
         "data/cmpe253/sa.json"
       ],
-      "formulaFile": "data/formulas-cmpe253.json",
-      "examFile": "data/exams-cmpe253.json",
+      "formulaFile": "data/cmpe253/formulas.json",
+      "examFile": "data/cmpe253/exams.json",
       "enableShuffle": true,
       "studyGuides": [
         {
@@ -236,8 +236,8 @@
       "code": "CMPE 260",
       "name": "Reinforcement Learning",
       "description": "Modules 9–17 · TRPO, PPO, DDPG, SAC, A3C & more",
-      "questionFile": "data/cmpe260.json",
-      "formulaFile": "data/formulas-cmpe260.json",
+      "questionFile": "data/cmpe260/questions.json",
+      "formulaFile": "data/cmpe260/formulas.json",
       "enableShuffle": true,
       "studyGuides": [
         {
@@ -282,8 +282,8 @@
       "code": "CMPE 256",
       "name": "Recommender Systems",
       "description": "CF, MF, Deep Learning, Fairness, Bandits & more",
-      "questionFile": "data/cmpe256.json",
-      "formulaFile": "data/formulas-cmpe256.json",
+      "questionFile": "data/cmpe256/questions.json",
+      "formulaFile": "data/cmpe256/formulas.json",
       "enableShuffle": true,
       "studyGuides": [
         {
