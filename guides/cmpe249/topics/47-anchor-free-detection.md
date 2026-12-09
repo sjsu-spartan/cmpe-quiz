@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Anchor-free detection and label assignment, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Anchor-free detection and label assignment" | weight=20.0% -->
-
 ## Overview
 
 Anchor-based detectors predict offsets $(\Delta x, \Delta y, \Delta w, \Delta h)$ relative to a set of pre-defined boxes, called anchors, placed on every feature cell. The anchor shapes are hand-designed or clustered from the training data, so they add hyperparameters and must match the object sizes in the dataset. Anchor-free detectors remove the anchors. Each feature cell predicts a point's position and distances to the box edges, or a distribution over them, directly.

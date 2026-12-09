@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M2 | phase=post | topic="3D representations and segmentation losses" | weight=15.0% -->
-
 ## Overview
 
 Training a dense 3D occupancy grid differs fundamentally from training a 2D image classifier. More than $90\%$ of voxels in a typical driving volume are empty air, and onboard sensors cannot observe space hidden behind solid surfaces. A standard unweighted cross-entropy loss collapses toward predicting free space everywhere. Effective occupancy training combines four complementary components:

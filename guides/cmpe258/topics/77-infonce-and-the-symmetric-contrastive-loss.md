@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, Multimodal Deep Learning and Vision-Language Models: **10% of the exam** (post-midterm), the instructor's figure. Topic: CLIP and contrastive learning, about **3.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="CLIP and contrastive learning" | weight=10.0% -->
-
 ## Overview
 
 CLIP is trained with a single loss, InfoNCE, applied in both directions. Lecture 26 derives it from mutual information, shows that it is just a cross-entropy over a batch, and gives the temperature its role. Understanding this loss explains why batches of negatives, normalized embeddings, and a temperature are all needed. The same loss appears in BLIP and BLIP-2 as the image-text contrastive (ITC) term. This topic follows Part 76 and precedes BLIP (Part 78).

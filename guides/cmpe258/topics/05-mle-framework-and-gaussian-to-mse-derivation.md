@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
-
 ## Overview
 
 Why do regression models minimize Mean Squared Error (MSE), why do deep networks use iterative first-order Gradient Descent instead of closed-form or second-order Newton methods, and why must multi-layer networks place nonlinear activation functions between linear layers? This topic unifies those foundational questions. It shows that MSE is not an arbitrary heuristic, but the direct mathematical consequence of Maximum Likelihood Estimation (MLE) under a Gaussian noise assumption. It then establishes the computational constraints that make first-order stochastic optimization necessary at scale, demonstrates via the XOR problem why stacked linear layers collapse without nonlinearities, and analyzes the classical activation function family (Step, Sigmoid, Tanh, ReLU, Leaky ReLU, ELU, and Maxout).

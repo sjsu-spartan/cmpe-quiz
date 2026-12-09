@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="Multi-camera BEV paradigms" | weight=15.0% -->
-
 ## Overview
 
 Multi-camera bird's-eye-view (BEV) perception builds a top-down metric representation of the scene through two contrasting geometric paradigms. **Explicit lifting** (such as Lift-Splat-Shoot, BEVDet, and BEVDepth) works **bottom-up**: every 2D image pixel predicts a discrete depth probability distribution and pushes its features out along camera rays into 3D frustum points before splatting into BEV cells. **Query sampling** (exemplified by **BEVFormer**) works **top-down**: a predefined metric grid of learnable BEV queries projects vertical 3D pillar reference points into the surround cameras and pulls visual evidence via sparse deformable cross-attention.

@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and UniAD, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="End-to-end driving and UniAD" | weight=20.0% -->
-
 ## Overview
 
 This topic covers the four architectural paradigms for building an autonomous driving stack ("where the gradients flow decides what the system can learn") and the systematic benefit-cost analysis of end-to-end (E2E) versus modular pipelines from Chen et al. (TPAMI 2024). Understanding gradient flow across module interfaces explains why most deployed systems adopt a hybrid compromise rather than a purely classical or purely black-box stack.

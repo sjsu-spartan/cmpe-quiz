@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 By 2016, real-time object detection and semantic segmentation had matured enough to deploy inside autonomous vehicle (AV) perception stacks. During this CNN detector era, camera perception bifurcated into two primary architectural families: two-stage detectors and one-stage detectors, alongside dense pixel-wise segmentation models.

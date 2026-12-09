@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M3 | phase=post | topic="PointPillars and CenterPoint" | weight=15.0% -->
-
 ## Overview
 
 After scatter, PointPillars holds a dense BEV pseudo-image of shape $[1, 64, 496, 432]$. A 2D convolutional BEV backbone converts this pseudo-image into a multi-scale feature map by downsampling across three stride levels and upsampling them back to a common resolution. A lightweight anchor head made of three parallel $1 \times 1$ convolutions then predicts, at every BEV output cell and for every anchor, class scores, 3D box residuals, and orientation direction bins.

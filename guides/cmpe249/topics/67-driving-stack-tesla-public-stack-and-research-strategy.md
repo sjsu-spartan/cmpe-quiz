@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D occupancy networks, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="3D occupancy networks" | weight=15.0% -->
-
 ## Overview
 
 A monocular depth map describes only the visible surface along each camera pixel, whereas an autonomous vehicle motion planner needs to know which 3D regions around the car are drivable free space, which are occupied by obstacles, and which lie hidden behind occluders (unknown). Consequently, modern driving stacks treat monocular depth not as the final perception product, but as a geometric teacher or intermediate supervision signal for 3D occupancy networks.

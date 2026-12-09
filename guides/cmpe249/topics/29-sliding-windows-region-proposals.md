@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 Before region-proposal methods emerged, the straightforward way to apply an image classifier to object detection was exhaustive **sliding-window search**: crop the image at every spatial location, scale, and aspect ratio, and run a classifier on every window to test whether an object is present. The fundamental weakness of sliding windows is computational explosion: evaluating millions of candidate crops per frame incurs prohibitive latency, especially when each window requires a deep neural network forward pass.

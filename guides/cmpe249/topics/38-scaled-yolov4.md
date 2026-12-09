@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
-
 ## Overview
 
 Scaled-YOLOv4 (Wang, Bochkovskiy, and Liao, CVPR 2021) asks how to make a CSP-based detector bigger or smaller without breaking its balance. The lecture deck's answer is that scaling must change the whole detector together: input resolution, depth, width, neck levels, head levels, and the label assignment. Scaling the backbone alone is not enough, because a larger backbone feeding a small neck and head leaves the extra capacity unused, and stacking depth alone can create optimization problems and memory bottlenecks.

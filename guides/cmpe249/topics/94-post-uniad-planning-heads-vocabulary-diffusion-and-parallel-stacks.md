@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Post-UniAD planning paradigms, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="Post-UniAD planning paradigms" | weight=20.0% -->
-
 ## Overview
 
 UniAD (Part 89) showed that a modular but differentiable stack can be trained from the planning loss, but it runs at only 1.8 FPS. Lecture 25 gives one line for what came next: planning heads evolved along `Regression -> vocabulary -> diffusion -> RL`, and several systems attack UniAD's cost and its single-answer planner. The course deck names the methods without developing them, so this topic combines the deck's lines with the abstracts and introductions of the original papers, and it marks which is which. The four ideas are parallel task heads (PARA-Drive), the problem of multimodality and regression averaging, trajectory vocabulary scoring (VADv2 and Hydra-MDP), and diffusion planning (DiffusionDrive). It follows Part 89 and sits before the VLA topics in Parts 14 to 16.

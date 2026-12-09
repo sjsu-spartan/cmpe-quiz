@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 2, Encoder-Only Models, Tokenization, Sentence Embeddings and RAG: **15% of the exam** (post-midterm), the instructor's figure. Topic: BERT and RoBERTa, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M2 | phase=post | topic="BERT and RoBERTa" | weight=15.0% -->
-
 ## Overview
 
 **BERT (Bidirectional Encoder Representations from Transformers)** (Devlin et al., 2018) adapts the Transformer Encoder for deep bidirectional language representation learning. Unlike unidirectional left-to-right language models, BERT conditions every token representation on both left and right context across all layers.

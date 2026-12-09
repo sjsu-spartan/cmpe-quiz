@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 YOLOv1 and YOLOv2 use a single-scale output (a $7 \times 7$ grid for PASCAL VOC in v1, or a $13 \times 13$ grid for $416 \times 416$ COCO-style input in v2). A single grid size cannot represent objects spanning vastly different scales within the same image: small pedestrians, medium cars, and large trucks require different spatial resolutions. YOLOv3 (Redmon and Farhadi, 2018) addresses this by predicting at three scales simultaneously using Darknet-53 and a feature-pyramid-style neck.

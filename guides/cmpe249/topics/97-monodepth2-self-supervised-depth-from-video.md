@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 4, Monocular, Self-Supervised and Foundation Depth Estimation: **15% of the exam** (post-midterm), the instructor's figure. Topic: Self-supervised monocular depth, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M4 | phase=post | topic="Self-supervised monocular depth" | weight=15.0% -->
-
 ## Overview
 
 Training a monocular depth network normally needs per-pixel depth labels, which come from LiDAR or stereo rigs and are expensive to collect. Monodepth2 removes the labels by turning depth estimation into view synthesis. A depth network predicts the depth of the current (target) frame, a pose network predicts how the camera moved to a neighbouring (source) frame, and the source image is warped into the target view. If depth and pose are right, the warped image matches the real target image, so the photometric difference is the training signal. This topic covers the Lecture 20 deck: the four equations (warping, photometric error, minimum over sources with auto-mask, edge-aware smoothness), the timeline slide that places Monodepth2 between supervised models and foundation models, and the scale limitation.

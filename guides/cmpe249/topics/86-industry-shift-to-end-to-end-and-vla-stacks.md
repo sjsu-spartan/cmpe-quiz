@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and UniAD, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="End-to-end driving and UniAD" | weight=20.0% -->
-
 ## Overview
 
 This topic covers the architectural transition from traditional modular autonomous driving pipelines to full deep learning, end-to-end (E2E) neural networks, and Vision-Language-Action (VLA) / Vision-Language Model (VLM) systems. It traces the two-step evolution from hand-coded planning to unified perception-planning networks and compares three real-world production deployments: Tesla FSD v12+, Li Auto OTA 6.4, and Xpeng P7.

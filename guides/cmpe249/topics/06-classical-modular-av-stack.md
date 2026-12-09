@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 The classical autonomous driving stack is structured as a strict, forward-flowing pipeline of five discrete stages: Sensors, Perception, Prediction, Planning, and Control. Each stage consumes the explicit output of the preceding stage and produces a well-defined intermediate representation for the next:

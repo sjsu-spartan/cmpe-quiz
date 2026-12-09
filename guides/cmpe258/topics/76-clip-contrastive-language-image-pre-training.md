@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, Multimodal Deep Learning and Vision-Language Models: **10% of the exam** (post-midterm), the instructor's figure. Topic: CLIP and contrastive learning, about **3.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="CLIP and contrastive learning" | weight=10.0% -->
-
 ## Overview
 
 CLIP (OpenAI, 2021) learns images and text in one shared space using nothing but image and caption pairs from the internet. Instead of training a classifier on a fixed set of labels, it trains an image encoder and a text encoder so that a matching image and caption land close together, and the result can classify images zero-shot by comparing an image with text prompts. This topic covers the CLIP idea, encoders, and use; the loss is in Part 77. It follows Part 75 and leads into BLIP (Part 78).

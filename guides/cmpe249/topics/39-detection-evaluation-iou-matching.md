@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 Object detection evaluation differs fundamentally from image classification evaluation. A classifier only predicts a class label, whereas a detector must predict both the class and a sufficiently accurate bounding box. Before precision and recall can be computed, predicted boxes must be matched to ground-truth objects using Intersection over Union (IoU).

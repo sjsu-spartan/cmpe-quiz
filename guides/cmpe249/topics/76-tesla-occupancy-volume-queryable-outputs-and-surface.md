@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D occupancy networks, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="3D occupancy networks" | weight=15.0% -->
-
 ## Overview
 
 A 2D bird's-eye-view (BEV) representation flattens vertical geometry onto the ground plane, which makes overhanging structures, sloped terrain, and arbitrary 3D obstacles difficult to represent accurately. Tesla's occupancy network addresses this limitation by lifting surround-camera images directly into a 3D spatiotemporal representation that supports fast planner queries, smooth road-surface geometry, and a $360^\circ$ free-space distance field.

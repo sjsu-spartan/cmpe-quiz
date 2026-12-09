@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Evaluation metrics, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M3 | phase=post | topic="Evaluation metrics" | weight=15.0% -->
-
 ## Overview
 
 Autoregressive decoder-only language models (such as GPT) are pretrained with the causal language modeling (CLM) objective: given a prefix of tokens, predict the next token in the sequence. This note covers the autoregressive probability factorization, the per-token cross-entropy loss computed in a single forward pass, and the label-shifting alignment required to prevent trivial input copying. Because every token position contributes a supervision signal, causal language modeling yields dense gradients and connects directly to cross-entropy and perplexity evaluation.

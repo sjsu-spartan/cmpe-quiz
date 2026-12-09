@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, On-Policy Distillation, Agentic RL, PRMs and LoRA: **15% of the exam** (post-midterm), the instructor's figure. Topic: OPD, OPSD, and MOPD, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="OPD, OPSD, and MOPD" | weight=15.0% -->
-
 ## Overview
 
 Post-training methods face a classic trade-off between dense supervision and on-policy state coverage. Standard off-policy knowledge distillation (KD) provides dense token-level targets from a teacher, but suffers from exposure bias because the student trains exclusively on teacher-generated prefixes. Standard on-policy reinforcement learning (PPO and GRPO) trains on the student's own rollouts, but suffers from sparse, delayed sequence-level rewards. On-Policy Distillation (OPD) bridges these two regimes by sampling trajectories from the student while querying a teacher for dense next-token probability distributions at every step. On-Policy Self-Distillation (OPSD) removes the separate teacher altogether by using a single model with shared weights under differential prompting.

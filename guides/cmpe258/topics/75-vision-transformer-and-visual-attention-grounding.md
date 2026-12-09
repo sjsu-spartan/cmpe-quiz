@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, Multimodal Deep Learning and Vision-Language Models: **10% of the exam** (post-midterm), the instructor's figure. Topic: ViT and visual attention grounding, about **3.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="ViT and visual attention grounding" | weight=10.0% -->
-
 ## Overview
 
 Lecture 26 opens the multimodal section by asking where the transformer fits when the input is an image instead of text. The answer is the Vision Transformer (ViT), which turns an image into a sequence of patch tokens and runs a standard transformer encoder over it. The lecture then looks back at the older way of connecting images to language, RNN and LSTM decoders with visual attention for image captioning and visual question answering, which is the classic example of grounding words in image regions. This topic starts the multimodal and vision-language module and leads into CLIP (Part 76).

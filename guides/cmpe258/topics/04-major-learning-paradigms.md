@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 Machine learning systems are categorized into major learning paradigms based on the nature of the supervision signal available during training. Understanding the exact boundaries between Supervised, Unsupervised, Semi-Supervised, Self-Supervised, and Reinforcement Learning is essential, especially because modern frontier systems (such as Large Language Models) combine multiple paradigms in a sequential multi-stage pipeline. Equally important is separating a paradigm's definition (what supervision signal it uses) from its optimization implementation (whether it uses gradient descent).

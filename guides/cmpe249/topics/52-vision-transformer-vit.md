@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="DETR family and RT-DETR" | weight=20.0% -->
-
 ## Overview
 
 The Vision Transformer (ViT, Dosovitskiy et al., 2020) treats an image as a sequence of fixed-size patches so that a standard Transformer encoder originally designed for text can be applied to vision with minimal architectural changes.

@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
-
 ## Overview
 
 YOLOv5 preserves the anchor-based, multi-scale P3/P4/P5 detection structure of YOLOv3 and YOLOv4 while streamlining PyTorch engineering and deployment (Focus/Conv stem, C3 CSP bottlenecks, SPPF pooling, PAN neck) and fixing two numerical flaws in anchor box decoding: grid sensitivity and dimension instability.

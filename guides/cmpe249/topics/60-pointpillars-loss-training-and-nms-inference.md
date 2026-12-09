@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M3 | phase=post | topic="PointPillars and CenterPoint" | weight=15.0% -->
-
 ## Overview
 
 Training PointPillars combines a focal classification loss, a SmoothL1 3D box regression loss, and a cross-entropy direction loss over assigned anchors. At inference time, the detector converts dense predictions from hundreds of thousands of anchors into a compact set of 3D bounding boxes via sigmoid scoring, residual decoding, score thresholding, and non-maximum suppression (NMS).

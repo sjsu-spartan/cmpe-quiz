@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="DETR family and RT-DETR" | weight=20.0% -->
-
 ## Overview
 
 DINO (Zhang et al., 2022) stands for **DETR with Improved deNoising anchOr boxes**, an end-to-end object detector that consolidates key improvements across the DETR lineage into a single architecture. In object detection, DINO (Zhang et al., 2022) must be kept distinct from the unrelated self-supervised representation-learning method also named DINO (Caron et al., 2021), which pretrains ViT backbones without detection heads or bounding-box supervision.

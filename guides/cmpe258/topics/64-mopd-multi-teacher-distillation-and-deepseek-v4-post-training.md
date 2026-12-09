@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, On-Policy Distillation, Agentic RL, PRMs and LoRA: **15% of the exam** (post-midterm), the instructor's figure. Topic: OPD, OPSD, and MOPD, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="OPD, OPSD, and MOPD" | weight=15.0% -->
-
 ## Overview
 
 Single-teacher distillation transfers capabilities from one specialist into a student, but modern frontier models must excel simultaneously across math, coding, tool-using agents, instruction following, and open-ended writing. Applying reinforcement learning (RL) to specialize a model in one domain often degrades other domains, a failure mode known as the **specialization trap**. **Multi-Teacher On-Policy Distillation (MOPD)** solves this by routing on-policy student rollouts to domain-matched specialist teachers for dense per-token supervision. In the **DeepSeek-V4 two-stage post-training pipeline**, Stage 1 cultivates independent GRPO domain experts and Stage 2 consolidates their capabilities into a single unified student via MOPD.

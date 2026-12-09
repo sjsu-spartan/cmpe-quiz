@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D occupancy networks, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="3D occupancy networks" | weight=15.0% -->
-
 ## Overview
 
 While tri-perspective plane factorization reduces 3D memory cost, SurroundOcc and OccNet demonstrate that full 3D volumetric attention is practical for multi-camera perception when combined with sparse deformable sampling and coarse-to-fine decoding. Together they form two core architectures for camera-only 3D occupancy: SurroundOcc focuses on lifting multi-view images into a dense 3D semantic volume, and OccNet elevates that temporally fused occupancy volume into a shared scene descriptor for perception and motion planning.

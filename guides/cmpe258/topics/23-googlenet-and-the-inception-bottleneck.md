@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Activations and CNN architectures, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Activations and CNN architectures" | weight=25.0% -->
-
 ## Overview
 
 In the 2014 ImageNet challenge (ILSVRC 2014), **GoogLeNet (Inception-v1)** by Szegedy et al. won first place with a $6.7\%$ top-5 error rate while using a **22-layer** architecture that had $12\times$ fewer parameters ($\sim 5\text{M} $) than AlexNet ($\sim 60\text{M} $) and $27\times$ fewer than VGG16 ($\sim 138\text{M} $). Instead of forcing the designer to choose a single filter size at each layer or simply stacking uniform $3 \times 3$ layers deeper and deeper, GoogLeNet introduced the **Inception module**, which applies multiple convolutional filter sizes ($1 \times 1$, $3 \times 3$, $5 \times 5$) and max pooling **in parallel**, expanding the network's width alongside its depth to capture multi-scale visual features simultaneously.

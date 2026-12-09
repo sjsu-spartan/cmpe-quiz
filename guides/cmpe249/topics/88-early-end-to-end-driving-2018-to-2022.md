@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and UniAD, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="End-to-end driving and UniAD" | weight=20.0% -->
-
 ## Overview
 
 This topic covers the foundational 2018 to 2022 era of end-to-end autonomous driving, spanning imitation learning with synthetic perturbations, privileged teacher-student distillation, multimodal camera-LiDAR fusion, and spatial-temporal cost-volume planning. Across four landmark papers (`ChauffeurNet`, `Learning by Cheating`, `TransFuser`, and `ST-P3`), the common pattern is a monolithic network regularized by auxiliary heads whose planner acts as a waypoint regressor, heatmap decoder, or sampled cost scorer.

@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: DPO and on-policy vs off-policy, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M4 | phase=post | topic="DPO and on-policy vs off-policy" | weight=20.0% -->
-
 ## Overview
 
 Direct Preference Optimization (DPO), introduced by Rafailov et al. (2023), eliminates the online reinforcement learning loop by training a language model directly on a static dataset of human or synthetic preferences. Rather than fitting an explicit reward model and optimizing the policy via PPO or GRPO rollouts, DPO reparameterizes the KL-constrained RL objective into a closed-form binary classification-style loss over chosen and rejected response pairs. This simplicity reduces GPU memory usage and engineering overhead, making alignment feasible on modest hardware, while introducing an off-policy distribution shift that limits performance on deep multi-step reasoning tasks.

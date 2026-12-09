@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="Multi-camera BEV paradigms" | weight=15.0% -->
-
 ## Overview
 
 Camera-only 3D object detection architectures fall into three primary families: depth-lifted BEV grids (such as BEVDet and BEVDepth), dense BEV query transformers (such as BEVFormer), and sparse object-centric query detectors (such as DETR3D, PETR, StreamPETR, and Sparse4D). DETR3D carries the end-to-end set-prediction paradigm of 2D DETR directly into 3D multi-camera space.

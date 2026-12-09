@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 Physical AI systems are autonomous agents that perceive the physical world, reason under uncertainty, act in real time, and learn from feedback. This framing defines Physical AI by a closed functional capability loop rather than by hardware traits. Running on embedded hardware instead of cloud servers does not by itself make a system Physical AI, nor does equipping a machine with specific sensors such as cameras or LiDAR.

@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Anchor-free detection and label assignment, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Anchor-free detection and label assignment" | weight=20.0% -->
-
 ## Overview
 
 A detection head must answer two questions at each location: what object is here (classification), and where are its edges (regression). A coupled head answers both with one shared stack of convolutions and one output tensor. A decoupled head gives each question its own branch. The lecture deck argues that a single head forces one feature stream to optimize two gradients that can conflict, so a decoupled head lets classification focus on semantics while regression focuses on geometry.
