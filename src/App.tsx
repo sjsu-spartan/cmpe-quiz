@@ -612,6 +612,7 @@ export default function App() {
           lastSyncedAt={lastSyncedAt}
           errorMsg={driveError}
           clientId={clientId}
+          hideClientIdInput={!!config?.googleClientId}
           onSaveClientId={handleSaveClientId}
           onConnectDrive={(overrideId) => void handleSyncWithDrive(true, overrideId)}
           onDisconnectDrive={handleDisconnectDrive}

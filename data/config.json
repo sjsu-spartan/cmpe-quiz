@@ -3,6 +3,7 @@
   "subtitle": "SJSU Graduate AI & ML Exam Prep",
   "enableBackButton": true,
   "showFormulas": true,
+  "googleClientId": "302510429973-0q94dss9e9glev26iljf1q28begb4e2o.apps.googleusercontent.com",
   "courses": [
     {
       "id": "cmpe249",

@@ -8,6 +8,7 @@ interface SyncModalProps {
   lastSyncedAt: number | null;
   errorMsg: string | null;
   clientId: string;
+  hideClientIdInput?: boolean;
   onSaveClientId: (id: string) => void;
   onConnectDrive: (overrideClientId?: string) => void;
   onDisconnectDrive: () => void;
@@ -22,6 +23,7 @@ export function SyncModal({
   lastSyncedAt,
   errorMsg,
   clientId,
+  hideClientIdInput = false,
   onSaveClientId,
   onConnectDrive,
   onDisconnectDrive,
@@ -94,26 +96,34 @@ export function SyncModal({
         </div>
 
         <div className="sync-section">
-          <label className="sync-field-label" htmlFor="gdrive-client-id">
-            Google OAuth Web Client ID (public, stored locally)
-          </label>
-          <div className="sync-id-row">
-            <input
-              id="gdrive-client-id"
-              type="text"
-              className="sa-sheet-search"
-              placeholder="xxxxxxxxxx.apps.googleusercontent.com"
-              value={draftId}
-              onChange={(e) => setDraftId(e.target.value)}
-            />
-            <button
-              type="button"
-              className="sa-view-all-btn"
-              onClick={() => onSaveClientId(draftId)}
-            >
-              Save ID
-            </button>
-          </div>
+          {!hideClientIdInput && (
+            <>
+              <label className="sync-field-label" htmlFor="gdrive-client-id">
+                Google OAuth Web Client ID (public, stored locally)
+              </label>
+              <div className="sync-id-row">
+                <input
+                  id="gdrive-client-id"
+                  type="text"
+                  className="sa-sheet-search"
+                  placeholder="xxxxxxxxxx.apps.googleusercontent.com"
+                  value={draftId}
+                  onChange={(e) => setDraftId(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="sa-view-all-btn"
+                  onClick={() => onSaveClientId(draftId)}
+                >
+                  Save ID
+                </button>
+              </div>
+              <p className="type-filter-note">
+                Requires a Google OAuth 2.0 Web Client ID with authorized origin{' '}
+                <code>{window.location.origin}</code> and Drive API enabled.
+              </p>
+            </>
+          )}
           <div className="sync-actions">
             {status === 'connected' || status === 'syncing' ? (
               <>
@@ -129,8 +139,8 @@ export function SyncModal({
                 type="button"
                 className="exam-weight-practice"
                 onClick={() => {
-                  const trimmed = draftId.trim();
-                  if (trimmed !== clientId) onSaveClientId(trimmed);
+                  const trimmed = (hideClientIdInput ? clientId : draftId).trim();
+                  if (!hideClientIdInput && trimmed !== clientId) onSaveClientId(trimmed);
                   onConnectDrive(trimmed);
                 }}
               >
@@ -138,10 +148,6 @@ export function SyncModal({
               </button>
             )}
           </div>
-          <p className="type-filter-note">
-            Requires a Google OAuth 2.0 Web Client ID with authorized origin{' '}
-            <code>{window.location.origin}</code> and Drive API enabled.
-          </p>
         </div>
 
         <div className="sync-section sync-backup">
