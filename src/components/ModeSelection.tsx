@@ -8,8 +8,9 @@ interface ModeSelectionProps {
   examPapers?: ExamPaper[];
   /** The instructor's final-exam module weights (CMPE 249 and CMPE 258 only). */
   examModules?: ExamModulesInfo;
-  onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string, focus?: boolean) => void;
+  onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string, focus?: boolean, skipSA?: boolean) => void;
   onStartExam: (paper: ExamPaper) => void;
+  onOpenShortAnswers?: () => void;
   onBack: () => void;
 }
 
@@ -203,8 +204,9 @@ function getPartTierLabel(courseId: string, part: string, partTiers: string[], p
   return dominant.replace(/^Tier \S+ — /, '');
 }
 
-export function ModeSelection({ courseId, courseTitle, questions, examPapers, examModules, onStartQuiz, onStartExam, onBack }: ModeSelectionProps) {
+export function ModeSelection({ courseId, courseTitle, questions, examPapers, examModules, onStartQuiz, onStartExam, onOpenShortAnswers, onBack }: ModeSelectionProps) {
   const [shuffle, setShuffle] = useState(true);
+  const [skipSA, setSkipSA] = useState(false);
   const tiers = useMemo(() => getAvailableTiers(questions), [questions]);
   const parts = useMemo(() => getAvailableParts(questions), [questions]);
   const [selectedPart, setSelectedPart] = useState('');
@@ -212,6 +214,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
   const hasMocks = !!examPapers && examPapers.length > 0;
   const [activeTab, setActiveTab] = useState<'modules' | 'practice' | 'mock'>(hasModules ? 'modules' : 'practice');
   const total = questions.length;
+  const saCount = useMemo(() => questions.filter((q) => q.type === 'sa').length, [questions]);
   const allFocusQuestions = useMemo(() => questions.filter((q) => q.focus), [questions]);
   const [probScope, setProbScope] = useState<'all' | 'focus'>(allFocusQuestions.length > 0 ? 'focus' : 'all');
 
@@ -340,7 +343,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                                 <button
                                   className="exam-weight-practice exam-weight-practice-small"
                                   onClick={() =>
-                                    onStartQuiz(tq.length, undefined, undefined, shuffle, [...trefs], `${t.name} (${(t.weight * 100).toFixed(1)}% of exam)`)
+                                    onStartQuiz(tq.length, undefined, undefined, shuffle, [...trefs], `${t.name} (${(t.weight * 100).toFixed(1)}% of exam)`, false, skipSA)
                                   }
                                 >
                                   Practice
@@ -368,7 +371,8 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                                   shuffle,
                                   focusRefs,
                                   `Module ${m.number} focus`,
-                                  true
+                                  true,
+                                  skipSA
                                 )
                               }
                               title="Shorter review set covering this module's key concepts"
@@ -385,7 +389,9 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                                 undefined,
                                 shuffle,
                                 [...refs],
-                                `Module ${m.number} (${Math.round(m.weight * 100)}% of exam)`
+                                `Module ${m.number} (${Math.round(m.weight * 100)}% of exam)`,
+                                false,
+                                skipSA
                               )
                             }
                           >
@@ -484,7 +490,8 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                     shuffle,
                     undefined,
                     probScope === 'focus' ? 'Focus Set (All Modules)' : undefined,
-                    probScope === 'focus'
+                    probScope === 'focus',
+                    skipSA
                   )
                 }
               >
@@ -511,7 +518,8 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                         shuffle,
                         undefined,
                         probScope === 'focus' ? `Focus Set · ${shortLabel}` : undefined,
-                        probScope === 'focus'
+                        probScope === 'focus',
+                        skipSA
                       )
                     }
                   >
@@ -592,7 +600,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                   <div className="mode-part-tier-pills">
                     <button
                       className="mode-part-tier-pill"
-                      onClick={() => onStartQuiz(partTotalCount, undefined, selectedPart, shuffle)}
+                      onClick={() => onStartQuiz(partTotalCount, undefined, selectedPart, shuffle, undefined, undefined, false, skipSA)}
                     >
                       All <span className="pill-count">{partTotalCount}q</span>
                     </button>
@@ -603,7 +611,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                         <button
                           key={tier}
                           className={`mode-part-tier-pill ${isHigh ? 'tier-high' : ''}`}
-                          onClick={() => onStartQuiz(partTierCount(tier), tier, selectedPart, shuffle)}
+                          onClick={() => onStartQuiz(partTierCount(tier), tier, selectedPart, shuffle, undefined, undefined, false, skipSA)}
                         >
                           {shortLabel} <span className="pill-count">{partTierCount(tier)}q</span>
                         </button>
@@ -632,6 +640,21 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                   <div className={`toggle-knob ${shuffle ? 'on' : ''}`} />
                 </div>
               </label>
+              {saCount > 0 && (
+                <>
+                  <label className="toggle-row">
+                    <span className="toggle-label-text">Skip short answers ({saCount})</span>
+                    <div className="toggle" onClick={() => setSkipSA((s) => !s)}>
+                      <div className={`toggle-knob ${skipSA ? 'on' : ''}`} />
+                    </div>
+                  </label>
+                  {onOpenShortAnswers && (
+                    <button type="button" className="sa-view-all-btn" onClick={onOpenShortAnswers}>
+                      📖 View All Short Answers ({saCount})
+                    </button>
+                  )}
+                </>
+              )}
             </div>
           </div>
         )}

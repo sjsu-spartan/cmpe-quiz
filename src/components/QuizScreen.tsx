@@ -29,6 +29,7 @@ interface QuizScreenProps {
   onPrev: () => void;
   onExit: () => void;
   onOpenStudyGuide?: (question: Question) => void;
+  onOpenShortAnswers?: () => void;
 }
 
 const TYPE_OPTIONS: { id: QuestionType | 'all'; label: string }[] = [
@@ -56,6 +57,7 @@ export function QuizScreen({
   onPrev,
   onExit,
   onOpenStudyGuide,
+  onOpenShortAnswers,
 }: QuizScreenProps) {
   const total = questions.length;
   const q = questions[currentIndex];
@@ -157,6 +159,14 @@ export function QuizScreen({
               </button>
             );
           })}
+        </div>
+      )}
+
+      {!isExamMode && onOpenShortAnswers && sessionPool.some((x) => x.type === 'sa') && (
+        <div className="quiz-sa-bar">
+          <button type="button" className="sa-view-all-btn" onClick={onOpenShortAnswers}>
+            📖 View All Short Answers ({sessionPool.filter((x) => x.type === 'sa').length})
+          </button>
         </div>
       )}
 
@@ -280,11 +290,15 @@ export function QuizScreen({
           <button className="nav-btn next-btn" onClick={handleExamSANext}>
             {currentIndex < total - 1 ? 'Next →' : 'View Results →'}
           </button>
-        ) : hasAnswered && (
+        ) : hasAnswered ? (
           <button className="nav-btn next-btn" onClick={onNext}>
             {currentIndex < total - 1 ? 'Next →' : 'View Results →'}
           </button>
-        )}
+        ) : isSA ? (
+          <button className="nav-btn skip-btn" onClick={onNext}>
+            {currentIndex < total - 1 ? 'Skip Short Answer →' : 'Finish →'}
+          </button>
+        ) : null}
       </div>
     </div>
   );

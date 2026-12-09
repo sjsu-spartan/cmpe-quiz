@@ -3218,7 +3218,7 @@
     "num": 213,
     "type": "mcq",
     "question": "In modern deep learning practice, where has AdamW become the standard default optimizer?",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Exclusively in shallow linear models where no learning rate scheduler is used",
       "B": "Exclusively in non-neural tree ensembles where gradients are computed per leaf",
@@ -7097,7 +7097,7 @@
     "num": 465,
     "type": "mcq",
     "question": "How do a GRU's parameter count and training speed generally compare to an LSTM's of the same hidden size?",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "GRU has $25\\%$ fewer recurrent parameters (3 projections vs. 4) and trains faster than an LSTM",
       "B": "GRU has more recurrent parameters and trains more slowly because of its coupled interpolation step",
@@ -7728,7 +7728,7 @@
   {
     "num": 506,
     "type": "mcq",
-    "question": "Why does Scaled Dot-Product Attention divide the raw dot-product scores ($Q K^T $) by $\\sqrt{d_k}$ before applying softmax?",
+    "question": "Why does Scaled Dot-Product Attention divide the raw dot-product scores ($Q K^T $) by $\\sqrt{d_k}$ before applying softmax? *(Here: $d_k$ = per-head key dimension.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "To enlarge small dot products so gradients grow faster during the first training epochs",
@@ -7867,7 +7867,7 @@
   {
     "num": 514,
     "type": "mcq",
-    "question": "In the standard Transformer architecture, how is the Positional Encoding vector $PE_{\\text{pos}} \\in \\mathbb{R}^{d_{\\text{model}}}$ combined with the Token Embedding vector $E(x_{\\text{pos}}) \\in \\mathbb{R}^{d_{\\text{model}}}$?",
+    "question": "In the standard Transformer architecture, how is the Positional Encoding vector $PE_{\\text{pos}} \\in \\mathbb{R}^{d_{\\text{model}}}$ combined with the Token Embedding vector $E(x_{\\text{pos}}) \\in \\mathbb{R}^{d_{\\text{model}}}$? *(Here: $d_{\\text{model}}$ = model hidden dimension.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Outer matrix multiplication forming a $d_{\\text{model}} \\times d_{\\text{model}}$ matrix for each token",
@@ -7883,8 +7883,8 @@
   {
     "num": 515,
     "type": "mcq",
-    "question": "At the top of the Transformer decoder stack, what layers convert the final $d_{\\text{model}}$-dimensional vectors into next-token probability distributions over vocabulary size $V$?",
-    "tier": "Tier 3 — Low Probability",
+    "question": "At the top of the Transformer decoder stack, what layers convert the final $d_{\\text{model}}$-dimensional vectors into next-token probability distributions over vocabulary size $V$? *(Here: $d_{\\text{model}}$ = model hidden dimension.)*",
+    "tier": "Tier 1 — High Probability",
     "options": {
       "A": "A $3 \\times 3$ depthwise separable convolution followed by global max pooling",
       "B": "A bidirectional LSTM followed by Group Normalization over the vocabulary",
@@ -7899,7 +7899,7 @@
   {
     "num": 516,
     "type": "sa",
-    "question": "Write the mathematical formula for Scaled Dot-Product Attention, trace the shapes of $Q, K, V$, the score matrix, and the output for sequence length $n$ and dimensions $d_k, d_v$, and explain why scaling by $\\sqrt{d_k}$ is necessary.",
+    "question": "Write the mathematical formula for Scaled Dot-Product Attention, trace the shapes of $Q, K, V$, the score matrix, and the output for sequence length $n$ and dimensions $d_k, d_v$, and explain why scaling by $\\sqrt{d_k}$ is necessary. *(Here: $d_k$ = per-head key dimension.)*",
     "tier": "Tier 1 — High Probability",
     "answerText": "The formula is $\\text{Attention}(Q, K, V) = \\text{softmax}\\!\\left(\\frac{Q K^T}{\\sqrt{d_k}}\\right) V$. With $Q, K \\in \\mathbb{R}^{n \\times d_k}$ and $V \\in \\mathbb{R}^{n \\times d_v}$, the product $Q K^T$ has shape $[n, n]$, one score per pair of positions. Row-wise softmax keeps that shape, and multiplying by $V$ gives an output of shape $[n, d_v]$. Scaling matters because a dot product is a sum of $d_k$ terms. If the entries have mean $0$ and variance $1$, the sum has variance $d_k$ and standard deviation $\\sqrt{d_k}$. For $d_k = 64$ that is a spread of $8$. Large scores saturate softmax, so one weight approaches $1$ and the gradients vanish. Dividing by $\\sqrt{d_k}$ restores unit variance. Common mistake: dividing by $d_k$ over-shrinks the variance to $1/d_k$ and flattens the weights toward uniform.",
     "lectureReference": "Part 36: The Transformer Architecture (Scaled Dot-Product Attention, Positional Encoding, Multi-Head, Encoder/Decoder)",
@@ -8007,7 +8007,7 @@
   {
     "num": 524,
     "type": "tf",
-    "question": "In a multi-head attention implementation, `d_model` must be evenly divisible by `num_heads` so that each head has dimension $d_k = d_{\\text{model}} / \\text{num\\_heads}$.",
+    "question": "In a multi-head attention implementation, `d_model` must be evenly divisible by `num_heads` so that each head has dimension $d_k = d_{\\text{model}} / \\text{num\\_heads}$. *(Here: $d_k$ = per-head key dimension, $d_{\\text{model}}$ = model hidden dimension.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -8204,7 +8204,7 @@
   {
     "num": 536,
     "type": "mcq",
-    "question": "In a PyTorch sinusoidal `PositionalEncoding` module, which expression computes the frequency scaling vector $10000^{-2i / d_{\\text{model}}}$ (`div_term`) in log space?",
+    "question": "In a PyTorch sinusoidal `PositionalEncoding` module, which expression computes the frequency scaling vector $10000^{-2i / d_{\\text{model}}}$ (`div_term`) in log space? *(Here: $d_{\\text{model}}$ = model hidden dimension.)*",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "`torch.arange(0, d_model, 2)`",
@@ -8537,7 +8537,7 @@
     "num": 558,
     "type": "tf",
     "question": "When computing Exact Match (EM) and token-level F1 on SQuAD, English articles (`\"a\"`, `\"an\"`, `\"the\"`) and punctuation are stripped during normalization.",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -8551,7 +8551,7 @@
     "num": 559,
     "type": "mcq",
     "question": "When passing `input_ids` of shape `(batch_size=8, seq_len=64)` into `BertModel.from_pretrained(\"bert-base-uncased\")`, what are the shapes of `outputs.last_hidden_state` and `outputs.pooler_output`?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "`last_hidden_state`: `(8, 64, 768)`; `pooler_output`: `(8, 768)`",
       "B": "`last_hidden_state`: `(8, 768)`; `pooler_output`: `(8, 64, 768)`",
@@ -8637,7 +8637,7 @@
     "num": 564,
     "type": "mcq",
     "question": "How does a BERT Question Answering model represent an unanswerable question in SQuAD v2.0?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Predicting `start_idx = 511` and `end_idx = 0` as a reversed sentinel span marker",
       "B": "Predicting both start and end at index `0` (`[CLS]`) as the no-answer target span",
@@ -8671,7 +8671,7 @@
     "num": 566,
     "type": "sa",
     "question": "Compare the input format, `BertModel` output tensor used, linear head dimensions, and loss function for: (1) `BertForSequenceClassification` (3-class Natural Language Inference (NLI)), (2) `BertForTokenClassification` ($K$ Named Entity Recognition (NER) tags), and (3) `BertForQuestionAnswering` (SQuAD) using `BERT-base`.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "answerText": "1. **`BertForSequenceClassification` (3-class Natural Language Inference (NLI))**:\n   - Input: `[CLS] Premise [SEP] Hypothesis [SEP]`\n   - Output used: `pooler_output` of shape `(B, 768)`\n   - Head: `nn.Linear(768, 3)` producing logits `(B, 3)`\n   - Loss: 3-class `CrossEntropyLoss` over logits `(B, 3)` and targets `(B,)`\n2. **`BertForTokenClassification` ($K$ NER tags)**:\n   - Input: `[CLS] w_1 w_2 ... w_n [SEP]`\n   - Output used: `last_hidden_state` of shape `(B, L, 768)`\n   - Head: `nn.Linear(768, K)` producing logits `(B, L, K)`\n   - Loss: `CrossEntropyLoss(ignore_index=-100)` over flattened logits `(B*L, K)` and labels `(B*L,)` with `-100` on `[CLS]`, `[SEP]`, and `[PAD]`\n3. **`BertForQuestionAnswering` (SQuAD)**:\n   - Input: `[CLS] Question [SEP] Context [SEP]`\n   - Output used: `last_hidden_state` of shape `(B, L, 768)`\n   - Head: `nn.Linear(768, 2)` split into `start_logits` `(B, L)` and `end_logits` `(B, L)`\n   - Loss: `(CE(start_logits, start_positions) + CE(end_logits, end_positions)) / 2` over `L` positions (with out-of-range targets clamped to `ignore_index = L`).\n\nThe three heads differ in what they read and how they are scored. Classification reads a single summary vector. Token classification scores every position, so the special tokens need `-100`. QA scores every position for two roles, start and end. Common mistake: using the pooled `[CLS]` vector for QA or NER, which has no per-token detail.",
     "lectureReference": "Part 39: BERT Fine-Tuning (Token/Sequence Classification) and Extractive Question Answering",
     "eli5": "One stamp for the whole book, one sticker per word, or two highlighters for the first and last word of the answer. Each task picks the tool that matches the shape of its answer.",
@@ -8708,7 +8708,7 @@
     "num": 569,
     "type": "tf",
     "question": "Subword tokenization in modern Transformer pipelines eliminates the need for standalone rule-based stemming and lemmatization steps.",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -8722,7 +8722,7 @@
     "num": 570,
     "type": "tf",
     "question": "Without similarity-oriented fine-tuning, vanilla BERT's `[CLS]` vector or mean/max-pooled token embeddings yield weak standalone sentence similarity representations.",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -9052,7 +9052,7 @@
     "num": 591,
     "type": "sa",
     "question": "Name four datasets used to train or fine-tune SBERT and specify the label format and training role of each.",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "answerText": "1. **SNLI and MultiNLI**: `(premise, hypothesis)` pairs labeled into 3 discrete classes (`entailment`, `contradiction`, `neutral`) across single-genre (SNLI) and multi-genre (MultiNLI) text, used for initial multi-class classification pretraining of SBERT.\n2. **STS Benchmark**: Sentence pairs with continuous human similarity scores in $[0, 5]$, used for regression fine-tuning with Cosine Similarity + MSE Loss and correlation evaluation.\n3. **Quora Duplicate Questions**: Binary duplicate/non-duplicate question pairs used for paraphrase fine-tuning with Contrastive Loss or Triplet Loss (`anchor = q1`, `positive = duplicate`, `negative = different`).\n4. **PAWS (Paraphrase Adversaries from Word Scrambling)**: Word-swapped pairs with high lexical overlap but different meanings, used to harden embeddings against superficial word-overlap shortcuts.\n\nThe datasets split by label format. NLI gives discrete classes, STS gives a score from $0$ to $5$, Quora gives yes or no, and PAWS gives hard cases where word overlap misleads. Common mistake: mixing up the label formats. NLI labels are 3 classes, while STS labels are continuous.",
     "lectureReference": "Part 41: Sentence Embeddings, SBERT, and RAG Retrieval",
     "eli5": "Teaching someone to compare sentences works best with different exercises: sort pairs into piles, rate how alike they are, say whether two questions match, and spot tricks where scrambled words look alike but mean something else.",
@@ -10649,7 +10649,7 @@
     "num": 695,
     "type": "tf",
     "question": "Measuring bits per byte on a single $166$-byte sentence is sufficient to benchmark and rank two general-purpose LLMs.",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -11091,7 +11091,7 @@
   {
     "num": 723,
     "type": "mcq",
-    "question": "With $r_t(\\theta) = 1.5$, $A_t = -1$, and $\\varepsilon = 0.2$, what is the objective term and whether the gradient through $r_t(\\theta)$ is active?",
+    "question": "With $r_t(\\theta) = 1.5$, $A_t = -1$, and $\\varepsilon = 0.2$, what is the objective term and whether the gradient through $r_t(\\theta)$ is active? *(Here: $A$ = advantage.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "$-1.2$, with zero gradient",
@@ -11126,7 +11126,7 @@
   {
     "num": 725,
     "type": "mcq",
-    "question": "In the token-level reward $-\\beta \\log(\\pi_\\theta(a_t \\mid s_t) / \\pi_{\\text{ref}}(a_t \\mid s_t))$, what happens on a token where $\\pi_\\theta(a_t \\mid s_t) < \\pi_{\\text{ref}}(a_t \\mid s_t)$?",
+    "question": "In the token-level reward $-\\beta \\log(\\pi_\\theta(a_t \\mid s_t) / \\pi_{\\text{ref}}(a_t \\mid s_t))$, what happens on a token where $\\pi_\\theta(a_t \\mid s_t) < \\pi_{\\text{ref}}(a_t \\mid s_t)$? *(Here: $\\pi_\\theta$ = current policy, $\\pi_{\\text{ref}}$ = frozen reference policy.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The term is positive, so that token slightly raises the reward, even though the expected Kullback-Leibler (KL) divergence is always non-negative",
@@ -11426,7 +11426,7 @@
   {
     "num": 744,
     "type": "tf",
-    "question": "For a token with $A_i = -1.0954$ and $\\rho_{i,t} = 0.7$ under $\\varepsilon = 0.2$, the clipped product ($-0.8763 $) is larger than the unclipped product ($-0.7668 $).",
+    "question": "For a token with $A_i = -1.0954$ and $\\rho_{i,t} = 0.7$ under $\\varepsilon = 0.2$, the clipped product ($-0.8763 $) is larger than the unclipped product ($-0.7668 $). *(Here: $A$ = advantage.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -11476,7 +11476,7 @@
   {
     "num": 747,
     "type": "mcq",
-    "question": "In a Group Relative Policy Optimization (GRPO) objective that sums over $t = 1, \\dots, T_i$ without dividing by $T_i$, how does a 400-token response compare with a 100-token response that has the same $A_i$?",
+    "question": "In a Group Relative Policy Optimization (GRPO) objective that sums over $t = 1, \\dots, T_i$ without dividing by $T_i$, how does a 400-token response compare with a 100-token response that has the same $A_i$? *(Here: $A$ = advantage.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Both contribute identical total gradient magnitude",
@@ -11494,7 +11494,7 @@
   {
     "num": 748,
     "type": "mcq",
-    "question": "Why do Group Relative Policy Optimization (GRPO) implementations commonly use Schulman's estimator $\\frac{\\pi_{\\text{ref}}}{\\pi_\\theta} - \\log \\frac{\\pi_{\\text{ref}}}{\\pi_\\theta} - 1$ instead of $\\log \\frac{\\pi_\\theta}{\\pi_{\\text{ref}}}$ for token-level Kullback-Leibler (KL)?",
+    "question": "Why do Group Relative Policy Optimization (GRPO) implementations commonly use Schulman's estimator $\\frac{\\pi_{\\text{ref}}}{\\pi_\\theta} - \\log \\frac{\\pi_{\\text{ref}}}{\\pi_\\theta} - 1$ instead of $\\log \\frac{\\pi_\\theta}{\\pi_{\\text{ref}}}$ for token-level Kullback-Leibler (KL)? *(Here: $\\pi_{\\text{ref}}$ = frozen reference policy.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It converts sequence-level advantages into per-token critic estimates",
@@ -11528,7 +11528,7 @@
     "num": 750,
     "type": "sa",
     "question": "Compare the population ($\\div G $) and sample ($\\div (G - 1) $) standard deviation conventions when normalizing Group Relative Policy Optimization (GRPO) group advantages. What stays the same, what changes, and when does the difference matter most?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "answerText": "Both conventions divide every deviation from the group mean by one positive constant, so the advantages still sum to zero, the signs are unchanged, and the response ranking is identical. The two constants differ by the factor $\\sqrt{G / (G - 1)}$, so the population version (dividing by G) gives uniformly larger advantages and a slightly larger effective gradient scale than the sample version (dividing by G minus 1). For example, at G equal to 4 the factor is about 1.15, and at G equal to 64 it is about 1.01. The difference is most noticeable at small $G$ and shrinks as $G$ grows. Common mistake: assuming the choice changes which responses are reinforced. It only changes the size of the push.",
     "lectureReference": "Part 57: The GRPO Objective, Group Advantage, and the KL Term",
     "eli5": "Two teachers curve grades with slightly different rulers. Everyone is still ranked the same way, but one teacher's marks come out a little larger.",
@@ -11953,7 +11953,7 @@
   {
     "num": 777,
     "type": "tf",
-    "question": "If a Direct Preference Optimization (DPO) update raises $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$ by the same amount relative to $\\pi_{\\text{ref}}$, the DPO loss for that pair does not change.",
+    "question": "If a Direct Preference Optimization (DPO) update raises $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$ by the same amount relative to $\\pi_{\\text{ref}}$, the DPO loss for that pair does not change. *(Here: $\\pi_\\theta$ = current policy.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -11983,7 +11983,7 @@
   {
     "num": 779,
     "type": "tf",
-    "question": "With the same positive log-ratio gap ($\\Delta_w > \\Delta_l $), raising $\\beta$ from $0.1$ to $0.5$ lowers the Direct Preference Optimization (DPO) loss for that pair.",
+    "question": "With the same positive log-ratio gap ($\\Delta_w > \\Delta_l $), raising $\\beta$ from $0.1$ to $0.5$ lowers the Direct Preference Optimization (DPO) loss for that pair. *(Here: $\\beta$ = KL penalty coefficient.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -12095,7 +12095,7 @@
   {
     "num": 786,
     "type": "mcq",
-    "question": "At the start of Direct Preference Optimization (DPO) training when $\\pi_\\theta = \\pi_{\\text{ref}}$, what is the exact value of the DPO loss?",
+    "question": "At the start of Direct Preference Optimization (DPO) training when $\\pi_\\theta = \\pi_{\\text{ref}}$, what is the exact value of the DPO loss? *(Here: $\\pi_\\theta$ = current policy.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "$0.0000$",
@@ -12163,7 +12163,7 @@
   {
     "num": 790,
     "type": "mcq",
-    "question": "An implementation writes the Direct Preference Optimization (DPO) margin as $\\beta(\\Delta_l - \\Delta_w)$ instead of $\\beta(\\Delta_w - \\Delta_l)$. What is the effect?",
+    "question": "An implementation writes the Direct Preference Optimization (DPO) margin as $\\beta(\\Delta_l - \\Delta_w)$ instead of $\\beta(\\Delta_w - \\Delta_l)$. What is the effect? *(Here: $\\beta$ = KL penalty coefficient.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "None, because the logistic sigmoid is symmetric around zero",
@@ -12181,7 +12181,7 @@
   {
     "num": 791,
     "type": "mcq",
-    "question": "Two Direct Preference Optimization (DPO) runs use $\\beta = 0.1$ and $\\beta = 0.5$. How large must the log-ratio gap $\\Delta_w - \\Delta_l$ be in each run to reach a scaled margin of $1.5$?",
+    "question": "Two Direct Preference Optimization (DPO) runs use $\\beta = 0.1$ and $\\beta = 0.5$. How large must the log-ratio gap $\\Delta_w - \\Delta_l$ be in each run to reach a scaled margin of $1.5$? *(Here: $\\beta$ = KL penalty coefficient.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "$15.0$ for $\\beta = 0.1$ and $3.0$ for $\\beta = 0.5$",
@@ -12265,7 +12265,7 @@
   {
     "num": 796,
     "type": "mcq",
-    "question": "How is the term $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$ used in Proximal Policy Optimization (PPO)-based Reinforcement Learning from Human Feedback (RLHF) compared with Direct Preference Optimization (DPO)?",
+    "question": "How is the term $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$ used in Proximal Policy Optimization (PPO)-based Reinforcement Learning from Human Feedback (RLHF) compared with Direct Preference Optimization (DPO)? *(Here: $\\beta$ = KL penalty coefficient.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Proximal Policy Optimization (PPO) ignores it and Direct Preference Optimization (DPO) uses it as the clipping range",
@@ -12294,7 +12294,7 @@
     "num": 798,
     "type": "sa",
     "question": "Derive the Direct Preference Optimization (DPO) loss from the Kullback-Leibler (KL)-regularized Reinforcement Learning from Human Feedback (RLHF) objective and the Bradley-Terry model. State where the reference model and $\\beta$ enter and why no reward model or sampling is needed.",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 1 — High Probability",
     "answerText": "The Reinforcement Learning from Human Feedback (RLHF) objective maximizes $\\mathbb{E}[r(x, y)] - \\beta\\, \\mathrm{KL}(\\pi \\,\\|\\, \\pi_{\\text{ref}})$. Its optimal policy is $\\pi^*(y \\mid x) = \\pi_{\\text{ref}}(y \\mid x) \\exp(r(x, y) / \\beta) / Z(x)$. Solving for the reward gives $r(x, y) = \\beta \\log(\\pi^*(y \\mid x) / \\pi_{\\text{ref}}(y \\mid x)) + \\beta \\log Z(x)$. The Bradley-Terry model says $P(y_w \\succ y_l \\mid x) = \\sigma(r(x, y_w) - r(x, y_l))$. Substituting the reward, the $\\beta \\log Z(x)$ terms cancel in the difference, leaving $\\sigma(\\beta \\log(\\pi_\\theta(y_w \\mid x) / \\pi_{\\text{ref}}(y_w \\mid x)) - \\beta \\log(\\pi_\\theta(y_l \\mid x) / \\pi_{\\text{ref}}(y_l \\mid x)))$. Taking the negative log-likelihood over the labeled pairs gives the Direct Preference Optimization (DPO) loss. The frozen reference enters through the log-ratios and $\\beta$ is the Kullback-Leibler (KL) weight that scales the margin. Because the reward is expressed through the policy itself and the labels are already in the dataset, no separate reward model is trained and no responses are sampled during training.\n\nThe reasoning is that the reward is rewritten in terms of the policy, so the policy can be trained directly on the labels. The only intractable piece, $Z(x)$, depends on the prompt and so appears in both rewards of a pair. That is why it cancels and never has to be estimated. A common mistake is to say that DPO has no reward at all. It has an implicit reward, $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$ up to the prompt term, and it still needs the frozen reference to compute it.",
     "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
     "studyGuideFile": "guides/cmpe258/topics/61-dpo-loss-reference-ratios-and-distribution-shift.md",
@@ -12325,7 +12325,7 @@
   {
     "num": 801,
     "type": "sa",
-    "question": "Consider a preference pair that the current implicit reward ranks wrongly (the rejected response is favored, so the margin is negative). Describe the direction of the Direct Preference Optimization (DPO) update on $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$, how the loss compares with $\\ln 2$, and how the gradient weight compares with that of a correctly ranked pair.",
+    "question": "Consider a preference pair that the current implicit reward ranks wrongly (the rejected response is favored, so the margin is negative). Describe the direction of the Direct Preference Optimization (DPO) update on $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$, how the loss compares with $\\ln 2$, and how the gradient weight compares with that of a correctly ranked pair. *(Here: $\\pi_\\theta$ = current policy.)*",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "The gradient of the loss is $-\\beta \\sigma(-m)[\\nabla \\log \\pi_\\theta(y_w \\mid x) - \\nabla \\log \\pi_\\theta(y_l \\mid x)]$, so gradient descent raises the log-probability of the chosen response and lowers that of the rejected response. With a negative margin, $\\sigma(m)$ is below $0.5$, so the loss is above $\\ln 2$. The weight $\\sigma(-m)$ is above $0.5$ for the mis-ranked pair and smaller for a correctly ranked pair, so mis-ranked pairs drive the larger update and already-correct pairs contribute progressively less.\n\nExample from the note's formula: with $m = -2$ the weight is $\\sigma(2) = 0.8808$, while a correctly ranked pair with $m = +2$ gets only $\\sigma(-2) = 0.1192$. The reasoning is that the loss spends its effort where the implicit ranking disagrees with the human label and relaxes once the pair is ranked correctly. A common mistake is to think that the largest gradient belongs to the most confident pair. It belongs to the most wrong one.",
     "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
@@ -12494,7 +12494,7 @@
     "num": 812,
     "type": "mcq",
     "question": "With vocabulary size $V = 128{,}000$ and Top-K truncation at $K = 50$, by what factor are per-token probability storage and transfer reduced?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "$2{,}560\\times$",
       "B": "$256\\times$",
@@ -12607,7 +12607,7 @@
     "num": 819,
     "type": "tf",
     "question": "In the DeepSeek-V4 two-stage post-training pipeline, Stage 1 trains domain experts independently with Group Relative Policy Optimization (GRPO) and Stage 2 consolidates them into a single student via Multi-Teacher On-Policy Distillation (MOPD).",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -12877,7 +12877,7 @@
     "num": 836,
     "type": "mcq",
     "question": "Which set of tools characterizes Multi-Round Training (\"The Autonomous Agent Era\")?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Bash, Python Interpreter, and File Editor",
       "B": "Tokenizer, Softmax, and LayerNorm",
@@ -12974,7 +12974,7 @@
     "num": 842,
     "type": "tf",
     "question": "When framing Multi-Round RL for an autoregressive LLM, $x$ denotes the entire cumulative history of the environment and previous actions up to that moment, and $y$ denotes the single next action or token chosen.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -13115,7 +13115,7 @@
     "num": 851,
     "type": "tf",
     "question": "Outcome-Supervised Process Rewards (such as the LCA method) mathematically extract and project dense, step-level process rewards using solely cheap final-outcome (pass/fail) data.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -13196,7 +13196,7 @@
     "num": 856,
     "type": "mcq",
     "question": "Your scalar process reward model (PRM) accurately flags syntax mistakes but misses subtle multi-step logical fallacies on out-of-distribution proofs. Which 2026 PRM innovation directly targets this weakness?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Upgrading to a Chain-of-Thought Reward Model (CoT-RM) that generates a critique before judging",
       "B": "Removing trajectory-level supervision",
@@ -13239,14 +13239,14 @@
   {
     "num": 859,
     "type": "tf",
-    "question": "Deploying LoRA as a merged single weight matrix still allows engineers to quickly swap different small LoRA adapters in and out for different tasks.",
+    "question": "Keeping Low-Rank Adaptation (LoRA) adapters unmerged (separate $A, B$ matrices alongside the frozen base weights $W_0$) allows engineers to quickly swap small task adapters in and out without duplicating the full model. *(Here: $B$ = up-projection matrix, $A$ = down-projection matrix.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
     },
     "answer": "A",
-    "explanation": "Each task needs only its compact $(A, B)$ matrices, not a full copy of the LLM. Storage per task stays small and swapping is fast. Merging does not lock the model to one task, because the frozen base $W_0$ is unchanged and each adapter is a small separate pair of matrices.",
+    "explanation": "Each task needs only its compact $(A, B)$ matrices rather than a full copy of the LLM, so storage stays small and swapping is fast; by contrast, merging $W_0 + \\frac{\\alpha}{r}BA$ into one matrix removes inference latency at the cost of folding the adapter into the base weights.",
     "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
     "studyGuideFile": "guides/cmpe258/topics/69-lora-low-rank-adaptation-scaling-init-and-weight-merging.md"
   },
@@ -13270,7 +13270,7 @@
   {
     "num": 861,
     "type": "mcq",
-    "question": "Given a frozen pre-trained weight matrix $W_0 \\in \\mathbb{R}^{d \\times k}$ and LoRA rank $r$, what are the dimensions of $A$ and $B$ in $\\Delta W = BA$?",
+    "question": "Given a frozen pre-trained weight matrix $W_0 \\in \\mathbb{R}^{d \\times k}$ and LoRA rank $r$, what are the dimensions of $A$ and $B$ in $\\Delta W = BA$? *(Here: $\\Delta W$ = low-rank weight update, $B$ = up-projection matrix, $A$ = down-projection matrix.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "$A \\in \\mathbb{R}^{d \\times r}$ and $B \\in \\mathbb{R}^{r \\times k}$",
@@ -13305,7 +13305,7 @@
   {
     "num": 863,
     "type": "mcq",
-    "question": "What goes wrong if both $A$ and $B$ are initialized to zero in LoRA?",
+    "question": "What goes wrong if both $A$ and $B$ are initialized to zero in LoRA? *(Here: $A$ = down-projection matrix.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "The merged weights double in size at deployment",
@@ -13322,7 +13322,7 @@
   {
     "num": 864,
     "type": "mcq",
-    "question": "For LoRA to reduce trainable parameters relative to dense $W_0 \\in \\mathbb{R}^{d \\times k}$, what inequality must rank $r$ satisfy?",
+    "question": "For LoRA to reduce trainable parameters relative to dense $W_0 \\in \\mathbb{R}^{d \\times k}$, what inequality must rank $r$ satisfy? *(Here: $W_0$ = frozen base weights.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "$r < \\frac{dk}{d + k}$ (strictly enforced in practice via $r \\ll \\min(d, k)$)",
@@ -13338,7 +13338,7 @@
   {
     "num": 865,
     "type": "sa",
-    "question": "Explain the roles of the scaling factor $\\frac{\\alpha}{r}$ and the asymmetric initialization strategy ($A$ random Gaussian, $B$ zero) in LoRA.",
+    "question": "Explain the roles of the scaling factor $\\frac{\\alpha}{r}$ and the asymmetric initialization strategy ($A$ random Gaussian, $B$ zero) in LoRA. *(Here: $r$ = adapter rank.)*",
     "tier": "Tier 1 — High Probability",
     "answerText": "In $h = W_0 x + \\frac{\\alpha}{r} BAx$, scaling by $\\frac{\\alpha}{r}$ keeps the magnitude of the adapter's contribution mathematically stable when varying rank $r$, reducing the need to aggressively retune the learning rate. Initializing $A$ with a random Gaussian distribution and $B$ with absolute zeros guarantees $BA = 0$ at step 0, so $W_0 + BA = W_0$ preserves exact pre-trained baseline behavior on step 0 without destroying prior knowledge while keeping gradients active on $B$.\n\nWhy the scale factor helps: the note says dividing by $r$ keeps the adapter's contribution to the activation at a stable size when $r$ changes. This lets you try different ranks without retuning the base learning rate each time. Why the asymmetry: if both were zero, neither could receive a gradient. If both were random Gaussian, $BA$ would inject noise at step 0 and disturb the pre-trained behavior. A common mistake is to initialize both matrices the same way.",
     "lectureReference": "Part 69: LoRA: Low-Rank Adaptation, Scaling, Initialization, and Weight Merging",
@@ -13490,7 +13490,7 @@
     "num": 875,
     "type": "mcq",
     "question": "GPT-3 has 175B parameters and was trained on 300B tokens. What is its tokens-per-parameter ratio?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "About 17",
       "B": "About 0.6",
@@ -13505,7 +13505,7 @@
   {
     "num": 876,
     "type": "mcq",
-    "question": "Under the accounting $C = 6ND$ with $C$ held fixed, what happens to the number of training tokens $D$ if you choose a larger model $N$?",
+    "question": "Under the accounting $C = 6ND$ with $C$ held fixed, what happens to the number of training tokens $D$ if you choose a larger model $N$? *(Here: $N$ = model parameter count.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "$D$ must fall in proportion, so a bigger model sees fewer tokens",
@@ -13523,7 +13523,7 @@
   {
     "num": 877,
     "type": "mcq",
-    "question": "Combining $C = 6ND$ with the Chinchilla rule $D = 20N$, how does the compute-optimal parameter count $N$ grow with the budget $C$?",
+    "question": "Combining $C = 6ND$ with the Chinchilla rule $D = 20N$, how does the compute-optimal parameter count $N$ grow with the budget $C$? *(Here: $D$ = training token count.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Linearly in $C$",
@@ -13556,7 +13556,7 @@
   {
     "num": 879,
     "type": "mcq",
-    "question": "Under Chinchilla's equal exponents, a 10 times larger compute budget grows both $N$ and $D$ by about:",
+    "question": "Under Chinchilla's equal exponents, a 10 times larger compute budget grows both $N$ and $D$ by about: *(Here: $N$ = model parameter count, $D$ = training token count.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "10 times",
@@ -13610,7 +13610,7 @@
   {
     "num": 883,
     "type": "sa",
-    "question": "Explain how the allocation changes when compute grows 10 times under Kaplan's rule versus Chinchilla's rule, with numbers.",
+    "question": "Explain qualitatively how the compute-optimal allocation of parameters ($N$) and training tokens ($D$) changes when compute ($C$) grows under Kaplan's scaling rule ($N \\propto C^{0.73}$) versus Chinchilla's rule ($N \\propto C^{0.50}, D \\propto C^{0.50}$).",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "Under Kaplan, $N \\propto C^{0.73}$ gives $10^{0.73} \\approx 5.4$ times more parameters, and since $C = 6ND$ the token count grows $10^{0.27} \\approx 1.9$ times. Under Chinchilla, equal exponents give $\\sqrt{10} \\approx 3.2$ times more of both. So Kaplan spends most extra compute on a bigger model, while Chinchilla splits it evenly between model size and data.\n\nThe reasoning is the constraint $C = 6ND$. If $N$ grows by $5.4$ times, then $D$ can grow only by $10/5.4 \\approx 1.9$ times, since the product must grow by $10$. Under Chinchilla, if both grow by the same factor $s$, then $s^2 = 10$, so $s = \\sqrt{10} \\approx 3.2$. A common mistake is to think a tenfold budget means a tenfold bigger model. The budget is shared between $N$ and $D$, so neither can take all of it.",
     "lectureReference": "Part 70: Scaling Laws: Kaplan and Chinchilla",
@@ -13664,7 +13664,7 @@
   {
     "num": 887,
     "type": "tf",
-    "question": "The deck's lifetime compute formula is $6ND_{\\text{train}} + 2ND_{\\text{served}}$.",
+    "question": "Total lifetime compute for training and serving a dense Transformer (with $N$ parameters, $D_{\\text{train}}$ training tokens, and $D_{\\text{served}}$ served tokens) is approximated by $6ND_{\\text{train}} + 2ND_{\\text{served}}$.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -13727,7 +13727,7 @@
     "num": 891,
     "type": "mcq",
     "question": "Llama 2 7B was trained on 2T tokens. About what is its tokens-per-parameter ratio?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "About 29",
       "B": "About 290",
@@ -13759,7 +13759,7 @@
     "num": 893,
     "type": "mcq",
     "question": "About how many times Chinchilla's ratio of 20 is Llama 2 7B's ratio?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "About 2 times",
       "B": "About 140 times",
@@ -14270,7 +14270,7 @@
     "num": 927,
     "type": "tf",
     "question": "Setting `no_repeat_ngram_size=2` stops any $n$-gram of size 2 from appearing twice by setting the probability of repeating tokens to 0.",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -14957,7 +14957,7 @@
     "num": 972,
     "type": "mcq",
     "question": "Where is LayerNorm applied in a ViT block?",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Before every block",
       "B": "After every block",
@@ -15206,7 +15206,7 @@
     "num": 989,
     "type": "mcq",
     "question": "Which description of CLIP's base text encoder is correct?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "300M parameters, 24 layers, width 1024, 16 heads",
       "B": "63M parameters, 12 layers, width 512, 8 heads, lower-cased Byte-Pair Encoding (BPE) with a 49,152 vocabulary",
@@ -15281,7 +15281,7 @@
   {
     "num": 994,
     "type": "sa",
-    "question": "Walk through the steps of the deck's CLIP pseudocode and say what each produces.",
+    "question": "Trace the forward pass and symmetric InfoNCE loss of CLIP for a batch of $n$ image-text pairs, stating what each step produces.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "(1) Extract features from each modality with the image and text encoders. (2) Project each into the joint embedding with learned matrices and L2-normalize, giving $I_e$ and $T_e$. (3) Compute scaled pairwise cosine similarities $\\text{logits} = I_e T_e^{\\top}\\cdot\\exp(t)$, an $n\\times n$ matrix with a learned temperature. (4) Use labels $0,\\ldots,n-1$ so the correct match is the diagonal, apply cross-entropy along both axes, and average the two losses.\n\nEach step has a reason. The projection gives image and text features the same size so they can be compared. Normalization makes the dot product a cosine similarity. The learned scale $\\exp(t)$ controls how sharp the softmax is. Using both axes trains image-to-text and text-to-image matching together. For $n = 32$ the matrix has 1,024 entries, 32 positives, and 31 negatives per image.",
     "lectureReference": "Part 76: CLIP: Contrastive Language-Image Pre-Training",
@@ -15750,16 +15750,16 @@
   {
     "num": 1026,
     "type": "mcq",
-    "question": "Which two components make up CapFilt?",
+    "question": "What data-quality problem does BLIP's CapFilt pipeline solve during pre-training?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
-      "A": "A tokenizer and a decoder",
-      "B": "An encoder and a resizer",
-      "C": "A teacher and a student only",
-      "D": "A captioner and a filter"
+      "A": "Tokenizing raw pixel patches into discrete IDs",
+      "B": "Resizing high-resolution images to fixed square grids",
+      "C": "Distilling a 70B teacher into a 7B student",
+      "D": "Generating cleaner synthetic captions and filtering noisy web alt-text pairs"
     },
     "answer": "D",
-    "explanation": "A captioner writes synthetic captions and a filter removes noisy ones. A teacher and a student is a different pattern, namely distillation, and it is not what CapFilt is. A tokenizer and a decoder, or an encoder and a resizer, are model parts and not a data-cleaning pair.",
+    "explanation": "CapFilt uses a captioner to generate synthetic captions and a filter to remove noisy web alt-text pairs. Tokenization, image resizing, and model distillation are unrelated to web caption curation.",
     "lectureReference": "Part 78: BLIP: Mixture of Encoder-Decoder and CapFilt",
     "studyGuideFile": "guides/cmpe258/topics/78-blip-mixture-of-encoder-decoder-and-capfilt.md"
   },
@@ -15915,7 +15915,7 @@
     "num": 1037,
     "type": "tf",
     "question": "The Q-Former uses a small set of learned query tokens, about 32, that cross-attend to the frozen visual features.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -16036,7 +16036,7 @@
     "num": 1045,
     "type": "mcq",
     "question": "About how many learned query tokens does the Q-Former use?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "3",
       "B": "320",
@@ -16199,7 +16199,7 @@
     "num": 1056,
     "type": "tf",
     "question": "Flamingo keeps both its vision encoder and its language model frozen.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -16974,7 +16974,7 @@
   {
     "num": 1109,
     "type": "tf",
-    "question": "The statistical expected value of the 1-step TD error $\\delta_t = r_t + \\gamma V(s_{t+1}) - V(s_t)$ equals the Advantage $A^\\pi(s_t, a_t)$.",
+    "question": "The statistical expected value of the 1-step TD error $\\delta_t = r_t + \\gamma V(s_{t+1}) - V(s_t)$ equals the Advantage $A^\\pi(s_t, a_t)$. *(Here: $\\gamma$ = discount factor.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -16988,7 +16988,7 @@
   {
     "num": 1110,
     "type": "tf",
-    "question": "Generalized Advantage Estimation (GAE) aggregates future TD errors via an exponentially weighted sum $\\hat{A}_t = \\sum_{l=0}^{T-t} (\\gamma \\lambda)^l \\delta_{t+l}$.",
+    "question": "Generalized Advantage Estimation (GAE) aggregates future TD errors via an exponentially weighted sum $\\hat{A}_t = \\sum_{l=0}^{T-t} (\\gamma \\lambda)^l \\delta_{t+l}$. *(Here: $\\gamma$ = discount factor.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -17030,7 +17030,7 @@
   {
     "num": 1113,
     "type": "tf",
-    "question": "On unfinished tokens ($t < T$) before the sequence-level reward model score arrives, the per-token reward in Proximal Policy Optimization (PPO) is the negative Kullback-Leibler (KL) penalty $r_t = -\\beta \\log \\frac{\\pi_\\theta(a_t \\mid s_t)}{\\pi_{\\text{ref}}(a_t \\mid s_t)}$.",
+    "question": "On unfinished tokens ($t < T$) before the sequence-level reward model score arrives, the per-token reward in Proximal Policy Optimization (PPO) is the negative Kullback-Leibler (KL) penalty $r_t = -\\beta \\log \\frac{\\pi_\\theta(a_t \\mid s_t)}{\\pi_{\\text{ref}}(a_t \\mid s_t)}$. *(Here: $\\pi_{\\text{ref}}$ = frozen reference policy.)*",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
@@ -17202,7 +17202,7 @@
   {
     "num": 1124,
     "type": "mcq",
-    "question": "Why does Proximal Policy Optimization (PPO) subtract $\\beta \\log \\frac{\\pi_\\theta(y \\mid x)}{\\pi_{\\text{ref}}(y \\mid x)}$ from the Reward Model score?",
+    "question": "Why does Proximal Policy Optimization (PPO) subtract $\\beta \\log \\frac{\\pi_\\theta(y \\mid x)}{\\pi_{\\text{ref}}(y \\mid x)}$ from the Reward Model score? *(Here: $\\pi_{\\text{ref}}$ = frozen reference policy.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "To speed up tokenization",

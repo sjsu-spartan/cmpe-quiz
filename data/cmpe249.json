@@ -2659,7 +2659,7 @@
     "num": 177,
     "type": "tf",
     "question": "Xpeng's September 2022 City NGP milestone introduced a Transformer + bird's-eye view (BEV) architecture, whereas March 2023 XNGP reverted to HD maps only.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -3705,7 +3705,7 @@
     "num": 245,
     "type": "tf",
     "question": "Starting with v12 in early 2024, Tesla's FSD shifted away from traditional hand-coded planning modules toward an end-to-end neural network, removing over 300,000 lines of C++ code.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -3932,7 +3932,7 @@
     "num": 260,
     "type": "tf",
     "question": "Moving from Level A toward Level E increases formal verifiability while reducing end-to-end learning capacity.",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -4531,7 +4531,7 @@
     "num": 300,
     "type": "mcq",
     "question": "Autonomous driving previously focused on optimizing isolated task heads. What capability set did LLM maturity add?",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Large pretrained representations, prompts, memory, and reasoning loops",
       "B": "Purely hand-coded C++ state machines with zero learned parameters",
@@ -4563,7 +4563,7 @@
     "num": 302,
     "type": "mcq",
     "question": "Which four offline workflows are enabled under the \"Data engines\" category?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Image demosaicing, lens undistortion, exposure tuning, and sensor sync",
       "B": "Wheel odometry integration, inertial measurement unit (IMU) bias estimation, SLAM, and loop closure",
@@ -11336,7 +11336,7 @@
     "num": 750,
     "type": "tf",
     "question": "Label assignment and loss computation execute during inference to filter overlapping detections.",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -11793,7 +11793,7 @@
     "num": 779,
     "type": "tf",
     "question": "YOLOv5 matches ground-truth boxes to anchors using a dimension-ratio threshold of $4.0$ ($\\max(w_{\\text{gt}}/p_w, p_w/w_{\\text{gt}}, h_{\\text{gt}}/p_h, p_h/h_{\\text{gt}}) < 4.0 $) rather than an intersection over union (IoU) threshold.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -16200,8 +16200,8 @@
   {
     "num": 1064,
     "type": "tf",
-    "question": "In YOLOv8's `TaskAlignedAssigner` (TAL), the task alignment metric is computed as $t = s^{\\alpha} \\cdot u^{\\beta}$.",
-    "tier": "Tier 3 — Low Probability",
+    "question": "In YOLOv8's `TaskAlignedAssigner` (TAL), the task alignment metric is computed as $t = s^{\\alpha} \\cdot u^{\\beta}$. *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU, $\\alpha$ = classification exponent, $\\beta$ = IoU exponent.)*",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -16214,7 +16214,7 @@
   {
     "num": 1065,
     "type": "tf",
-    "question": "In Task-Aligned Assigner (TAL)'s alignment metric $t = s^{\\alpha} \\cdot u^{\\beta}$, the variable $s$ denotes the spatial stride of the feature pyramid level.",
+    "question": "In Task-Aligned Assigner (TAL)'s alignment metric $t = s^{\\alpha} \\cdot u^{\\beta}$, the variable $s$ denotes the spatial stride of the feature pyramid level. *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU, $\\alpha$ = classification exponent, $\\beta$ = IoU exponent.)*",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
@@ -16272,7 +16272,7 @@
   {
     "num": 1069,
     "type": "tf",
-    "question": "With YOLOv8's default exponents $\\alpha = 0.5$ and $\\beta = 6.0$, Task-Aligned Assigner (TAL) weights localization quality $u$ much more heavily than classification confidence $s$.",
+    "question": "With YOLOv8's default exponents $\\alpha = 0.5$ and $\\beta = 6.0$, Task-Aligned Assigner (TAL) weights localization quality $u$ much more heavily than classification confidence $s$. *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -16322,7 +16322,7 @@
     "num": 1072,
     "type": "mcq",
     "question": "What is the formula for `TaskAlignedAssigner`'s alignment metric $t$?",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "$t = \\text{IoU}(\\text{anchor}, \\text{GT})$",
       "B": "$t = \\alpha s + \\beta u$",
@@ -16338,7 +16338,7 @@
   {
     "num": 1073,
     "type": "mcq",
-    "question": "In $t = s^{\\alpha} \\cdot u^{\\beta}$, what does $s$ represent?",
+    "question": "In $t = s^{\\alpha} \\cdot u^{\\beta}$, what does $s$ represent? *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU, $\\alpha$ = classification exponent, $\\beta$ = IoU exponent.)*",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "The stride ($8$, $16$, or $32$) of the pyramid level",
@@ -16354,7 +16354,7 @@
   {
     "num": 1074,
     "type": "mcq",
-    "question": "In YOLOv8's Task-Aligned Assigner (TAL) metric $t = s^{\\alpha} \\cdot u^{\\beta}$, what does $u$ represent?",
+    "question": "In YOLOv8's Task-Aligned Assigner (TAL) metric $t = s^{\\alpha} \\cdot u^{\\beta}$, what does $u$ represent? *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU, $\\alpha$ = classification exponent, $\\beta$ = IoU exponent.)*",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "$\\text{CIoU}(\\text{predicted box}, \\text{ground-truth box})$",
@@ -16419,7 +16419,7 @@
   {
     "num": 1078,
     "type": "mcq",
-    "question": "Using default exponents $\\alpha = 0.5$ and $\\beta = 6.0$ in $t = s^\\alpha u^\\beta$, Candidate 1 has a high classification score but a loose box, and Candidate 2 has a lower classification score but a tight box. Which candidate is favored, and why?",
+    "question": "Using default exponents $\\alpha = 0.5$ and $\\beta = 6.0$ in $t = s^\\alpha u^\\beta$, Candidate 1 has a high classification score but a loose box, and Candidate 2 has a lower classification score but a tight box. Which candidate is favored, and why? *(Here: $u$ = predicted-to-ground-truth IoU.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Candidate 2, because $\\beta$ is much larger than $\\alpha$, so localization quality $u$ affects $t$ far more than the class score $s$",
@@ -16435,7 +16435,7 @@
   {
     "num": 1079,
     "type": "mcq",
-    "question": "Why does Task-Aligned Assigner (TAL) formulate alignment as a product $s^\\alpha u^\\beta$ instead of a weighted sum $\\alpha s + \\beta u$?",
+    "question": "Why does Task-Aligned Assigner (TAL) formulate alignment as a product $s^\\alpha u^\\beta$ instead of a weighted sum $\\alpha s + \\beta u$? *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU, $\\alpha$ = classification exponent, $\\beta$ = IoU exponent.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Sums cannot be evaluated on GPUs inside PyTorch training loops",
@@ -16553,7 +16553,7 @@
   {
     "num": 1086,
     "type": "mcq",
-    "question": "If an engineer increases $\\beta$ from $2.0$ to $6.0$ while holding $\\alpha = 0.5$ fixed in $t = s^\\alpha u^\\beta$, how does positive selection shift?",
+    "question": "If an engineer increases $\\beta$ from $2.0$ to $6.0$ while holding $\\alpha = 0.5$ fixed in $t = s^\\alpha u^\\beta$, how does positive selection shift? *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU, $\\alpha$ = classification exponent, $\\beta$ = IoU exponent.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Positive selection becomes much more sensitive to box complete IoU (CIoU) tightness relative to classification score",
@@ -16603,7 +16603,7 @@
   {
     "num": 1089,
     "type": "mcq",
-    "question": "What happens to Task-Aligned Assigner (TAL)'s alignment metric $t = s^\\alpha u^\\beta$ if someone sets $\\alpha = 0$ and $\\beta = 1$?",
+    "question": "What happens to Task-Aligned Assigner (TAL)'s alignment metric $t = s^\\alpha u^\\beta$ if someone sets $\\alpha = 0$ and $\\beta = 1$? *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "$t$ becomes identically zero for every candidate cell",
@@ -17148,7 +17148,7 @@
     "num": 1125,
     "type": "tf",
     "question": "`C2PSA` was added strictly for Open Neural Network Exchange (ONNX) file-format compatibility and has no impact on feature representation or accuracy.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -17893,7 +17893,7 @@
     "num": 1173,
     "type": "tf",
     "question": "A canonical minimal detection transformer (DETR) uses a ResNet-50 CNN backbone paired with a standard encoder-decoder Transformer (e.g., PyTorch `nn.Transformer`).",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -18108,7 +18108,7 @@
     "num": 1186,
     "type": "mcq",
     "question": "When using a ResNet-50 backbone (final stage width $2{,}048$), what hidden dimension $d$ does detection transformer (DETR)'s $1 \\times 1$ projection convolution typically output for the Transformer?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "$2{,}048$",
       "B": "$3$",
@@ -18290,7 +18290,7 @@
     "num": 1198,
     "type": "tf",
     "question": "Feeding multi-scale feature pyramids (strides $8$, $16$, and $32$) directly into vanilla detection transformer (DETR)'s global self-attention lowers compute cost compared to single-scale stride-$32$ attention.",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -19538,7 +19538,7 @@
     "num": 1278,
     "type": "mcq",
     "question": "Which pair of caps is used in OpenPCDet KITTI training configurations, in contrast to the original PointPillars paper ($P = 12{,}000$, $N = 100$)?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "$P = 12{,}000$ and $N = 32$",
       "B": "$P = 16{,}000$ and $N = 32$",
@@ -19890,7 +19890,7 @@
     "num": 1301,
     "type": "mcq",
     "question": "Why does the flattened box prediction tensor have shape $[1, 321408, 7]$?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Each of $321,408$ anchors predicts $7$ box residuals",
       "B": "Each of $321,408$ pillars has $7$ semantic class scores",
@@ -19971,7 +19971,7 @@
     "num": 1307,
     "type": "tf",
     "question": "A single universal pair of intersection over union (IoU) thresholds $(\\tau_{\\text{pos}}, \\tau_{\\text{neg}})$ applies to all object classes and datasets in PointPillars.",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -20721,7 +20721,7 @@
     "num": 1356,
     "type": "mcq",
     "question": "In CenterPoint's modified focal loss, which exponent modulates $(1 - \\hat{y})$ at exact ground-truth centers ($y = 1 $)?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "$\\beta$",
       "B": "$\\alpha$",
@@ -21125,7 +21125,7 @@
     "num": 1382,
     "type": "mcq",
     "question": "Which detector family is specifically characterized by simple anchor-free center detection and velocity-based tracking?",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Bird's-eye view (BEV) center-based",
       "B": "Voxel / sparse 3D CNN",
@@ -21293,7 +21293,7 @@
     "num": 1393,
     "type": "tf",
     "question": "In the nuScenes Detection Score ($\\text{NDS} $), the $\\text{mAP}$ term carries $5$ out of $10$ total weight ($50\\% $).",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -21371,7 +21371,7 @@
     "num": 1398,
     "type": "mcq",
     "question": "Which set of bird's-eye view (BEV) center-distance thresholds does nuScenes use to compute $\\text{mAP}$?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "$0.1, 0.2, 0.5,$ and $1.0\\text{ m}$",
       "B": "$1.0, 2.0, 3.0,$ and $5.0\\text{ m}$",
@@ -21575,7 +21575,7 @@
     "num": 1411,
     "type": "sa",
     "question": "In frameworks such as MMDetection3D, running a `test` evaluation command on nuScenes often evaluates on the $6,019$-frame validation split rather than the held-out online test server. Explain the evaluation risk and what checks are required before comparing against published results.",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "answerText": "Reporting a local `test`-script output as a test-set result risks comparing a validation-split score against published test-leaderboard scores (or mixing splits unknowingly). The two splits contain different scenes, so the numbers are not measuring the same thing, and the validation score is often tuned against during development. Before comparing results, inspect the dataset configuration file (`ann_file` and split name) and frame count ($6,019$ frames identifies nuScenes `val`) and verify that both the local run and the baseline table were evaluated on the exact same split. A common mistake is to trust the command name, since `test` in the toolkit does not mean the held-out test set.",
     "lectureReference": "Part 63: Detection Metrics Across KITTI, nuScenes, and Waymo",
     "studyGuideFile": "guides/cmpe249/topics/63-detection-metrics-kitti-nuscenes-waymo.md"
@@ -26928,7 +26928,7 @@
     "num": 1763,
     "type": "mcq",
     "question": "Which set of depth error thresholds $\\delta$ is standard in RayIoU?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "$\\{1, 5, 10\\}\\text{ m}$",
       "B": "$\\{0.5, 1, 2\\}\\text{ m}$",
@@ -27933,7 +27933,7 @@
     "num": 1829,
     "type": "tf",
     "question": "PointPillars and SECOND remain widely used as baselines for teaching, ablations, and embedded systems.",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -28586,7 +28586,7 @@
     "num": 1872,
     "type": "mcq",
     "question": "In Li Auto over-the-air (OTA) 6.4, which driving scenarios are cited for layering end-to-end (E2E) models on top of the modular pipeline?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Closed-course highway cruise control on empty straight roads",
       "B": "Automated parallel parking in empty garages",
@@ -29388,7 +29388,7 @@
     "num": 1925,
     "type": "tf",
     "question": "UniAD runs at 18 frames per second (FPS) on an NVIDIA A100, making it fast enough for 20 Hz real-time deployment without further optimization.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -29466,7 +29466,7 @@
     "num": 1930,
     "type": "mcq",
     "question": "What are the imitation and collision weights $(\\lambda_{\\text{imi}}, \\lambda_{\\text{col}})$ in UniAD's planning loss $L_{\\text{plan}}$?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "$\\lambda_{\\text{imi}} = 10,\\; \\lambda_{\\text{col}} = 0.1$",
       "B": "$\\lambda_{\\text{imi}} = 2.5,\\; \\lambda_{\\text{col}} = 1$",
@@ -30137,7 +30137,7 @@
   {
     "num": 1974,
     "type": "tf",
-    "question": "SqueezeSeg projects the point cloud into an image, runs a 2D CNN, and then clusters the foreground points into objects.",
+    "question": "SqueezeSeg projects the point cloud into a range image, runs a 2D CNN for point-wise semantic segmentation, and optionally clusters the foreground points into object instances during post-processing.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -30196,7 +30196,7 @@
     "num": 1978,
     "type": "tf",
     "question": "SqueezeSeg's input has 5 channels per cell: range, $x$, $y$, $z$, and intensity.",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -30351,7 +30351,7 @@
     "num": 1988,
     "type": "mcq",
     "question": "In the deck's SqueezeSeg configuration, where do the range-image height $H = 64$ and width $W = 512$ come from?",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "$H$ is the 64 vertical channels of the Velodyne HDL-64E, and $W$ comes from dividing the $90^\\circ$ KITTI front view into 512 columns",
       "B": "$H$ is the 64 classes in the label set, and $W$ is the number of points in the sweep",
@@ -30581,7 +30581,7 @@
     "num": 2003,
     "type": "tf",
     "question": "RT-detection transformer (DETR) needs no non-maximum suppression (NMS) step at inference, because it keeps DETR's one-to-one Hungarian matching.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -30686,7 +30686,7 @@
     "num": 2010,
     "type": "tf",
     "question": "Objects365 pre-training adds about 2 average precision (AP) for RT-detection transformer (DETR)-R50, showing that data scale still matters.",
-    "tier": "Tier 2 — Medium Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -30728,7 +30728,7 @@
     "num": 2013,
     "type": "tf",
     "question": "DINOv2's features are tied to COCO's 80 classes because it trains on COCO labels.",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -31052,7 +31052,7 @@
   {
     "num": 2034,
     "type": "tf",
-    "question": "Panoptic Quality factors as $\\text{PQ} = \\text{SQ} \\times \\text{RQ}$.",
+    "question": "Panoptic Quality factors as $\\text{PQ} = \\text{SQ} \\times \\text{RQ}$. *(Here: $\\text{SQ}$ = segmentation quality, $\\text{RQ}$ = recognition quality.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -31110,7 +31110,7 @@
   {
     "num": 2038,
     "type": "tf",
-    "question": "Panoptic quality (PQ) is computed per class and averaged, which makes it insensitive to class imbalance.",
+    "question": "Panoptic quality (PQ) is computed per class and macro-averaged across classes, giving every class equal weight in the final mean regardless of pixel or instance count.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -31413,7 +31413,7 @@
   {
     "num": 2057,
     "type": "mcq",
-    "question": "What do $\\text{PQ}^{\\text{St}}$ and $\\text{PQ}^{\\text{Th}}$ report?",
+    "question": "What do $\\text{PQ}^{\\text{St}}$ and $\\text{PQ}^{\\text{Th}}$ report? *(Here: $\\text{PQ}$ = panoptic quality.)*",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Panoptic quality (PQ) at two different intersection over union (IoU) thresholds",
@@ -31672,7 +31672,7 @@
     "num": 2075,
     "type": "mcq",
     "question": "What was the main cost problem of UniAD that motivated PARA-Drive, VAD, and SparseDrive?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "It could not use cameras",
       "B": "It could not predict motion",
@@ -32015,7 +32015,7 @@
     "num": 2098,
     "type": "tf",
     "question": "With gamma = 2, focal loss shrinks the loss of a point with p = 0.9 by a factor of 10 compared with cross-entropy.",
-    "tier": "Tier 3 — Low Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -32778,7 +32778,7 @@
     "num": 2149,
     "type": "mcq",
     "question": "In pe = (alpha/2)(1 - structural similarity index (SSIM)) + (1 - alpha) L1 with alpha = 0.85, what are the weights on the two terms?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "0.85 on (1 - structural similarity index (SSIM)) and 0.15 on the L1 term",
       "B": "0.85 on the L1 term and 0.15 on (1 - structural similarity index (SSIM))",
@@ -32976,7 +32976,7 @@
   {
     "num": 2162,
     "type": "sa",
-    "question": "State the weights in the photometric error at alpha = 0.85, give the deck's stated reason for the weighting, and say what the deck does not explain. Add a short background reason that structural similarity index (SSIM) is often favored.",
+    "question": "In Monodepth2's photometric error $p_e = \\frac{\\alpha}{2}(1 - \\text{SSIM}) + (1 - \\alpha) L_1$ (where $\\alpha$ is the weighting parameter, $\\text{SSIM}$ is the structural similarity index, and $L_1$ is pixel-wise absolute error), explain why $\\text{SSIM}$ is weighted more heavily than $L_1$ when $\\alpha = 0.85$.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "The weight on (1 - structural similarity index (SSIM)) is alpha/2 = 0.425 and the weight on L1 is 1 - alpha = 0.15. The deck only says the error heavily favors SSIM and describes SSIM as measuring perceptual differences in lighting and structure. It does not justify the value 0.85. Background, not on the slides: SSIM compares local windows and is less sensitive to brightness and contrast changes between frames than L1, while L1 anchors the loss to raw color differences. A common mistake is to read 0.85 as the weight on SSIM, which forgets the one half in the formula.",
     "lectureReference": "Part 97: Monodepth2: Self-Supervised Depth from Video",
@@ -33675,7 +33675,7 @@
   {
     "num": 2210,
     "type": "tf",
-    "question": "The deck says the scorer controls what can be chosen, and the candidate set controls which candidate wins.",
+    "question": "In vocabulary-based trajectory planning, the scorer controls which trajectories can be chosen, while the candidate set controls which candidate wins.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -33731,7 +33731,7 @@
   {
     "num": 2214,
     "type": "tf",
-    "question": "The deck's PARA-Drive slide says a module can improve training even when its decoded output is absent from the planning path.",
+    "question": "In PARA-Drive, an auxiliary perception module can improve representation learning during training even when its decoded output is absent from the planning path.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -34027,7 +34027,7 @@
     "num": 2234,
     "type": "tf",
     "question": "The deck describes the Hydra-MDP perception network as a Transfuser baseline with an image backbone, a light detection and ranging (LiDAR) backbone, and heads for 3D detection and bird's-eye view (BEV) segmentation, with a trajectory decoder following VADv2.",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
@@ -34145,7 +34145,7 @@
     "num": 2242,
     "type": "mcq",
     "question": "What does the deck list as MindVLA's alternative to rasterizing features into voxels or bird's-eye view (BEV)?",
-    "tier": "Tier 1 — High Probability",
+    "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Projecting surround views with a lift-splat-like method.",
       "B": "Attaching features to 3D Gaussians (Gaussian encoding).",
@@ -34344,7 +34344,7 @@
   {
     "num": 2255,
     "type": "sa",
-    "question": "Give the deck's three reasons driving went end-to-end first, and name two things driving and robot vision-language-action (VLA) models share and one thing that still differs.",
+    "question": "Give three reasons autonomous driving adopted end-to-end learning before general robotics, and name two things driving and robot vision-language-action (VLA) models share and one thing that still differs.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "Reasons: the long tail cannot be written rule by rule, fleets supply data at a scale no lab can, and no information is lost at hand-designed interfaces, which a modular stack of perception, prediction, rules, and control would pass through. Shared: a vision-language model (VLM) backbone with a diffusion or flow action expert, reasoning before acting, and RL post-training with world models as simulators (any two). Still different: data and action space, which are fleet video with a 2-D trajectory for driving and teleop demonstrations with 20 to 50 joints in contact for robots. The recipe carries over, but the data and the action do not.",
     "lectureReference": "Part 101: VLA Driving Models: EMMA, OmniDrive, ORION, MindVLA, and Alpamayo",
@@ -34407,7 +34407,7 @@
   {
     "num": 2260,
     "type": "tf",
-    "question": "The deck says a generative simulator and the deployed driving policy have the same job, so a good simulator can replace policy validation.",
+    "question": "A generative world-model simulator and the deployed driving policy serve the same objective, so a high-fidelity simulator can replace closed-loop policy validation.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -34676,7 +34676,7 @@
   {
     "num": 2277,
     "type": "sa",
-    "question": "List the four terms of the deck's latency formula and say which of them a smaller number of diffusion steps affects. Why does that matter when choosing what to optimize first?",
+    "question": "List the four main components of an onboard VLA/diffusion driving stack's end-to-end latency budget and explain which component shrinks when reducing diffusion denoising steps. Why does measuring all four matter before optimizing?",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "The terms are sensor encoding, context and reasoning, action sampling, and runtime overhead. Fewer diffusion steps shorten only the action sampling term (the number of steps times the time per step). Because the terms add, the largest term gives the largest saving for the same fractional cut, so it is worth measuring all four before optimizing one. In the note's illustrative numbers, cutting steps from 4 to 2 saves 6 ms of 70, while halving a 35 ms reasoning term saves 17.5 ms. This matches the deck's statement that reducing diffusion steps addresses only one part of the cost.",
     "lectureReference": "Part 102: Driving World Models, Simulators, and the Onboard Latency Budget",

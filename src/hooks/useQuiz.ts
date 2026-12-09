@@ -42,6 +42,7 @@ export function useQuiz() {
     part?: string | null,
     parts?: string[] | null,
     filterLabel?: string | null,
+    skipSA = false,
   ) => {
     // First narrow down to the relevant subset of questions: group parts list,
     // exact single part, tier, or a random sample of `count` questions.
@@ -67,6 +68,9 @@ export function useQuiz() {
       const indices = shuffle([...Array(allQ.length).keys()]).slice(0, count);
       indices.sort((a, b) => a - b);
       subset = indices.map((i) => allQ[i]);
+    }
+    if (skipSA) {
+      subset = subset.filter((q) => q.type !== 'sa');
     }
     const selected = shouldShuffle ? shuffle(subset) : subset;
     const hasPartScope = !!(part || (parts && parts.length > 0));

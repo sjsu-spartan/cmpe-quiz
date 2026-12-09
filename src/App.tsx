@@ -11,6 +11,7 @@ import { ModeSelection } from './components/ModeSelection';
 import { QuizScreen } from './components/QuizScreen';
 import { SummaryScreen } from './components/SummaryScreen';
 import { FormulaSheet } from './components/FormulaSheet';
+import { ShortAnswerSheet } from './components/ShortAnswerSheet';
 import { StudyGuide, type DirectGuideTarget } from './components/StudyGuide';
 import type { ExamPaper, Question, Screen } from './types';
 
@@ -23,6 +24,7 @@ export default function App() {
 
   const [screen, setScreen] = useState<Screen>('course');
   const [showFormula, setShowFormula] = useState(false);
+  const [showShortAnswers, setShowShortAnswers] = useState(false);
   const [showStudyGuide, setShowStudyGuide] = useState(false);
   const [directStudyGuide, setDirectStudyGuide] = useState<DirectGuideTarget | null>(null);
 
@@ -61,12 +63,12 @@ export default function App() {
     setScreen('mode');
   }, [quiz]);
 
-  const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true, parts?: string[], filterLabel?: string, focus = false) => {
+  const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true, parts?: string[], filterLabel?: string, focus = false, skipSA = false) => {
     if (!quiz.courseId) return;
     const allQ = allQuestions[quiz.courseId];
     if (!allQ || allQ.length === 0) return;
     const quizMode = focus ? 'focus' : (part || (parts && parts.length > 0)) ? 'part' : tier ? 'tier' : count >= allQ.length ? 'all' : 'quick';
-    quiz.initQuiz(quiz.courseId, allQ, count, quizMode, shouldShuffle, tier, part, parts, filterLabel);
+    quiz.initQuiz(quiz.courseId, allQ, count, quizMode, shouldShuffle, tier, part, parts, filterLabel, skipSA);
     timer.start();
     setScreen('quiz');
   }, [quiz, allQuestions, timer]);
@@ -280,6 +282,7 @@ export default function App() {
           examModules={quiz.courseId ? examModules[quiz.courseId] : undefined}
           onStartQuiz={handleStartQuiz}
           onStartExam={handleStartExam}
+          onOpenShortAnswers={() => setShowShortAnswers(true)}
           onBack={handleBackToCourses}
         />
       )}
@@ -303,6 +306,7 @@ export default function App() {
           onPrev={handlePrev}
           onExit={handleExit}
           onOpenStudyGuide={handleOpenQuestionStudyGuide}
+          onOpenShortAnswers={() => setShowShortAnswers(true)}
         />
       )}
 
@@ -331,6 +335,14 @@ export default function App() {
         <FormulaSheet
           formulas={formulas[quiz.courseId || '']}
           onClose={handleCloseFormula}
+        />
+      )}
+
+      {showShortAnswers && quiz.courseId && (
+        <ShortAnswerSheet
+          title={screen === 'quiz' ? (quiz.moduleFilter || courseTitle) : courseTitle}
+          questions={screen === 'quiz' ? quiz.sessionPool : (allQuestions[quiz.courseId] ?? [])}
+          onClose={() => setShowShortAnswers(false)}
         />
       )}
 
