@@ -605,8 +605,8 @@ body {
   white-space: nowrap;
 }
 .mode-exam-btn.exam-done { border-color: var(--color-success); }
-.sync-header-btn.sync-ok { border-color: var(--color-success); }
-.sync-header-btn.sync-err { border-color: var(--color-warning); }
+.sync-header-btn.sync-ok { border-color: var(--color-success); color: var(--color-success); }
+.sync-header-btn.sync-err { border-color: var(--color-warning); color: var(--color-warning); }
 .modal-sync { max-width: 560px; }
 .sync-status-card {
   padding: 12px 14px;
