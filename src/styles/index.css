@@ -486,6 +486,39 @@ body {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 }
+.mode-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.mode-section-head .mode-section-title { margin-bottom: 0; }
+.scope-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.scope-btn {
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--color-text-2);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.scope-btn:hover { color: var(--color-text); }
+.scope-btn.active {
+  background: var(--color-primary);
+  color: #fff;
+}
 .mode-tab {
   flex: 1;
   display: inline-flex;

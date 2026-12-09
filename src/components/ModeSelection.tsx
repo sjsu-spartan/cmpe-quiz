@@ -214,9 +214,11 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
   const hasModules = !!examModules;
   const hasMocks = !!examPapers && examPapers.length > 0;
   const [activeTab, setActiveTab] = useState<'modules' | 'practice' | 'mock'>(hasModules ? 'modules' : 'practice');
+  const [probScope, setProbScope] = useState<'all' | 'focus'>('all');
 
   useEffect(() => {
     setActiveTab(examModules ? 'modules' : 'practice');
+    setProbScope('all');
     setSelectedPart('');
     setSelectedGroupId('');
     setShowIndividualParts(false);
@@ -294,10 +296,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
   const partTierCount = (tier: string) =>
     questions.filter((q) => q.lectureReference === selectedPart && q.tier === tier).length;
 
-  const presets = useMemo(() => {
-    const preferred = [25, 50, 100];
-    return preferred.filter((n) => n < total && n <= total * 0.7);
-  }, [total]);
+  const probPool = probScope === 'focus' && allFocusQuestions.length > 0 ? allFocusQuestions : questions;
 
   const sortedExamPapers = useMemo(() => {
     if (!examPapers || examPapers.length === 0) return [];
@@ -510,64 +509,70 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           </div>
         )}
 
-        {activeTab === 'practice' && presets.length > 0 && (
+        {activeTab === 'practice' && (tiers.length > 0 || total > 0) && (
           <div className="mode-section">
-            <h3 className="mode-section-title">Quick Practice</h3>
-            <div className="mode-presets">
-              {presets.map((n) => (
-                <button
-                  key={n}
-                  className="mode-preset-btn"
-                  onClick={() => onStartQuiz(n, undefined, undefined, shuffle)}
-                >
-                  <span className="preset-icon">{n === 10 ? '🎯' : n === 25 ? '⚡' : n === 50 ? '🔥' : '💯'}</span>
-                  <span className="preset-label">Quick {n}</span>
-                </button>
-              ))}
+            <div className="mode-section-head">
+              <h3 className="mode-section-title">By Exam Probability</h3>
               {allFocusQuestions.length > 0 && (
-                <button
-                  className="mode-preset-btn mode-preset-focus"
-                  onClick={() =>
-                    onStartQuiz(
-                      allFocusQuestions.length,
-                      undefined,
-                      undefined,
-                      shuffle,
-                      undefined,
-                      'Focus Set (All Modules)',
-                      true
-                    )
-                  }
-                  title="Shorter review set covering key concepts across all modules"
-                >
-                  <span className="preset-icon">⭐</span>
-                  <span className="preset-label">Focus {allFocusQuestions.length}</span>
-                </button>
+                <div className="scope-switch" role="group" aria-label="Question source">
+                  <button
+                    type="button"
+                    className={`scope-btn ${probScope === 'all' ? 'active' : ''}`}
+                    onClick={() => setProbScope('all')}
+                  >
+                    All ({total})
+                  </button>
+                  <button
+                    type="button"
+                    className={`scope-btn ${probScope === 'focus' ? 'active' : ''}`}
+                    onClick={() => setProbScope('focus')}
+                  >
+                    Focus set ({allFocusQuestions.length})
+                  </button>
+                </div>
               )}
-              <button
-                className="mode-preset-btn mode-preset-all"
-                onClick={() => onStartQuiz(total, undefined, undefined, shuffle)}
-              >
-                <span className="preset-icon">📋</span>
-                <span className="preset-label">All {total}</span>
-              </button>
             </div>
-          </div>
-        )}
-
-        {activeTab === 'practice' && tiers.length > 0 && (
-          <div className="mode-section">
-            <h3 className="mode-section-title">By Exam Probability</h3>
             <div className="mode-tiers">
+              <button
+                className="mode-tier-btn"
+                onClick={() =>
+                  onStartQuiz(
+                    probPool.length,
+                    undefined,
+                    undefined,
+                    shuffle,
+                    undefined,
+                    probScope === 'focus' ? 'Focus Set (All Modules)' : undefined,
+                    probScope === 'focus'
+                  )
+                }
+              >
+                <span className="tier-badge">{probScope === 'focus' ? '⭐' : '📋'}</span>
+                <span className="tier-label">
+                  {probScope === 'focus' ? 'All Focus Set Questions' : 'All Questions'}
+                </span>
+                <span className="tier-count">{probPool.length}q</span>
+              </button>
               {tiers.map((tier) => {
-                const count = questions.filter((q) => q.tier === tier).length;
+                const count = probPool.filter((q) => q.tier === tier).length;
+                if (count === 0) return null;
                 const shortLabel = tier.replace(/^Tier \d+ — /, '');
                 const isHigh = tier.includes('Highest') || tier.includes('Tier 1');
                 return (
                   <button
                     key={tier}
                     className={`mode-tier-btn ${isHigh ? 'tier-high' : ''}`}
-                    onClick={() => onStartQuiz(count, tier, undefined, shuffle)}
+                    onClick={() =>
+                      onStartQuiz(
+                        count,
+                        tier,
+                        undefined,
+                        shuffle,
+                        undefined,
+                        probScope === 'focus' ? `Focus Set · ${shortLabel}` : undefined,
+                        probScope === 'focus'
+                      )
+                    }
                   >
                     <span className="tier-badge">{isHigh ? '🏆' : '⭐'}</span>
                     <span className="tier-label">{shortLabel}</span>

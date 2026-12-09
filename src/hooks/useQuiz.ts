@@ -47,9 +47,11 @@ export function useQuiz() {
     // exact single part, tier, or a random sample of `count` questions.
     let subset: Question[];
     if (quizMode === 'focus') {
-      // The focus set of one module (its Parts), or every focus question when no Parts are given.
+      // The focus set of one module (its Parts), or every focus question when no Parts are given, optionally filtered by tier.
       const partSet = parts && parts.length > 0 ? new Set(parts) : null;
-      subset = allQ.filter((q) => q.focus && (!partSet || (!!q.lectureReference && partSet.has(q.lectureReference))));
+      subset = allQ.filter(
+        (q) => q.focus && (!partSet || (!!q.lectureReference && partSet.has(q.lectureReference))) && (!tier || q.tier === tier)
+      );
     } else if (parts && parts.length > 0) {
       const partSet = new Set(parts);
       subset = allQ.filter((q) => !!q.lectureReference && partSet.has(q.lectureReference) && (!tier || q.tier === tier));
