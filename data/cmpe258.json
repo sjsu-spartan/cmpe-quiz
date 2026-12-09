@@ -518,7 +518,7 @@
   {
     "num": 36,
     "type": "tf",
-    "question": "The standard 3-stage pipeline for modern LLMs begins with RLHF, followed by supervised fine-tuning, and ends with self-supervised pre-training.",
+    "question": "The standard 3-stage pipeline for modern LLMs begins with Reinforcement Learning from Human Feedback (RLHF), followed by supervised fine-tuning, and ends with self-supervised pre-training.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -666,7 +666,7 @@
   {
     "num": 46,
     "type": "tf",
-    "question": "In the MLE framework, likelihood $\\mathcal{L}(\\theta \\mid \\mathcal{D})$ is viewed as a function of the parameters $\\theta$ given fixed observed data $\\mathcal{D}$.",
+    "question": "In the Maximum Likelihood Estimation (MLE) framework, likelihood $\\mathcal{L}(\\theta \\mid \\mathcal{D})$ is viewed as a function of the parameters $\\theta$ given fixed observed data $\\mathcal{D}$.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -710,7 +710,7 @@
   {
     "num": 49,
     "type": "mcq",
-    "question": "Why do we apply the natural logarithm when maximizing likelihood in MLE?",
+    "question": "Why do we apply the natural logarithm when maximizing likelihood in Maximum Likelihood Estimation (MLE)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "For numerical stability and simpler gradients, since $\\ln(\\cdot)$ turns products of small probabilities into sums without changing the maximizer",
@@ -1538,7 +1538,7 @@
   {
     "num": 103,
     "type": "tf",
-    "question": "During the forward pass, autograd simultaneously executes the requested tensor operation and records the operation's local gradient function (`grad_fn`) in the DAG.",
+    "question": "During the forward pass, autograd simultaneously executes the requested tensor operation and records the operation's local gradient function (`grad_fn`) in the directed acyclic graph (DAG).",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -1581,7 +1581,7 @@
   {
     "num": 106,
     "type": "mcq",
-    "question": "What role do leaf tensors (such as model weights created with `requires_grad=True`) play in PyTorch's autograd DAG?",
+    "question": "What role do leaf tensors (such as model weights created with `requires_grad=True`) play in PyTorch's autograd directed acyclic graph (DAG)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "They are the input tensors at the bottom of the graph whose `.grad` attributes accumulate computed gradients",
@@ -1743,7 +1743,7 @@
   {
     "num": 117,
     "type": "tf",
-    "question": "The flexibility of PyTorch's define-by-run approach comes with the trade-off that the DAG structure is recreated on every forward pass rather than compiled once upfront.",
+    "question": "The flexibility of PyTorch's define-by-run approach comes with the trade-off that the directed acyclic graph (DAG) structure is recreated on every forward pass rather than compiled once upfront.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -2071,7 +2071,7 @@
   {
     "num": 139,
     "type": "tf",
-    "question": "A lower CrossEntropy or NLL loss value indicates that the model is assigning a lower probability to the ground-truth class.",
+    "question": "A lower CrossEntropy or Negative Log-Likelihood (NLL) loss value indicates that the model is assigning a lower probability to the ground-truth class.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -2404,7 +2404,7 @@
   {
     "num": 160,
     "type": "mcq",
-    "question": "On a loss surface with a flat saddle point (vanishing gradients), how do non-momentum gradient methods (GD/SGD) generally behave compared to momentum-based methods?",
+    "question": "On a loss surface with a flat saddle point (vanishing gradients), how do non-momentum gradient methods (gradient descent (GD)/SGD) generally behave compared to momentum-based methods?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Non-momentum methods always converge faster because velocity introduces lag across flat plateaus",
@@ -3983,7 +3983,7 @@
   {
     "num": 263,
     "type": "mcq",
-    "question": "Why do FC layers suffer from a loss of spatial information when applied to images?",
+    "question": "Why do fully connected (FC) layers suffer from a loss of spatial information when applied to images?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "FC layers flatten the 2D/3D image tensor into a 1D vector, discarding spatial neighborhood relationships",
@@ -4018,7 +4018,7 @@
   {
     "num": 265,
     "type": "mcq",
-    "question": "A student argues: \"Because CNNs have far fewer parameters than an equivalent FC network, they must have lower useful capacity and therefore worse accuracy on images.\" What is the flaw in this reasoning?",
+    "question": "A student argues: \"Because CNNs have far fewer parameters than an equivalent fully connected (FC) network, they must have lower useful capacity and therefore worse accuracy on images.\" What is the flaw in this reasoning?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "CNNs actually store more distinct weights than FC networks because kernels are copied at each pixel",
@@ -4052,7 +4052,7 @@
   {
     "num": 267,
     "type": "mcq",
-    "question": "Suppose you double both the height and width of the input image from $224 \\times 224 \\times 3$ to $448 \\times 448 \\times 3$. How does this change the number of learnable weights in (1) a first-layer FC layer with $1{,}000$ units versus (2) a first-layer Conv layer with $64$ filters of size $3 \\times 3$?",
+    "question": "Suppose you double both the height and width of the input image from $224 \\times 224 \\times 3$ to $448 \\times 448 \\times 3$. How does this change the number of learnable weights in (1) a first-layer fully connected (FC) layer with $1{,}000$ units versus (2) a first-layer Conv layer with $64$ filters of size $3 \\times 3$?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The FC layer's weights quadruple ($4\\times $), whereas the Conv layer's learnable weight count remains unchanged",
@@ -4085,7 +4085,7 @@
   {
     "num": 269,
     "type": "mcq",
-    "question": "A team trains a 3-layer fully-connected MLP on centered $64 \\times 64$ product photos and achieves $95\\%$ accuracy. At deployment, products shift 10 pixels to the right and accuracy drops to $20\\%$. Why does replacing the FC layers with convolutional layers fix this failure mode?",
+    "question": "A team trains a 3-layer fully-connected multi-layer perceptron (MLP) on centered $64 \\times 64$ product photos and achieves $95\\%$ accuracy. At deployment, products shift 10 pixels to the right and accuracy drops to $20\\%$. Why does replacing the fully connected (FC) layers with convolutional layers fix this failure mode?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Convolutional layers automatically center and crop every foreground object before inference",
@@ -5361,7 +5361,7 @@
   {
     "num": 352,
     "type": "tf",
-    "question": "In the SE-Net \"squeeze\" step ($F_{\\text{sq}} $), a feature map of shape $H \\times W \\times C$ has its spatial dimensions doubled to $2H \\times 2W \\times C$ using transposed convolution.",
+    "question": "In the Squeeze-and-Excitation (SE)-Net \"squeeze\" step ($F_{\\text{sq}} $), a feature map of shape $H \\times W \\times C$ has its spatial dimensions doubled to $2H \\times 2W \\times C$ using transposed convolution.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -5376,7 +5376,7 @@
   {
     "num": 353,
     "type": "tf",
-    "question": "After an SE-Net block completes its Squeeze ($F_{\\text{sq}} $), Excitation ($F_{\\text{ex}} $), and Scale ($F_{\\text{scale}} $) operations on an input tensor $U$ of shape $H \\times W \\times C$, the final output tensor $\\tilde{X}$ has shape $1 \\times 1 \\times C$.",
+    "question": "After an Squeeze-and-Excitation (SE)-Net block completes its Squeeze ($F_{\\text{sq}} $), Excitation ($F_{\\text{ex}} $), and Scale ($F_{\\text{scale}} $) operations on an input tensor $U$ of shape $H \\times W \\times C$, the final output tensor $\\tilde{X}$ has shape $1 \\times 1 \\times C$.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -5424,7 +5424,7 @@
   {
     "num": 356,
     "type": "mcq",
-    "question": "What does the SE-Net excitation step ($F_{\\text{ex}} $) do with the squeezed $1 \\times 1 \\times C$ descriptor vector?",
+    "question": "What does the Squeeze-and-Excitation (SE)-Net excitation step ($F_{\\text{ex}} $) do with the squeezed $1 \\times 1 \\times C$ descriptor vector?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Upsamples the $1 \\times 1 \\times C$ vector back to $H \\times W \\times C$ using transposed convolutions",
@@ -5476,7 +5476,7 @@
   {
     "num": 359,
     "type": "mcq",
-    "question": "What is the fundamental difference between the \"squeeze\" in SqueezeNet and the \"squeeze\" ($F_{\\text{sq}} $) in SE-Net?",
+    "question": "What is the fundamental difference between the \"squeeze\" in SqueezeNet and the \"squeeze\" ($F_{\\text{sq}} $) in Squeeze-and-Excitation (SE)-Net?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Both operations collapse spatial dimensions $H \\times W$ to $1 \\times 1$ via Global Average Pooling",
@@ -5494,7 +5494,7 @@
   {
     "num": 360,
     "type": "mcq",
-    "question": "An input feature map $U$ of shape $28 \\times 28 \\times 128$ enters an SE-Net block (with reduction ratio $r = 8$ in its two-layer excitation network). Which sequence of tensor shapes correctly traces: (1) output of Squeeze $F_{\\text{sq}}$, (2) hidden layer of Excitation $F_{\\text{ex}}$, (3) output of Excitation $F_{\\text{ex}}$, and (4) final output of Scale $F_{\\text{scale}}$?",
+    "question": "An input feature map $U$ of shape $28 \\times 28 \\times 128$ enters an Squeeze-and-Excitation (SE)-Net block (with reduction ratio $r = 8$ in its two-layer excitation network). Which sequence of tensor shapes correctly traces: (1) output of Squeeze $F_{\\text{sq}}$, (2) hidden layer of Excitation $F_{\\text{ex}}$, (3) output of Excitation $F_{\\text{ex}}$, and (4) final output of Scale $F_{\\text{scale}}$?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "(1) $28 \\times 28 \\times 16 \\to$ (2) $28 \\times 28 \\times 128 \\to$ (3) $1 \\times 1 \\times 128 \\to$ (4) $1 \\times 1 \\times 16$",
@@ -5961,7 +5961,7 @@
   {
     "num": 391,
     "type": "tf",
-    "question": "In the combined Knowledge Distillation loss, the \"hard loss\" is the cross-entropy against true labels $y$, while the \"soft loss\" is the KL divergence against the teacher's softened distribution.",
+    "question": "In the combined Knowledge Distillation loss, the \"hard loss\" is the cross-entropy against true labels $y$, while the \"soft loss\" is the Kullback-Leibler (KL) divergence against the teacher's softened distribution.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -6482,7 +6482,7 @@
   {
     "num": 425,
     "type": "tf",
-    "question": "During BPTT, because the weight matrix $W_{hh}$ is shared across all time steps, only the gradient from the final time step $T$ is kept and gradients from steps $1, \\dots, T-1$ are discarded.",
+    "question": "During Backpropagation Through Time (BPTT), because the weight matrix $W_{hh}$ is shared across all time steps, only the gradient from the final time step $T$ is kept and gradients from steps $1, \\dots, T-1$ are discarded.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -6496,7 +6496,7 @@
   {
     "num": 426,
     "type": "tf",
-    "question": "Full (untruncated) BPTT on a sequence of length $T = 100,000$ requires only $O(1)$ constant memory during the forward pass because intermediate hidden states do not need to be saved for backpropagation.",
+    "question": "Full (untruncated) Backpropagation Through Time (BPTT) on a sequence of length $T = 100,000$ requires only $O(1)$ constant memory during the forward pass because intermediate hidden states do not need to be saved for backpropagation.",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
@@ -6562,7 +6562,7 @@
   {
     "num": 430,
     "type": "mcq",
-    "question": "In chunked Truncated BPTT, why is the hidden state detached (`h = h.detach()`) before starting the next chunk?",
+    "question": "In chunked Truncated Backpropagation Through Time (BPTT), why is the hidden state detached (`h = h.detach()`) before starting the next chunk?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It converts the recurrent graph into a bidirectional pass so future chunks can pass gradients backward",
@@ -6680,7 +6680,7 @@
   {
     "num": 437,
     "type": "mcq",
-    "question": "What is the main modeling tradeoff if the truncation window $k$ in Truncated BPTT is chosen to be very small (for example, $k = 3$)?",
+    "question": "What is the main modeling tradeoff if the truncation window $k$ in Truncated Backpropagation Through Time (BPTT) is chosen to be very small (for example, $k = 3$)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Forward hidden state values can no longer pass across chunk boundaries, forcing $h$ to reset to zero every 3 steps",
@@ -6714,7 +6714,7 @@
   {
     "num": 439,
     "type": "mcq",
-    "question": "Given that gradient clipping handles exploding gradients in vanilla RNNs, what remaining BPTT failure directly motivated the LSTM architecture?",
+    "question": "Given that gradient clipping handles exploding gradients in vanilla RNNs, what remaining Backpropagation Through Time (BPTT) failure directly motivated the LSTM architecture?",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Vanishing gradients from repeated multiplication through $\\tanh$ and $W_{hh}$, preventing long-range memory",
@@ -6741,7 +6741,7 @@
   {
     "num": 441,
     "type": "sa",
-    "question": "Write out the chain-rule product showing how a gradient flows from $h_T$ back to $h_1$ during BPTT, and use it to explain why gradients either vanish or explode in a vanilla RNN.",
+    "question": "Write out the chain-rule product showing how a gradient flows from $h_T$ back to $h_1$ during Backpropagation Through Time (BPTT), and use it to explain why gradients either vanish or explode in a vanilla RNN.",
     "tier": "Tier 1 — High Probability",
     "answerText": "By the chain rule across the unrolled RNN, $\\frac{\\partial \\mathcal{L}_T}{\\partial h_1} = \\frac{\\partial \\mathcal{L}_T}{\\partial h_T} \\prod_{j=2}^T \\frac{\\partial h_j}{\\partial h_{j-1}}$, where each step Jacobian is $\\frac{\\partial h_j}{\\partial h_{j-1}} = \\text{diag}(1 - h_j^2) W_{hh}$. Because the exact same recurrent weight matrix $W_{hh}$ (modulated by the bounded derivative $\\tanh'(z_j) = 1 - h_j^2 \\le 1 $) is multiplied $T - 1$ times in a row, the product behaves exponentially in $T - 1$. If the effective spectral magnitude of each step exceeds $1$, the product grows exponentially with sequence length (**exploding gradients**); if it is less than $1$, the product shrinks exponentially toward zero (**vanishing gradients**), erasing the gradient signal from early tokens and preventing the network from learning long-range dependencies. For example, a scalar factor of $0.7$ over $20$ steps gives about $0.0008$, while $1.3$ over $20$ steps gives about $190$. Clipping handles the exploding case. Vanishing needs gated architectures such as LSTM or GRU.",
     "lectureReference": "Part 32: BPTT, Teacher Forcing, and Vanishing/Exploding Gradients",
@@ -8432,7 +8432,7 @@
   {
     "num": 551,
     "type": "mcq",
-    "question": "In BERT pretraining, 15% of tokens in a sequence are selected for MLM, and 80% of those selected tokens are replaced by `[MASK]`. What percentage of all tokens in the sequence are actually replaced by `[MASK]`?",
+    "question": "In BERT pretraining, 15% of tokens in a sequence are selected for Masked Language Modeling (MLM), and 80% of those selected tokens are replaced by `[MASK]`. What percentage of all tokens in the sequence are actually replaced by `[MASK]`?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "15%, because every selected MLM target becomes `[MASK]`",
@@ -8450,7 +8450,7 @@
   {
     "num": 552,
     "type": "mcq",
-    "question": "Why does BERT leave 10% of the selected MLM target tokens unchanged in the input?",
+    "question": "Why does BERT leave 10% of the selected Masked Language Modeling (MLM) target tokens unchanged in the input?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "To route gradients into `token_type_embeddings`, which only receive updates from unchanged target tokens",
@@ -8502,7 +8502,7 @@
   {
     "num": 555,
     "type": "mcq",
-    "question": "How are the MLM and NSP objectives combined during BERT pretraining?",
+    "question": "How are the Masked Language Modeling (MLM) and Next Sentence Prediction (NSP) objectives combined during BERT pretraining?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Train MLM to convergence, freeze the encoder weights, and then train NSP on top",
@@ -8704,7 +8704,7 @@
   {
     "num": 568,
     "type": "sa",
-    "question": "Compare the input format, `BertModel` output tensor used, linear head dimensions, and loss function for: (1) `BertForSequenceClassification` (3-class NLI), (2) `BertForTokenClassification` ($K$ NER tags), and (3) `BertForQuestionAnswering` (SQuAD) using `BERT-base`.",
+    "question": "Compare the input format, `BertModel` output tensor used, linear head dimensions, and loss function for: (1) `BertForSequenceClassification` (3-class Natural Language Inference (NLI)), (2) `BertForTokenClassification` ($K$ Named Entity Recognition (NER) tags), and (3) `BertForQuestionAnswering` (SQuAD) using `BERT-base`.",
     "tier": "Tier 1 — High Probability",
     "answerText": "1. **`BertForSequenceClassification` (3-class NLI)**:\n   - Input: `[CLS] Premise [SEP] Hypothesis [SEP]`\n   - Output used: `pooler_output` of shape `(B, 768)`\n   - Head: `nn.Linear(768, 3)` producing logits `(B, 3)`\n   - Loss: 3-class `CrossEntropyLoss` over logits `(B, 3)` and targets `(B,)`\n2. **`BertForTokenClassification` ($K$ NER tags)**:\n   - Input: `[CLS] w_1 w_2 ... w_n [SEP]`\n   - Output used: `last_hidden_state` of shape `(B, L, 768)`\n   - Head: `nn.Linear(768, K)` producing logits `(B, L, K)`\n   - Loss: `CrossEntropyLoss(ignore_index=-100)` over flattened logits `(B*L, K)` and labels `(B*L,)` with `-100` on `[CLS]`, `[SEP]`, and `[PAD]`\n3. **`BertForQuestionAnswering` (SQuAD)**:\n   - Input: `[CLS] Question [SEP] Context [SEP]`\n   - Output used: `last_hidden_state` of shape `(B, L, 768)`\n   - Head: `nn.Linear(768, 2)` split into `start_logits` `(B, L)` and `end_logits` `(B, L)`\n   - Loss: `(CE(start_logits, start_positions) + CE(end_logits, end_positions)) / 2` over `L` positions (with out-of-range targets clamped to `ignore_index = L`).\n\nThe three heads differ in what they read and how they are scored. Classification reads a single summary vector. Token classification scores every position, so the special tokens need `-100`. QA scores every position for two roles, start and end. Common mistake: using the pooled `[CLS]` vector for QA or NER, which has no per-token detail.",
     "lectureReference": "Part 39: BERT Fine-Tuning (Token/Sequence Classification) and Extractive Question Answering",
@@ -8804,7 +8804,7 @@
   {
     "num": 575,
     "type": "mcq",
-    "question": "How does Unigram tokenization build its vocabulary compared to BPE and WordPiece?",
+    "question": "How does Unigram tokenization build its vocabulary compared to Byte-Pair Encoding (BPE) and WordPiece?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Splits strictly on spaces and punctuation with no corpus-level training",
@@ -8840,7 +8840,7 @@
   {
     "num": 577,
     "type": "mcq",
-    "question": "What is the algorithmic difference between BPE and WordPiece when choosing the next pair to merge during vocabulary construction?",
+    "question": "What is the algorithmic difference between Byte-Pair Encoding (BPE) and WordPiece when choosing the next pair to merge during vocabulary construction?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "BPE merges the most frequent pair; WordPiece maximizes training-corpus likelihood",
@@ -8856,7 +8856,7 @@
   {
     "num": 578,
     "type": "mcq",
-    "question": "Which statement accurately distinguishes Word2Vec's CBOW and Skip-Gram variants?",
+    "question": "Which statement accurately distinguishes Word2Vec's Continuous Bag-of-Words (CBOW) and Skip-Gram variants?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "CBOW uses a 12-layer Transformer Encoder; Skip-Gram uses a 24-layer Transformer",
@@ -8891,7 +8891,7 @@
   {
     "num": 580,
     "type": "sa",
-    "question": "Trace the three steps of a fast subword tokenization pipeline on `\"Don't panic, playing unhappily!\"`, illustrating both BPE and WordPiece outputs before vocabulary ID assignment.",
+    "question": "Trace the three steps of a fast subword tokenization pipeline on `\"Don't panic, playing unhappily!\"`, illustrating both Byte-Pair Encoding (BPE) and WordPiece outputs before vocabulary ID assignment.",
     "tier": "Tier 1 — High Probability",
     "answerText": "1. **Step 1 (Preprocessing: Normalization and Pre-tokenization)**: Normalize text (e.g., lowercasing for uncased models) and split on whitespace and punctuation into coarse segments: `[\"don\", \"'\", \"t\", \"panic\", \",\", \"playing\", \"unhappily\", \"!\"]`.\n2. **Step 2 (Subword Segmentation)**:\n   - **BPE (GPT-style)**: Splits rare or inflected words into frequent merged pieces without `##` markers, e.g., `[\"don\", \"'\", \"t\", \"panic\", \",\", \"play\", \"ing\", \"un\", \"happi\", \"ly\", \"!\"]`.\n   - **WordPiece (BERT-style)**: Splits using likelihood-selected subwords with `##` continuation prefixes, e.g., `[\"don\", \"'\", \"t\", \"panic\", \",\", \"play\", \"##ing\", \"un\", \"##hap\", \"##pi\", \"##ly\", \"!\"]`.\n3. **Step 3 (Vocabulary ID Mapping)**: Each subword string is mapped to its unique integer index in the model's vocabulary table (e.g., `[2123, 1005, 1056, ...]`).\n\nWhy this order: normalization makes text consistent, pre-tokenization gives coarse pieces, and the learned vocabulary breaks rare words into known parts. Common mistake: treating the `##` marker as a separate token. It only tells you that the piece continues a word. BPE and WordPiece can split the same word differently, because BPE merges by raw pair frequency and WordPiece merges by likelihood.",
     "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
@@ -8902,7 +8902,7 @@
   {
     "num": 581,
     "type": "sa",
-    "question": "Contrast Static Word Embeddings (Word2Vec, GloVe) and Dynamic Contextual Embeddings (BERT, GPT) across four dimensions: (1) indexing granularity, (2) polysemy handling, (3) OOV handling, and (4) word order and context modeling.",
+    "question": "Contrast Static Word Embeddings (Word2Vec, GloVe) and Dynamic Contextual Embeddings (BERT, GPT) across four dimensions: (1) indexing granularity, (2) polysemy handling, (3) out-of-vocabulary (OOV) handling, and (4) word order and context modeling.",
     "tier": "Tier 1 — High Probability",
     "answerText": "1. **Indexing Granularity**: Static models index whole words in a fixed lookup table (`vocab_size x dim`); dynamic Transformer models segment words into subwords and look up initial subword vectors.\n2. **Polysemy Handling**: Static models assign one fixed vector per word regardless of meaning (`\"bank\"` is identical everywhere); dynamic models adjust token vectors by context (`\"river bank\"` vs. `\"bank account\"`).\n3. **OOV Handling**: Static models collapse unseen words to `<UNK>`; dynamic models decompose unseen words into known subword units (BPE/WordPiece).\n4. **Word Order and Context**: Static models discard word order and syntax after training; dynamic models add positional embeddings and refine token representations via multi-layer self-attention.\n\nThe common thread is that a static model looks up a word and stops, while a contextual model keeps updating the vector using the neighbors. Common mistake: believing the first lookup layer in BERT is already contextual. It is still one fixed vector per subword ID, and context arrives only after self-attention mixes positions.",
     "lectureReference": "Part 40: Tokenization, Subword Algorithms, and Static vs. Dynamic Word Embeddings",
@@ -9096,7 +9096,7 @@
   {
     "num": 594,
     "type": "tf",
-    "question": "SBERT commonly uses Softmax Classification Loss on NLI datasets (SNLI and MultiNLI) as an initial warm-up pretraining stage before fine-tuning on semantic similarity tasks.",
+    "question": "SBERT commonly uses Softmax Classification Loss on Natural Language Inference (NLI) datasets (SNLI and MultiNLI) as an initial warm-up pretraining stage before fine-tuning on semantic similarity tasks.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -9158,7 +9158,7 @@
   {
     "num": 598,
     "type": "mcq",
-    "question": "What is the mathematical formula for SBERT's NLI-style Softmax Classification Loss, and what does $y_i$ represent?",
+    "question": "What is the mathematical formula for SBERT's Natural Language Inference (NLI)-style Softmax Classification Loss, and what does $y_i$ represent?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "$L_{\\text{softmax}} = (\\cos(e_1, e_2) - y)^2$, where $y$ is a continuous similarity score in $[0, 1]$",
@@ -9174,7 +9174,7 @@
   {
     "num": 599,
     "type": "mcq",
-    "question": "Why must raw STS Benchmark scores in $[0, 5]$ be rescaled to $[0, 1]$ before training with Cosine Similarity + MSE Loss?",
+    "question": "Why must raw Semantic Textual Similarity (STS) Benchmark scores in $[0, 5]$ be rescaled to $[0, 1]$ before training with Cosine Similarity + mean squared error (MSE) Loss?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "MSE is undefined for any regression target that is larger than $1.0$",
@@ -9243,7 +9243,7 @@
   {
     "num": 603,
     "type": "sa",
-    "question": "State the mathematical limit that describes high-dimensional Euclidean distance concentration, explain why this causes Euclidean KNN to fail, and describe how Cosine Similarity resolves the problem.",
+    "question": "State the mathematical limit that describes high-dimensional Euclidean distance concentration, explain why this causes Euclidean k-nearest neighbors (KNN) to fail, and describe how Cosine Similarity resolves the problem.",
     "tier": "Tier 1 — High Probability",
     "answerText": "In high-dimensional space, $\\lim_{d \\to \\infty} \\frac{\\text{dist}_{\\max} - \\text{dist}_{\\min}}{\\text{dist}_{\\min}} \\to 0$, meaning the relative gap between the farthest point and the nearest neighbor vanishes (for example, $100.1$ units versus $99.9$ units). Because KNN relies on distance separation to rank neighbors, nearly equidistant points cause Euclidean KNN to degrade toward random selection. Cosine Similarity ($\\cos(\\theta) = \\frac{A \\cdot B}{\\|A\\|_2 \\|B\\|_2} $) solves this by normalizing out vector magnitude across the hyper-volume and measuring directional alignment from the origin, preserving neighbor discrimination even in $1000$-dimensional spaces.\n\nWhy this works: in high dimensions every point is almost as far as every other, so a ranking by distance has little to separate. Angle between vectors keeps the direction signal that distance loses. With the nearest neighbor at 99.9 and the farthest at 100.1, the distances are almost tied. Common mistake: thinking cosine is just a rescaled Euclidean distance. They rank the same only for unit-length vectors, where $\\lVert A - B \\rVert_2^2 = 2 - 2\\cos(\\theta) $.",
     "lectureReference": "Part 42: SBERT Training Loss Functions and High-Dimensional Cosine Similarity",
@@ -9280,7 +9280,7 @@
   {
     "num": 606,
     "type": "tf",
-    "question": "In the MNRL formula $L_{\\text{MNRL}} = -\\log \\frac{\\exp(\\text{sim}(a_i, p_i)/\\tau)}{\\sum_j \\exp(\\text{sim}(a_i, p_j)/\\tau)}$, the temperature $\\tau$ scales the similarity logits and controls how sharply the loss penalizes hard negatives.",
+    "question": "In the Multiple Negatives Ranking Loss (MNRL) formula $L_{\\text{MNRL}} = -\\log \\frac{\\exp(\\text{sim}(a_i, p_i)/\\tau)}{\\sum_j \\exp(\\text{sim}(a_i, p_j)/\\tau)}$, the temperature $\\tau$ scales the similarity logits and controls how sharply the loss penalizes hard negatives.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -9296,7 +9296,7 @@
   {
     "num": 607,
     "type": "tf",
-    "question": "When explicit Hard Negatives $(A_i, P_i, HN_i)$ are supplied to MNRL, anchor $A_1$ uses only $HN_1$ as its single negative and ignores all other items in the batch.",
+    "question": "When explicit Hard Negatives $(A_i, P_i, HN_i)$ are supplied to Multiple Negatives Ranking Loss (MNRL), anchor $A_1$ uses only $HN_1$ as its single negative and ignores all other items in the batch.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -9311,7 +9311,7 @@
   {
     "num": 608,
     "type": "mcq",
-    "question": "Suppose you pass a mini-batch of $B = 256$ positive pairs $(A_1, P_1), \\dots, (A_{256}, P_{256})$ into standard MNRL. For Anchor $A_1$, how many positive targets and how many in-batch negatives appear in its softmax denominator?",
+    "question": "Suppose you pass a mini-batch of $B = 256$ positive pairs $(A_1, P_1), \\dots, (A_{256}, P_{256})$ into standard Multiple Negatives Ranking Loss (MNRL). For Anchor $A_1$, how many positive targets and how many in-batch negatives appear in its softmax denominator?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "$1$ positive ($P_1 $) and $255$ negatives ($P_2, \\dots, P_{256} $)",
@@ -9328,7 +9328,7 @@
   {
     "num": 609,
     "type": "mcq",
-    "question": "For a mini-batch of $B$ positive pairs, what matrix does standard MNRL compute and how is the loss formulated?",
+    "question": "For a mini-batch of $B$ positive pairs, what matrix does standard Multiple Negatives Ranking Loss (MNRL) compute and how is the loss formulated?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "A $d \\times d$ covariance matrix over embedding dimensions, optimized to match the identity matrix",
@@ -9345,7 +9345,7 @@
   {
     "num": 610,
     "type": "mcq",
-    "question": "Which expression gives the MNRL objective for anchor $a_i$ and matched positive $p_i$ with temperature $\\tau$?",
+    "question": "Which expression gives the Multiple Negatives Ranking Loss (MNRL) objective for anchor $a_i$ and matched positive $p_i$ with temperature $\\tau$?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "$L_{\\text{MNRL}} = (\\text{sim}(a_i, p_i) - \\tau)^2$",
@@ -9362,7 +9362,7 @@
   {
     "num": 611,
     "type": "mcq",
-    "question": "How do Triplet Loss and standard MNRL differ in their minimum training data format?",
+    "question": "How do Triplet Loss and standard Multiple Negatives Ranking Loss (MNRL) differ in their minimum training data format?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Both require continuous human-annotated similarity scores in $[0.0, 5.0]$",
@@ -9378,7 +9378,7 @@
   {
     "num": 612,
     "type": "mcq",
-    "question": "Why does a large batch size (such as $B = 2048+$) produce a stronger embedding space than a small batch size (such as $B = 8$) under standard MNRL?",
+    "question": "Why does a large batch size (such as $B = 2048+$) produce a stronger embedding space than a small batch size (such as $B = 8$) under standard Multiple Negatives Ranking Loss (MNRL)?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "With $B = 2048$, each anchor compares against $2047$ negatives, so several candidates are likely semantically close to the anchor and act as spontaneous hard negatives",
@@ -9451,7 +9451,7 @@
   {
     "num": 617,
     "type": "tf",
-    "question": "Because DCG sums positive relevance terms across $k$ positions, NDCG@K is unbounded above and can exceed $1.0$ whenever a query has more than $k$ relevant documents.",
+    "question": "Because Discounted Cumulative Gain (DCG) sums positive relevance terms across $k$ positions, Normalized Discounted Cumulative Gain (NDCG)@K is unbounded above and can exceed $1.0$ whenever a query has more than $k$ relevant documents.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -9480,7 +9480,7 @@
   {
     "num": 619,
     "type": "mcq",
-    "question": "Which statement correctly describes how MRR scores a retrieved list for one query?",
+    "question": "Which statement correctly describes how Mean Reciprocal Rank (MRR) scores a retrieved list for one query?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It uses only the first relevant document and scores it $1/\\text{rank}$, so credit decays at lower ranks and later hits are ignored",
@@ -9548,7 +9548,7 @@
   {
     "num": 623,
     "type": "mcq",
-    "question": "How does T5 handle heterogeneous tasks such as English-to-German translation, CoLA grammatical acceptability, STS-B similarity, and summarization within a single model?",
+    "question": "How does T5 handle heterogeneous tasks such as English-to-German translation, CoLA grammatical acceptability, Semantic Textual Similarity (STS)-B similarity, and summarization within a single model?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "By prepending a natural-language task prefix (such as `\"translate English to German:\"` or `\"summarize:\"`) to every input and generating every target, including `\"3.8\"` or `\"not acceptable\"`, as text",
@@ -9599,7 +9599,7 @@
   {
     "num": 626,
     "type": "sa",
-    "question": "Compare Hit Rate / Recall@K, MRR, and NDCG as evaluation metrics for a RAG retriever, giving the formula or mechanism plus the primary strength and weakness of each.",
+    "question": "Compare Hit Rate / Recall@K, Mean Reciprocal Rank (MRR), and Normalized Discounted Cumulative Gain (NDCG) as evaluation metrics for a RAG retriever, giving the formula or mechanism plus the primary strength and weakness of each.",
     "tier": "Tier 1 — High Probability",
     "answerText": "(1) Hit Rate / Recall@K ($\\text{Hits} / \\text{Total Queries}$, or fraction of relevant documents in Top-K) checks whether relevant evidence enters the candidate set; it is simple to interpret, but completely ignores rank position within the Top-K. (2) MRR ($\\frac{1}{Q}\\sum_{i=1}^Q \\frac{1}{\\text{rank}_i} $) scores the reciprocal rank of the *first* relevant hit, strongly rewarding top-1 placement for single-answer RAG queries, but assumes binary relevance and ignores all relevant documents after the first hit. (3) NDCG ($\\text{DCG@k} / \\text{IDCG@k}$, where $\\text{DCG@k} = \\sum_{i=1}^k \\frac{\\text{rel}_i}{\\log_2(i+1)}$) supports multi-level graded relevance, applies smooth logarithmic discounting across all top-k positions, and normalizes to $[0, 1]$, though it requires richer relevance annotations to unlock its graded-relevance advantage.\n\nWhy they differ: Hit Rate asks whether the evidence is present, MRR asks how soon the first piece appears, and NDCG asks how well the whole list is ordered. Worked check from the note: first hits at ranks $1$, $2$ and $4$ give $\\text{MRR} = \\frac{1}{3}(1 + \\frac{1}{2} + \\frac{1}{4}) = \\frac{7}{12} \\approx 0.583$. Common mistake: using $\\log_2(i) $ in the DCG denominator, which divides by zero at rank $1$.",
     "lectureReference": "Part 44: RAG Retrieval Metrics, IR Benchmarks, and Encoder-Decoder Seq2Seq",
@@ -9770,7 +9770,7 @@
   {
     "num": 637,
     "type": "mcq",
-    "question": "In T5's unified text-to-text framework, how is a continuous STS-B similarity score such as `3.8` produced?",
+    "question": "In T5's unified text-to-text framework, how is a continuous Semantic Textual Similarity (STS)-B similarity score such as `3.8` produced?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "By applying cosine similarity to two pooled encoder vectors with MSE loss",
@@ -10179,7 +10179,7 @@
   {
     "num": 664,
     "type": "tf",
-    "question": "Bidirectional attention over a growing sequence allows inference engines to reuse exact KV caches for earlier tokens without recomputation.",
+    "question": "Bidirectional attention over a growing sequence allows inference engines to reuse exact key-value (KV) caches for earlier tokens without recomputation.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -10295,7 +10295,7 @@
   {
     "num": 671,
     "type": "mcq",
-    "question": "In a standard MHA decoder-only model serving one sequence, how does KV cache memory change when the context length $T$ doubles and the layer count and hidden size stay fixed?",
+    "question": "In a standard multi-head attention (MHA) decoder-only model serving one sequence, how does key-value (KV) cache memory change when the context length $T$ doubles and the layer count and hidden size stay fixed?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It stays constant, because cached states are reused rather than stored per token",
@@ -10312,7 +10312,7 @@
   {
     "num": 672,
     "type": "sa",
-    "question": "Explain how the train-inference objective alignment and KV-cache serving efficiency complement each other in decoder-only assistants, distinguishing what is a modeling property from what is a systems deployment property.",
+    "question": "Explain how the train-inference objective alignment and key-value (KV)-cache serving efficiency complement each other in decoder-only assistants, distinguishing what is a modeling property from what is a systems deployment property.",
     "tier": "Tier 1 — High Probability",
     "answerText": "Train-inference objective alignment is a modeling property: causal next-token prediction trains the weights on the exact left-to-right generation task performed at inference, providing dense supervision on every token without `[MASK]` or sentinel mismatch. KV-cache reuse is a systems deployment property enabled by that same causal mask: because past tokens never attend to future tokens, serving engines cache past $(K, V)$ states and reduce per-token decode attention from $O(t^2)$ recomputation to $O(t)$ lookups against the cache. The two complement each other because the same causal mask gives both. The mask defines the training task, and it also keeps old keys and values from changing. Common mistake: treating the cache as part of the model. It changes speed and memory, not what the model learns.",
     "lectureReference": "Part 48: Why Decoder-Only Models Won for General-Purpose Assistants",
@@ -10480,7 +10480,7 @@
   {
     "num": 683,
     "type": "sa",
-    "question": "Derive the per-sequence CLM loss from the autoregressive factorization of $P(x)$, and explain why maximizing likelihood selects the same parameters as minimizing this loss.",
+    "question": "Derive the per-sequence causal language modeling (CLM) loss from the autoregressive factorization of $P(x)$, and explain why maximizing likelihood selects the same parameters as minimizing this loss.",
     "tier": "Tier 1 — High Probability",
     "answerText": "Starting from $P(x) = \\prod_{i=1}^{N} P(x_i \\mid x_{<i})$, taking the logarithm converts the product into a sum: $\\log P(x) = \\sum_{i=1}^{N} \\log P(x_i \\mid x_{<i})$. A sum is easier to work with than a long product of small numbers and gives a separate term for each token. Because $\\log$ is strictly increasing, maximizing $\\log P(x)$ selects the same model parameters as maximizing $P(x)$. Negating the log-likelihood turns maximization into minimization, yielding the CLM loss $\\mathcal{L}_{\\text{CLM}} = -\\sum_{i=1}^{N} \\log P(x_i \\mid x_{<i})$. Common mistake: thinking the log changes which parameters are best. It changes the scale, not the location of the optimum.",
     "lectureReference": "Part 49: Causal Language Modeling: Objective, Per-Token Loss, and the Shift Trick",
@@ -10825,7 +10825,7 @@
   {
     "num": 706,
     "type": "sa",
-    "question": "A paper reports that Model X achieves $0.90$ BPB while Model Y achieves $1.10$ BPB on a $2$ GB held-out corpus and claims Model X is superior. Identify three methodological checks a reviewer should require before accepting this claim.",
+    "question": "A paper reports that Model X achieves $0.90$ bits per byte (BPB) while Model Y achieves $1.10$ BPB on a $2$ GB held-out corpus and claims Model X is superior. Identify three methodological checks a reviewer should require before accepting this claim.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "First, verify that the $2$ GB corpus is genuinely uncontaminated with respect to both models' training sets, because data leakage artificially lowers BPB. Second, confirm that both models evaluated the exact same byte stream using identical text preprocessing, UTF-8 encoding, and context-window striding or boundary handling. Third, check domain breakdown and variance across corpus subsets so a single skewed domain (such as repetitive code or boilerplate) does not dominate the aggregate $0.20$ BPB gap. Each check covers a different way the claim could be wrong: memorization, an unequal scoring setup, and a gap that is real on one domain only. Common mistake: trusting one aggregate number.",
     "lectureReference": "Part 51: Bits per Byte: Tokenizer-Independent Evaluation of Language Models",
@@ -10835,7 +10835,7 @@
   {
     "num": 707,
     "type": "tf",
-    "question": "In the RLHF formulation of language generation, the language model is the policy and the vocabulary tokens form the action space.",
+    "question": "In the Reinforcement Learning from Human Feedback (RLHF) formulation of language generation, the language model is the policy and the vocabulary tokens form the action space.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -10851,7 +10851,7 @@
   {
     "num": 708,
     "type": "tf",
-    "question": "During the PPO fine-tuning stage, PPO updates the reward model weights while keeping the language model policy frozen.",
+    "question": "During the Proximal Policy Optimization (PPO) fine-tuning stage, PPO updates the reward model weights while keeping the language model policy frozen.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -10866,7 +10866,7 @@
   {
     "num": 709,
     "type": "mcq",
-    "question": "What is the correct sequential order of stages in the standard InstructGPT RLHF pipeline?",
+    "question": "What is the correct sequential order of stages in the standard InstructGPT Reinforcement Learning from Human Feedback (RLHF) pipeline?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Pretraining, SFT, reward modeling, PPO fine-tuning",
@@ -10883,7 +10883,7 @@
   {
     "num": 710,
     "type": "mcq",
-    "question": "In the standard RLHF pipeline, which checkpoint initializes the RL policy at the start of PPO training?",
+    "question": "In the standard Reinforcement Learning from Human Feedback (RLHF) pipeline, which checkpoint initializes the RL policy at the start of Proximal Policy Optimization (PPO) training?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "An external frozen tokenizer",
@@ -10919,7 +10919,7 @@
   {
     "num": 712,
     "type": "mcq",
-    "question": "In autoregressive LLM RLHF, what represents the state $s_t$ when the policy is about to sample token $a_t$?",
+    "question": "In autoregressive LLM Reinforcement Learning from Human Feedback (RLHF), what represents the state $s_t$ when the policy is about to sample token $a_t$?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Only the single previous token $a_{t-1}$",
@@ -10937,7 +10937,7 @@
   {
     "num": 713,
     "type": "mcq",
-    "question": "Why cannot RLHF represent the language model policy as an explicit table mapping every state to an action distribution?",
+    "question": "Why cannot Reinforcement Learning from Human Feedback (RLHF) represent the language model policy as an explicit table mapping every state to an action distribution?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The number of possible token sequences grows exponentially with sequence length",
@@ -10954,7 +10954,7 @@
   {
     "num": 714,
     "type": "sa",
-    "question": "Compare the four stages of the RLHF pipeline (pretraining, SFT, reward modeling, and PPO) by stating the role and training signal of each stage, and explain why SFT alone is often insufficient.",
+    "question": "Compare the four stages of the Reinforcement Learning from Human Feedback (RLHF) pipeline (pretraining, supervised fine-tuning (SFT), reward modeling, and Proximal Policy Optimization (PPO)) by stating the role and training signal of each stage, and explain why SFT alone is often insufficient.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "Pretraining teaches general language modeling via next-token cross-entropy on large text corpora. SFT adapts the model to follow instructions via supervised imitation of human-written demonstrations. Reward modeling trains a scalar scorer using pairwise preference rankings of candidate responses. PPO then optimizes the policy with reinforcement learning to maximize KL-regularized reward model scores. SFT alone only imitates demonstrations with uniform token-level cross-entropy, which does not directly penalize subtle hallucinations or rank better versus worse completions across the model's own generated distribution. In other words, SFT only shows the model what good answers look like. It never shows it its own mistakes. Common mistake: assuming every stage uses RL. Only the last stage does.",
     "lectureReference": "Part 52: RLHF as a Reinforcement Learning Problem and Pipeline",
@@ -10965,7 +10965,7 @@
   {
     "num": 715,
     "type": "tf",
-    "question": "Storing four 7B-parameter models in 16-bit precision accounts for the entire GPU memory budget required to run PPO training.",
+    "question": "Storing four 7B-parameter models in 16-bit precision accounts for the entire GPU memory budget required to run Proximal Policy Optimization (PPO) training.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -10981,7 +10981,7 @@
   {
     "num": 716,
     "type": "tf",
-    "question": "Because gradient-based deep learning optimizers minimize loss functions, implementations of PPO minimize the negative of the clipped maximization objective.",
+    "question": "Because gradient-based deep learning optimizers minimize loss functions, implementations of Proximal Policy Optimization (PPO) minimize the negative of the clipped maximization objective.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -10995,7 +10995,7 @@
   {
     "num": 717,
     "type": "mcq",
-    "question": "Which two models have their parameters updated by gradient descent during PPO in RLHF?",
+    "question": "Which two models have their parameters updated by gradient descent during Proximal Policy Optimization (PPO) in Reinforcement Learning from Human Feedback (RLHF)?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "The actor and the critic",
@@ -11013,7 +11013,7 @@
   {
     "num": 718,
     "type": "mcq",
-    "question": "In standard PPO-RLHF implementations, which checkpoint is most commonly used to initialize the critic (value model)?",
+    "question": "In standard Proximal Policy Optimization (PPO)-Reinforcement Learning from Human Feedback (RLHF) implementations, which checkpoint is most commonly used to initialize the critic (value model)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "A frozen tokenizer table",
@@ -11031,7 +11031,7 @@
   {
     "num": 719,
     "type": "mcq",
-    "question": "Which memory items beyond raw weights are needed only for the two trainable networks in full-parameter PPO?",
+    "question": "Which memory items beyond raw weights are needed only for the two trainable networks in full-parameter Proximal Policy Optimization (PPO)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The frozen reward model scalar head",
@@ -11047,7 +11047,7 @@
   {
     "num": 720,
     "type": "mcq",
-    "question": "A PPO rollout caches one actor log-probability and one reference log-probability per generated token. Why is this buffer usually not the main VRAM concern?",
+    "question": "A Proximal Policy Optimization (PPO) rollout caches one actor log-probability and one reference log-probability per generated token. Why is this buffer usually not the main VRAM concern?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Log-probabilities are stored on disk and never enter GPU memory",
@@ -11064,7 +11064,7 @@
   {
     "num": 721,
     "type": "mcq",
-    "question": "Which technique is commonly used in practice to avoid keeping four separate full-parameter LLM weight copies in VRAM during PPO?",
+    "question": "Which technique is commonly used in practice to avoid keeping four separate full-parameter LLM weight copies in VRAM during Proximal Policy Optimization (PPO)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Sharing a frozen base backbone via LoRA adapters for the actor and reference",
@@ -11081,7 +11081,7 @@
   {
     "num": 722,
     "type": "sa",
-    "question": "Identify all four models in PPO-RLHF, state which two are trainable and which two are frozen, and summarize the specific job of each model.",
+    "question": "Identify all four models in Proximal Policy Optimization (PPO)-Reinforcement Learning from Human Feedback (RLHF), state which two are trainable and which two are frozen, and summarize the specific job of each model.",
     "tier": "Tier 1 — High Probability",
     "answerText": "The four models are the actor ($\\pi_\\theta $), reference model ($\\pi_{\\text{ref}} $), reward model ($r_\\phi $), and critic ($V_\\omega $). The actor (trainable, initialized from SFT) generates responses and is optimized to maximize KL-regularized reward. The reference model (frozen SFT copy) provides baseline token probabilities for the KL penalty, so the actor cannot drift into high-reward gibberish. The reward model (frozen, trained on preference rankings) assigns a scalar preference score to each prompt-response pair. The critic (trainable, typically initialized from the reward model) predicts expected future reward at each token state to supply per-token advantage baselines. Common mistake: mixing up the reference and reward models. One gives token probabilities, the other gives a score. Only the actor and critic are updated.",
     "lectureReference": "Part 53: PPO in RLHF: The Four Models and the Training Loop",
@@ -11092,7 +11092,7 @@
   {
     "num": 723,
     "type": "tf",
-    "question": "In PPO-RLHF, the KL divergence penalty is applied only once at the final token of the response, leaving earlier tokens unregularized.",
+    "question": "In Proximal Policy Optimization (PPO)-Reinforcement Learning from Human Feedback (RLHF), the Kullback-Leibler (KL) divergence penalty is applied only once at the final token of the response, leaving earlier tokens unregularized.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -11123,7 +11123,7 @@
   {
     "num": 725,
     "type": "mcq",
-    "question": "Which statement best describes reward hacking in RLHF?",
+    "question": "Which statement best describes reward hacking in Reinforcement Learning from Human Feedback (RLHF)?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "The policy exploits reward model blind spots to earn high scores with poor text",
@@ -11141,7 +11141,7 @@
   {
     "num": 726,
     "type": "mcq",
-    "question": "For a token with negative advantage $A_t < 0$ whose probability ratio has already dropped below $1 - \\varepsilon$, what does the PPO clipped objective do?",
+    "question": "For a token with negative advantage $A_t < 0$ whose probability ratio has already dropped below $1 - \\varepsilon$, what does the Proximal Policy Optimization (PPO) clipped objective do?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It keeps the unclipped branch so the policy keeps lowering that token's probability",
@@ -11175,7 +11175,7 @@
   {
     "num": 728,
     "type": "mcq",
-    "question": "In the PPO clipped surrogate objective, the probability ratio $r_t(\\theta)$ is computed relative to which policy?",
+    "question": "In the Proximal Policy Optimization (PPO) clipped surrogate objective, the probability ratio $r_t(\\theta)$ is computed relative to which policy?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "The frozen SFT reference policy $\\pi_{\\text{ref}}$",
@@ -11210,7 +11210,7 @@
   {
     "num": 730,
     "type": "sa",
-    "question": "Contrast a training scenario where the KL penalty ($\\beta $) is the binding constraint with one where PPO clipping ($\\varepsilon $) is the binding constraint, and state which logged metrics identify each case.",
+    "question": "Contrast a training scenario where the Kullback-Leibler (KL) penalty ($\\beta $) is the binding constraint with one where Proximal Policy Optimization (PPO) clipping ($\\varepsilon $) is the binding constraint, and state which logged metrics identify each case.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "The KL penalty is the binding constraint when the policy has accumulated large cumulative drift away from the frozen SFT reference over many iterations, causing $D_{\\text{KL}}(\\pi_\\theta \\Vert \\pi_{\\text{ref}})$ to grow and strongly depress the adjusted reward $R(x, y)$. Clipping is the binding constraint within a single iteration when large learning rates or too many mini-batch epochs push token ratios $r_t(\\theta) = \\pi_\\theta / \\pi_{\\text{old}}$ past $[1 - \\varepsilon, 1 + \\varepsilon]$, causing a high clip fraction. Monitoring mean sequence KL to $\\pi_{\\text{ref}}$ across iterations distinguishes long-run anchor pressure from high per-batch clip fraction. The two use different anchors: the reference never moves, while the old policy resets every iteration. Common mistake: believing that clipping alone prevents long-run drift from the SFT model.",
     "lectureReference": "Part 54: PPO Clipped Objective, KL Penalty, and Reward Hacking",
@@ -11221,7 +11221,7 @@
   {
     "num": 731,
     "type": "tf",
-    "question": "Adding a trainable value model in PPO adds negligible VRAM cost because it is only a single linear layer with no optimizer states.",
+    "question": "Adding a trainable value model in Proximal Policy Optimization (PPO) adds negligible VRAM cost because it is only a single linear layer with no optimizer states.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -11237,7 +11237,7 @@
   {
     "num": 732,
     "type": "tf",
-    "question": "For a $500$-token response, PPO averages the $500$ token-level clipped terms into a single scalar loss and performs one backward pass per mini-batch.",
+    "question": "For a $500$-token response, Proximal Policy Optimization (PPO) averages the $500$ token-level clipped terms into a single scalar loss and performs one backward pass per mini-batch.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -11251,7 +11251,7 @@
   {
     "num": 733,
     "type": "mcq",
-    "question": "How does PPO's clipped value loss $\\mathcal{L}^{\\text{VF-CLIP}}(\\omega)$ combine the unclipped squared error $(V_\\omega - R_t)^2$ and the clipped squared error $(V_{\\text{clipped}} - R_t)^2$?",
+    "question": "How does Proximal Policy Optimization (PPO)'s clipped value loss $\\mathcal{L}^{\\text{VF-CLIP}}(\\omega)$ combine the unclipped squared error $(V_\\omega - R_t)^2$ and the clipped squared error $(V_{\\text{clipped}} - R_t)^2$?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "It takes their element-wise maximum",
@@ -11269,7 +11269,7 @@
   {
     "num": 734,
     "type": "mcq",
-    "question": "Why is the naive advantage $r_t - V(s_t)$ misleading for an early token in an RLHF response?",
+    "question": "Why is the naive advantage $r_t - V(s_t)$ misleading for an early token in an Reinforcement Learning from Human Feedback (RLHF) response?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The value model is frozen, so $V(s_t)$ never changes during training",
@@ -11304,7 +11304,7 @@
   {
     "num": 736,
     "type": "mcq",
-    "question": "Why does PPO divide $\\pi_\\theta(a_t \\mid s_t)$ by $\\pi_{\\text{old}}(a_t \\mid s_t)$ during mini-batch optimization?",
+    "question": "Why does Proximal Policy Optimization (PPO) divide $\\pi_\\theta(a_t \\mid s_t)$ by $\\pi_{\\text{old}}(a_t \\mid s_t)$ during mini-batch optimization?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "To normalize vocabulary logits before applying softmax",
@@ -11321,7 +11321,7 @@
   {
     "num": 737,
     "type": "mcq",
-    "question": "What happens if an RLHF update applies a single sequence-level reward uniformly to every token without a per-token value baseline?",
+    "question": "What happens if an Reinforcement Learning from Human Feedback (RLHF) update applies a single sequence-level reward uniformly to every token without a per-token value baseline?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Helpful and harmful tokens inside the same response receive identical credit or blame, raising variance",
@@ -11338,7 +11338,7 @@
   {
     "num": 738,
     "type": "sa",
-    "question": "Explain what the value model (critic) contributes to PPO in RLHF, how GAE advantages drive the actor update, and how the critic itself is trained.",
+    "question": "Explain what the value model (critic) contributes to Proximal Policy Optimization (PPO) in Reinforcement Learning from Human Feedback (RLHF), how Generalized Advantage Estimation (GAE) advantages drive the actor update, and how the critic itself is trained.",
     "tier": "Tier 1 — High Probability",
     "answerText": "Because the reward model only returns a single scalar score per response, the critic $V_\\omega(s_t)$ predicts expected future reward at every token state to serve as a per-token baseline. Using these predictions, GAE combines discounted TD errors to compute token-level advantages $A_t$ that separate better-than-expected tokens ($A_t > 0$, probability increased) from worse-than-expected tokens ($A_t < 0$, probability decreased). Each token's advantage multiplies its probability ratio inside the clipped surrogate objective, which is averaged into one scalar loss for the actor update. Separately, the critic parameters $\\omega$ are trained via mean squared error (or clipped MSE) against return targets $R_t = A_t + V_{\\text{old}}(s_t)$. Common mistake: computing the advantage as reward minus value on early tokens, which ignores the reward still to come.",
     "lectureReference": "Part 55: The Value Model, Advantage, and On-Policy vs. Off-Policy Learning",
@@ -11349,7 +11349,7 @@
   {
     "num": 739,
     "type": "tf",
-    "question": "Core GRPO always removes the Reward LLM in addition to removing the Value LLM.",
+    "question": "Core Group Relative Policy Optimization (GRPO) always removes the Reward LLM in addition to removing the Value LLM.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -11365,7 +11365,7 @@
   {
     "num": 740,
     "type": "tf",
-    "question": "Under the unguarded GRPO formula $A_i = (r_i - \\mu) / \\sigma$, the advantage is undefined ($0/0 $) when all $G$ responses receive the exact same reward.",
+    "question": "Under the unguarded Group Relative Policy Optimization (GRPO) formula $A_i = (r_i - \\mu) / \\sigma$, the advantage is undefined ($0/0 $) when all $G$ responses receive the exact same reward.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -11379,7 +11379,7 @@
   {
     "num": 741,
     "type": "mcq",
-    "question": "What quantity does the Value LLM (critic) predict during PPO training?",
+    "question": "What quantity does the Value LLM (critic) predict during Proximal Policy Optimization (PPO) training?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "The expected future reward from a given token state",
@@ -11396,7 +11396,7 @@
   {
     "num": 742,
     "type": "mcq",
-    "question": "What does GRPO use as its baseline when computing response advantages?",
+    "question": "What does Group Relative Policy Optimization (GRPO) use as its baseline when computing response advantages?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "A learned per-token critic network",
@@ -11414,7 +11414,7 @@
   {
     "num": 743,
     "type": "mcq",
-    "question": "In GRPO, what does a positive advantage $A_i > 0$ for response $o_i$ mean?",
+    "question": "In Group Relative Policy Optimization (GRPO), what does a positive advantage $A_i > 0$ for response $o_i$ mean?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "The response has a higher probability under the frozen reference model",
@@ -11432,7 +11432,7 @@
   {
     "num": 744,
     "type": "mcq",
-    "question": "At what granularity does GRPO's group normalization produce advantage values?",
+    "question": "At what granularity does Group Relative Policy Optimization (GRPO)'s group normalization produce advantage values?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "One scalar per transformer layer in the policy",
@@ -11449,7 +11449,7 @@
   {
     "num": 745,
     "type": "mcq",
-    "question": "What happens to the GRPO baseline if the group size $G$ is chosen too small (for example, $G = 2$ or $G = 4$)?",
+    "question": "What happens to the Group Relative Policy Optimization (GRPO) baseline if the group size $G$ is chosen too small (for example, $G = 2$ or $G = 4$)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Both the group mean and standard deviation suffer high sampling variance",
@@ -11466,7 +11466,7 @@
   {
     "num": 746,
     "type": "sa",
-    "question": "Compare the VRAM footprint of standard PPO-RLHF and reward-model GRPO in terms of loaded models and trainable state.",
+    "question": "Compare the VRAM footprint of standard Proximal Policy Optimization (PPO)-Reinforcement Learning from Human Feedback (RLHF) and reward-model Group Relative Policy Optimization (GRPO) in terms of loaded models and trainable state.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "Standard PPO-RLHF holds four full LLMs in VRAM: Actor, Reference, Reward, and Value (Critic), with two trainable networks (Actor and Critic). Reward-model GRPO removes the Value LLM, leaving three LLMs (Actor, Reference, and Reward) and only one trainable network (Actor). Because a trainable model requires memory for weights, gradients, and optimizer states (such as Adam moments), eliminating the Critic cuts trainable memory roughly in half in addition to removing its parameter footprint. The trade is that the baseline now comes from sampling several responses per prompt, which costs extra generation. Common mistake: counting only the weights. The training state is what makes a trainable model expensive.",
     "lectureReference": "Part 56: Do We Need a Value LLM? The GRPO Group Baseline",
@@ -11477,7 +11477,7 @@
   {
     "num": 747,
     "type": "tf",
-    "question": "The PPO-style clipping parameter $\\varepsilon$ in GRPO is commonly set around $0.2$, restricting the active probability ratio to $[0.8, 1.2]$.",
+    "question": "The Proximal Policy Optimization (PPO)-style clipping parameter $\\varepsilon$ in Group Relative Policy Optimization (GRPO) is commonly set around $0.2$, restricting the active probability ratio to $[0.8, 1.2]$.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -11507,7 +11507,7 @@
   {
     "num": 749,
     "type": "mcq",
-    "question": "Which component of the GRPO objective enforces a PPO-style trust region on token probability updates?",
+    "question": "Which component of the Group Relative Policy Optimization (GRPO) objective enforces a Proximal Policy Optimization (PPO)-style trust region on token probability updates?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "$\\min(\\rho_{i,t} A_i, \\mathrm{clip}(\\rho_{i,t}, 1 - \\varepsilon, 1 + \\varepsilon) A_i)$",
@@ -11525,7 +11525,7 @@
   {
     "num": 750,
     "type": "mcq",
-    "question": "What does increasing the coefficient $\\beta$ in the GRPO objective do?",
+    "question": "What does increasing the coefficient $\\beta$ in the Group Relative Policy Optimization (GRPO) objective do?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Increases the number of rollouts sampled per prompt",
@@ -11543,7 +11543,7 @@
   {
     "num": 751,
     "type": "mcq",
-    "question": "In a GRPO objective that sums over $t = 1, \\dots, T_i$ without dividing by $T_i$, how does a 400-token response compare with a 100-token response that has the same $A_i$?",
+    "question": "In a Group Relative Policy Optimization (GRPO) objective that sums over $t = 1, \\dots, T_i$ without dividing by $T_i$, how does a 400-token response compare with a 100-token response that has the same $A_i$?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Both contribute identical total gradient magnitude",
@@ -11561,7 +11561,7 @@
   {
     "num": 752,
     "type": "mcq",
-    "question": "Why do GRPO implementations commonly use Schulman's estimator $\\frac{\\pi_{\\text{ref}}}{\\pi_\\theta} - \\log \\frac{\\pi_{\\text{ref}}}{\\pi_\\theta} - 1$ instead of $\\log \\frac{\\pi_\\theta}{\\pi_{\\text{ref}}}$ for token-level KL?",
+    "question": "Why do Group Relative Policy Optimization (GRPO) implementations commonly use Schulman's estimator $\\frac{\\pi_{\\text{ref}}}{\\pi_\\theta} - \\log \\frac{\\pi_{\\text{ref}}}{\\pi_\\theta} - 1$ instead of $\\log \\frac{\\pi_\\theta}{\\pi_{\\text{ref}}}$ for token-level Kullback-Leibler (KL)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It converts sequence-level advantages into per-token critic estimates",
@@ -11594,7 +11594,7 @@
   {
     "num": 754,
     "type": "sa",
-    "question": "Compare the population ($\\div G $) and sample ($\\div (G - 1) $) standard deviation conventions when normalizing GRPO group advantages. What stays the same, what changes, and when does the difference matter most?",
+    "question": "Compare the population ($\\div G $) and sample ($\\div (G - 1) $) standard deviation conventions when normalizing Group Relative Policy Optimization (GRPO) group advantages. What stays the same, what changes, and when does the difference matter most?",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "Both conventions divide every deviation from the group mean by one positive constant, so the advantages still sum to zero, the signs are unchanged, and the response ranking is identical. The two constants differ by the factor $\\sqrt{G / (G - 1)}$, so the population version (dividing by G) gives uniformly larger advantages and a slightly larger effective gradient scale than the sample version (dividing by G minus 1). For example, at G equal to 4 the factor is about 1.15, and at G equal to 64 it is about 1.01. The difference is most noticeable at small $G$ and shrinks as $G$ grows. Common mistake: assuming the choice changes which responses are reinforced. It only changes the size of the push.",
     "lectureReference": "Part 57: The GRPO Objective, Group Advantage, and the KL Term",
@@ -11621,7 +11621,7 @@
   {
     "num": 756,
     "type": "tf",
-    "question": "Dropping the Reward LLM in DeepSeek-R1 also eliminates the need for the group-relative advantage step in GRPO.",
+    "question": "Dropping the Reward LLM in DeepSeek-R1 also eliminates the need for the group-relative advantage step in Group Relative Policy Optimization (GRPO).",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -11635,7 +11635,7 @@
   {
     "num": 757,
     "type": "mcq",
-    "question": "Which two criteria earn higher reward in DeepSeek-R1's rule-based GRPO setup?",
+    "question": "Which two criteria earn higher reward in DeepSeek-R1's rule-based Group Relative Policy Optimization (GRPO) setup?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Correct final answer and adherence to the required output format",
@@ -11653,7 +11653,7 @@
   {
     "num": 758,
     "type": "mcq",
-    "question": "Which stage of the standard InstructGPT RLHF pipeline is bypassed when deterministic verifiers replace the Reward LLM?",
+    "question": "Which stage of the standard InstructGPT Reinforcement Learning from Human Feedback (RLHF) pipeline is bypassed when deterministic verifiers replace the Reward LLM?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Pretraining on web text",
@@ -11670,7 +11670,7 @@
   {
     "num": 759,
     "type": "mcq",
-    "question": "How many full LLMs remain in GPU VRAM in rule-based GRPO (with KL regularization enabled)?",
+    "question": "How many full LLMs remain in GPU VRAM in rule-based Group Relative Policy Optimization (GRPO) (with Kullback-Leibler (KL) regularization enabled)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "3 (Actor, Reference, Reward)",
@@ -11733,7 +11733,7 @@
   {
     "num": 763,
     "type": "tf",
-    "question": "On an overly easy prompt where every sampled rollout succeeds, GRPO produces zero (or near-zero) advantage signal.",
+    "question": "On an overly easy prompt where every sampled rollout succeeds, Group Relative Policy Optimization (GRPO) produces zero (or near-zero) advantage signal.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -11748,7 +11748,7 @@
   {
     "num": 764,
     "type": "tf",
-    "question": "Removing PPO's critic increases hyperparameter tuning complexity because GRPO introduces a second value-loss learning rate.",
+    "question": "Removing Proximal Policy Optimization (PPO)'s critic increases hyperparameter tuning complexity because Group Relative Policy Optimization (GRPO) introduces a second value-loss learning rate.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -11763,7 +11763,7 @@
   {
     "num": 765,
     "type": "mcq",
-    "question": "What resource trade-off does GRPO make relative to standard PPO?",
+    "question": "What resource trade-off does Group Relative Policy Optimization (GRPO) make relative to standard Proximal Policy Optimization (PPO)?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Lower VRAM usage in exchange for extra rollout generation compute",
@@ -11781,7 +11781,7 @@
   {
     "num": 766,
     "type": "mcq",
-    "question": "Which condition is required for GRPO's empirical group mean to serve as a valid baseline?",
+    "question": "Which condition is required for Group Relative Policy Optimization (GRPO)'s empirical group mean to serve as a valid baseline?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Every group must contain at least 64 responses",
@@ -11799,7 +11799,7 @@
   {
     "num": 767,
     "type": "mcq",
-    "question": "Why is GRPO's group mean considered a synchronous baseline compared with PPO's critic?",
+    "question": "Why is Group Relative Policy Optimization (GRPO)'s group mean considered a synchronous baseline compared with Proximal Policy Optimization (PPO)'s critic?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It freezes the baseline at the initial SFT checkpoint",
@@ -11849,7 +11849,7 @@
   {
     "num": 770,
     "type": "sa",
-    "question": "Explain how GRPO's group normalization gives automatic difficulty calibration under binary rewards. Contrast a hard prompt with one success among many failures, an easy prompt with one failure among many successes, and a prompt where every rollout gets the same reward.",
+    "question": "Explain how Group Relative Policy Optimization (GRPO)'s group normalization gives automatic difficulty calibration under binary rewards. Contrast a hard prompt with one success among many failures, an easy prompt with one failure among many successes, and a prompt where every rollout gets the same reward.",
     "tier": "Tier 1 — High Probability",
     "answerText": "On a hard prompt, the single success sits far above the group mean, so it receives a large positive advantage while each common failure gets only a mild penalty. For one success in eight, the success gets about plus 2.65 and each failure about minus 0.38. This amplifies a scarce breakthrough without manual difficulty weighting. On an easy prompt the weighting flips, and the rare failure gets the large negative advantage. When every rollout gets the same reward, all deviations from the mean are zero, so every advantage is zero and the rollouts add no learning signal despite costing generation compute. Common mistake: believing calibration always gives signal. It fails at the two extremes, when all succeed or all fail.",
     "lectureReference": "Part 59: Why GRPO Works: Difficulty Calibration, Zero-Signal Groups, and the Memory Trade",
@@ -11908,7 +11908,7 @@
   {
     "num": 774,
     "type": "mcq",
-    "question": "What happens during entropy collapse in GRPO training?",
+    "question": "What happens during entropy collapse in Group Relative Policy Optimization (GRPO) training?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "The KL coefficient grows unboundedly and freezes all model weights",
@@ -11926,7 +11926,7 @@
   {
     "num": 775,
     "type": "mcq",
-    "question": "What causes the sparse, delayed credit assignment problem in GRPO?",
+    "question": "What causes the sparse, delayed credit assignment problem in Group Relative Policy Optimization (GRPO)?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Combining rewards from too many neural reward models at once",
@@ -11944,7 +11944,7 @@
   {
     "num": 776,
     "type": "mcq",
-    "question": "Which operation typically dominates total compute and wall-clock time in GRPO training?",
+    "question": "Which operation typically dominates total compute and wall-clock time in Group Relative Policy Optimization (GRPO) training?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Evaluating the KL divergence against the reference policy",
@@ -11978,7 +11978,7 @@
   {
     "num": 778,
     "type": "sa",
-    "question": "Describe how entropy collapse and sparse credit assignment each weaken the learning signal in GRPO, and name one mitigation for each.",
+    "question": "Describe how entropy collapse and sparse credit assignment each weaken the learning signal in Group Relative Policy Optimization (GRPO), and name one mitigation for each.",
     "tier": "Tier 1 — High Probability",
     "answerText": "Entropy collapse occurs when aggressive updates make the policy overconfident so all rollouts in a group yield identical rewards; every deviation $r_i - \\bar{r}$ becomes zero, setting $A_i = 0$ and stalling learning, which is mitigated by probability-ratio clipping and KL regularization. Sparse credit assignment arises because a single terminal scalar reward is broadcast identically to every token of a long trace, making it hard to identify which reasoning steps earned the reward; this is mitigated by denser step-level or per-token supervision such as process reward models or on-policy distillation.\n\nThe two problems hurt in different places. Collapse removes the contrast between rollouts: GRPO builds its baseline from the group mean, so with no variance there is nothing to compare and the prompt contributes no gradient even though 64 long trajectories were generated. Clipping and the KL penalty limit how fast probabilities move, which slows the loss of diversity. Sparse credit keeps the contrast but makes it noisy: a 10,000-token trace with advantage $+1.2$ raises the log-probability of its key insight and of its detour equally. A better optimizer does not fix this, because the missing information is in the reward, not the update rule.",
     "lectureReference": "Part 60: GRPO Limits: Pass@k, Entropy Collapse, Sparse Credit, and Rollout Cost",
@@ -11989,7 +11989,7 @@
   {
     "num": 779,
     "type": "tf",
-    "question": "DPO requires an online rollout generation loop during every training step to score new policy completions.",
+    "question": "Direct Preference Optimization (DPO) requires an online rollout generation loop during every training step to score new policy completions.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -12004,7 +12004,7 @@
   {
     "num": 780,
     "type": "tf",
-    "question": "Increasing $\\beta$ in the DPO objective corresponds to a stronger KL penalty that anchors the trained policy closer to the reference model.",
+    "question": "Increasing $\\beta$ in the Direct Preference Optimization (DPO) objective corresponds to a stronger Kullback-Leibler (KL) penalty that anchors the trained policy closer to the reference model.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -12020,7 +12020,7 @@
   {
     "num": 781,
     "type": "tf",
-    "question": "In the Bradley-Terry model used by DPO, the probability that the chosen response $y_w$ is preferred over $y_l$ is the logistic sigmoid of the reward difference $r(x, y_w) - r(x, y_l)$.",
+    "question": "In the Bradley-Terry model used by Direct Preference Optimization (DPO), the probability that the chosen response $y_w$ is preferred over $y_l$ is the logistic sigmoid of the reward difference $r(x, y_w) - r(x, y_l)$.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -12036,7 +12036,7 @@
   {
     "num": 782,
     "type": "tf",
-    "question": "If a DPO update raises $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$ by the same amount relative to $\\pi_{\\text{ref}}$, the DPO loss for that pair does not change.",
+    "question": "If a Direct Preference Optimization (DPO) update raises $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$ by the same amount relative to $\\pi_{\\text{ref}}$, the DPO loss for that pair does not change.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -12052,7 +12052,7 @@
   {
     "num": 783,
     "type": "tf",
-    "question": "Standard DPO requires a separately trained reward model to score each preference pair during training.",
+    "question": "Standard Direct Preference Optimization (DPO) requires a separately trained reward model to score each preference pair during training.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -12066,7 +12066,7 @@
   {
     "num": 784,
     "type": "tf",
-    "question": "With the same positive log-ratio gap ($\\Delta_w > \\Delta_l $), raising $\\beta$ from $0.1$ to $0.5$ lowers the DPO loss for that pair.",
+    "question": "With the same positive log-ratio gap ($\\Delta_w > \\Delta_l $), raising $\\beta$ from $0.1$ to $0.5$ lowers the Direct Preference Optimization (DPO) loss for that pair.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -12081,7 +12081,7 @@
   {
     "num": 785,
     "type": "tf",
-    "question": "The DPO gradient on a preference pair is largest when the implicit ranking already strongly favors the chosen response.",
+    "question": "The Direct Preference Optimization (DPO) gradient on a preference pair is largest when the implicit ranking already strongly favors the chosen response.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -12097,7 +12097,7 @@
   {
     "num": 786,
     "type": "tf",
-    "question": "If the reference log-probabilities are removed from the DPO loss (treated as zero), the loss at initialization is no longer guaranteed to equal $\\ln 2$.",
+    "question": "If the reference log-probabilities are removed from the Direct Preference Optimization (DPO) loss (treated as zero), the loss at initialization is no longer guaranteed to equal $\\ln 2$.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -12112,7 +12112,7 @@
   {
     "num": 787,
     "type": "tf",
-    "question": "To compute the DPO loss, the intractable partition function $Z(x)$ must be estimated by sampling responses from the policy.",
+    "question": "To compute the Direct Preference Optimization (DPO) loss, the intractable partition function $Z(x)$ must be estimated by sampling responses from the policy.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -12126,7 +12126,7 @@
   {
     "num": 788,
     "type": "mcq",
-    "question": "Which components does DPO remove compared with standard PPO-based RLHF?",
+    "question": "Which components does Direct Preference Optimization (DPO) remove compared with standard Proximal Policy Optimization (PPO)-based Reinforcement Learning from Human Feedback (RLHF)?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "The online rollout loop, the separate reward model, and the value critic",
@@ -12143,7 +12143,7 @@
   {
     "num": 789,
     "type": "mcq",
-    "question": "What is the core theoretical weakness of standard offline DPO?",
+    "question": "What is the core theoretical weakness of standard offline Direct Preference Optimization (DPO)?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "High rollout latency from generating 64 trajectories per prompt each step",
@@ -12161,7 +12161,7 @@
   {
     "num": 790,
     "type": "mcq",
-    "question": "How does DPO represent the reward function derived by Rafailov et al. (2023)?",
+    "question": "How does Direct Preference Optimization (DPO) represent the reward function derived by Rafailov et al. (2023)?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "As a frozen linear classifier trained on the final hidden state",
@@ -12178,7 +12178,7 @@
   {
     "num": 791,
     "type": "mcq",
-    "question": "At the start of DPO training when $\\pi_\\theta = \\pi_{\\text{ref}}$, what is the exact value of the DPO loss?",
+    "question": "At the start of Direct Preference Optimization (DPO) training when $\\pi_\\theta = \\pi_{\\text{ref}}$, what is the exact value of the DPO loss?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "$0.0000$",
@@ -12196,7 +12196,7 @@
   {
     "num": 792,
     "type": "mcq",
-    "question": "Why does normalizing by $\\pi_{\\text{ref}}(y \\mid x)$ not completely eliminate response-length effects in DPO?",
+    "question": "Why does normalizing by $\\pi_{\\text{ref}}(y \\mid x)$ not completely eliminate response-length effects in Direct Preference Optimization (DPO)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Because sequence log-probability is still a sum over all tokens, so total log-ratio magnitude can grow with length",
@@ -12214,7 +12214,7 @@
   {
     "num": 793,
     "type": "mcq",
-    "question": "Which sequence of steps gives the DPO loss?",
+    "question": "Which sequence of steps gives the Direct Preference Optimization (DPO) loss?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Fit a reward model by regression on scalar scores, then run PPO with a clipped surrogate objective against that reward model and a frozen reference",
@@ -12230,7 +12230,7 @@
   {
     "num": 794,
     "type": "mcq",
-    "question": "A DPO update raises the chosen response's log-probability relative to $\\pi_{\\text{ref}}$ by more than it raises the rejected response's. How does the loss for this pair compare with the initial value $\\ln 2$?",
+    "question": "A Direct Preference Optimization (DPO) update raises the chosen response's log-probability relative to $\\pi_{\\text{ref}}$ by more than it raises the rejected response's. How does the loss for this pair compare with the initial value $\\ln 2$?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It is larger than $\\ln 2$, because both responses became more likely",
@@ -12246,7 +12246,7 @@
   {
     "num": 795,
     "type": "mcq",
-    "question": "An implementation writes the DPO margin as $\\beta(\\Delta_l - \\Delta_w)$ instead of $\\beta(\\Delta_w - \\Delta_l)$. What is the effect?",
+    "question": "An implementation writes the Direct Preference Optimization (DPO) margin as $\\beta(\\Delta_l - \\Delta_w)$ instead of $\\beta(\\Delta_w - \\Delta_l)$. What is the effect?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "None, because the logistic sigmoid is symmetric around zero",
@@ -12264,7 +12264,7 @@
   {
     "num": 796,
     "type": "mcq",
-    "question": "Two DPO runs use $\\beta = 0.1$ and $\\beta = 0.5$. How large must the log-ratio gap $\\Delta_w - \\Delta_l$ be in each run to reach a scaled margin of $1.5$?",
+    "question": "Two Direct Preference Optimization (DPO) runs use $\\beta = 0.1$ and $\\beta = 0.5$. How large must the log-ratio gap $\\Delta_w - \\Delta_l$ be in each run to reach a scaled margin of $1.5$?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "$15.0$ for $\\beta = 0.1$ and $3.0$ for $\\beta = 0.5$",
@@ -12280,7 +12280,7 @@
   {
     "num": 797,
     "type": "mcq",
-    "question": "Why must $\\pi_{\\text{ref}}$ stay frozen during DPO training?",
+    "question": "Why must $\\pi_{\\text{ref}}$ stay frozen during Direct Preference Optimization (DPO) training?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "A frozen reference is needed only to compute the sigmoid, which is undefined for trainable models during training",
@@ -12332,7 +12332,7 @@
   {
     "num": 800,
     "type": "mcq",
-    "question": "Compare two preference pairs under the same DPO model. In pair 1 the implicit ranking already favors the chosen response ($m = +2 $). In pair 2 it favors the rejected response ($m = -2 $). Which statement is correct?",
+    "question": "Compare two preference pairs under the same Direct Preference Optimization (DPO) model. In pair 1 the implicit ranking already favors the chosen response ($m = +2 $). In pair 2 it favors the rejected response ($m = -2 $). Which statement is correct?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Pair 2 gets the larger weight $\\sigma(-m)$, raising $\\log \\pi_\\theta(y_w \\mid x)$ and lowering $\\log \\pi_\\theta(y_l \\mid x)$",
@@ -12348,7 +12348,7 @@
   {
     "num": 801,
     "type": "mcq",
-    "question": "How is the term $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$ used in PPO-based RLHF compared with DPO?",
+    "question": "How is the term $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$ used in Proximal Policy Optimization (PPO)-based Reinforcement Learning from Human Feedback (RLHF) compared with Direct Preference Optimization (DPO)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "PPO ignores it and DPO uses it as the clipping range",
@@ -12365,7 +12365,7 @@
   {
     "num": 802,
     "type": "sa",
-    "question": "Explain what the DPO loss measures for a single preference pair, why it equals $\\ln 2$ when $\\pi_\\theta = \\pi_{\\text{ref}}$, and what a loss below $\\ln 2$ tells you about how the policy has moved.",
+    "question": "Explain what the Direct Preference Optimization (DPO) loss measures for a single preference pair, why it equals $\\ln 2$ when $\\pi_\\theta = \\pi_{\\text{ref}}$, and what a loss below $\\ln 2$ tells you about how the policy has moved.",
     "tier": "Tier 1 — High Probability",
     "answerText": "The loss is the negative log-sigmoid of the scaled margin $\\beta(\\Delta_w - \\Delta_l)$, where each $\\Delta$ is the policy's log-probability shift relative to the frozen reference. At initialization both shifts are $0$, so the margin is $0$, $\\sigma(0) = 0.5$, and the loss is $\\ln 2$. A loss below $\\ln 2$ means the margin is positive, so the policy has raised the chosen response relative to the rejected response compared with the reference. A loss above $\\ln 2$ means the update moved the wrong way.\n\nThe sigmoid turns the margin into the model's probability that the chosen response is the preferred one, and the loss is the negative log of that probability, so the loss is small when the model agrees with the label. Example from the note: with $\\beta = 0.1$, a chosen shift of $+2.0$ and a rejected shift of $-1.0$ give a margin of $0.30$ and a loss of $0.5544$, below $\\ln 2 \\approx 0.6931$. A common mistake is to read the loss as the distance from the reference. It measures how well the reference-relative gap separates the pair.",
     "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
@@ -12376,7 +12376,7 @@
   {
     "num": 803,
     "type": "sa",
-    "question": "Derive the DPO loss from the KL-regularized RLHF objective and the Bradley-Terry model. State where the reference model and $\\beta$ enter and why no reward model or sampling is needed.",
+    "question": "Derive the Direct Preference Optimization (DPO) loss from the Kullback-Leibler (KL)-regularized Reinforcement Learning from Human Feedback (RLHF) objective and the Bradley-Terry model. State where the reference model and $\\beta$ enter and why no reward model or sampling is needed.",
     "tier": "Tier 3 — Low Probability",
     "answerText": "The RLHF objective maximizes $\\mathbb{E}[r(x, y)] - \\beta\\, \\mathrm{KL}(\\pi \\,\\|\\, \\pi_{\\text{ref}})$. Its optimal policy is $\\pi^*(y \\mid x) = \\pi_{\\text{ref}}(y \\mid x) \\exp(r(x, y) / \\beta) / Z(x)$. Solving for the reward gives $r(x, y) = \\beta \\log(\\pi^*(y \\mid x) / \\pi_{\\text{ref}}(y \\mid x)) + \\beta \\log Z(x)$. The Bradley-Terry model says $P(y_w \\succ y_l \\mid x) = \\sigma(r(x, y_w) - r(x, y_l))$. Substituting the reward, the $\\beta \\log Z(x)$ terms cancel in the difference, leaving $\\sigma(\\beta \\log(\\pi_\\theta(y_w \\mid x) / \\pi_{\\text{ref}}(y_w \\mid x)) - \\beta \\log(\\pi_\\theta(y_l \\mid x) / \\pi_{\\text{ref}}(y_l \\mid x)))$. Taking the negative log-likelihood over the labeled pairs gives the DPO loss. The frozen reference enters through the log-ratios and $\\beta$ is the KL weight that scales the margin. Because the reward is expressed through the policy itself and the labels are already in the dataset, no separate reward model is trained and no responses are sampled during training.\n\nThe reasoning is that the reward is rewritten in terms of the policy, so the policy can be trained directly on the labels. The only intractable piece, $Z(x)$, depends on the prompt and so appears in both rewards of a pair. That is why it cancels and never has to be estimated. A common mistake is to say that DPO has no reward at all. It has an implicit reward, $\\beta \\log(\\pi_\\theta / \\pi_{\\text{ref}})$ up to the prompt term, and it still needs the frozen reference to compute it.",
     "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
@@ -12386,7 +12386,7 @@
   {
     "num": 804,
     "type": "sa",
-    "question": "Explain the role of $\\beta$ in DPO from two angles: its meaning in the underlying KL-regularized objective and its effect on the margin inside the loss. How does a larger $\\beta$ change how far the policy must move from $\\pi_{\\text{ref}}$?",
+    "question": "Explain the role of $\\beta$ in Direct Preference Optimization (DPO) from two angles: its meaning in the underlying Kullback-Leibler (KL)-regularized objective and its effect on the margin inside the loss. How does a larger $\\beta$ change how far the policy must move from $\\pi_{\\text{ref}}$?",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "In the KL-constrained RL objective, $\\beta$ weights the KL penalty against the frozen reference, so a larger $\\beta$ anchors the policy more tightly to $\\pi_{\\text{ref}}$. Inside the loss, $\\beta$ multiplies the log-ratio gap before the sigmoid, so a larger $\\beta$ reaches the same margin with a smaller shift away from the reference. The loss and its gradient then saturate sooner, which keeps the policy closer to $\\pi_{\\text{ref}}$. A smaller $\\beta$ requires larger log-ratio gaps to reach the same margin and lets the policy drift further.\n\nBoth views describe one quantity. The same coefficient limits drift in the RL objective and sets how quickly the loss saturates in the DPO loss. Example from the note: with a log-ratio gap of $3.0$, $\\beta = 0.1$ gives a margin of $0.30$ and a loss of $0.5544$, while $\\beta = 0.5$ gives a margin of $1.50$ and a loss of $0.2014$. To reach a margin of $1.5$ the gap must be $15.0$ at $\\beta = 0.1$ but only $3.0$ at $\\beta = 0.5$. A common mistake is to think that a larger $\\beta$ lets the policy move more.",
     "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
@@ -12397,7 +12397,7 @@
   {
     "num": 805,
     "type": "sa",
-    "question": "Compare DPO with PPO-based RLHF in terms of required models, generation during training, and data type. Explain why DPO is called offline and off-policy, and one consequence for its use.",
+    "question": "Compare Direct Preference Optimization (DPO) with Proximal Policy Optimization (PPO)-based Reinforcement Learning from Human Feedback (RLHF) in terms of required models, generation during training, and data type. Explain why DPO is called offline and off-policy, and one consequence for its use.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "PPO-based RLHF holds four models (actor, frozen reference, reward model, critic) and runs a rollout loop in which the actor generates responses that are scored, given advantages, and used for clipped updates. DPO keeps only the trainable policy and the frozen reference, trains with a single classification-style loss, and does no generation during training, so it needs less memory and less engineering. DPO needs labeled preference pairs $(x, y_w, y_l)$ rather than a reward signal on its own samples. Because the pairs are fixed before training, they were not produced by the current policy, which makes DPO offline and off-policy. As $\\theta$ updates, the model's natural outputs drift away from the stored responses, so it optimizes preferences over text it no longer produces (distribution shift). The lecture therefore presents DPO as well suited to stylistic alignment such as politeness or verbosity and weaker for deep multi-step reasoning, which benefits from the on-policy exploration of PPO or GRPO.\n\nThe trade-off is cost against exploration. DPO saves memory (the note says roughly half the model memory of PPO) and engineering effort, but it learns only from the text it was given. PPO and GRPO pay for generation and extra models so the policy can try its own solutions and meet its own mistakes. A common mistake is to call DPO on-policy because it has a policy model. What matters is where the training responses come from, and in DPO they come from a fixed dataset.",
     "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
@@ -12408,7 +12408,7 @@
   {
     "num": 806,
     "type": "sa",
-    "question": "Consider a preference pair that the current implicit reward ranks wrongly (the rejected response is favored, so the margin is negative). Describe the direction of the DPO update on $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$, how the loss compares with $\\ln 2$, and how the gradient weight compares with that of a correctly ranked pair.",
+    "question": "Consider a preference pair that the current implicit reward ranks wrongly (the rejected response is favored, so the margin is negative). Describe the direction of the Direct Preference Optimization (DPO) update on $\\log \\pi_\\theta(y_w \\mid x)$ and $\\log \\pi_\\theta(y_l \\mid x)$, how the loss compares with $\\ln 2$, and how the gradient weight compares with that of a correctly ranked pair.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "The gradient of the loss is $-\\beta \\sigma(-m)[\\nabla \\log \\pi_\\theta(y_w \\mid x) - \\nabla \\log \\pi_\\theta(y_l \\mid x)]$, so gradient descent raises the log-probability of the chosen response and lowers that of the rejected response. With a negative margin, $\\sigma(m)$ is below $0.5$, so the loss is above $\\ln 2$. The weight $\\sigma(-m)$ is above $0.5$ for the mis-ranked pair and smaller for a correctly ranked pair, so mis-ranked pairs drive the larger update and already-correct pairs contribute progressively less.\n\nExample from the note's formula: with $m = -2$ the weight is $\\sigma(2) = 0.8808$, while a correctly ranked pair with $m = +2$ gets only $\\sigma(-2) = 0.1192$. The reasoning is that the loss spends its effort where the implicit ranking disagrees with the human label and relaxes once the pair is ranked correctly. A common mistake is to think that the largest gradient belongs to the most confident pair. It belongs to the most wrong one.",
     "lectureReference": "Part 61: Direct Preference Optimization: Loss, Reference Ratios, and Distribution Shift",
@@ -12433,7 +12433,7 @@
   {
     "num": 808,
     "type": "tf",
-    "question": "In OPSD, the teacher branch receives privileged information (the ground-truth answer or reference solution) in its prompt.",
+    "question": "In On-Policy Self-Distillation (OPSD), the teacher branch receives privileged information (the ground-truth answer or reference solution) in its prompt.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -12448,7 +12448,7 @@
   {
     "num": 809,
     "type": "mcq",
-    "question": "Which per-token divergence appears in the standard OPD objective?",
+    "question": "Which per-token divergence appears in the standard On-Policy Distillation (OPD) objective?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Reverse KL divergence $D_{\\text{KL}}(\\pi_\\theta \\Vert \\pi_{\\text{teacher}})$",
@@ -12465,7 +12465,7 @@
   {
     "num": 810,
     "type": "mcq",
-    "question": "Through which logits must gradients flow during an OPSD update step?",
+    "question": "Through which logits must gradients flow during an On-Policy Self-Distillation (OPSD) update step?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Strictly through the teacher's logits",
@@ -12483,7 +12483,7 @@
   {
     "num": 811,
     "type": "mcq",
-    "question": "Which limitation is a primary drawback of OPD?",
+    "question": "Which limitation is a primary drawback of On-Policy Distillation (OPD)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Suffering from off-policy exposure bias because the student never generates text",
@@ -12500,7 +12500,7 @@
   {
     "num": 812,
     "type": "mcq",
-    "question": "Which failure mode is specific to OPSD's use of privileged ground-truth prompts?",
+    "question": "Which failure mode is specific to On-Policy Self-Distillation (OPSD)'s use of privileged ground-truth prompts?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Doubling GPU memory to host a separate teacher network",
@@ -12518,7 +12518,7 @@
   {
     "num": 813,
     "type": "mcq",
-    "question": "Why does the order of the arguments matter in the OPD divergence $D_{\\text{KL}}(\\pi_\\theta \\Vert \\pi_{\\text{teacher}})$?",
+    "question": "Why does the order of the arguments matter in the On-Policy Distillation (OPD) divergence $D_{\\text{KL}}(\\pi_\\theta \\Vert \\pi_{\\text{teacher}})$?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "KL divergence weights its log-ratios by the first argument, so swapping the order generally gives a different value",
@@ -12534,7 +12534,7 @@
   {
     "num": 814,
     "type": "sa",
-    "question": "Explain how OPD combines the strengths of knowledge distillation and reinforcement learning, and write out its per-token objective.",
+    "question": "Explain how On-Policy Distillation (OPD) combines the strengths of knowledge distillation and reinforcement learning, and write out its per-token objective.",
     "tier": "Tier 1 — High Probability",
     "answerText": "OPD inherits on-policy student rollout generation from RL, eliminating exposure bias because the student trains on states it actually visits, and inherits dense per-token distribution supervision from KD, eliminating GRPO's sparse delayed credit problem. Its objective is $\\mathcal{L}_{\\text{OPD}}(\\theta) = \\mathbb{E}_{x \\sim \\mathcal{D},\\, y \\sim \\pi_\\theta(\\cdot \\mid x)} [\\sum_{t=1}^{\\lvert y \\rvert} D_{\\text{KL}}(\\pi_\\theta(\\cdot \\mid x, y_{<t}) \\Vert \\pi_{\\text{teacher}}(\\cdot \\mid x, y_{<t}))]$.\n\nThe two ingredients fix opposite problems. Off-policy KD gives a dense signal but trains on teacher-written prefixes, so the student meets unfamiliar states at inference after one slip. RL trains on the student's own states but gives one scalar for a whole trace. Example from the note: on a 2,000-token proof, GRPO gives 1 scalar reward while OPD gives 2,000 per-token teacher distributions along the student's own path. The cost is that a teacher must be hosted and run on every token. A common mistake is to think the teacher generates the rollouts. It only scores them.",
     "lectureReference": "Part 62: On-Policy Distillation (OPD) and On-Policy Self-Distillation (OPSD)",
@@ -12545,7 +12545,7 @@
   {
     "num": 815,
     "type": "tf",
-    "question": "After extracting only the Top-K token probabilities for distillation, they can be fed directly into KL divergence without re-normalization.",
+    "question": "After extracting only the Top-K token probabilities for distillation, they can be fed directly into Kullback-Leibler (KL) divergence without re-normalization.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -12689,7 +12689,7 @@
   {
     "num": 824,
     "type": "tf",
-    "question": "In the DeepSeek-V4 two-stage post-training pipeline, Stage 1 trains domain experts independently with GRPO and Stage 2 consolidates them into a single student via MOPD.",
+    "question": "In the DeepSeek-V4 two-stage post-training pipeline, Stage 1 trains domain experts independently with Group Relative Policy Optimization (GRPO) and Stage 2 consolidates them into a single student via Multi-Teacher On-Policy Distillation (MOPD).",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -12721,7 +12721,7 @@
   {
     "num": 826,
     "type": "mcq",
-    "question": "Why does MOPD avoid direct weight merging (task arithmetic) when combining GRPO specialists?",
+    "question": "Why does Multi-Teacher On-Policy Distillation (MOPD) avoid direct weight merging (task arithmetic) when combining Group Relative Policy Optimization (GRPO) specialists?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Weight merging requires double the inference latency of a single model",
@@ -12755,7 +12755,7 @@
   {
     "num": 828,
     "type": "mcq",
-    "question": "What is the trade-off of keeping the full vocabulary distribution for Reverse KL instead of Top-K truncation in MOPD?",
+    "question": "What is the trade-off of keeping the full vocabulary distribution for Reverse Kullback-Leibler (KL) instead of Top-K truncation in Multi-Teacher On-Policy Distillation (MOPD)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It removes the need for a domain router, at the cost of one extra teacher per prompt",
@@ -12790,7 +12790,7 @@
   {
     "num": 830,
     "type": "sa",
-    "question": "Outline the DeepSeek-V4 two-stage post-training pipeline in order, explaining the role of cold-start SFT, Stage 1 GRPO experts, and Stage 2 MOPD consolidation.",
+    "question": "Outline the DeepSeek-V4 two-stage post-training pipeline in order, explaining the role of cold-start supervised fine-tuning (SFT), Stage 1 Group Relative Policy Optimization (GRPO) experts, and Stage 2 Multi-Teacher On-Policy Distillation (MOPD) consolidation.",
     "tier": "Tier 1 — High Probability",
     "answerText": "First, cold-start SFT forks the base model into domain-specific branches on curated domain data. In Stage 1 (independent cultivation), a pool of 10+ domain experts (spanning domains such as math, coding, agentic tasks, and instruction following, as well as reasoning-effort modes like Non-think, Think High, and Think Max) is trained independently with GRPO so each achieves high domain performance without degrading other domains. In Stage 2 (unified consolidation), one student generates on-policy rollouts across mixed-domain prompts; each prompt's domain label routes the rollout to the matching specialist teacher for token-by-token Reverse KL distillation, merging all proficiencies into a single model.\n\nWhy each stage: forking gives each expert a head start on its own domain, and training the experts separately prevents cross-domain interference during RL. This avoids the specialization trap. Stage 2 then combines them in distribution space, since averaging weights would be unstable. Because the student writes its own rollouts, it has no exposure bias, and the routed teacher supplies a per-token signal instead of one end-of-episode reward. A common mistake is to reverse the order or to think MOPD merges checkpoints. It never averages parameters.",
     "lectureReference": "Part 64: MOPD and the DeepSeek-V4 Two-Stage Post-Training Pipeline",
@@ -12801,7 +12801,7 @@
   {
     "num": 831,
     "type": "tf",
-    "question": "RLVR is best suited to subjective creative-writing tasks where no objective automated checker exists.",
+    "question": "Reinforcement Learning with Verifiable Rewards (RLVR) is best suited to subjective creative-writing tasks where no objective automated checker exists.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -12849,7 +12849,7 @@
   {
     "num": 834,
     "type": "mcq",
-    "question": "A base model achieves $\\text{pass@}1 = 0.20$ and $\\text{pass@}64 = 0.75$ on Benchmark X, but $\\text{pass@}64 = 0.00$ on Benchmark Y. What should you expect from outcome-only RLVR?",
+    "question": "A base model achieves $\\text{pass@}1 = 0.20$ and $\\text{pass@}64 = 0.75$ on Benchmark X, but $\\text{pass@}64 = 0.00$ on Benchmark Y. What should you expect from outcome-only Reinforcement Learning with Verifiable Rewards (RLVR)?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Large gains on Benchmark Y because zero rewards produce maximum gradient magnitude",
@@ -12867,7 +12867,7 @@
   {
     "num": 835,
     "type": "mcq",
-    "question": "An AI judge used to generate DPO preference pairs is wrong on $25\\%$ of subtle reasoning comparisons. How does this affect DPO training?",
+    "question": "An AI judge used to generate Direct Preference Optimization (DPO) preference pairs is wrong on $25\\%$ of subtle reasoning comparisons. How does this affect DPO training?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "DPO ignores mislabeled pairs automatically without any degradation",
@@ -12918,7 +12918,7 @@
   {
     "num": 838,
     "type": "sa",
-    "question": "Explain when an engineering team should choose off-policy preference tuning (such as DPO) versus on-policy RLVR (such as GRPO with a verifier), and why their requirements differ.",
+    "question": "Explain when an engineering team should choose off-policy preference tuning (such as Direct Preference Optimization (DPO)) versus on-policy Reinforcement Learning with Verifiable Rewards (RLVR) (such as Group Relative Policy Optimization (GRPO) with a verifier), and why their requirements differ.",
     "tier": "Tier 1 — High Probability",
     "answerText": "For System 1 stylistic tasks such as politeness, persona, or Markdown formatting, off-policy methods like DPO, ORPO, and KTO are cheaper and sufficient because static preference pairs directly specify the desired style. For System 2 reasoning tasks such as competition math or coding, on-policy RLVR with a hard verifier and GRPO is preferred because the model must actively explore multi-step solution spaces and receive objective correctness feedback rather than subjective style scores.\n\nThe difference comes down to cost against exploration. A static preference pair can fully specify a style, so a cheap offline method is enough. A reasoning problem needs the model to try many multi-step attempts and learn from which ones a checker accepts. Example from the note: a polite and consistent Markdown support chatbot needs DPO, ORPO or KTO, while competition math and unit-tested code call for GRPO with a verifier. A common mistake is to treat the split as a hard law. It is a practical guide. Another mistake is to expect RLVR to help where a model never samples a correct answer.",
     "lectureReference": "Part 65: LLM Development Phases and the Current Status of RL in LLMs",
@@ -12929,7 +12929,7 @@
   {
     "num": 839,
     "type": "tf",
-    "question": "Multi-Round SFT (Behavioral Cloning) eliminates exposure bias because flawless senior-engineer traces show every error state the agent might encounter.",
+    "question": "Multi-Round supervised fine-tuning (SFT) (Behavioral Cloning) eliminates exposure bias because flawless senior-engineer traces show every error state the agent might encounter.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -12975,7 +12975,7 @@
   {
     "num": 842,
     "type": "mcq",
-    "question": "What usually happens when a Multi-Round SFT agent hallucinates a bad bash command on Turn 1?",
+    "question": "What usually happens when a Multi-Round supervised fine-tuning (SFT) agent hallucinates a bad bash command on Turn 1?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "It immediately resets the sandbox and runs GRPO on-policy",
@@ -13010,7 +13010,7 @@
   {
     "num": 844,
     "type": "mcq",
-    "question": "Why does Multi-Round RL succeed where Multi-Round SFT stalls after an early mistake?",
+    "question": "Why does Multi-Round RL succeed where Multi-Round supervised fine-tuning (SFT) stalls after an early mistake?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Multi-Round RL forbids the agent from reading error logs",
@@ -13028,7 +13028,7 @@
   {
     "num": 845,
     "type": "mcq",
-    "question": "In practice, why might an agent pipeline run Multi-Round SFT first and then Multi-Round RL?",
+    "question": "In practice, why might an agent pipeline run Multi-Round supervised fine-tuning (SFT) first and then Multi-Round RL?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "SFT teaches initial tool-use formatting and valid syntax, while RL subsequently unlocks on-policy error recovery and self-correction",
@@ -13045,7 +13045,7 @@
   {
     "num": 846,
     "type": "sa",
-    "question": "Explain the difference between Single-Round Training (\"The Copilot Era\") and Multi-Round Training (\"The Autonomous Agent Era\"), including how both SFT and RL operate in each regime.",
+    "question": "Explain the difference between Single-Round Training (\"The Copilot Era\") and Multi-Round Training (\"The Autonomous Agent Era\"), including how both supervised fine-tuning (SFT) and RL operate in each regime.",
     "tier": "Tier 1 — High Probability",
     "answerText": "In Single-Round Training, the model produces a single code block from a static prompt: SFT imitates `[Prompt, Answer]` pairs to learn code syntax and logic, while RL generates candidate completions graded immediately by a compiler (`+1` pass, `-1` fail). In Multi-Round Training, the agent uses interactive tools (Bash, Python Interpreter, File Editor) over multi-turn traces: Multi-Round SFT clones flawless expert debugging traces, whereas Multi-Round RL places the agent in a real sandbox to act, read errors, retry, and earn a delayed `+1` reward when tests pass.\n\nWhy the difference matters: single-round feedback is immediate and about one block, while multi-round feedback is delayed across a trace of turns. That brings a new cost for RL, the credit assignment problem. Example from the note: with a per-turn happy-path probability of $0.90$, a behavioral-cloning agent completes a 10-turn trace cleanly only $34.9\\%$ of the time. A common mistake is to confuse single-round RL with multi-round RL. Single-round RL still grades one static completion with $+1$ or $-1$.",
     "lectureReference": "Part 66: Single-Round vs Multi-Round Agent Training and Exposure Bias",
@@ -13070,7 +13070,7 @@
   {
     "num": 848,
     "type": "tf",
-    "question": "Multi-Round SFT uses a scalar reward multiplier to weight helpful expert steps higher than minor setup steps.",
+    "question": "Multi-Round supervised fine-tuning (SFT) uses a scalar reward multiplier to weight helpful expert steps higher than minor setup steps.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -13103,7 +13103,7 @@
   {
     "num": 850,
     "type": "mcq",
-    "question": "How does standard outcome-only GRPO apply gradients across a trajectory sliced into $(x, y)$ pairs?",
+    "question": "How does standard outcome-only Group Relative Policy Optimization (GRPO) apply gradients across a trajectory sliced into $(x, y)$ pairs?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "A separate critic network scores every bash command with `+0.1` or `-0.5`",
@@ -13119,7 +13119,7 @@
   {
     "num": 851,
     "type": "mcq",
-    "question": "How does the per-step signal of a PRM compare to that of OPD?",
+    "question": "How does the per-step signal of a process reward model (PRM) compare to that of On-Policy Distillation (OPD)?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "PRM gives no step signal, whereas OPD gives a single end-of-episode reward",
@@ -13154,7 +13154,7 @@
   {
     "num": 853,
     "type": "mcq",
-    "question": "You have a 40-turn coding agent where outcome-only GRPO converges too slowly due to noisy gradients, and you do NOT have a stronger teacher LLM available for distillation. Which training method directly targets this bottleneck?",
+    "question": "You have a 40-turn coding agent where outcome-only Group Relative Policy Optimization (GRPO) converges too slowly due to noisy gradients, and you do NOT have a stronger teacher LLM available for distillation. Which training method directly targets this bottleneck?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Process Reward Models (PRMs) to score intermediate $(x, y)$ steps",
@@ -13171,7 +13171,7 @@
   {
     "num": 854,
     "type": "sa",
-    "question": "Suppose a long agent trajectory succeeds (`+1`) but contains a few critical fix steps, many neutral steps, and several mistaken detour steps before recovery. Explain why outcome-only GRPO positively reinforces the detour steps, and how a PRM changes those updates.",
+    "question": "Suppose a long agent trajectory succeeds (`+1`) but contains a few critical fix steps, many neutral steps, and several mistaken detour steps before recovery. Explain why outcome-only Group Relative Policy Optimization (GRPO) positively reinforces the detour steps, and how a process reward model (PRM) changes those updates.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "Under outcome-only GRPO, every sliced pair in a successful trajectory gets the same positive advantage multiplier, so mistaken detour steps are reinforced just as strongly as the critical fix steps. The optimizer cannot separate them. A PRM inspects each $(x, y)$ pair individually, assigning positive micro-rewards (e.g., `+0.1`) to valid progress steps and negative micro-rewards (e.g., `-0.5`) to mistaken detours, preventing the optimizer from reinforcing bad intermediate actions.\n\nWhy it happens: the advantage is computed for the whole rollout, and a gradient step cannot separate good steps from bad ones inside it. Example from the note: in a 50-action trajectory with 2 breakthroughs, 40 neutral steps and 8 dead ends, smearing sends $16\\%$ of the updates to dead ends and $80\\%$ to neutral steps, leaving only $4\\%$ on the breakthroughs. A PRM gives each pair its own score, so the 8 dead ends receive negative micro-rewards. A common mistake is to think GRPO assigns different advantages to different turns of the same rollout. It does not.",
     "lectureReference": "Part 67: Multi-Round RL Credit Assignment and Trajectory Slicing",
@@ -13228,7 +13228,7 @@
   {
     "num": 858,
     "type": "mcq",
-    "question": "Which pairing accurately matches specialized PRM names to their domains?",
+    "question": "Which pairing accurately matches specialized process reward model (PRM) names to their domains?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "ToolPRMBench for financial logic; Fin-PRM for grounded image tasks",
@@ -13244,7 +13244,7 @@
   {
     "num": 859,
     "type": "mcq",
-    "question": "A dead-end candidate has a higher mean step score than a correct candidate, but a much lower trajectory score. What happens to the ranking when a PRM combines the step score and the trajectory score with equal weight?",
+    "question": "A dead-end candidate has a higher mean step score than a correct candidate, but a much lower trajectory score. What happens to the ranking when a process reward model (PRM) combines the step score and the trajectory score with equal weight?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Both candidates tie, because equal weights cancel the two terms",
@@ -13261,7 +13261,7 @@
   {
     "num": 860,
     "type": "mcq",
-    "question": "A math RL agent trained with a step-only PRM starts outputting long chains of trivially true equations that never reach the target variable. Which fix directly addresses this issue?",
+    "question": "A math RL agent trained with a step-only process reward model (PRM) starts outputting long chains of trivially true equations that never reach the target variable. Which fix directly addresses this issue?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Removing the final answer checker",
@@ -13278,7 +13278,7 @@
   {
     "num": 861,
     "type": "mcq",
-    "question": "Your scalar PRM accurately flags syntax mistakes but misses subtle multi-step logical fallacies on out-of-distribution proofs. Which 2026 PRM innovation directly targets this weakness?",
+    "question": "Your scalar process reward model (PRM) accurately flags syntax mistakes but misses subtle multi-step logical fallacies on out-of-distribution proofs. Which 2026 PRM innovation directly targets this weakness?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Upgrading to a Chain-of-Thought Reward Model (CoT-RM) that generates a critique before judging",
@@ -13955,7 +13955,7 @@
   {
     "num": 905,
     "type": "sa",
-    "question": "Explain why Chinchilla's recipe is not the whole story for a deployed model, using the lifetime FLOPs formula.",
+    "question": "Explain why Chinchilla's recipe is not the whole story for a deployed model, using the lifetime floating-point operations (FLOPs) formula.",
     "tier": "Tier 1 — High Probability",
     "answerText": "Chinchilla minimizes loss for a training budget, but a deployed model also pays $2N$ FLOPs for every token it serves. With lifetime FLOPs $\\approx 6ND_{\\text{train}} + 2ND_{\\text{served}}$, a large $D_{\\text{served}}$ makes serving the dominant cost, so reducing $N$ saves the most. The cheaper plan is a smaller model trained on many more tokens than $20N$, accepting that loss falls more slowly per extra token.\n\nWhy the recipe is incomplete: Chinchilla only counts the training bill. The serving term is linear in both $N$ and the served tokens, so for heavy use the sum is dominated by it. Example from the note: a 7B model trained on 2T tokens and served for $10^{13}$ tokens spends about $62.5\\%$ of its lifetime compute on serving. A common mistake is to treat $D \\approx 20N$ as the best choice in every case. It is best for loss per training budget, not for lifetime cost.",
     "lectureReference": "Part 71: Inference-Aware Over-Training and the Token-to-Parameter Ratio",
@@ -14990,7 +14990,7 @@
   {
     "num": 974,
     "type": "tf",
-    "question": "The ViT MLP block uses a GELU non-linearity.",
+    "question": "The ViT multi-layer perceptron (MLP) block uses a GELU non-linearity.",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
@@ -15796,7 +15796,7 @@
   {
     "num": 1028,
     "type": "tf",
-    "question": "BLIP is pre-trained with three jointly optimized losses: ITC, ITM, and LM.",
+    "question": "BLIP is pre-trained with three jointly optimized losses: Image-Text Contrastive (ITC), Image-Text Matching (ITM), and LM.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -15840,7 +15840,7 @@
   {
     "num": 1031,
     "type": "tf",
-    "question": "In BLIP, ITC uses cross-attention between image and text.",
+    "question": "In BLIP, Image-Text Contrastive (ITC) uses cross-attention between image and text.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -15997,7 +15997,7 @@
   {
     "num": 1041,
     "type": "mcq",
-    "question": "An ITM model gives a high $p(\\text{match})$ to a non-matching pair. How does the two-class cross-entropy treat that pair?",
+    "question": "An Image-Text Matching (ITM) model gives a high $p(\\text{match})$ to a non-matching pair. How does the two-class cross-entropy treat that pair?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The loss is near zero, since the model is confident",
@@ -16423,7 +16423,7 @@
   {
     "num": 1070,
     "type": "tf",
-    "question": "LLaVA connects a CLIP vision encoder to a language model with a small two-layer MLP projection.",
+    "question": "LLaVA connects a CLIP vision encoder to a language model with a small two-layer multi-layer perceptron (MLP) projection.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -17156,7 +17156,7 @@
   {
     "num": 1120,
     "type": "tf",
-    "question": "In PPO, the Critic model $V_\\omega(s)$ outputs a vector of size $\\lvert \\mathcal{A} \\rvert$ (one value per vocabulary token) at every step.",
+    "question": "In Proximal Policy Optimization (PPO), the Critic model $V_\\omega(s)$ outputs a vector of size $\\lvert \\mathcal{A} \\rvert$ (one value per vocabulary token) at every step.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -17226,7 +17226,7 @@
   {
     "num": 1125,
     "type": "tf",
-    "question": "On unfinished tokens ($t < T$) before the sequence-level reward model score arrives, the per-token reward in PPO is the negative KL penalty $r_t = -\\beta \\log \\frac{\\pi_\\theta(a_t \\mid s_t)}{\\pi_{\\text{ref}}(a_t \\mid s_t)}$.",
+    "question": "On unfinished tokens ($t < T$) before the sequence-level reward model score arrives, the per-token reward in Proximal Policy Optimization (PPO) is the negative Kullback-Leibler (KL) penalty $r_t = -\\beta \\log \\frac{\\pi_\\theta(a_t \\mid s_t)}{\\pi_{\\text{ref}}(a_t \\mid s_t)}$.",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
@@ -17240,7 +17240,7 @@
   {
     "num": 1126,
     "type": "tf",
-    "question": "Comparing against a frozen Reference LLM via the KL penalty helps prevent reward hacking and improves training stability.",
+    "question": "Comparing against a frozen Reference LLM via the Kullback-Leibler (KL) penalty helps prevent reward hacking and improves training stability.",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
@@ -17334,7 +17334,7 @@
   {
     "num": 1132,
     "type": "mcq",
-    "question": "Why does computing $\\delta_t$ allow PPO to skip computing $Q(s, a)$?",
+    "question": "Why does computing $\\delta_t$ allow Proximal Policy Optimization (PPO) to skip computing $Q(s, a)$?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Because $\\delta_t$ sets all rewards to zero",
@@ -17366,7 +17366,7 @@
   {
     "num": 1134,
     "type": "mcq",
-    "question": "If a token has $\\hat{A}_t < 0$, what does PPO's update do to that token's probability?",
+    "question": "If a token has $\\hat{A}_t < 0$, what does Proximal Policy Optimization (PPO)'s update do to that token's probability?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Leaves it unchanged forever",
@@ -17382,7 +17382,7 @@
   {
     "num": 1135,
     "type": "mcq",
-    "question": "In the RLHF MDP for an LLM, what constitutes the state $s_t$?",
+    "question": "In the Reinforcement Learning from Human Feedback (RLHF) MDP for an LLM, what constitutes the state $s_t$?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The current context (input prompt plus tokens generated so far)",
@@ -17430,7 +17430,7 @@
   {
     "num": 1138,
     "type": "mcq",
-    "question": "Why does PPO subtract $\\beta \\log \\frac{\\pi_\\theta(y \\mid x)}{\\pi_{\\text{ref}}(y \\mid x)}$ from the Reward Model score?",
+    "question": "Why does Proximal Policy Optimization (PPO) subtract $\\beta \\log \\frac{\\pi_\\theta(y \\mid x)}{\\pi_{\\text{ref}}(y \\mid x)}$ from the Reward Model score?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "To speed up tokenization",
@@ -17462,7 +17462,7 @@
   {
     "num": 1140,
     "type": "mcq",
-    "question": "During PPO rollout, for an intermediate token ($t < T$) before the full sequence is scored by the Reward Model, what is $r_t$?",
+    "question": "During Proximal Policy Optimization (PPO) rollout, for an intermediate token ($t < T$) before the full sequence is scored by the Reward Model, what is $r_t$?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The full final Reward Model score repeated at every step",
@@ -17478,7 +17478,7 @@
   {
     "num": 1141,
     "type": "mcq",
-    "question": "Which four models are held in memory during PPO RLHF training?",
+    "question": "Which four models are held in memory during Proximal Policy Optimization (PPO) Reinforcement Learning from Human Feedback (RLHF) training?",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Encoder, Decoder, Tokenizer, Retriever",
@@ -17510,7 +17510,7 @@
   {
     "num": 1143,
     "type": "sa",
-    "question": "Explain why direct Q-learning fails for LLMs and how PPO's Advantage formulation solves this bottleneck.",
+    "question": "Explain why direct Q-learning fails for LLMs and how Proximal Policy Optimization (PPO)'s Advantage formulation solves this bottleneck.",
     "tier": "Tier 1 — High Probability",
     "answerText": "In an LLM, the action space $\\mathcal{A}$ is the entire tokenizer vocabulary ($\\lvert \\mathcal{A} \\rvert \\approx 50{,}000$ to $100{,}000$ tokens), so computing and updating an explicit $Q^\\pi(s, a)$ vector over all actions at every generation step causes VRAM exhaustion. PPO bypasses $Q(s, a)$ by estimating the Advantage $A^\\pi(s, a) = Q^\\pi(s, a) - V^\\pi(s)$ with the 1-step TD error $\\delta_t = r_t + \\gamma V_\\omega(s_{t+1}) - V_\\omega(s_t)$ (since $\\mathbb{E}[\\delta_t] = A^\\pi(s_t, a_t)$) and GAE. Consequently, the Critic $V_\\omega(s)$ only needs to output a single scalar per step rather than a 100,000-element vector.",
     "lectureReference": "Part 82: LLM Action Space Explosion and Bypassing Q-Learning with Advantage",
@@ -17519,7 +17519,7 @@
   {
     "num": 1144,
     "type": "sa",
-    "question": "Distinguish the four models used in PPO RLHF and state which ones are trainable versus frozen.",
+    "question": "Distinguish the four models used in Proximal Policy Optimization (PPO) Reinforcement Learning from Human Feedback (RLHF) and state which ones are trainable versus frozen.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "The **Actor** ($\\pi_\\theta$, initialized from SFT) is trainable and generates responses. The **Reference** ($\\pi_{\\text{ref}}$, frozen SFT copy) anchors the Actor via the KL penalty. The **Reward Model** ($r_\\phi$, frozen after preference training) scores completed sequences. The **Critic** ($V_\\omega$, trainable) predicts scalar expected returns $V(s_t)$ at each token step for TD error and GAE advantage estimation.",
     "lectureReference": "Part 82: LLM Action Space Explosion and Bypassing Q-Learning with Advantage",
@@ -17528,7 +17528,7 @@
   {
     "num": 1145,
     "type": "sa",
-    "question": "What is reward hacking in RLHF, and how does PPO's token-level KL penalty mitigate it?",
+    "question": "What is reward hacking in Reinforcement Learning from Human Feedback (RLHF), and how does Proximal Policy Optimization (PPO)'s token-level Kullback-Leibler (KL) penalty mitigate it?",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "Reward hacking occurs when the Actor discovers unnatural loopholes or phrasing that trick the learned Reward Model into assigning high scores despite low actual quality. PPO mitigates this by subtracting $\\beta \\log \\frac{\\pi_\\theta(a_t \\mid s_t)}{\\pi_{\\text{ref}}(a_t \\mid s_t)}$ at each token step, sharply penalizing the Actor whenever its token probabilities drift far from the fluent Reference Model.",
     "lectureReference": "Part 82: LLM Action Space Explosion and Bypassing Q-Learning with Advantage",
