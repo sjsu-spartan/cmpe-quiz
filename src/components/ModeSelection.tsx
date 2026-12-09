@@ -205,7 +205,6 @@ function getPartTierLabel(courseId: string, part: string, partTiers: string[], p
 
 export function ModeSelection({ courseId, courseTitle, questions, examPapers, examModules, onStartQuiz, onStartExam, onBack }: ModeSelectionProps) {
   const [shuffle, setShuffle] = useState(true);
-  const [customCount, setCustomCount] = useState(Math.min(30, Math.floor(questions.length / 2)));
   const tiers = useMemo(() => getAvailableTiers(questions), [questions]);
   const parts = useMemo(() => getAvailableParts(questions), [questions]);
   const [selectedPart, setSelectedPart] = useState('');
@@ -633,25 +632,6 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                   <div className={`toggle-knob ${shuffle ? 'on' : ''}`} />
                 </div>
               </label>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'practice' && total > 10 && (
-          <div className="mode-section">
-            <h3 className="mode-section-title">Custom Random</h3>
-            <div className="custom-row">
-              <input
-                type="number"
-                className="custom-input"
-                min={1}
-                max={total}
-                value={customCount}
-                onChange={(e) => setCustomCount(Math.min(Math.max(1, +e.target.value), total))}
-              />
-              <button className="mode-preset-btn custom-go-btn" onClick={() => onStartQuiz(customCount, undefined, undefined, shuffle)}>
-                Go 🎲
-              </button>
             </div>
           </div>
         )}

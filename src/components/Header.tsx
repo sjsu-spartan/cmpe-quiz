@@ -43,7 +43,20 @@ export function Header({
   return (
     <header className={`header ${minimal ? 'header-minimal' : ''} ${hasGrad ? 'header-themed' : ''}`} style={style}>
       {minimal ? (
-        <span className="header-logo">📝</span>
+        <span className="header-logo" aria-label="Gradient">
+          <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdr-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#6366f1" />
+                <stop offset="55%" stopColor="#a855f7" />
+                <stop offset="100%" stopColor="#22d3ee" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#hdr-grad)" />
+            <path d="M18 20h28L32 47Z" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinejoin="round" />
+            <circle cx="32" cy="29" r="3" fill="#ffffff" />
+          </svg>
+        </span>
       ) : (
         <div className="header-titles">
           <h1 className="header-title">{title}</h1>

@@ -117,9 +117,10 @@ body {
   backdrop-filter: none;
 }
 .header-logo {
-  font-size: 1.3rem;
+  display: inline-flex;
+  align-items: center;
   margin-right: auto;
-  opacity: 0.7;
+  opacity: 0.95;
 }
 .header-titles {
   display: flex;
