@@ -1068,13 +1068,13 @@
             "question": "Which option correctly groups **off-policy preference methods** versus **on-policy RL methods**?",
             "tier": "Tier 2 — Medium Probability",
             "options": {
-              "A": "Off-policy: Multi-Teacher On-Policy Distillation (MOPD), Proximal Policy Optimization (PPO), KTO; On-policy: In-context learning (ICL), supervised fine-tuning (SFT), Direct Preference Optimization (DPO)",
-              "B": "Off-policy: Group Relative Policy Optimization (GRPO), Proximal Policy Optimization (PPO), Reinforcement Learning with Verifiable Rewards (RLVR); On-policy: Direct Preference Optimization (DPO), ORPO, KTO",
-              "C": "Off-policy: Supervised fine-tuning (SFT), in-context learning (ICL), Group Relative Policy Optimization (GRPO); On-policy: KTO, ORPO, Direct Preference Optimization (DPO)",
-              "D": "Off-policy: Direct Preference Optimization (DPO), ORPO, KTO; On-policy: Proximal Policy Optimization (PPO), Group Relative Policy Optimization (GRPO)"
+              "A": "Off-policy: Multi-Teacher On-Policy Distillation (MOPD), Proximal Policy Optimization (PPO), Kahneman-Tversky Optimization (KTO); On-policy: In-context learning (ICL), supervised fine-tuning (SFT), Direct Preference Optimization (DPO)",
+              "B": "Off-policy: Group Relative Policy Optimization (GRPO), Proximal Policy Optimization (PPO), Reinforcement Learning with Verifiable Rewards (RLVR); On-policy: Direct Preference Optimization (DPO), Odds Ratio Preference Optimization (ORPO), Kahneman-Tversky Optimization (KTO)",
+              "C": "Off-policy: Supervised fine-tuning (SFT), in-context learning (ICL), Group Relative Policy Optimization (GRPO); On-policy: Kahneman-Tversky Optimization (KTO), Odds Ratio Preference Optimization (ORPO), Direct Preference Optimization (DPO)",
+              "D": "Off-policy: Direct Preference Optimization (DPO), Odds Ratio Preference Optimization (ORPO), Kahneman-Tversky Optimization (KTO); On-policy: Proximal Policy Optimization (PPO), Group Relative Policy Optimization (GRPO)"
             },
             "answer": "D",
-            "explanation": "Direct Preference Optimization (DPO), ORPO and KTO train offline on static preference data, so they are off-policy. Proximal Policy Optimization (PPO) and Group Relative Policy Optimization (GRPO) optimize on rollouts sampled from the current policy, so they are on-policy. Other groupings fail because they put on-policy methods on the offline side. GRPO and PPO sample from the policy, so listing them as off-policy is wrong. Supervised fine-tuning (SFT) and in-context learning (ICL) are not preference methods at all.",
+            "explanation": "Direct Preference Optimization (DPO), Odds Ratio Preference Optimization (ORPO) and Kahneman-Tversky Optimization (KTO) train offline on static preference data, so they are off-policy. Proximal Policy Optimization (PPO) and Group Relative Policy Optimization (GRPO) optimize on rollouts sampled from the current policy, so they are on-policy. Other groupings fail because they put on-policy methods on the offline side. GRPO and PPO sample from the policy, so listing them as off-policy is wrong. Supervised fine-tuning (SFT) and in-context learning (ICL) are not preference methods at all.",
             "lectureReference": "Part 65: LLM Development Phases and the Current Status of RL in LLMs",
             "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md",
             "points": 4,
@@ -4475,7 +4475,7 @@
           {
             "num": 11,
             "type": "tf",
-            "question": "Generalized Advantage Estimation (GAE) aggregates future TD errors via an exponentially weighted sum $\\hat{A}_t = \\sum_{l=0}^{T-t} (\\gamma \\lambda)^l \\delta_{t+l}$. *(Here: $\\gamma$ = discount factor.)*",
+            "question": "Generalized Advantage Estimation (GAE) aggregates future Temporal Difference (TD) errors via an exponentially weighted sum $\\hat{A}_t = \\sum_{l=0}^{T-t} (\\gamma \\lambda)^l \\delta_{t+l}$. *(Here: $\\gamma$ = discount factor.)*",
             "tier": "Tier 2 — Medium Probability",
             "options": {
               "A": "True",
@@ -4847,7 +4847,7 @@
             "type": "sa",
             "question": "A colleague argues that because T5 uses a unified text-to-text architecture, you can omit task prefixes such as `translate English to German:` or `cola sentence:` and the model will still reliably infer the intended task from the input text. Evaluate this claim and explain how you would test it experimentally.",
             "tier": "Tier 2 — Medium Probability",
-            "answerText": "The claim is flawed for multi-task T5 models. Many inputs are inherently ambiguous without a prefix: a single English sentence could validly require translation to German, translation to French, summarization, or CoLA grammaticality judgment. Because T5 shares one set of weights and one output vocabulary across all tasks, the task prefix is the conditioning signal that resolves that ambiguity. Without it the model has to guess, and it may output a translation when a grammar label was wanted. To test the claim rigorously, hold out a multi-task evaluation suite (such as translation, CoLA, Semantic Textual Similarity (STS)-B, and summarization) and compare a T5 model evaluated with its standard prefixes against the same model evaluated without prefixes (as well as a variant trained without prefixes), measuring both task-routing accuracy (whether the output matches the target task format) and task-specific metrics (BLEU, Matthews correlation, Spearman correlation, ROUGE). Expect the no-prefix runs to lose most on tasks whose inputs look alike.",
+            "answerText": "The claim is flawed for multi-task T5 models. Many inputs are inherently ambiguous without a prefix: a single English sentence could validly require translation to German, translation to French, summarization, or CoLA grammaticality judgment. Because T5 shares one set of weights and one output vocabulary across all tasks, the task prefix is the conditioning signal that resolves that ambiguity. Without it the model has to guess, and it may output a translation when a grammar label was wanted. To test the claim rigorously, hold out a multi-task evaluation suite (such as translation, CoLA, Semantic Textual Similarity (STS)-B, and summarization) and compare a T5 model evaluated with its standard prefixes against the same model evaluated without prefixes (as well as a variant trained without prefixes), measuring both task-routing accuracy (whether the output matches the target task format) and task-specific metrics (Bilingual Evaluation Understudy (BLEU), Matthews correlation, Spearman correlation, Recall-Oriented Understudy for Gisting Evaluation (ROUGE)). Expect the no-prefix runs to lose most on tasks whose inputs look alike.",
             "lectureReference": "Part 45: BART and T5: Text-to-Text Encoder-Decoder Pretraining",
             "eli5": "If you hand a clerk a sentence with no instruction, they do not know whether to translate it, shorten it, or grade it. The instruction on top tells them which job to do.",
             "studyGuideFile": "guides/cmpe258/topics/45-bart-and-t5-text-to-text-pretraining.md",
@@ -5251,11 +5251,11 @@
             "options": {
               "A": "Split it into patches, linearly embed them, and add position embeddings",
               "B": "Run a CNN and feed the final class label",
-              "C": "Convert the image to text with OCR",
+              "C": "Convert the image to text with optical character recognition (OCR)",
               "D": "Randomly sample single pixels"
             },
             "answer": "A",
-            "explanation": "The patch sequence plus position embeddings is the standard transformer input. Cutting the image into patches gives a sequence of tokens, and position embeddings restore where each patch came from. Running a CNN and feeding only the class label throws away the spatial content that the transformer is meant to read. OCR turns text into text and does not apply to an image of an object. Sampling single pixels would discard most of the image.",
+            "explanation": "The patch sequence plus position embeddings is the standard transformer input. Cutting the image into patches gives a sequence of tokens, and position embeddings restore where each patch came from. Running a CNN and feeding only the class label throws away the spatial content that the transformer is meant to read. Optical character recognition (OCR) turns text into text and does not apply to an image of an object. Sampling single pixels would discard most of the image.",
             "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
             "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md",
             "focus": true,

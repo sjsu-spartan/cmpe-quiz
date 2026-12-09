@@ -1649,13 +1649,13 @@
     "question": "What happens if you call `y.backward()` with no arguments when `y` is a 1D vector of length $5$ rather than a scalar loss?",
     "tier": "Tier 1 — High Probability",
     "options": {
-      "A": "PyTorch raises a `RuntimeError` because non-scalar `.backward()` requires an explicit `gradient` vector $v$ for the VJP $v^T J$",
+      "A": "PyTorch raises a `RuntimeError` because non-scalar `.backward()` requires an explicit `gradient` vector $v$ for the vector-Jacobian product (VJP) $v^T J$",
       "B": "PyTorch computes only the gradient of `y[0]` and ignores entries `y[1]` through `y[4]`",
       "C": "PyTorch silently sums the $5$ entries of `y` and computes the gradient of their sum",
       "D": "PyTorch materializes and stores the full $5 \\times n$ Jacobian matrix directly inside `.grad`"
     },
     "answer": "A",
-    "explanation": "For a scalar loss, PyTorch can start the backward pass with the implicit seed $v = [1.0]$ and compute $v^T J$. For a vector there is no obvious seed, so it raises a `RuntimeError` unless you pass `gradient=v` of matching shape. The tempting claim that PyTorch silently sums the entries is wrong, because it never guesses how to combine outputs. It also does not keep only the first entry, and it does not store the full Jacobian in `.grad`, since forming $J$ is the cost the VJP avoids.",
+    "explanation": "For a scalar loss, PyTorch can start the backward pass with the implicit seed $v = [1.0]$ and compute $v^T J$. For a vector there is no obvious seed, so it raises a `RuntimeError` unless you pass `gradient=v` of matching shape. The tempting claim that PyTorch silently sums the entries is wrong, because it never guesses how to combine outputs. It also does not keep only the first entry, and it does not store the full Jacobian in `.grad`, since forming $J$ is the cost the vector-Jacobian product (VJP) avoids.",
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md"
   },
@@ -9500,13 +9500,13 @@
     "question": "What is the primary evaluation goal of the BEIR benchmark (Thakur et al., 2021)?",
     "tier": "Tier 3 — Low Probability",
     "options": {
-      "A": "Evaluating monolingual machine translation quality using BLEU and ROUGE scores",
+      "A": "Evaluating monolingual machine translation quality using Bilingual Evaluation Understudy (BLEU) and Recall-Oriented Understudy for Gisting Evaluation (ROUGE) scores",
       "B": "Benchmarking in-domain supervised classification accuracy on SST-2 and MultiNLI",
       "C": "Measuring decoder throughput and latency for autoregressive text generation",
       "D": "Measuring zero-shot information retrieval generalization across 18+ heterogeneous domains for dense, sparse, and hybrid models"
     },
     "answer": "D",
-    "explanation": "BEIR gathers 18+ heterogeneous retrieval datasets from areas such as biomedical, financial, scientific, fact verification and question answering (QA), and tests dense, sparse and hybrid retrievers without domain-specific fine-tuning. Its point is zero-shot generalization. BLEU and ROUGE belong to text generation quality, and SST-2 and MultiNLI classification belong to SentEval-style evaluation of sentence embeddings. Decoder throughput is a systems measure, not a retrieval one.",
+    "explanation": "BEIR gathers 18+ heterogeneous retrieval datasets from areas such as biomedical, financial, scientific, fact verification and question answering (QA), and tests dense, sparse and hybrid retrievers without domain-specific fine-tuning. Its point is zero-shot generalization. Bilingual Evaluation Understudy (BLEU) and Recall-Oriented Understudy for Gisting Evaluation (ROUGE) belong to text generation quality, and SST-2 and MultiNLI classification belong to SentEval-style evaluation of sentence embeddings. Decoder throughput is a systems measure, not a retrieval one.",
     "lectureReference": "Part 44: RAG Retrieval Metrics, IR Benchmarks, and Encoder-Decoder Seq2Seq",
     "studyGuideFile": "guides/cmpe258/topics/44-rag-retrieval-metrics-benchmarks-and-seq2seq.md",
     "focus": true
@@ -9766,7 +9766,7 @@
     "type": "sa",
     "question": "A colleague argues that because T5 uses a unified text-to-text architecture, you can omit task prefixes such as `translate English to German:` or `cola sentence:` and the model will still reliably infer the intended task from the input text. Evaluate this claim and explain how you would test it experimentally.",
     "tier": "Tier 2 — Medium Probability",
-    "answerText": "The claim is flawed for multi-task T5 models. Many inputs are inherently ambiguous without a prefix: a single English sentence could validly require translation to German, translation to French, summarization, or CoLA grammaticality judgment. Because T5 shares one set of weights and one output vocabulary across all tasks, the task prefix is the conditioning signal that resolves that ambiguity. Without it the model has to guess, and it may output a translation when a grammar label was wanted. To test the claim rigorously, hold out a multi-task evaluation suite (such as translation, CoLA, Semantic Textual Similarity (STS)-B, and summarization) and compare a T5 model evaluated with its standard prefixes against the same model evaluated without prefixes (as well as a variant trained without prefixes), measuring both task-routing accuracy (whether the output matches the target task format) and task-specific metrics (BLEU, Matthews correlation, Spearman correlation, ROUGE). Expect the no-prefix runs to lose most on tasks whose inputs look alike.",
+    "answerText": "The claim is flawed for multi-task T5 models. Many inputs are inherently ambiguous without a prefix: a single English sentence could validly require translation to German, translation to French, summarization, or CoLA grammaticality judgment. Because T5 shares one set of weights and one output vocabulary across all tasks, the task prefix is the conditioning signal that resolves that ambiguity. Without it the model has to guess, and it may output a translation when a grammar label was wanted. To test the claim rigorously, hold out a multi-task evaluation suite (such as translation, CoLA, Semantic Textual Similarity (STS)-B, and summarization) and compare a T5 model evaluated with its standard prefixes against the same model evaluated without prefixes (as well as a variant trained without prefixes), measuring both task-routing accuracy (whether the output matches the target task format) and task-specific metrics (Bilingual Evaluation Understudy (BLEU), Matthews correlation, Spearman correlation, Recall-Oriented Understudy for Gisting Evaluation (ROUGE)). Expect the no-prefix runs to lose most on tasks whose inputs look alike.",
     "lectureReference": "Part 45: BART and T5: Text-to-Text Encoder-Decoder Pretraining",
     "eli5": "If you hand a clerk a sentence with no instruction, they do not know whether to translate it, shorten it, or grade it. The instruction on top tells them which job to do.",
     "studyGuideFile": "guides/cmpe258/topics/45-bart-and-t5-text-to-text-pretraining.md",
@@ -11211,7 +11211,7 @@
       "D": "The probability ratio $r_t(\\theta)$ is undefined for early tokens"
     },
     "answer": "B",
-    "explanation": "The reward model's score arrives only at the end of the response, so for an early token the reward is just a small Kullback-Leibler (KL) term. Subtracting the value from that tiny number ignores the large reward still to come and can even flip the sign of the true advantage. Generalized Advantage Estimation (GAE) uses TD errors, which pass future reward back through the value estimates of later states. The critic is not frozen, the reward is not scored per token, and the ratio is defined at every token.",
+    "explanation": "The reward model's score arrives only at the end of the response, so for an early token the reward is just a small Kullback-Leibler (KL) term. Subtracting the value from that tiny number ignores the large reward still to come and can even flip the sign of the true advantage. Generalized Advantage Estimation (GAE) uses Temporal Difference (TD) errors, which pass future reward back through the value estimates of later states. The critic is not frozen, the reward is not scored per token, and the ratio is defined at every token.",
     "lectureReference": "Part 55: The Value Model, Advantage, and On-Policy vs. Off-Policy Learning",
     "eli5": "If a runner is judged by the finish line only, you cannot tell how well the first step went by looking at just that step.",
     "studyGuideFile": "guides/cmpe258/topics/55-value-model-advantage-and-on-vs-off-policy.md"
@@ -11273,7 +11273,7 @@
     "type": "sa",
     "question": "Explain what the value model (critic) contributes to Proximal Policy Optimization (PPO) in Reinforcement Learning from Human Feedback (RLHF), how Generalized Advantage Estimation (GAE) advantages drive the actor update, and how the critic itself is trained.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "Because the reward model only returns a single scalar score per response, the critic $V_\\omega(s_t)$ predicts expected future reward at every token state to serve as a per-token baseline. Using these predictions, Generalized Advantage Estimation (GAE) combines discounted TD errors to compute token-level advantages $A_t$ that separate better-than-expected tokens ($A_t > 0$, probability increased) from worse-than-expected tokens ($A_t < 0$, probability decreased). Each token's advantage multiplies its probability ratio inside the clipped surrogate objective, which is averaged into one scalar loss for the actor update. Separately, the critic parameters $\\omega$ are trained via mean squared error (or clipped MSE) against return targets $R_t = A_t + V_{\\text{old}}(s_t)$. Common mistake: computing the advantage as reward minus value on early tokens, which ignores the reward still to come.",
+    "answerText": "Because the reward model only returns a single scalar score per response, the critic $V_\\omega(s_t)$ predicts expected future reward at every token state to serve as a per-token baseline. Using these predictions, Generalized Advantage Estimation (GAE) combines discounted Temporal Difference (TD) errors to compute token-level advantages $A_t$ that separate better-than-expected tokens ($A_t > 0$, probability increased) from worse-than-expected tokens ($A_t < 0$, probability decreased). Each token's advantage multiplies its probability ratio inside the clipped surrogate objective, which is averaged into one scalar loss for the actor update. Separately, the critic parameters $\\omega$ are trained via mean squared error (or clipped MSE) against return targets $R_t = A_t + V_{\\text{old}}(s_t)$. Common mistake: computing the advantage as reward minus value on early tokens, which ignores the reward still to come.",
     "lectureReference": "Part 55: The Value Model, Advantage, and On-Policy vs. Off-Policy Learning",
     "eli5": "A coach watches each play and guesses the final score. After the game, each move is judged by how much better or worse it turned out than the coach guessed, and the coach also learns from the miss.",
     "studyGuideFile": "guides/cmpe258/topics/55-value-model-advantage-and-on-vs-off-policy.md",
@@ -12805,13 +12805,13 @@
     "question": "Which option correctly groups **off-policy preference methods** versus **on-policy RL methods**?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
-      "A": "Off-policy: Multi-Teacher On-Policy Distillation (MOPD), Proximal Policy Optimization (PPO), KTO; On-policy: In-context learning (ICL), supervised fine-tuning (SFT), Direct Preference Optimization (DPO)",
-      "B": "Off-policy: Group Relative Policy Optimization (GRPO), Proximal Policy Optimization (PPO), Reinforcement Learning with Verifiable Rewards (RLVR); On-policy: Direct Preference Optimization (DPO), ORPO, KTO",
-      "C": "Off-policy: Supervised fine-tuning (SFT), in-context learning (ICL), Group Relative Policy Optimization (GRPO); On-policy: KTO, ORPO, Direct Preference Optimization (DPO)",
-      "D": "Off-policy: Direct Preference Optimization (DPO), ORPO, KTO; On-policy: Proximal Policy Optimization (PPO), Group Relative Policy Optimization (GRPO)"
+      "A": "Off-policy: Multi-Teacher On-Policy Distillation (MOPD), Proximal Policy Optimization (PPO), Kahneman-Tversky Optimization (KTO); On-policy: In-context learning (ICL), supervised fine-tuning (SFT), Direct Preference Optimization (DPO)",
+      "B": "Off-policy: Group Relative Policy Optimization (GRPO), Proximal Policy Optimization (PPO), Reinforcement Learning with Verifiable Rewards (RLVR); On-policy: Direct Preference Optimization (DPO), Odds Ratio Preference Optimization (ORPO), Kahneman-Tversky Optimization (KTO)",
+      "C": "Off-policy: Supervised fine-tuning (SFT), in-context learning (ICL), Group Relative Policy Optimization (GRPO); On-policy: Kahneman-Tversky Optimization (KTO), Odds Ratio Preference Optimization (ORPO), Direct Preference Optimization (DPO)",
+      "D": "Off-policy: Direct Preference Optimization (DPO), Odds Ratio Preference Optimization (ORPO), Kahneman-Tversky Optimization (KTO); On-policy: Proximal Policy Optimization (PPO), Group Relative Policy Optimization (GRPO)"
     },
     "answer": "D",
-    "explanation": "Direct Preference Optimization (DPO), ORPO and KTO train offline on static preference data, so they are off-policy. Proximal Policy Optimization (PPO) and Group Relative Policy Optimization (GRPO) optimize on rollouts sampled from the current policy, so they are on-policy. Other groupings fail because they put on-policy methods on the offline side. GRPO and PPO sample from the policy, so listing them as off-policy is wrong. Supervised fine-tuning (SFT) and in-context learning (ICL) are not preference methods at all.",
+    "explanation": "Direct Preference Optimization (DPO), Odds Ratio Preference Optimization (ORPO) and Kahneman-Tversky Optimization (KTO) train offline on static preference data, so they are off-policy. Proximal Policy Optimization (PPO) and Group Relative Policy Optimization (GRPO) optimize on rollouts sampled from the current policy, so they are on-policy. Other groupings fail because they put on-policy methods on the offline side. GRPO and PPO sample from the policy, so listing them as off-policy is wrong. Supervised fine-tuning (SFT) and in-context learning (ICL) are not preference methods at all.",
     "lectureReference": "Part 65: LLM Development Phases and the Current Status of RL in LLMs",
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md"
   },
@@ -12837,7 +12837,7 @@
     "type": "sa",
     "question": "Explain when an engineering team should choose off-policy preference tuning (such as Direct Preference Optimization (DPO)) versus on-policy Reinforcement Learning with Verifiable Rewards (RLVR) (such as Group Relative Policy Optimization (GRPO) with a verifier), and why their requirements differ.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "For System 1 stylistic tasks such as politeness, persona, or Markdown formatting, off-policy methods like Direct Preference Optimization (DPO), ORPO, and KTO are cheaper and sufficient because static preference pairs directly specify the desired style. For System 2 reasoning tasks such as competition math or coding, on-policy Reinforcement Learning with Verifiable Rewards (RLVR) with a hard verifier and Group Relative Policy Optimization (GRPO) is preferred because the model must actively explore multi-step solution spaces and receive objective correctness feedback rather than subjective style scores.\n\nThe difference comes down to cost against exploration. A static preference pair can fully specify a style, so a cheap offline method is enough. A reasoning problem needs the model to try many multi-step attempts and learn from which ones a checker accepts. Example from the note: a polite and consistent Markdown support chatbot needs DPO, ORPO or KTO, while competition math and unit-tested code call for GRPO with a verifier. A common mistake is to treat the split as a hard law. It is a practical guide. Another mistake is to expect RLVR to help where a model never samples a correct answer.",
+    "answerText": "For System 1 stylistic tasks such as politeness, persona, or Markdown formatting, off-policy methods like Direct Preference Optimization (DPO), Odds Ratio Preference Optimization (ORPO), and Kahneman-Tversky Optimization (KTO) are cheaper and sufficient because static preference pairs directly specify the desired style. For System 2 reasoning tasks such as competition math or coding, on-policy Reinforcement Learning with Verifiable Rewards (RLVR) with a hard verifier and Group Relative Policy Optimization (GRPO) is preferred because the model must actively explore multi-step solution spaces and receive objective correctness feedback rather than subjective style scores.\n\nThe difference comes down to cost against exploration. A static preference pair can fully specify a style, so a cheap offline method is enough. A reasoning problem needs the model to try many multi-step attempts and learn from which ones a checker accepts. Example from the note: a polite and consistent Markdown support chatbot needs DPO, Odds Ratio Preference Optimization (ORPO) or Kahneman-Tversky Optimization (KTO), while competition math and unit-tested code call for GRPO with a verifier. A common mistake is to treat the split as a hard law. It is a practical guide. Another mistake is to expect RLVR to help where a model never samples a correct answer.",
     "lectureReference": "Part 65: LLM Development Phases and the Current Status of RL in LLMs",
     "eli5": "Teaching good manners can be done with a handbook of examples. Learning to solve hard puzzles needs practice against an answer key.",
     "studyGuideFile": "guides/cmpe258/topics/65-llm-development-phases-and-current-status-of-rl.md",
@@ -13134,11 +13134,11 @@
     "options": {
       "A": "VRPRM, Qwen-VL-process reward model (PRM), and Athena-PRM",
       "B": "RRM, reward model (RM)-R1, and Think-RM",
-      "C": "Direct Preference Optimization (DPO), ORPO, and KTO",
+      "C": "Direct Preference Optimization (DPO), Odds Ratio Preference Optimization (ORPO), and Kahneman-Tversky Optimization (KTO)",
       "D": "ChauffeurNet, TransFuser, and ST-P3"
     },
     "answer": "A",
-    "explanation": "VRPRM, Qwen-VL-process reward model (PRM) and Athena-PRM are named as multimodal PRMs for step-by-step verification of visual reasoning and grounded image tasks. The group of RRM, RM-R1 and Think-RM are chain-of-thought reward models, which are a different category. Direct Preference Optimization (DPO), ORPO and KTO are preference-tuning methods, and ChauffeurNet, TransFuser and ST-P3 are driving models.",
+    "explanation": "VRPRM, Qwen-VL-process reward model (PRM) and Athena-PRM are named as multimodal PRMs for step-by-step verification of visual reasoning and grounded image tasks. The group of RRM, RM-R1 and Think-RM are chain-of-thought reward models, which are a different category. Direct Preference Optimization (DPO), Odds Ratio Preference Optimization (ORPO) and Kahneman-Tversky Optimization (KTO) are preference-tuning methods, and ChauffeurNet, TransFuser and ST-P3 are driving models.",
     "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision",
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md"
   },
@@ -14877,11 +14877,11 @@
     "options": {
       "A": "Split it into patches, linearly embed them, and add position embeddings",
       "B": "Run a CNN and feed the final class label",
-      "C": "Convert the image to text with OCR",
+      "C": "Convert the image to text with optical character recognition (OCR)",
       "D": "Randomly sample single pixels"
     },
     "answer": "A",
-    "explanation": "The patch sequence plus position embeddings is the standard transformer input. Cutting the image into patches gives a sequence of tokens, and position embeddings restore where each patch came from. Running a CNN and feeding only the class label throws away the spatial content that the transformer is meant to read. OCR turns text into text and does not apply to an image of an object. Sampling single pixels would discard most of the image.",
+    "explanation": "The patch sequence plus position embeddings is the standard transformer input. Cutting the image into patches gives a sequence of tokens, and position embeddings restore where each patch came from. Running a CNN and feeding only the class label throws away the spatial content that the transformer is meant to read. Optical character recognition (OCR) turns text into text and does not apply to an image of an object. Sampling single pixels would discard most of the image.",
     "lectureReference": "Part 75: Vision Transformer and Visual Attention Grounding",
     "studyGuideFile": "guides/cmpe258/topics/75-vision-transformer-and-visual-attention-grounding.md",
     "focus": true
@@ -16293,7 +16293,7 @@
       "B": "False"
     },
     "answer": "A",
-    "explanation": "PaLI pairs a ViT-G vision encoder (about 2B parameters) with an mT5 text model, and it was trained on about 10B multilingual image-text samples. The multilingual text model and data fit its use for captioning, visual question answering (VQA), multilingual OCR, and translation. A common slip is to attach it to a GPT-style or LLaMA model, which belong to Kosmos-1 and LLaVA.",
+    "explanation": "PaLI pairs a ViT-G vision encoder (about 2B parameters) with an mT5 text model, and it was trained on about 10B multilingual image-text samples. The multilingual text model and data fit its use for captioning, visual question answering (VQA), multilingual optical character recognition (OCR), and translation. A common slip is to attach it to a GPT-style or LLaMA model, which belong to Kosmos-1 and LLaVA.",
     "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
     "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
   },
@@ -16488,7 +16488,7 @@
     "type": "sa",
     "question": "Summarize the five modern VLMs in the deck by vision backbone, text backbone, and core idea.",
     "tier": "Tier 2 — Medium Probability",
-    "answerText": "PaLI: ViT-G with mT5, joint multilingual multimodal training. Kosmos-1: ViT with a GPT-style decoder, a unified perception-language model that also handles audio. LLaVA: CLIP ViT-L/14 with LLaMA or Vicuna, linked by a small multi-layer perceptron (MLP) for conversational reasoning. InstructBLIP: a frozen ViT-L or ViT-G with Flan-T5 or Qwen, instruction-tuned through BLIP-2's Q-Former. Qwen-VL: a ViT-L or Swin-L with Qwen-7B or 14B, a Q-Former-like bridge with multi-turn instruction tuning, OCR, and high-resolution images.\n\nThe models differ mainly in three choices: which vision encoder, which language model, and which bridge joins them. InstructBLIP and Qwen-VL share a Q-Former-style bridge, and LLaVA uses a plain MLP. A common mistake is to mix up the text backbones. PaLI uses mT5, and LLaVA uses LLaMA or Vicuna.",
+    "answerText": "PaLI: ViT-G with mT5, joint multilingual multimodal training. Kosmos-1: ViT with a GPT-style decoder, a unified perception-language model that also handles audio. LLaVA: CLIP ViT-L/14 with LLaMA or Vicuna, linked by a small multi-layer perceptron (MLP) for conversational reasoning. InstructBLIP: a frozen ViT-L or ViT-G with Flan-T5 or Qwen, instruction-tuned through BLIP-2's Q-Former. Qwen-VL: a ViT-L or Swin-L with Qwen-7B or 14B, a Q-Former-like bridge with multi-turn instruction tuning, optical character recognition (OCR), and high-resolution images.\n\nThe models differ mainly in three choices: which vision encoder, which language model, and which bridge joins them. InstructBLIP and Qwen-VL share a Q-Former-style bridge, and LLaVA uses a plain MLP. A common mistake is to mix up the text backbones. PaLI uses mT5, and LLaVA uses LLaMA or Vicuna.",
     "lectureReference": "Part 80: Flamingo and Modern Vision-Language Models",
     "studyGuideFile": "guides/cmpe258/topics/80-flamingo-and-modern-vision-language-models.md"
   },
@@ -16565,7 +16565,7 @@
   {
     "num": 1081,
     "type": "tf",
-    "question": "Intrinsic test-time compute models such as DeepSeek-R1 and QwQ rely on an external MCTS wrapper at inference time to backtrack.",
+    "question": "Intrinsic test-time compute models such as DeepSeek-R1 and QwQ rely on an external Monte Carlo Tree Search (MCTS) wrapper at inference time to backtrack.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -16579,7 +16579,7 @@
   {
     "num": 1082,
     "type": "tf",
-    "question": "Extrinsic test-time compute wraps an external algorithm such as MCTS around a base model (such as Qwen) and uses a verification mechanism to guide generation.",
+    "question": "Extrinsic test-time compute wraps an external algorithm such as Monte Carlo Tree Search (MCTS) around a base model (such as Qwen) and uses a verification mechanism to guide generation.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -16702,20 +16702,20 @@
     "question": "Which statement accurately distinguishes intrinsic from extrinsic test-time compute?",
     "tier": "Tier 1 — High Probability",
     "options": {
-      "A": "Intrinsic uses RL to embed self-correction into model weights; extrinsic wraps an external search algorithm like MCTS around a base model",
-      "B": "Intrinsic uses external MCTS at inference; extrinsic uses no search",
+      "A": "Intrinsic uses RL to embed self-correction into model weights; extrinsic wraps an external search algorithm like Monte Carlo Tree Search (MCTS) around a base model",
+      "B": "Intrinsic uses external Monte Carlo Tree Search (MCTS) at inference; extrinsic uses no search",
       "C": "Intrinsic only works on images; extrinsic only works on audio",
       "D": "Intrinsic requires greedy decoding; extrinsic requires $\\tau = 0$"
     },
     "answer": "A",
-    "explanation": "Intrinsic test-time compute (e.g., DeepSeek-R1, QwQ) learns hypothesize-verify-retry behaviors in weights via RL, while extrinsic test-time compute wraps an external search module (e.g., MCTS) around a base model (e.g., Qwen).",
+    "explanation": "Intrinsic test-time compute (e.g., DeepSeek-R1, QwQ) learns hypothesize-verify-retry behaviors in weights via RL, while extrinsic test-time compute wraps an external search module (e.g., Monte Carlo Tree Search (MCTS)) around a base model (e.g., Qwen).",
     "lectureReference": "Part 81: Autoregressive Reasoning Flaws, Sampling for Math/Code, and Test-Time Compute",
     "studyGuideFile": "guides/cmpe258/topics/81-autoregressive-reasoning-sampling-and-test-time-compute.md"
   },
   {
     "num": 1091,
     "type": "mcq",
-    "question": "How does MCTS with backtracking overcome the limitation of plain autoregressive decoding?",
+    "question": "How does Monte Carlo Tree Search (MCTS) with backtracking overcome the limitation of plain autoregressive decoding?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "By generating tokens from right to left",
@@ -16724,7 +16724,7 @@
       "D": "By replacing cross-attention with 1D convolutions"
     },
     "answer": "B",
-    "explanation": "An internal verifier scores intermediate branches; when a branch hits a dead end, MCTS prunes it and backtracks to an earlier node to explore alternatives.",
+    "explanation": "An internal verifier scores intermediate branches; when a branch hits a dead end, Monte Carlo Tree Search (MCTS) prunes it and backtracks to an earlier node to explore alternatives.",
     "lectureReference": "Part 81: Autoregressive Reasoning Flaws, Sampling for Math/Code, and Test-Time Compute",
     "studyGuideFile": "guides/cmpe258/topics/81-autoregressive-reasoning-sampling-and-test-time-compute.md"
   },
@@ -16734,7 +16734,7 @@
     "question": "What is the primary benefit and primary risk of greedy decoding ($\\tau = 0$) on reasoning tasks?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
-      "A": "Benefit: performs automatic MCTS backtracking; Risk: doubles parameter count",
+      "A": "Benefit: performs automatic Monte Carlo Tree Search (MCTS) backtracking; Risk: doubles parameter count",
       "B": "Benefit: explores 20 diverse paths; Risk: ignores token probabilities",
       "C": "Benefit: avoids sampling-induced errors; Risk: can get trapped in a local optimum dead-end path",
       "D": "Benefit: eliminates exposure bias; Risk: requires a reward model"
@@ -16800,11 +16800,11 @@
     "options": {
       "A": "DeepSeek-R1 alone without search",
       "B": "Running Flan-T5 with greedy decoding",
-      "C": "Wrapping an external algorithm such as MCTS around a capable base model such as Qwen",
+      "C": "Wrapping an external algorithm such as Monte Carlo Tree Search (MCTS) around a capable base model such as Qwen",
       "D": "Training GPT-2 on WikiText-2"
     },
     "answer": "C",
-    "explanation": "Slide 5 specifically gives wrapping an external algorithm like MCTS around a capable base model like Qwen as the extrinsic test-time compute example.",
+    "explanation": "Slide 5 specifically gives wrapping an external algorithm like Monte Carlo Tree Search (MCTS) around a capable base model like Qwen as the extrinsic test-time compute example.",
     "lectureReference": "Part 81: Autoregressive Reasoning Flaws, Sampling for Math/Code, and Test-Time Compute",
     "studyGuideFile": "guides/cmpe258/topics/81-autoregressive-reasoning-sampling-and-test-time-compute.md"
   },
@@ -16902,7 +16902,7 @@
     "type": "sa",
     "question": "Compare intrinsic and extrinsic test-time compute in terms of training requirements, inference architecture, and backtracking behavior.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "Intrinsic test-time compute (e.g., DeepSeek-R1, QwQ) trains the model via large-scale RL so that self-correction (hypothesize, verify, apologize, retry) is embedded in the weights and executed in a linear autoregressive pass with no external search module. Extrinsic test-time compute wraps an external search controller (such as MCTS) and verifier around a base model (such as Qwen) at inference time to explore a tree of branches, prune dead ends, and explicitly backtrack to earlier nodes.",
+    "answerText": "Intrinsic test-time compute (e.g., DeepSeek-R1, QwQ) trains the model via large-scale RL so that self-correction (hypothesize, verify, apologize, retry) is embedded in the weights and executed in a linear autoregressive pass with no external search module. Extrinsic test-time compute wraps an external search controller (such as Monte Carlo Tree Search (MCTS)) and verifier around a base model (such as Qwen) at inference time to explore a tree of branches, prune dead ends, and explicitly backtrack to earlier nodes.",
     "lectureReference": "Part 81: Autoregressive Reasoning Flaws, Sampling for Math/Code, and Test-Time Compute",
     "studyGuideFile": "guides/cmpe258/topics/81-autoregressive-reasoning-sampling-and-test-time-compute.md"
   },
@@ -16974,7 +16974,7 @@
   {
     "num": 1109,
     "type": "tf",
-    "question": "The statistical expected value of the 1-step TD error $\\delta_t = r_t + \\gamma V(s_{t+1}) - V(s_t)$ equals the Advantage $A^\\pi(s_t, a_t)$. *(Here: $\\gamma$ = discount factor.)*",
+    "question": "The statistical expected value of the 1-step Temporal Difference (TD) error $\\delta_t = r_t + \\gamma V(s_{t+1}) - V(s_t)$ equals the Advantage $A^\\pi(s_t, a_t)$. *(Here: $\\gamma$ = discount factor.)*",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -16988,7 +16988,7 @@
   {
     "num": 1110,
     "type": "tf",
-    "question": "Generalized Advantage Estimation (GAE) aggregates future TD errors via an exponentially weighted sum $\\hat{A}_t = \\sum_{l=0}^{T-t} (\\gamma \\lambda)^l \\delta_{t+l}$. *(Here: $\\gamma$ = discount factor.)*",
+    "question": "Generalized Advantage Estimation (GAE) aggregates future Temporal Difference (TD) errors via an exponentially weighted sum $\\hat{A}_t = \\sum_{l=0}^{T-t} (\\gamma \\lambda)^l \\delta_{t+l}$. *(Here: $\\gamma$ = discount factor.)*",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -17122,7 +17122,7 @@
   {
     "num": 1119,
     "type": "mcq",
-    "question": "When generating token $a_t$ moves the LLM from state $s_t$ to $s_{t+1}$ with reward $r_t$, what is the 1-step TD error $\\delta_t$?",
+    "question": "When generating token $a_t$ moves the LLM from state $s_t$ to $s_{t+1}$ with reward $r_t$, what is the 1-step Temporal Difference (TD) error $\\delta_t$?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "$\\delta_t = r_t + \\gamma V_\\omega(s_{t+1}) - V_\\omega(s_t)$",
@@ -17131,7 +17131,7 @@
       "D": "$\\delta_t = Q(s_t, a_t) + V_\\omega(s_t)$"
     },
     "answer": "A",
-    "explanation": "The 1-step TD error compares the observed reward plus discounted next-state value against the current state's predicted value.",
+    "explanation": "The 1-step Temporal Difference (TD) error compares the observed reward plus discounted next-state value against the current state's predicted value.",
     "lectureReference": "Part 82: LLM Action Space Explosion and Bypassing Q-Learning with Advantage",
     "studyGuideFile": "guides/cmpe258/topics/82-llm-action-space-explosion-and-advantage-estimation.md"
   },
@@ -17147,7 +17147,7 @@
       "D": "Because $\\delta_t$ removes the discount factor $\\gamma$"
     },
     "answer": "B",
-    "explanation": "In expectation, the 1-step TD error equals the Advantage of the actually sampled action $a_t$, eliminating the need to score unchosen actions.",
+    "explanation": "In expectation, the 1-step Temporal Difference (TD) error equals the Advantage of the actually sampled action $a_t$, eliminating the need to score unchosen actions.",
     "lectureReference": "Part 82: LLM Action Space Explosion and Bypassing Q-Learning with Advantage",
     "studyGuideFile": "guides/cmpe258/topics/82-llm-action-space-explosion-and-advantage-estimation.md"
   },
@@ -17163,7 +17163,7 @@
       "D": "$\\hat{A}_t = \\delta_t / (\\gamma \\lambda)$"
     },
     "answer": "C",
-    "explanation": "Generalized Advantage Estimation (GAE) recursively adds $\\gamma \\lambda \\hat{A}_{t+1}$ to the current TD error $\\delta_t$.",
+    "explanation": "Generalized Advantage Estimation (GAE) recursively adds $\\gamma \\lambda \\hat{A}_{t+1}$ to the current Temporal Difference (TD) error $\\delta_t$.",
     "lectureReference": "Part 82: LLM Action Space Explosion and Bypassing Q-Learning with Advantage",
     "studyGuideFile": "guides/cmpe258/topics/82-llm-action-space-explosion-and-advantage-estimation.md"
   },
@@ -17269,7 +17269,7 @@
     "question": "What are the three steps of InstructGPT (Ouyang et al., 2022) listed in Lecture 21?",
     "tier": "Tier 3 — Low Probability",
     "options": {
-      "A": "Pretraining, MCTS, and Quantization",
+      "A": "Pretraining, Monte Carlo Tree Search (MCTS), and Quantization",
       "B": "Contrastive learning, CapFilt, and LoRA",
       "C": "Tokenization, Byte-Pair Encoding, and Beam Search",
       "D": "Supervised Fine-Tuning (SFT), Reward Model (RM) training, and RL via Proximal Policy Optimization (PPO)"
@@ -17284,7 +17284,7 @@
     "type": "sa",
     "question": "Explain why direct Q-learning fails for LLMs and how Proximal Policy Optimization (PPO)'s Advantage formulation solves this bottleneck.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "In an LLM, the action space $\\mathcal{A}$ is the entire tokenizer vocabulary ($\\lvert \\mathcal{A} \\rvert \\approx 50{,}000$ to $100{,}000$ tokens), so computing and updating an explicit $Q^\\pi(s, a)$ vector over all actions at every generation step causes VRAM exhaustion. Proximal Policy Optimization (PPO) bypasses $Q(s, a)$ by estimating the Advantage $A^\\pi(s, a) = Q^\\pi(s, a) - V^\\pi(s)$ with the 1-step TD error $\\delta_t = r_t + \\gamma V_\\omega(s_{t+1}) - V_\\omega(s_t)$ (since $\\mathbb{E}[\\delta_t] = A^\\pi(s_t, a_t)$) and Generalized Advantage Estimation (GAE). Consequently, the Critic $V_\\omega(s)$ only needs to output a single scalar per step rather than a 100,000-element vector.",
+    "answerText": "In an LLM, the action space $\\mathcal{A}$ is the entire tokenizer vocabulary ($\\lvert \\mathcal{A} \\rvert \\approx 50{,}000$ to $100{,}000$ tokens), so computing and updating an explicit $Q^\\pi(s, a)$ vector over all actions at every generation step causes VRAM exhaustion. Proximal Policy Optimization (PPO) bypasses $Q(s, a)$ by estimating the Advantage $A^\\pi(s, a) = Q^\\pi(s, a) - V^\\pi(s)$ with the 1-step Temporal Difference (TD) error $\\delta_t = r_t + \\gamma V_\\omega(s_{t+1}) - V_\\omega(s_t)$ (since $\\mathbb{E}[\\delta_t] = A^\\pi(s_t, a_t)$) and Generalized Advantage Estimation (GAE). Consequently, the Critic $V_\\omega(s)$ only needs to output a single scalar per step rather than a 100,000-element vector.",
     "lectureReference": "Part 82: LLM Action Space Explosion and Bypassing Q-Learning with Advantage",
     "studyGuideFile": "guides/cmpe258/topics/82-llm-action-space-explosion-and-advantage-estimation.md"
   },
@@ -17293,7 +17293,7 @@
     "type": "sa",
     "question": "Distinguish the four models used in Proximal Policy Optimization (PPO) Reinforcement Learning from Human Feedback (RLHF) and state which ones are trainable versus frozen.",
     "tier": "Tier 2 — Medium Probability",
-    "answerText": "The **Actor** ($\\pi_\\theta$, initialized from supervised fine-tuning (SFT)) is trainable and generates responses. The **Reference** ($\\pi_{\\text{ref}}$, frozen SFT copy) anchors the Actor via the Kullback-Leibler (KL) penalty. The **Reward Model** ($r_\\phi$, frozen after preference training) scores completed sequences. The **Critic** ($V_\\omega$, trainable) predicts scalar expected returns $V(s_t)$ at each token step for TD error and Generalized Advantage Estimation (GAE) advantage estimation.",
+    "answerText": "The **Actor** ($\\pi_\\theta$, initialized from supervised fine-tuning (SFT)) is trainable and generates responses. The **Reference** ($\\pi_{\\text{ref}}$, frozen SFT copy) anchors the Actor via the Kullback-Leibler (KL) penalty. The **Reward Model** ($r_\\phi$, frozen after preference training) scores completed sequences. The **Critic** ($V_\\omega$, trainable) predicts scalar expected returns $V(s_t)$ at each token step for Temporal Difference (TD) error and Generalized Advantage Estimation (GAE) advantage estimation.",
     "lectureReference": "Part 82: LLM Action Space Explosion and Bypassing Q-Learning with Advantage",
     "studyGuideFile": "guides/cmpe258/topics/82-llm-action-space-explosion-and-advantage-estimation.md"
   },

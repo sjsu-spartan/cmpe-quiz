@@ -1266,7 +1266,7 @@
   {
     "num": 85,
     "type": "tf",
-    "question": "At SAE Level 3, the driver can legally take eyes off the road within the defined Operational Design Domain (ODD) but must remain ready to take over within seconds when prompted.",
+    "question": "At Society of Automotive Engineers (SAE) Level 3, the driver can legally take eyes off the road within the defined Operational Design Domain (ODD) but must remain ready to take over within seconds when prompted.",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "True",
@@ -1281,28 +1281,28 @@
   {
     "num": 86,
     "type": "tf",
-    "question": "SAE Levels L1, L2, and L3 are grouped under \"A2: Full Autonomy\" where AI is fully responsible, while L4 and L5 belong to \"A1: Human-Centered Autonomy.\"",
+    "question": "Society of Automotive Engineers (SAE) Levels L1, L2, and L3 are grouped under \"A2: Full Autonomy\" where AI is fully responsible, while L4 and L5 belong to \"A1: Human-Centered Autonomy.\"",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
       "B": "False"
     },
     "answer": "B",
-    "explanation": "The grouping is reversed. L1, L2, and L3 belong to A1 (Human-Centered Autonomy), because a human remains the ultimate fallback and the AI is not fully responsible. L4 and L5 form A2 (Full Autonomy), where the AI is fully responsible within its scope, a bounded ODD for L4 and unbounded for L5. The mistake is to assume that the lower numbers mean the AI carries more responsibility.",
+    "explanation": "The grouping is reversed. L1, L2, and L3 belong to A1 (Human-Centered Autonomy), because a human remains the ultimate fallback and the AI is not fully responsible. L4 and L5 form A2 (Full Autonomy), where the AI is fully responsible within its scope, a bounded Operational Design Domain (ODD) for L4 and unbounded for L5. The mistake is to assume that the lower numbers mean the AI carries more responsibility.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
   {
     "num": 87,
     "type": "tf",
-    "question": "The transition from SAE Level 2 to Level 3 represents a legal and operational discontinuity rather than merely an incremental technical upgrade.",
+    "question": "The transition from Society of Automotive Engineers (SAE) Level 2 to Level 3 represents a legal and operational discontinuity rather than merely an incremental technical upgrade.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
       "B": "False"
     },
     "answer": "A",
-    "explanation": "At L2 the human supervises continuously and is legally responsible. At L3 the vehicle owns the driving task inside its ODD but must hand control back to a human who may be inattentive, and it has to do this within seconds. That handoff is a legal and operational jump, not a small capability gain, which is why the SAE levels are not a smooth progress bar.",
+    "explanation": "At L2 the human supervises continuously and is legally responsible. At L3 the vehicle owns the driving task inside its Operational Design Domain (ODD) but must hand control back to a human who may be inattentive, and it has to do this within seconds. That handoff is a legal and operational jump, not a small capability gain, which is why the Society of Automotive Engineers (SAE) levels are not a smooth progress bar.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "eli5": "Going from carrying a bag with a friend to handing the bag over is a different kind of step than just carrying a little more. Someone has to be sure who holds it at each moment.",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
@@ -1317,14 +1317,14 @@
       "B": "False"
     },
     "answer": "B",
-    "explanation": "When usage rules are followed inside the Drive Pilot ODD, Mercedes (the manufacturer) and not the driver assumes legal liability for accidents. That is what makes it a true L3 system, since the vehicle owns the driving task inside the ODD. The misconception comes from L2, where the human always remains liable. Liability moves to the manufacturer only inside the certified conditions.",
+    "explanation": "When usage rules are followed inside the Drive Pilot Operational Design Domain (ODD), Mercedes (the manufacturer) and not the driver assumes legal liability for accidents. That is what makes it a true L3 system, since the vehicle owns the driving task inside the ODD. The misconception comes from L2, where the human always remains liable. Liability moves to the manufacturer only inside the certified conditions.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
   {
     "num": 89,
     "type": "mcq",
-    "question": "What defines SAE Level 0 (\"No Automation\")?",
+    "question": "What defines Society of Automotive Engineers (SAE) Level 0 (\"No Automation\")?",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "The human driver maintains full and sole control of brake, steering, throttle, and motive power at all times",
@@ -1340,23 +1340,23 @@
   {
     "num": 90,
     "type": "mcq",
-    "question": "Which statement accurately describes SAE Level 1 (\"Driver Assistance\")?",
+    "question": "Which statement accurately describes Society of Automotive Engineers (SAE) Level 1 (\"Driver Assistance\")?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
-      "A": "The human driver may leave the driver's seat inside a mapped highway ODD",
+      "A": "The human driver may leave the driver's seat inside a mapped highway Operational Design Domain (ODD)",
       "B": "The human permanently controls either longitudinal or lateral motion while the other axis can be automated",
       "C": "The automated system handles steering, braking, and fallback across all weather conditions",
       "D": "The automated system controls both steering and acceleration simultaneously at all times"
     },
     "answer": "B",
-    "explanation": "At Level 1 the human permanently controls either longitudinal or lateral motion, while the system can automate the other axis, such as adaptive cruise control or lane centering. It never automates both at once. The claim that the system controls steering and acceleration simultaneously describes Level 2. The claims about leaving the seat in a mapped highway ODD and handling fallback in all weather describe higher levels.",
+    "explanation": "At Level 1 the human permanently controls either longitudinal or lateral motion, while the system can automate the other axis, such as adaptive cruise control or lane centering. It never automates both at once. The claim that the system controls steering and acceleration simultaneously describes Level 2. The claims about leaving the seat in a mapped highway Operational Design Domain (ODD) and handling fallback in all weather describe higher levels.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
   {
     "num": 91,
     "type": "mcq",
-    "question": "Which statement accurately characterizes SAE Level 2 (\"Partial Automation\")?",
+    "question": "Which statement accurately characterizes Society of Automotive Engineers (SAE) Level 2 (\"Partial Automation\")?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The driver may legally look away from the road because the vehicle handles emergency fallbacks",
@@ -1365,7 +1365,7 @@
       "D": "The manufacturer assumes full accident liability whenever lane markings are visible to cameras"
     },
     "answer": "C",
-    "explanation": "Level 2 controls steering and acceleration/braking together, and the driver keeps eyes on the road as the continuous fallback with no legal disengagement. The tempting wrong choice, that the driver may look away because the vehicle handles emergency fallbacks, is the Level 3 or Level 4 idea. The claims about no human fallback in a mapped highway ODD and manufacturer liability whenever lane markings are visible do not describe Level 2.",
+    "explanation": "Level 2 controls steering and acceleration/braking together, and the driver keeps eyes on the road as the continuous fallback with no legal disengagement. The tempting wrong choice, that the driver may look away because the vehicle handles emergency fallbacks, is the Level 3 or Level 4 idea. The claims about no human fallback in a mapped highway Operational Design Domain (ODD) and manufacturer liability whenever lane markings are visible do not describe Level 2.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "eli5": "Cruise control that also steers is like a driving partner who helps but keeps asking you to watch the road. You are still the one in charge.",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
@@ -1373,39 +1373,39 @@
   {
     "num": 92,
     "type": "mcq",
-    "question": "How do driver eye-contact and supervision duties differ between SAE Level 2 and SAE Level 3?",
+    "question": "How do driver eye-contact and supervision duties differ between Society of Automotive Engineers (SAE) Level 2 and SAE Level 3?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "L2 permits eyes-off driving on highways; L3 requires continuous eyes-on supervision at all times",
       "B": "Both L2 and L3 allow drivers to sleep provided an alert sounds before highway exits",
       "C": "Neither L2 nor L3 requires a human fallback once steering assistance is engaged",
-      "D": "L2 requires continuous eyes-on supervision with no legal disengagement; L3 allows eyes-off driving inside the ODD with takeover readiness"
+      "D": "L2 requires continuous eyes-on supervision with no legal disengagement; L3 allows eyes-off driving inside the Operational Design Domain (ODD) with takeover readiness"
     },
     "answer": "D",
-    "explanation": "At L2 the driver must supervise continuously with no legal disengagement. At L3 the driver may legally take eyes off the road inside the ODD, but must be ready to take over within seconds. The tempting wrong choice swaps the two levels. The claims about sleeping and about no human fallback ignore that the human is still the fallback at both levels.",
+    "explanation": "At L2 the driver must supervise continuously with no legal disengagement. At L3 the driver may legally take eyes off the road inside the Operational Design Domain (ODD), but must be ready to take over within seconds. The tempting wrong choice swaps the two levels. The claims about sleeping and about no human fallback ignore that the human is still the fallback at both levels.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
   {
     "num": 93,
     "type": "mcq",
-    "question": "Which operational constraint is typically associated with SAE Level 3 systems?",
+    "question": "Which operational constraint is typically associated with Society of Automotive Engineers (SAE) Level 3 systems?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
-      "A": "Restricted to specific ODDs (mapped highways or traffic jams, typically under $40$ to $60\\text{ mph}$) with a seconds-scale takeover requirement",
-      "B": "Unrestricted operation across all public roads, weather conditions, and highway speeds with no ODD limits",
+      "A": "Restricted to specific Operational Design Domains (ODDs) (mapped highways or traffic jams, typically under $40$ to $60\\text{ mph}$) with a seconds-scale takeover requirement",
+      "B": "Unrestricted operation across all public roads, weather conditions, and highway speeds with no Operational Design Domain (ODD) limits",
       "C": "Multi-minute takeover grace periods allowing drivers to disengage indefinitely on city streets",
-      "D": "Full system-owned fallback requiring no human intervention even when the vehicle leaves its ODD"
+      "D": "Full system-owned fallback requiring no human intervention even when the vehicle leaves its Operational Design Domain (ODD)"
     },
     "answer": "A",
-    "explanation": "Level 3 systems are typically limited to specific ODDs, such as mapped highways or traffic jams under about 40 to 60 mph, and need the human to resume control within seconds. The claim about unrestricted operation everywhere describes Level 5. The claim about a system-owned fallback with no human intervention when the vehicle leaves its ODD describes Level 4. Multi-minute grace periods on city streets do not match the seconds-scale takeover.",
+    "explanation": "Level 3 systems are typically limited to specific Operational Design Domains (ODDs), such as mapped highways or traffic jams under about 40 to 60 mph, and need the human to resume control within seconds. The claim about unrestricted operation everywhere describes Level 5. The claim about a system-owned fallback with no human intervention when the vehicle leaves its ODD describes Level 4. Multi-minute grace periods on city streets do not match the seconds-scale takeover.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
   {
     "num": 94,
     "type": "mcq",
-    "question": "Within its Operational Design Domain (ODD), how does an SAE Level 4 vehicle handle driving and fallback?",
+    "question": "Within its Operational Design Domain (ODD), how does an Society of Automotive Engineers (SAE) Level 4 vehicle handle driving and fallback?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "A human driver in the front seat must continuously supervise steering and take over immediately on request",
@@ -1414,30 +1414,30 @@
       "D": "The vehicle disengages instantly without stopping whenever traffic density exceeds a threshold"
     },
     "answer": "B",
-    "explanation": "Within its ODD, a Level 4 system handles all driving tasks and provides its own fallback, such as a safe stop, so no human fallback is needed. The tempting wrong choice, a front-seat driver ready to take over, describes Level 2 or Level 3. The claim about remote steering over a cellular link is not what Level 4 means, and instant disengagement without stopping would be unsafe and does not match the minimal-risk fallback.",
+    "explanation": "Within its Operational Design Domain (ODD), a Level 4 system handles all driving tasks and provides its own fallback, such as a safe stop, so no human fallback is needed. The tempting wrong choice, a front-seat driver ready to take over, describes Level 2 or Level 3. The claim about remote steering over a cellular link is not what Level 4 means, and instant disengagement without stopping would be unsafe and does not match the minimal-risk fallback.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
   {
     "num": 95,
     "type": "mcq",
-    "question": "What distinguishes SAE Level 5 from SAE Level 4?",
+    "question": "What distinguishes Society of Automotive Engineers (SAE) Level 5 from SAE Level 4?",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Level 5 drops sensor redundancy and operates only at low parking-lot speeds",
       "B": "Level 5 requires tighter geographic geofencing than Level 4 robotaxi fleets",
-      "C": "Level 5 provides unconditional autonomy under all human-drivable conditions with no ODD limit, whereas Level 4 is bounded to a specific ODD",
+      "C": "Level 5 provides unconditional autonomy under all human-drivable conditions with no Operational Design Domain (ODD) limit, whereas Level 4 is bounded to a specific ODD",
       "D": "Level 5 applies exclusively to freight trucks while passenger cars stop at Level 4"
     },
     "answer": "C",
-    "explanation": "Level 5 removes the ODD entirely and provides autonomy under all human-drivable conditions. Level 4 is bounded to a specific ODD. The claim that Level 5 needs tighter geofencing is the reverse, since less restriction is what defines it. The claims about low-speed parking-lot operation or freight only do not match the definition. No deployed system has reached Level 5.",
+    "explanation": "Level 5 removes the Operational Design Domain (ODD) entirely and provides autonomy under all human-drivable conditions. Level 4 is bounded to a specific ODD. The claim that Level 5 needs tighter geofencing is the reverse, since less restriction is what defines it. The claims about low-speed parking-lot operation or freight only do not match the definition. No deployed system has reached Level 5.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
   {
     "num": 96,
     "type": "mcq",
-    "question": "Which SAE levels fall under the \"A2: Full Autonomy\" umbrella, where AI is fully responsible within its operating scope?",
+    "question": "Which Society of Automotive Engineers (SAE) levels fall under the \"A2: Full Autonomy\" umbrella, where AI is fully responsible within its operating scope?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "L3 and L4",
@@ -1462,7 +1462,7 @@
       "D": "Removing any Operational Design Domain restrictions once highway cruise control activates"
     },
     "answer": "A",
-    "explanation": "L3 is the level where the vehicle owns the driving task inside its ODD and then must safely return control to a human who may not be paying attention. L2 keeps the human continuously responsible, and L4 needs no human fallback in its ODD, so neither has the same handoff problem. The claim that liability stays on the human at every moment describes L2. The claims about removing cameras or ODD limits do not describe L3.",
+    "explanation": "L3 is the level where the vehicle owns the driving task inside its Operational Design Domain (ODD) and then must safely return control to a human who may not be paying attention. L2 keeps the human continuously responsible, and L4 needs no human fallback in its ODD, so neither has the same handoff problem. The claim that liability stays on the human at every moment describes L2. The claims about removing cameras or ODD limits do not describe L3.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "eli5": "Passing a baton between runners is the risky moment of a relay. L3 has that handoff built in, and L2 and L4 do not.",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
@@ -1479,7 +1479,7 @@
       "D": "The takeover window becomes shorter because the driver reads the prompt faster at speed"
     },
     "answer": "B",
-    "explanation": "The takeover window is a fixed time, and the distance covered in that time equals speed times time. A higher speed cap means more distance, so the system needs more forward lookahead before the human resumes. In the note, 10 s at 40 mph is about 178.8 m and at 60 mph about 268.2 m. The claim that a higher cap removes the need for an ODD is wrong. The claim that the window shortens because drivers read faster is also unsupported.",
+    "explanation": "The takeover window is a fixed time, and the distance covered in that time equals speed times time. A higher speed cap means more distance, so the system needs more forward lookahead before the human resumes. In the note, 10 s at 40 mph is about 178.8 m and at 60 mph about 268.2 m. The claim that a higher cap removes the need for an Operational Design Domain (ODD) is wrong. The claim that the window shortens because drivers read faster is also unsupported.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
@@ -1508,10 +1508,10 @@
       "A": "First automaker certified to deploy unrestricted Level 5 vehicles on all U.S. roads",
       "B": "First automaker to eliminate driver monitoring on hands-free Level 2 urban streets",
       "C": "First automaker to deploy driverless L4 robotaxis nationwide without a human in the cabin",
-      "D": "First automaker certified to sell Level 3 vehicles in California under a CA DMV permit with specific ODD conditions"
+      "D": "First automaker certified to sell Level 3 vehicles in California under a CA DMV permit with specific Operational Design Domain (ODD) conditions"
     },
     "answer": "D",
-    "explanation": "Drive Pilot made Mercedes the first automaker certified to sell Level 3 vehicles in California, under a CA DMV permit with strict conditions. The claims about unrestricted Level 5, driverless robotaxis nationwide, or no driver monitoring on Level 2 streets overstate or misplace the achievement. The certification was for L3 with a limited ODD, not for full autonomy.",
+    "explanation": "Drive Pilot made Mercedes the first automaker certified to sell Level 3 vehicles in California, under a CA DMV permit with strict conditions. The claims about unrestricted Level 5, driverless robotaxis nationwide, or no driver monitoring on Level 2 streets overstate or misplace the achievement. The certification was for L3 with a limited Operational Design Domain (ODD), not for full autonomy.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
@@ -1521,13 +1521,13 @@
     "question": "What operational constraint characterized early California approval for Mercedes Drive Pilot?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
-      "A": "A $40\\text{ mph}$ California approval cap where the narrow ODD effectively became \"the product\"",
+      "A": "A $40\\text{ mph}$ California approval cap where the narrow Operational Design Domain (ODD) effectively became \"the product\"",
       "B": "Operation limited strictly to low-speed residential driveways and parking garages",
       "C": "Zero speed or geographic limits across all interstate corridors",
       "D": "Unrestricted highway speeds up to $85\\text{ mph}$ in heavy rain and snow"
     },
     "answer": "A",
-    "explanation": "The initial California approval was capped at 40 mph. The narrow ODD effectively became the product, since it defined where and how the feature could be used. The claims about unlimited interstate operation, speeds up to 85 mph in rain and snow, and driveways and garages do not match the approval, which covered mapped highway conditions with a cap.",
+    "explanation": "The initial California approval was capped at 40 mph. The narrow Operational Design Domain (ODD) effectively became the product, since it defined where and how the feature could be used. The claims about unlimited interstate operation, speeds up to 85 mph in rain and snow, and driveways and garages do not match the approval, which covered mapped highway conditions with a cap.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
@@ -1538,12 +1538,12 @@
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Certified L3 systems universally expanded across every economy vehicle trim within one model year",
-      "B": "A technically valid, certified L3 feature can fail commercially if its ODD is too narrow, costly, or hard for users to understand",
-      "C": "Narrowing an ODD to lower speeds always increases customer demand for consumer L3 hardware",
+      "B": "A technically valid, certified L3 feature can fail commercially if its Operational Design Domain (ODD) is too narrow, costly, or hard for users to understand",
+      "C": "Narrowing an Operational Design Domain (ODD) to lower speeds always increases customer demand for consumer L3 hardware",
       "D": "Pausing L3 proved that L2++ assistance transfers legal accident liability entirely onto automakers"
     },
     "answer": "B",
-    "explanation": "A feature can meet certification and still fail commercially if its ODD is too narrow, costly, or hard for customers to understand. The claim that certified L3 spread across every trim in a year contradicts the premise of a pause. The claim that narrowing the ODD always raises demand is also wrong. The claim that L2++ moves legal liability to automakers reverses it, since L2 keeps the human responsible.",
+    "explanation": "A feature can meet certification and still fail commercially if its Operational Design Domain (ODD) is too narrow, costly, or hard for customers to understand. The claim that certified L3 spread across every trim in a year contradicts the premise of a pause. The claim that narrowing the ODD always raises demand is also wrong. The claim that L2++ moves legal liability to automakers reverses it, since L2 keeps the human responsible.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "eli5": "A fancy tool that only works in a small corner of the workshop may be impressive, but few people will pay for it.",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
@@ -1551,16 +1551,16 @@
   {
     "num": 103,
     "type": "mcq",
-    "question": "Which pair of facts correctly states Drive Pilot's initial vehicle availability and how NHTSA Level 2 maps to SAE?",
+    "question": "Which pair of facts correctly states Drive Pilot's initial vehicle availability and how NHTSA Level 2 maps to Society of Automotive Engineers (SAE)?",
     "tier": "Tier 3 — Low Probability",
     "options": {
-      "A": "Available across all compact Mercedes trims; NHTSA Level 2 maps to SAE Level 4",
-      "B": "Exclusive to commercial delivery vans; NHTSA Level 2 maps to SAE Level 3",
-      "C": "Exclusive to the S-Class and EQS Sedan; NHTSA Level 2 (\"Combined Function Automation\") maps to SAE Level 2 (\"Partial Automation\")",
-      "D": "Exclusive to the EQS Sedan alone; NHTSA Level 2 maps to SAE Level 1"
+      "A": "Available across all compact Mercedes trims; NHTSA Level 2 maps to Society of Automotive Engineers (SAE) Level 4",
+      "B": "Exclusive to commercial delivery vans; NHTSA Level 2 maps to Society of Automotive Engineers (SAE) Level 3",
+      "C": "Exclusive to the S-Class and EQS Sedan; NHTSA Level 2 (\"Combined Function Automation\") maps to Society of Automotive Engineers (SAE) Level 2 (\"Partial Automation\")",
+      "D": "Exclusive to the EQS Sedan alone; NHTSA Level 2 maps to Society of Automotive Engineers (SAE) Level 1"
     },
     "answer": "C",
-    "explanation": "Drive Pilot was exclusive to the flagship S-Class and EQS Sedan, and NHTSA Level 2 (Combined Function Automation, such as adaptive cruise control plus lane centering) maps directly onto SAE Level 2 (Partial Automation). The other pairings use the wrong mapping, such as NHTSA Level 2 to SAE Level 3 or 4, or wrong vehicle availability, such as commercial vans or all compact trims.",
+    "explanation": "Drive Pilot was exclusive to the flagship S-Class and EQS Sedan, and NHTSA Level 2 (Combined Function Automation, such as adaptive cruise control plus lane centering) maps directly onto Society of Automotive Engineers (SAE) Level 2 (Partial Automation). The other pairings use the wrong mapping, such as NHTSA Level 2 to SAE Level 3 or 4, or wrong vehicle availability, such as commercial vans or all compact trims.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
@@ -1573,10 +1573,10 @@
       "A": "Camera-first consumer L2 fleet learning with continuous driver supervision on unmapped roads",
       "B": "Direct retail sales of privately owned Level 5 passenger sedans with no geofencing",
       "C": "Purely offline simulation testing without public passenger rides",
-      "D": "L4 robotaxi operation using a mapped ODD, redundant multi-modal sensors, and centralized fleet operations for high confidence in bounded regions"
+      "D": "L4 robotaxi operation using a mapped Operational Design Domain (ODD), redundant multi-modal sensors, and centralized fleet operations for high confidence in bounded regions"
     },
     "answer": "D",
-    "explanation": "Waymo runs L4 robotaxis using a mapped ODD, redundant multi-modal sensors, and centralized fleet operations, which gives high confidence in bounded regions. The tempting wrong choice is the camera-first consumer L2 model, which describes Tesla. The claim about retail Level 5 sedans with no geofencing does not match Waymo, and purely offline simulation without public rides is also not its approach.",
+    "explanation": "Waymo runs L4 robotaxis using a mapped Operational Design Domain (ODD), redundant multi-modal sensors, and centralized fleet operations, which gives high confidence in bounded regions. The tempting wrong choice is the camera-first consumer L2 model, which describes Tesla. The claim about retail Level 5 sedans with no geofencing does not match Waymo, and purely offline simulation without public rides is also not its approach.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
@@ -1592,16 +1592,16 @@
       "D": "Relying exclusively on roof-mounted spinning light detection and ranging (LiDAR) units and pre-mapped urban geofences"
     },
     "answer": "A",
-    "explanation": "Tesla pursues camera-first fleet learning, consumer-supervised L2, an end-to-end policy push, and an Austin robotaxi pilot. This is a different tradeoff in sensing, ODD, data, and liability from Waymo. The tempting wrong choice is the roof-mounted light detection and ranging (LiDAR) and pre-mapped geofence profile, which is closer to Waymo. The claims about certified Level 5 with no supervision and centralized remote-driven fleets without cameras do not match Tesla.",
+    "explanation": "Tesla pursues camera-first fleet learning, consumer-supervised L2, an end-to-end policy push, and an Austin robotaxi pilot. This is a different tradeoff in sensing, Operational Design Domain (ODD), data, and liability from Waymo. The tempting wrong choice is the roof-mounted light detection and ranging (LiDAR) and pre-mapped geofence profile, which is closer to Waymo. The claims about certified Level 5 with no supervision and centralized remote-driven fleets without cameras do not match Tesla.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
   {
     "num": 106,
     "type": "sa",
-    "question": "Explain why SAE automation levels L0 through L5 are not a smooth progress bar, using the L2-to-L3 boundary and the A1/A2 responsibility umbrellas to support your argument.",
+    "question": "Explain why Society of Automotive Engineers (SAE) automation levels L0 through L5 are not a smooth progress bar, using the L2-to-L3 boundary and the A1/A2 responsibility umbrellas to support your argument.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "Under the A1/A2 split, L1, L2, and L3 fall under A1 (\"Human-Centered Autonomy,\" where AI is not fully responsible) while L4 and L5 fall under A2 (\"Full Autonomy,\" where AI is fully responsible within its scope). Moving from L2 to L3 is not merely an incremental capability gain because it creates a legal and operational discontinuity: at L2 the human continuously monitors and bears liability, whereas at L3 the vehicle legally owns driving inside its ODD yet must hand control back to an inattentive human within seconds. This accountability handoff makes L3 qualitatively riskier than either clearly human-supervised L2+ or clearly system-responsible bounded L4. The common mistake is to read the levels as a ladder of technical skill. They mark who is responsible, and that changes in steps.",
+    "answerText": "Under the A1/A2 split, L1, L2, and L3 fall under A1 (\"Human-Centered Autonomy,\" where AI is not fully responsible) while L4 and L5 fall under A2 (\"Full Autonomy,\" where AI is fully responsible within its scope). Moving from L2 to L3 is not merely an incremental capability gain because it creates a legal and operational discontinuity: at L2 the human continuously monitors and bears liability, whereas at L3 the vehicle legally owns driving inside its Operational Design Domain (ODD) yet must hand control back to an inattentive human within seconds. This accountability handoff makes L3 qualitatively riskier than either clearly human-supervised L2+ or clearly system-responsible bounded L4. The common mistake is to read the levels as a ladder of technical skill. They mark who is responsible, and that changes in steps.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "eli5": "The levels say who is responsible for driving, not how smart the car is. L3 is the awkward moment when that job gets handed from the car to the person.",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
@@ -1609,9 +1609,9 @@
   {
     "num": 107,
     "type": "sa",
-    "question": "Analyze the Mercedes-Benz Drive Pilot case study: state its California certification milestone, its $40\\text{ mph}$ and liability terms, and explain what its pause in favor of L2++ reveals about ODD design.",
+    "question": "Analyze the Mercedes-Benz Drive Pilot case study: state its California certification milestone, its $40\\text{ mph}$ and liability terms, and explain what its pause in favor of L2++ reveals about Operational Design Domain (ODD) design.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "Drive Pilot made Mercedes the first automaker certified to sell L3 vehicles in California (under a CA DMV permit, exclusive to the S-Class and EQS Sedan) with an initial $40\\text{ mph}$ cap, and with Mercedes assuming legal liability for accidents when usage rules are followed. The distance a vehicle covers during a seconds-long takeover window grows with speed, which illustrates why safe L3 handoffs force tight ODD limits. At a 10 s window the note gives about 178.8 m at 40 mph and 268.2 m at 60 mph. Pausing the L3 rollout on refreshed models in favor of broader L2++ shows that even a technically certified autonomy feature can fail commercially if its ODD (\"the product\") is too narrow, costly, or hard for drivers to understand. The common mistake is to treat certification as proof of commercial success. The note says the later rollout status is not verified.",
+    "answerText": "Drive Pilot made Mercedes the first automaker certified to sell L3 vehicles in California (under a CA DMV permit, exclusive to the S-Class and EQS Sedan) with an initial $40\\text{ mph}$ cap, and with Mercedes assuming legal liability for accidents when usage rules are followed. The distance a vehicle covers during a seconds-long takeover window grows with speed, which illustrates why safe L3 handoffs force tight Operational Design Domain (ODD) limits. At a 10 s window the note gives about 178.8 m at 40 mph and 268.2 m at 60 mph. Pausing the L3 rollout on refreshed models in favor of broader L2++ shows that even a technically certified autonomy feature can fail commercially if its ODD (\"the product\") is too narrow, costly, or hard for drivers to understand. The common mistake is to treat certification as proof of commercial success. The note says the later rollout status is not verified.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "eli5": "A shop can be fully licensed and still empty if it only opens for one hour a day in an odd spot.",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
@@ -1619,9 +1619,9 @@
   {
     "num": 108,
     "type": "sa",
-    "question": "Compare Waymo's and Tesla's deployment philosophies across sensing, ODD, data, and liability, and explain why Waymo's L4 is not simply a more advanced version of Tesla's L2.",
+    "question": "Compare Waymo's and Tesla's deployment philosophies across sensing, Operational Design Domain (ODD), data, and liability, and explain why Waymo's L4 is not simply a more advanced version of Tesla's L2.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "Waymo operates L4 robotaxis using a mapped geofenced ODD, redundant multi-modal sensors, and centralized fleet operations, placing full driving and fallback liability on the system within bounded regions. Tesla relies on camera-first fleet learning from consumer-supervised L2 vehicles and an end-to-end policy push, plus an Austin robotaxi pilot, where consumer L2 keeps legal responsibility on the human driver at all times. Because they differ fundamentally in liability architecture, fallback design, sensor redundancy, and ODD strategy, they represent competing system tradeoffs rather than two sequential points on one single roadmap. The common mistake is to see Waymo as Tesla with more features. Closing the gap would change who is responsible, which sensors are used, and where the system may operate.",
+    "answerText": "Waymo operates L4 robotaxis using a mapped geofenced Operational Design Domain (ODD), redundant multi-modal sensors, and centralized fleet operations, placing full driving and fallback liability on the system within bounded regions. Tesla relies on camera-first fleet learning from consumer-supervised L2 vehicles and an end-to-end policy push, plus an Austin robotaxi pilot, where consumer L2 keeps legal responsibility on the human driver at all times. Because they differ fundamentally in liability architecture, fallback design, sensor redundancy, and ODD strategy, they represent competing system tradeoffs rather than two sequential points on one single roadmap. The common mistake is to see Waymo as Tesla with more features. Closing the gap would change who is responsible, which sensors are used, and where the system may operate.",
     "lectureReference": "Part 5: SAE Automation Levels L0-L5 (High Priority)",
     "studyGuideFile": "guides/cmpe249/topics/05-sae-automation-levels-l0-l5.md"
   },
@@ -6996,7 +6996,7 @@
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Two-stage detectors required manual human verification of every region proposal during driving",
-      "B": "2D CNN backbones could not extract low-level edge features from automotive CMOS sensors",
+      "B": "2D CNN backbones could not extract low-level edge features from automotive Complementary Metal-Oxide-Semiconductor (CMOS) sensors",
       "C": "Image-plane 2D boxes lack a unified metric 3D frame and make multi-camera fusion brittle",
       "D": "Semantic segmentation models could not run on color images captured in daylight"
     },
@@ -7085,14 +7085,14 @@
   {
     "num": 472,
     "type": "tf",
-    "question": "The CMOS image sensor immediately follows the lens optics in the camera hardware pipeline.",
+    "question": "The Complementary Metal-Oxide-Semiconductor (CMOS) image sensor immediately follows the lens optics in the camera hardware pipeline.",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
     },
     "answer": "A",
-    "explanation": "The lens sits at the front of the chain and focuses incoming light directly onto the CMOS photodiode array. Exposure control, the image signal processor (ISP), compression, and the timestamp all come after the sensor. The common mistake is to place Exposure or the ISP before the sensor. Those stages work on what the sensor has already collected.",
+    "explanation": "The lens sits at the front of the chain and focuses incoming light directly onto the Complementary Metal-Oxide-Semiconductor (CMOS) photodiode array. Exposure control, the image signal processor (ISP), compression, and the timestamp all come after the sensor. The common mistake is to place Exposure or the ISP before the sensor. Those stages work on what the sensor has already collected.",
     "lectureReference": "Part 24: Camera Hardware Pipeline (Lens to Model Input)",
     "studyGuideFile": "guides/cmpe249/topics/24-camera-hardware-pipeline.md"
   },
@@ -7162,12 +7162,12 @@
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Between Compression and Timestamp to control output video bitrate",
-      "B": "Between CMOS sensing and image signal processor (ISP) processing to govern light integration",
+      "B": "Between Complementary Metal-Oxide-Semiconductor (CMOS) sensing and image signal processor (ISP) processing to govern light integration",
       "C": "Between Timestamp and Model to normalize neural network input tensors",
       "D": "Before the Lens stage to adjust physical focal length dynamically"
     },
     "answer": "B",
-    "explanation": "Exposure decides how long photons collect on the CMOS sensor, so it sits between sensing and the image signal processor (ISP), and the ISP processes the result. The claim that it sits between Compression and Timestamp mixes it up with bitrate control, which is not exposure. The claim that it sits before the lens would put a light-collection setting ahead of the optics. The claim that it normalizes input tensors confuses it with preprocessing inside the model.",
+    "explanation": "Exposure decides how long photons collect on the Complementary Metal-Oxide-Semiconductor (CMOS) sensor, so it sits between sensing and the image signal processor (ISP), and the ISP processes the result. The claim that it sits between Compression and Timestamp mixes it up with bitrate control, which is not exposure. The claim that it sits before the lens would put a light-collection setting ahead of the optics. The claim that it normalizes input tensors confuses it with preprocessing inside the model.",
     "lectureReference": "Part 24: Camera Hardware Pipeline (Lens to Model Input)",
     "studyGuideFile": "guides/cmpe249/topics/24-camera-hardware-pipeline.md"
   },
@@ -7178,12 +7178,12 @@
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "Lens optics",
-      "B": "CMOS readout",
+      "B": "Complementary Metal-Oxide-Semiconductor (CMOS) readout",
       "C": "Timestamp",
       "D": "Image signal processor (ISP) processing"
     },
     "answer": "C",
-    "explanation": "The order is Lens, CMOS, Exposure, image signal processor (ISP), Compression, Timestamp, Model, so Timestamp sits right before Model. The tempting wrong choice is ISP processing, because it is also close to the end of the image-processing stages, but the ISP comes before Compression. Lens and CMOS are the first two stages and are far from the model.",
+    "explanation": "The order is Lens, Complementary Metal-Oxide-Semiconductor (CMOS), Exposure, image signal processor (ISP), Compression, Timestamp, Model, so Timestamp sits right before Model. The tempting wrong choice is ISP processing, because it is also close to the end of the image-processing stages, but the ISP comes before Compression. Lens and CMOS are the first two stages and are far from the model.",
     "lectureReference": "Part 24: Camera Hardware Pipeline (Lens to Model Input)",
     "studyGuideFile": "guides/cmpe249/topics/24-camera-hardware-pipeline.md"
   },
@@ -7196,10 +7196,10 @@
       "A": "Camera drivers replace optical frames with pre-recorded HD map tiles during highway driving",
       "B": "Automotive perception models are trained exclusively on synthetic 3D simulator renders rather than real camera feeds",
       "C": "Neural network backbones discard spatial pixel coordinates and read only radar range-Doppler spectra",
-      "D": "Every frame is transformed by lens optics, CMOS capture, exposure, image signal processor (ISP) algorithms, compression, and timestamping before inference"
+      "D": "Every frame is transformed by lens optics, Complementary Metal-Oxide-Semiconductor (CMOS) capture, exposure, image signal processor (ISP) algorithms, compression, and timestamping before inference"
     },
     "answer": "D",
-    "explanation": "The model sees only what survives lens optics, CMOS capture, exposure, image signal processor (ISP), compression, and timestamping, so the pixels are already shaped by hardware. The claim that drivers replace frames with HD map tiles is made up. The claim that models train only on synthetic renders misses that the cameras still produce a processed stream at inference. The claim about radar range-Doppler spectra confuses a different sensor with a camera network.",
+    "explanation": "The model sees only what survives lens optics, Complementary Metal-Oxide-Semiconductor (CMOS) capture, exposure, image signal processor (ISP), compression, and timestamping, so the pixels are already shaped by hardware. The claim that drivers replace frames with HD map tiles is made up. The claim that models train only on synthetic renders misses that the cameras still produce a processed stream at inference. The claim about radar range-Doppler spectra confuses a different sensor with a camera network.",
     "lectureReference": "Part 24: Camera Hardware Pipeline (Lens to Model Input)",
     "studyGuideFile": "guides/cmpe249/topics/24-camera-hardware-pipeline.md"
   },
@@ -7257,7 +7257,7 @@
     "question": "When selecting a wide-FOV front camera for urban driving, what benefit and drawback are paired together?",
     "tier": "Tier 1 — High Probability",
     "options": {
-      "A": "Stronger highway range detection paired with increased CMOS rolling-shutter readout speed",
+      "A": "Stronger highway range detection paired with increased Complementary Metal-Oxide-Semiconductor (CMOS) rolling-shutter readout speed",
       "B": "Zero geometric lens distortion paired with narrower horizontal scene coverage",
       "C": "Higher signal-to-noise ratio in low light paired with total inability to run image signal processor (ISP) demosaicing",
       "D": "Strong capture of near-field pedestrians and adjacent lanes paired with tiny pixel footprints for distant vehicles"
@@ -7302,7 +7302,7 @@
   {
     "num": 486,
     "type": "mcq",
-    "question": "What physical hardware behavior causes rolling shutter distortion in a CMOS camera?",
+    "question": "What physical hardware behavior causes rolling shutter distortion in a Complementary Metal-Oxide-Semiconductor (CMOS) camera?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Compressing RGB channels sequentially with different quantization tables",
@@ -7319,7 +7319,7 @@
   {
     "num": 487,
     "type": "mcq",
-    "question": "A rolling-shutter CMOS sensor is imaging a vehicle that crosses the scene laterally at high speed. How does the vehicle appear in the frame, and what makes the effect worse?",
+    "question": "A rolling-shutter Complementary Metal-Oxide-Semiconductor (CMOS) sensor is imaging a vehicle that crosses the scene laterally at high speed. How does the vehicle appear in the frame, and what makes the effect worse?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "The vehicle appears uniformly blurred, and the effect grows only with the lens aperture",
@@ -7367,13 +7367,13 @@
   {
     "num": 490,
     "type": "mcq",
-    "question": "Increasing camera exposure duration in dim evening light brightens the CMOS image, but creates what direct perception risk on a moving AV?",
+    "question": "Increasing camera exposure duration in dim evening light brightens the Complementary Metal-Oxide-Semiconductor (CMOS) image, but creates what direct perception risk on a moving AV?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "It shrinks the camera's horizontal field of view by half",
       "B": "It bypasses the image signal processor (ISP) stage so the model receives uncalibrated Bayer patterns",
       "C": "It increases motion blur on moving agents, smearing edges and shifting boxes",
-      "D": "It reduces the number of pixels on the CMOS sensor array"
+      "D": "It reduces the number of pixels on the Complementary Metal-Oxide-Semiconductor (CMOS) sensor array"
     },
     "answer": "C",
     "explanation": "A longer exposure collects more light and brightens the image, but moving objects travel further during that window and are smeared. The edges soften and the boxes shift. The claim that exposure shrinks the field of view confuses time with optics. The claim that it bypasses the image signal processor (ISP) is wrong, since the ISP still processes the data. The claim that it reduces the pixel count mixes up exposure with sensor hardware.",
@@ -7386,13 +7386,13 @@
     "question": "Which pair of stages directly brackets the image signal processor (ISP) stage in the camera hardware pipeline?",
     "tier": "Tier 3 — Low Probability",
     "options": {
-      "A": "Lens immediately before and CMOS immediately after",
+      "A": "Lens immediately before and Complementary Metal-Oxide-Semiconductor (CMOS) immediately after",
       "B": "Compression immediately before and Timestamp immediately after",
-      "C": "CMOS immediately before and Model immediately after",
+      "C": "Complementary Metal-Oxide-Semiconductor (CMOS) immediately before and Model immediately after",
       "D": "Exposure immediately before and Compression immediately after"
     },
     "answer": "D",
-    "explanation": "The chain is Lens, CMOS, Exposure, image signal processor (ISP), Compression, Timestamp, Model, so Exposure comes just before the ISP and Compression just after. The tempting wrong choice is CMOS before and Model after, which skips three stages. The pair with Lens before and CMOS after leaves out Exposure. The pair with Compression before and Timestamp after puts the ISP in the wrong place.",
+    "explanation": "The chain is Lens, Complementary Metal-Oxide-Semiconductor (CMOS), Exposure, image signal processor (ISP), Compression, Timestamp, Model, so Exposure comes just before the ISP and Compression just after. The tempting wrong choice is CMOS before and Model after, which skips three stages. The pair with Lens before and CMOS after leaves out Exposure. The pair with Compression before and Timestamp after puts the ISP in the wrong place.",
     "lectureReference": "Part 24: Camera Hardware Pipeline (Lens to Model Input)",
     "studyGuideFile": "guides/cmpe249/topics/24-camera-hardware-pipeline.md"
   },
@@ -7417,7 +7417,7 @@
     "type": "sa",
     "question": "List the seven stages of the automotive camera hardware pipeline in order and explain why this chain implies a neural network never sees the physical world directly.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "The pipeline runs in exact order: Lens, CMOS, Exposure, image signal processor (ISP), Compression, Timestamp, Model. Light is refracted by the lens and integrated on a noisy CMOS sensor over an exposure interval. The ISP then transforms it nonlinearly with demosaicing and tone mapping, lossy compression degrades it, and a capture timestamp is attached before inference. The network therefore receives a processed pixel stream whose upstream artifacts are inseparable from the raw scene. A bug that looks like a model failure, for example a missed small object, may come from compression or exposure. The common mistake is to debug only the neural network and ignore the hardware chain.",
+    "answerText": "The pipeline runs in exact order: Lens, Complementary Metal-Oxide-Semiconductor (CMOS), Exposure, image signal processor (ISP), Compression, Timestamp, Model. Light is refracted by the lens and integrated on a noisy CMOS sensor over an exposure interval. The ISP then transforms it nonlinearly with demosaicing and tone mapping, lossy compression degrades it, and a capture timestamp is attached before inference. The network therefore receives a processed pixel stream whose upstream artifacts are inseparable from the raw scene. A bug that looks like a model failure, for example a missed small object, may come from compression or exposure. The common mistake is to debug only the neural network and ignore the hardware chain.",
     "lectureReference": "Part 24: Camera Hardware Pipeline (Lens to Model Input)",
     "eli5": "It is like looking at the world through a series of filters and copies. By the time the picture reaches the model, it is not the original scene anymore.",
     "studyGuideFile": "guides/cmpe249/topics/24-camera-hardware-pipeline.md"
@@ -7427,7 +7427,7 @@
     "type": "sa",
     "question": "Explain the camera field-of-view (FOV) tradeoff and why autonomous vehicles typically combine multiple cameras with different FOVs.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "At a fixed CMOS resolution, a wide FOV captures broad near-field context such as curbside pedestrians and adjacent-lane cut-ins, but spreads pixels thinly so distant vehicles appear tiny and hard to detect. Conversely, a narrow FOV packs high angular pixel density onto distant highway vehicles for long-range detection, but sacrifices peripheral context near the ego vehicle. For example, with 1920 px, a 120 degree camera gives 16 px per degree and a 30 degree camera gives 64, so a car 100 m ahead is about 16.5 px wide versus about 66 px. No single lens does both jobs, so combining wide and narrow cameras resolves this tradeoff across both near-field and long-range zones.",
+    "answerText": "At a fixed Complementary Metal-Oxide-Semiconductor (CMOS) resolution, a wide FOV captures broad near-field context such as curbside pedestrians and adjacent-lane cut-ins, but spreads pixels thinly so distant vehicles appear tiny and hard to detect. Conversely, a narrow FOV packs high angular pixel density onto distant highway vehicles for long-range detection, but sacrifices peripheral context near the ego vehicle. For example, with 1920 px, a 120 degree camera gives 16 px per degree and a 30 degree camera gives 64, so a car 100 m ahead is about 16.5 px wide versus about 66 px. No single lens does both jobs, so combining wide and narrow cameras resolves this tradeoff across both near-field and long-range zones.",
     "lectureReference": "Part 24: Camera Hardware Pipeline (Lens to Model Input)",
     "eli5": "Binoculars show far things clearly but a tiny circle of the world. Your bare eyes see a wide scene but with less detail far away. Using both gives you each strength.",
     "studyGuideFile": "guides/cmpe249/topics/24-camera-hardware-pipeline.md"
@@ -7437,7 +7437,7 @@
     "type": "sa",
     "question": "Explain how motion blur and rolling shutter act as a safety issue in autonomous vehicle perception, even when the detection model itself has high benchmark accuracy.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "Motion blur smears moving edges over a nonzero exposure window, while rolling shutter reads out CMOS rows sequentially so fast-moving objects skew across the frame. Because both artifacts occur during sensor capture upstream of the neural network, they systematically shift apparent bounding-box boundaries and centers across frames, corrupting frame-to-frame velocity estimates and potentially misleading downstream prediction and collision-avoidance planners. A concrete case from the note: a car crossing at 15 m/s with a 20 ms readout moves 0.30 m between the top and bottom rows. The shift is systematic, not random noise, so averaging does not remove it. The common mistake is to trust a high benchmark score as proof of safe tracking.",
+    "answerText": "Motion blur smears moving edges over a nonzero exposure window, while rolling shutter reads out Complementary Metal-Oxide-Semiconductor (CMOS) rows sequentially so fast-moving objects skew across the frame. Because both artifacts occur during sensor capture upstream of the neural network, they systematically shift apparent bounding-box boundaries and centers across frames, corrupting frame-to-frame velocity estimates and potentially misleading downstream prediction and collision-avoidance planners. A concrete case from the note: a car crossing at 15 m/s with a 20 ms readout moves 0.30 m between the top and bottom rows. The shift is systematic, not random noise, so averaging does not remove it. The common mistake is to trust a high benchmark score as proof of safe tracking.",
     "lectureReference": "Part 24: Camera Hardware Pipeline (Lens to Model Input)",
     "studyGuideFile": "guides/cmpe249/topics/24-camera-hardware-pipeline.md"
   },
@@ -8128,10 +8128,10 @@
       "A": "Original AlexNet and VGG-16",
       "B": "RegNetY and EfficientNet",
       "C": "ResNet-18 and plain LeNet-5",
-      "D": "Selective Search and HOG-SVM pipelines"
+      "D": "Selective Search and HOG-support vector machine (SVM) pipelines"
     },
     "answer": "B",
-    "explanation": "RegNetY (RegNetX plus Squeeze-and-Excitation (SE)), EfficientNet, and Tesla's visual backbone are the SE users named in the note. The other families are not on that list. Selective Search and HOG-SVM are classical pipelines, not CNN backbones, so they have no channel blocks to add SE to. AlexNet, VGG-16, ResNet-18, and LeNet-5 are plain CNNs without SE gates, so pairing them with SE is the tempting error.",
+    "explanation": "RegNetY (RegNetX plus Squeeze-and-Excitation (SE)), EfficientNet, and Tesla's visual backbone are the SE users named in the note. The other families are not on that list. Selective Search and HOG-support vector machine (SVM) are classical pipelines, not CNN backbones, so they have no channel blocks to add SE to. AlexNet, VGG-16, ResNet-18, and LeNet-5 are plain CNNs without SE gates, so pairing them with SE is the tempting error.",
     "lectureReference": "Part 26: CNN Backbones: RegNet, Grouped Convolution, and Squeeze-and-Excitation",
     "studyGuideFile": "guides/cmpe249/topics/26-cnn-backbones-regnet-se.md"
   },
@@ -8696,7 +8696,7 @@
       "D": "$C_1 \\to \\text{Global Max Pool} \\to \\text{Single 4-number box vector}$"
     },
     "answer": "C",
-    "explanation": "A detector takes several backbone stages ($C_3$, $C_4$, $C_5$), fuses them in an Feature Pyramid Network (FPN), Path Aggregation Network (PANet), or Bidirectional Feature Pyramid Network (BiFPN) neck, and applies a dense or query head that emits many boxes. The pooled path with a fully connected layer is the classification pathway, which is the tempting wrong choice. A linear SVM on raw pixels and a global max pool from the earliest stage that outputs one box vector both lack the multi-scale fusion and the many-box output a modern detector needs.",
+    "explanation": "A detector takes several backbone stages ($C_3$, $C_4$, $C_5$), fuses them in an Feature Pyramid Network (FPN), Path Aggregation Network (PANet), or Bidirectional Feature Pyramid Network (BiFPN) neck, and applies a dense or query head that emits many boxes. The pooled path with a fully connected layer is the classification pathway, which is the tempting wrong choice. A linear support vector machine (SVM) on raw pixels and a global max pool from the earliest stage that outputs one box vector both lack the multi-scale fusion and the many-box output a modern detector needs.",
     "lectureReference": "Part 28: Classification vs. Detection, and the Detector Design Space",
     "studyGuideFile": "guides/cmpe249/topics/28-classification-vs-detection.md"
   },
@@ -8773,7 +8773,7 @@
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Eliminating all convolutional layers from the low-level image stem",
-      "B": "Replacing non-differentiable CMOS exposure control inside the camera hardware",
+      "B": "Replacing non-differentiable Complementary Metal-Oxide-Semiconductor (CMOS) exposure control inside the camera hardware",
       "C": "Compressing $C_5$ into a single whole-image classification vector via average pooling",
       "D": "Modeling global context and long-range relationships across the scene or multiple cameras"
     },
@@ -8823,12 +8823,12 @@
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "AdaptiveAvgPool2d, Flatten, and Softmax",
-      "B": "Region Proposal Network (RPN), region of interest (RoI) Pooling, and linear SVM",
+      "B": "Region Proposal Network (RPN), region of interest (RoI) Pooling, and linear support vector machine (SVM)",
       "C": "Feature Pyramid Network (FPN), Path Aggregation Network (PANet), and Bidirectional Feature Pyramid Network (BiFPN)",
       "D": "Selective Search, EdgeBoxes, and non-maximum suppression (NMS)"
     },
     "answer": "C",
-    "explanation": "Feature Pyramid Network (FPN), Path Aggregation Network (PANet), and Bidirectional Feature Pyramid Network (BiFPN) are the necks that fuse $C_3$, $C_4$, and $C_5$ before the head. The set with pooling, flatten, and softmax is the classification head, which is the tempting wrong choice. Region Proposal Network (RPN), region of interest (RoI) Pooling, and a linear SVM belong to the R-CNN family stages. Selective Search, EdgeBoxes, and non-maximum suppression (NMS) are proposal or post-processing steps, none of which fuse backbone scales.",
+    "explanation": "Feature Pyramid Network (FPN), Path Aggregation Network (PANet), and Bidirectional Feature Pyramid Network (BiFPN) are the necks that fuse $C_3$, $C_4$, and $C_5$ before the head. The set with pooling, flatten, and softmax is the classification head, which is the tempting wrong choice. Region Proposal Network (RPN), region of interest (RoI) Pooling, and a linear support vector machine (SVM) belong to the R-CNN family stages. Selective Search, EdgeBoxes, and non-maximum suppression (NMS) are proposal or post-processing steps, none of which fuse backbone scales.",
     "lectureReference": "Part 28: Classification vs. Detection, and the Detector Design Space",
     "studyGuideFile": "guides/cmpe249/topics/28-classification-vs-detection.md"
   },
@@ -8921,12 +8921,12 @@
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Dense spatial predictions (anchors/points) or learned queries",
-      "B": "Only binary SVM margin scores over warped pixel crops",
+      "B": "Only binary support vector machine (SVM) margin scores over warped pixel crops",
       "C": "Only global average pooling vectors, never spatial grids",
       "D": "Only fixed $1 \\times 1$ whole-image semantic labels"
     },
     "answer": "A",
-    "explanation": "After the neck, a detector can use dense per-cell predictions (anchor-based or anchor-free) or sparse learned queries in a Transformer decoder. The other choices describe classification-style outputs. Only global pooling vectors or whole-image labels discard the spatial grids that both detection output types depend on. Binary SVM margin scores over warped crops belong to the older R-CNN pipeline.",
+    "explanation": "After the neck, a detector can use dense per-cell predictions (anchor-based or anchor-free) or sparse learned queries in a Transformer decoder. The other choices describe classification-style outputs. Only global pooling vectors or whole-image labels discard the spatial grids that both detection output types depend on. Binary support vector machine (SVM) margin scores over warped crops belong to the older R-CNN pipeline.",
     "lectureReference": "Part 28: Classification vs. Detection, and the Detector Design Space",
     "studyGuideFile": "guides/cmpe249/topics/28-classification-vs-detection.md"
   },
@@ -9091,7 +9091,7 @@
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Both are end-to-end differentiable CNN modules trained with cross-entropy loss",
-      "B": "Both output final semantic class labels directly without needing an SVM or softmax head",
+      "B": "Both output final semantic class labels directly without needing an support vector machine (SVM) or softmax head",
       "C": "Both require pixel-level 3D light detection and ranging (LiDAR) ground truth to score 2D bounding boxes",
       "D": "Both are fixed algorithmic pre-filters using low-level image cues rather than trained classifiers"
     },
@@ -9107,12 +9107,12 @@
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "R-CNN runs a separate CNN forward pass on each of $\\approx 2{,}000$ proposals",
-      "B": "Binary linear SVMs require retraining from scratch on every test frame",
+      "B": "Binary linear support vector machines (SVMs) require retraining from scratch on every test frame",
       "C": "Bounding-box regression can only execute sequentially on single-core CPUs",
       "D": "Selective Search requires $40\\text{ s}$ on GPU for every single image"
     },
     "answer": "A",
-    "explanation": "R-CNN warps each of about $2{,}000$ proposals and runs a full CNN forward pass on each, so the same work repeats on heavily overlapping regions, and this slows both training and inference. The $40$ s figure in the note is the time for $2{,}000$ forward passes at an assumed $20\\text{ ms}$ each, not the Selective Search time, so the claim that Selective Search takes it is a mix-up. SVMs are trained once offline and are not retrained per test frame.",
+    "explanation": "R-CNN warps each of about $2{,}000$ proposals and runs a full CNN forward pass on each, so the same work repeats on heavily overlapping regions, and this slows both training and inference. The $40$ s figure in the note is the time for $2{,}000$ forward passes at an assumed $20\\text{ ms}$ each, not the Selective Search time, so the claim that Selective Search takes it is a mix-up. Support vector machines (SVMs) are trained once offline and are not retrained per test frame.",
     "lectureReference": "Part 29: Before and Beyond Sliding Windows: Region Proposals and R-CNN",
     "eli5": "It is like washing 2,000 overlapping plates in separate sink-fulls, when most of the dirt is in the same places.",
     "studyGuideFile": "guides/cmpe249/topics/29-sliding-windows-region-proposals.md"
@@ -9156,13 +9156,13 @@
     "question": "What stage do Selective Search proposals occupy inside the four-stage R-CNN pipeline?",
     "tier": "Tier 1 — High Probability",
     "options": {
-      "A": "They run after the final SVM stage to merge duplicate class predictions via non-maximum suppression (NMS)",
-      "B": "They replace the CNN backbone entirely so SVMs classify raw superpixels directly",
+      "A": "They run after the final support vector machine (SVM) stage to merge duplicate class predictions via non-maximum suppression (NMS)",
+      "B": "They replace the CNN backbone entirely so support vector machines (SVMs) classify raw superpixels directly",
       "C": "They refine the final bounding-box coordinates after linear ridge regression finishes",
       "D": "They serve as Stage 2, supplying $\\approx 2{,}000$ candidate crops for the CNN"
     },
     "answer": "D",
-    "explanation": "Proposals are the second of R-CNN's four stages. Selective Search outputs about $2{,}000$ candidate boxes, which are warped and passed to the CNN. The claim that they run after the SVMs to suppress duplicates places them at the end instead of the start. The claim that they replace the CNN is wrong, since the CNN extracts features from each region. Refining final box coordinates is the job of the linear bounding-box regressor.",
+    "explanation": "Proposals are the second of R-CNN's four stages. Selective Search outputs about $2{,}000$ candidate boxes, which are warped and passed to the CNN. The claim that they run after the support vector machines (SVMs) to suppress duplicates places them at the end instead of the start. The claim that they replace the CNN is wrong, since the CNN extracts features from each region. Refining final box coordinates is the job of the linear bounding-box regressor.",
     "lectureReference": "Part 29: Before and Beyond Sliding Windows: Region Proposals and R-CNN",
     "studyGuideFile": "guides/cmpe249/topics/29-sliding-windows-region-proposals.md"
   },
@@ -9172,13 +9172,13 @@
     "question": "Why are R-CNN's training objectives described as disjoint or ad hoc?",
     "tier": "Tier 1 — High Probability",
     "options": {
-      "A": "R-CNN freezes CNN features and trains SVMs and box regressors in separate offline steps",
+      "A": "R-CNN freezes CNN features and trains support vector machines (SVMs) and box regressors in separate offline steps",
       "B": "R-CNN chooses a different random loss function on every test image at inference time",
-      "C": "R-CNN optimizes CNN weights, SVMs, and box regressors jointly under one single unified loss",
+      "C": "R-CNN optimizes CNN weights, support vector machines (SVMs), and box regressors jointly under one single unified loss",
       "D": "R-CNN trains without any ground-truth bounding boxes or class labels"
     },
     "answer": "A",
-    "explanation": "R-CNN trains the CNN first, freezes its features, and then trains per-class SVMs and box regressors separately. Because the pieces are optimized one at a time, no gradient from the final detection loss reaches the backbone. The claim of one unified loss is the opposite of the weakness. A new random loss at inference time is nonsense, and training without ground-truth boxes or labels is not described by the note.",
+    "explanation": "R-CNN trains the CNN first, freezes its features, and then trains per-class support vector machines (SVMs) and box regressors separately. Because the pieces are optimized one at a time, no gradient from the final detection loss reaches the backbone. The claim of one unified loss is the opposite of the weakness. A new random loss at inference time is nonsense, and training without ground-truth boxes or labels is not described by the note.",
     "lectureReference": "Part 29: Before and Beyond Sliding Windows: Region Proposals and R-CNN",
     "eli5": "A relay team where each runner practices alone and the team never trains the whole handoff together.",
     "studyGuideFile": "guides/cmpe249/topics/29-sliding-windows-region-proposals.md"
@@ -9202,16 +9202,16 @@
   {
     "num": 609,
     "type": "mcq",
-    "question": "If a region-proposal algorithm misses an object completely (zero proposals overlap the ground-truth box), how can R-CNN's downstream CNN and SVM recover it?",
+    "question": "If a region-proposal algorithm misses an object completely (zero proposals overlap the ground-truth box), how can R-CNN's downstream CNN and support vector machine (SVM) recover it?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
-      "A": "The SVM automatically generates new bounding boxes across uncovered image areas",
+      "A": "The support vector machine (SVM) automatically generates new bounding boxes across uncovered image areas",
       "B": "The bounding-box regressor expands unrelated background proposals to cover the whole image",
       "C": "They cannot recover it; proposal recall sets an upper bound on downstream detection recall",
       "D": "Warping proposals to $227 \\times 227$ automatically reveals objects outside the cropped region"
     },
     "answer": "C",
-    "explanation": "R-CNN only inspects proposed regions, so an object that no proposal overlaps is never seen, and proposal recall is an upper limit on detection recall. The SVM scores regions and does not generate boxes. The regressor can only shift and resize a box it already has, and it cannot turn unrelated background into a new detection. Warping crops a proposal to a fixed size, so it cannot reveal anything outside that crop.",
+    "explanation": "R-CNN only inspects proposed regions, so an object that no proposal overlaps is never seen, and proposal recall is an upper limit on detection recall. The support vector machine (SVM) scores regions and does not generate boxes. The regressor can only shift and resize a box it already has, and it cannot turn unrelated background into a new detection. Warping crops a proposal to a fixed size, so it cannot reveal anything outside that crop.",
     "lectureReference": "Part 29: Before and Beyond Sliding Windows: Region Proposals and R-CNN",
     "eli5": "If the search party never walks through a field, they cannot find anything lost in it, however sharp their eyes are.",
     "studyGuideFile": "guides/cmpe249/topics/29-sliding-windows-region-proposals.md"
@@ -9247,7 +9247,7 @@
     "type": "sa",
     "question": "List the four stages of the R-CNN pipeline in order and describe the input and output of each stage.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "(1) **Input image:** raw RGB frame; (2) **Region proposals:** Selective Search produces roughly $2{,}000$ class-agnostic candidate bounding boxes; (3) **Warp + CNN:** each proposal is cropped and warped to a fixed input size and passed independently through a CNN to extract a per-region feature vector; (4) **SVM + BBox regression:** per-class linear SVMs predict class scores and linear regressors output box-refinement coordinates for each proposed region.\n\nEach stage feeds the next, which is why the pipeline is modular and why the stages are trained separately. Warping to a fixed size exists because the CNN expects a fixed input shape. The $2{,}000$ independent CNN passes in stage 3 are the main cost. A common mistake is to treat the SVM stage as the one that finds boxes, when proposals come from stage 2.",
+    "answerText": "(1) **Input image:** raw RGB frame; (2) **Region proposals:** Selective Search produces roughly $2{,}000$ class-agnostic candidate bounding boxes; (3) **Warp + CNN:** each proposal is cropped and warped to a fixed input size and passed independently through a CNN to extract a per-region feature vector; (4) **Support vector machine (SVM) + BBox regression:** per-class linear SVMs predict class scores and linear regressors output box-refinement coordinates for each proposed region.\n\nEach stage feeds the next, which is why the pipeline is modular and why the stages are trained separately. Warping to a fixed size exists because the CNN expects a fixed input shape. The $2{,}000$ independent CNN passes in stage 3 are the main cost. A common mistake is to treat the support vector machine (SVM) stage as the one that finds boxes, when proposals come from stage 2.",
     "lectureReference": "Part 29: Before and Beyond Sliding Windows: Region Proposals and R-CNN",
     "eli5": "It is an assembly line: spot candidates, resize each one to fit the machine, read its features, then label it and nudge its outline.",
     "studyGuideFile": "guides/cmpe249/topics/29-sliding-windows-region-proposals.md"
@@ -9257,7 +9257,7 @@
     "type": "sa",
     "question": "Summarize R-CNN's main strengths and weaknesses, and explain how those weaknesses motivated Fast R-CNN and Faster R-CNN.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "R-CNN's strengths were strong detection accuracy from deep CNN features and clean modularity across stages. Its weaknesses were running $\\approx 2{,}000$ redundant CNN forward passes per image (causing slow training and inference) and training its CNN, SVMs, and regressors separately under disjoint (\"ad hoc\") objectives. These limitations motivated Fast R-CNN to share a single full-image CNN feature map with a unified differentiable loss, and Faster R-CNN to replace slow external proposals with a learned, shared-feature Region Proposal Network.\n\nThe redundancy is wasteful because proposals overlap heavily, so the same pixels are processed many times. The disjoint training is a problem because gradients from the final detection objective never reach the backbone. Each fix targets one weakness: shared features for the first, one unified loss for the second, and learned proposals for the slow external step.",
+    "answerText": "R-CNN's strengths were strong detection accuracy from deep CNN features and clean modularity across stages. Its weaknesses were running $\\approx 2{,}000$ redundant CNN forward passes per image (causing slow training and inference) and training its CNN, support vector machines (SVMs), and regressors separately under disjoint (\"ad hoc\") objectives. These limitations motivated Fast R-CNN to share a single full-image CNN feature map with a unified differentiable loss, and Faster R-CNN to replace slow external proposals with a learned, shared-feature Region Proposal Network.\n\nThe redundancy is wasteful because proposals overlap heavily, so the same pixels are processed many times. The disjoint training is a problem because gradients from the final detection objective never reach the backbone. Each fix targets one weakness: shared features for the first, one unified loss for the second, and learned proposals for the slow external step.",
     "lectureReference": "Part 29: Before and Beyond Sliding Windows: Region Proposals and R-CNN",
     "eli5": "R-CNN is like many cooks each chopping the same onions in their own kitchen. The later designs chop once and share the result.",
     "studyGuideFile": "guides/cmpe249/topics/29-sliding-windows-region-proposals.md"
@@ -9265,14 +9265,14 @@
   {
     "num": 614,
     "type": "tf",
-    "question": "R-CNN's dominant runtime bottleneck is the memory footprint of its linear SVM classifiers rather than its CNN forward passes.",
+    "question": "R-CNN's dominant runtime bottleneck is the memory footprint of its linear support vector machine (SVM) classifiers rather than its CNN forward passes.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
       "B": "False"
     },
     "answer": "B",
-    "explanation": "The bottleneck is the CNN, not the SVMs. R-CNN runs a full forward pass on each of about $2{,}000$ proposals, which is about $40$ of $42$ seconds in the note's example, or roughly $95\\%$ of runtime. Scoring cached feature vectors with linear SVMs is cheap by comparison. The misconception is that the classifier is the heavy part, when the repeated feature extraction is.",
+    "explanation": "The bottleneck is the CNN, not the support vector machines (SVMs). R-CNN runs a full forward pass on each of about $2{,}000$ proposals, which is about $40$ of $42$ seconds in the note's example, or roughly $95\\%$ of runtime. Scoring cached feature vectors with linear SVMs is cheap by comparison. The misconception is that the classifier is the heavy part, when the repeated feature extraction is.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "eli5": "In a bakery, the slow part is baking 2,000 loaves one at a time, not writing the price tags.",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
@@ -9287,7 +9287,7 @@
       "B": "False"
     },
     "answer": "A",
-    "explanation": "These are the weaknesses the note lists. About $2{,}000$ redundant CNN passes slow both training and inference, and the CNN, SVMs, and regressors are trained in separate steps with disjoint objectives. Because features are cached and frozen, the detection losses cannot send gradients into the backbone. Each of these problems was a target for the next detectors in the family.",
+    "explanation": "These are the weaknesses the note lists. About $2{,}000$ redundant CNN passes slow both training and inference, and the CNN, support vector machines (SVMs), and regressors are trained in separate steps with disjoint objectives. Because features are cached and frozen, the detection losses cannot send gradients into the backbone. Each of these problems was a target for the next detectors in the family.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
@@ -9301,21 +9301,21 @@
       "B": "False"
     },
     "answer": "B",
-    "explanation": "R-CNN's last stage produces class scores from SVMs and four continuous adjustments that refine a rectangular box, and it has no mask output. The statement mixes up detection with segmentation. Pixel-accurate instance masks are a different task that a later model added on top of the two-stage idea.",
+    "explanation": "R-CNN's last stage produces class scores from support vector machines (SVMs) and four continuous adjustments that refine a rectangular box, and it has no mask output. The statement mixes up detection with segmentation. Pixel-accurate instance masks are a different task that a later model added on top of the two-stage idea.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
   {
     "num": 617,
     "type": "tf",
-    "question": "Because R-CNN caches frozen CNN features to disk before training its SVMs and regressors offline, classification and regression losses cannot backpropagate into the CNN backbone.",
+    "question": "Because R-CNN caches frozen CNN features to disk before training its support vector machines (SVMs) and regressors offline, classification and regression losses cannot backpropagate into the CNN backbone.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
       "B": "False"
     },
     "answer": "A",
-    "explanation": "Backpropagation needs a continuous path from the loss to the weights. R-CNN extracts CNN features once, stores them as frozen vectors, and fits the SVMs and regressors afterwards in separate offline steps, so the path to the CNN weights is cut. The non-differentiable Selective Search is a second break. Joint training needs the heads to sit on a shared, differentiable feature map.",
+    "explanation": "Backpropagation needs a continuous path from the loss to the weights. R-CNN extracts CNN features once, stores them as frozen vectors, and fits the support vector machines (SVMs) and regressors afterwards in separate offline steps, so the path to the CNN weights is cut. The non-differentiable Selective Search is a second break. Joint training needs the heads to sit on a shared, differentiable feature map.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "eli5": "If a student's notes are photocopied and locked away before the quiz, the quiz score can't help the student improve how they take notes.",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
@@ -9326,13 +9326,13 @@
     "question": "Which sequence lists the four stages of the original R-CNN pipeline in exact order?",
     "tier": "Tier 3 — Low Probability",
     "options": {
-      "A": "Input image, $\\approx 2{,}000$ proposals, warp + CNN per region, SVM + box regression",
+      "A": "Input image, $\\approx 2{,}000$ proposals, warp + CNN per region, support vector machine (SVM) + box regression",
       "B": "Input image, shared CNN feature map, Region Proposal Network, region of interest (RoI) Pooling + softmax head",
       "C": "Input image, multi-scale Feature Pyramid Network (FPN) neck, dense anchor grid, non-maximum suppression",
       "D": "Input image, global average pooling, linear class logits, pixel-wise upsampling mask"
     },
     "answer": "A",
-    "explanation": "R-CNN's order is propose, extract, classify, and refine. It starts with the image, produces about $2{,}000$ proposals, warps each one and runs a CNN, and then applies SVMs and box regression. The sequence with a shared feature map and a Region Proposal Network describes Faster R-CNN, which is the tempting mix-up because it is also two-stage. The Feature Pyramid Network (FPN) with dense anchors describes a one-stage detector, and the pooling with an upsampling mask describes classification and segmentation.",
+    "explanation": "R-CNN's order is propose, extract, classify, and refine. It starts with the image, produces about $2{,}000$ proposals, warps each one and runs a CNN, and then applies support vector machines (SVMs) and box regression. The sequence with a shared feature map and a Region Proposal Network describes Faster R-CNN, which is the tempting mix-up because it is also two-stage. The Feature Pyramid Network (FPN) with dense anchors describes a one-stage detector, and the pooling with an upsampling mask describes classification and segmentation.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
@@ -9344,11 +9344,11 @@
     "options": {
       "A": "Cached $4{,}096$-dimensional fully connected feature vectors",
       "B": "The raw input image prior to any CNN processing",
-      "C": "Binary class confidence scores from the linear SVMs",
+      "C": "Binary class confidence scores from the linear support vector machines (SVMs)",
       "D": "Refined bounding-box offsets from ridge regression"
     },
     "answer": "B",
-    "explanation": "Selective Search runs first, on the raw image, using low-level cues such as superpixel similarity. The CNN has not run yet, so no CNN features exist for it to use. The cached feature vectors, SVM scores, and ridge-regression offsets are all outputs of later stages, so none can be an input to the proposal stage, which is the first thing the pipeline does.",
+    "explanation": "Selective Search runs first, on the raw image, using low-level cues such as superpixel similarity. The CNN has not run yet, so no CNN features exist for it to use. The cached feature vectors, support vector machine (SVM) scores, and ridge-regression offsets are all outputs of later stages, so none can be an input to the proposal stage, which is the first thing the pipeline does.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
@@ -9374,13 +9374,13 @@
     "question": "What occurs during the third stage of R-CNN?",
     "tier": "Tier 3 — Low Probability",
     "options": {
-      "A": "Linear SVMs classify raw pixel intensities without any neural network",
+      "A": "Linear support vector machines (SVMs) classify raw pixel intensities without any neural network",
       "B": "Anchor boxes are generated densely across an Feature Pyramid Network (FPN) pyramid",
       "C": "Duplicate boxes are discarded with greedy non-maximum suppression",
       "D": "Each proposal is warped to fixed size and run through a CNN independently"
     },
     "answer": "D",
-    "explanation": "In this stage each proposal is cropped, warped to a fixed size, and passed independently through the CNN, which yields a $4{,}096$-dimensional vector per region. The claim that SVMs work on raw pixels skips the CNN features. Dense anchor generation across an Feature Pyramid Network (FPN) pyramid belongs to one-stage detectors, and discarding duplicate boxes with non-maximum suppression is a post-processing step applied after scoring.",
+    "explanation": "In this stage each proposal is cropped, warped to a fixed size, and passed independently through the CNN, which yields a $4{,}096$-dimensional vector per region. The claim that support vector machines (SVMs) work on raw pixels skips the CNN features. Dense anchor generation across an Feature Pyramid Network (FPN) pyramid belongs to one-stage detectors, and discarding duplicate boxes with non-maximum suppression is a post-processing step applied after scoring.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
@@ -9390,13 +9390,13 @@
     "question": "What happens in the fourth stage of R-CNN using the extracted per-region feature vectors?",
     "tier": "Tier 3 — Low Probability",
     "options": {
-      "A": "Per-class binary SVMs score each region's class and linear ridge regressors refine its bounding-box coordinates",
+      "A": "Per-class binary support vector machines (SVMs) score each region's class and linear ridge regressors refine its bounding-box coordinates",
       "B": "Selective Search re-merges superpixels using the CNN features to create new proposals",
-      "C": "Backpropagation updates the CNN backbone weights jointly with the SVM hinge loss",
+      "C": "Backpropagation updates the CNN backbone weights jointly with the support vector machine (SVM) hinge loss",
       "D": "Each proposal is resized back to its original aspect ratio before pixel-wise segmentation"
     },
     "answer": "A",
-    "explanation": "The last stage takes each cached feature vector and scores it with per-class binary SVMs, while linear ridge regressors predict four coordinate refinements. The claim of joint backpropagation with an SVM hinge loss is the opposite of what happens, because the features are frozen. Re-merging superpixels with CNN features would mean Selective Search uses the CNN, which it does not. Pixel-wise segmentation is not part of R-CNN.",
+    "explanation": "The last stage takes each cached feature vector and scores it with per-class binary support vector machines (SVMs), while linear ridge regressors predict four coordinate refinements. The claim of joint backpropagation with an SVM hinge loss is the opposite of what happens, because the features are frozen. Re-merging superpixels with CNN features would mean Selective Search uses the CNN, which it does not. Pixel-wise segmentation is not part of R-CNN.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
@@ -9406,13 +9406,13 @@
     "question": "What is the single dominant computational bottleneck in the original R-CNN architecture?",
     "tier": "Tier 1 — High Probability",
     "options": {
-      "A": "Computing linear dot products inside the binary class SVMs",
+      "A": "Computing linear dot products inside the binary class support vector machines (SVMs)",
       "B": "Running a full CNN pass separately on each of $\\approx 2{,}000$ proposals",
       "C": "Generating four continuous box-regression offsets per proposal",
       "D": "Loading RGB image pixels from disk into CPU memory"
     },
     "answer": "B",
-    "explanation": "A full CNN pass on each of about $2{,}000$ proposals takes about $40$ s of a $42$ s frame in the note's example, or roughly $95\\%$. SVM dot products and the four box offsets are cheap operations on a cached vector. Loading pixels from disk is a one-time cost per image. The tempting wrong choice is the classifier, because it is the part people think of as the model, but the repeated feature extraction is the real cost.",
+    "explanation": "A full CNN pass on each of about $2{,}000$ proposals takes about $40$ s of a $42$ s frame in the note's example, or roughly $95\\%$. Support vector machine (SVM) dot products and the four box offsets are cheap operations on a cached vector. Loading pixels from disk is a one-time cost per image. The tempting wrong choice is the classifier, because it is the part people think of as the model, but the repeated feature extraction is the real cost.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "eli5": "Reheating 2,000 plates one at a time in a microwave takes far longer than reading the menu.",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
@@ -9423,13 +9423,13 @@
     "question": "Suppose Selective Search were replaced by a much faster proposal method that still returns about $2{,}000$ boxes per image. Why would R-CNN still be far from real time?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
-      "A": "The SVMs must be retrained on every frame, which dominates the latency",
+      "A": "The support vector machines (SVMs) must be retrained on every frame, which dominates the latency",
       "B": "Warping each proposal to a fixed size takes longer than the CNN itself",
       "C": "The CNN still runs once per proposal on heavily overlapping regions, and that repeated pass is the dominant cost",
       "D": "Bounding-box regression must be run sequentially on a single CPU core, which dominates the latency"
     },
     "answer": "C",
-    "explanation": "The CNN still runs once per proposal, and heavily overlapping regions mean the same pixels are processed again and again, so this repeated pass dominates. With the note's numbers, the CNN takes $40$ s of $42$ s, so a faster proposal stage saves only a small slice. The SVMs are trained offline and are not retrained per frame. Warping and CPU regression are small steps compared with $2{,}000$ CNN passes.",
+    "explanation": "The CNN still runs once per proposal, and heavily overlapping regions mean the same pixels are processed again and again, so this repeated pass dominates. With the note's numbers, the CNN takes $40$ s of $42$ s, so a faster proposal stage saves only a small slice. The support vector machines (SVMs) are trained offline and are not retrained per frame. Warping and CPU regression are small steps compared with $2{,}000$ CNN passes.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
@@ -9461,14 +9461,14 @@
       "D": "A binary pixel segmentation mask matching the warped $227 \\times 227$ crop"
     },
     "answer": "A",
-    "explanation": "The regressor predicts four continuous adjustments $(\\Delta x, \\Delta y, \\Delta w, \\Delta h) $ that tighten the proposal around the object. A one-hot category vector is a classification output, which belongs to the SVMs. A single overlap probability is a score and not a geometry refinement. A pixel mask is a segmentation output, and R-CNN does not produce masks.",
+    "explanation": "The regressor predicts four continuous adjustments $(\\Delta x, \\Delta y, \\Delta w, \\Delta h) $ that tighten the proposal around the object. A one-hot category vector is a classification output, which belongs to the support vector machines (SVMs). A single overlap probability is a score and not a geometry refinement. A pixel mask is a segmentation output, and R-CNN does not produce masks.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
   {
     "num": 627,
     "type": "mcq",
-    "question": "How does bounding-box regression fundamentally differ from SVM classification in R-CNN?",
+    "question": "How does bounding-box regression fundamentally differ from support vector machine (SVM) classification in R-CNN?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Regression runs before the CNN on raw pixels, whereas classification runs after the CNN",
@@ -9489,12 +9489,12 @@
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Warping removes background clutter so only foreground pixels enter AlexNet",
-      "B": "Warping converts RGB images into single-channel edge maps required by SVMs",
+      "B": "Warping converts RGB images into single-channel edge maps required by support vector machines (SVMs)",
       "C": "Proposals vary in size, while AlexNet's FC layers require fixed spatial input",
       "D": "Warping reduces $2{,}000$ proposals down to one single composite image per frame"
     },
     "answer": "C",
-    "explanation": "Proposals come in arbitrary widths, heights, and aspect ratios, while AlexNet's fully connected layers require a fixed spatial input, so each crop is warped to $227 \\times 227$. Warping does not remove clutter, since it resizes the whole crop, background included. It does not convert RGB to edge maps for SVMs, and it does not merge $2{,}000$ proposals into one image, since each one still gets its own pass.",
+    "explanation": "Proposals come in arbitrary widths, heights, and aspect ratios, while AlexNet's fully connected layers require a fixed spatial input, so each crop is warped to $227 \\times 227$. Warping does not remove clutter, since it resizes the whole crop, background included. It does not convert RGB to edge maps for support vector machines (SVMs), and it does not merge $2{,}000$ proposals into one image, since each one still gets its own pass.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "eli5": "Every package has to be squeezed into the same size box to fit on the conveyor belt.",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
@@ -9507,18 +9507,18 @@
     "options": {
       "A": "AlexNet evaluates the exact same bounding box $2{,}000$ times with random noise added",
       "B": "Selective Search runs inside every convolutional layer of AlexNet during the forward pass",
-      "C": "Each SVM re-runs AlexNet from scratch for every object class in the dataset",
+      "C": "Each support vector machine (SVM) re-runs AlexNet from scratch for every object class in the dataset",
       "D": "Overlapping proposals force the CNN to recompute features on the same pixels repeatedly"
     },
     "answer": "D",
-    "explanation": "Proposals overlap heavily, so many of them cover the same car or pedestrian pixels, and the CNN recomputes early convolutions on those pixels for each crop. That repeated work is the redundancy. The claims about random noise and about Selective Search running inside AlexNet's layers do not describe the pipeline. The SVMs work on cached feature vectors and do not re-run the CNN for each class.",
+    "explanation": "Proposals overlap heavily, so many of them cover the same car or pedestrian pixels, and the CNN recomputes early convolutions on those pixels for each crop. That repeated work is the redundancy. The claims about random noise and about Selective Search running inside AlexNet's layers do not describe the pipeline. The support vector machines (SVMs) work on cached feature vectors and do not re-run the CNN for each class.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
   {
     "num": 630,
     "type": "mcq",
-    "question": "How do the outputs of Stage 3 (Warp + CNN) and Stage 4 (SVM + BBox Regression) differ?",
+    "question": "How do the outputs of Stage 3 (Warp + CNN) and Stage 4 (support vector machine (SVM) + BBox Regression) differ?",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Stage 3 outputs CNN feature vectors; Stage 4 outputs classes and refined boxes",
@@ -9527,7 +9527,7 @@
       "D": "Stage 3 outputs binary class labels; Stage 4 outputs $4{,}096$-d feature maps"
     },
     "answer": "A",
-    "explanation": "The warp and CNN stage turns each crop into a $4{,}096$-dimensional feature vector, and the next stage consumes those vectors to produce class scores and refined boxes. The claim that both stages output warped crops mistakes inputs for outputs. The claim that the first produces refined boxes and the second produces proposals reverses the pipeline order. The claim that the CNN stage outputs binary labels gives it the SVMs' job.",
+    "explanation": "The warp and CNN stage turns each crop into a $4{,}096$-dimensional feature vector, and the next stage consumes those vectors to produce class scores and refined boxes. The claim that both stages output warped crops mistakes inputs for outputs. The claim that the first produces refined boxes and the second produces proposals reverses the pipeline order. The claim that the CNN stage outputs binary labels gives it the support vector machines (SVMs)' job.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
@@ -9538,12 +9538,12 @@
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Latency grows with the number of proposals, because every pass is repeated on a separate crop with no shared computation",
-      "B": "Each pass gets slower as more proposals are processed, because the SVMs share the same weights",
+      "B": "Each pass gets slower as more proposals are processed, because the support vector machines (SVMs) share the same weights",
       "C": "A single AlexNet pass is always slow on any hardware, so the number of proposals does not matter",
       "D": "The warp step makes each crop larger than the full image, so every pass costs more than a full-image pass"
     },
     "answer": "A",
-    "explanation": "Total time is the single-pass time times the number of proposals, and nothing is shared between overlapping crops. In the note's example, $0.02$ s times $2{,}000$ is $40$ s. The claim that passes get slower because the SVMs share weights makes no sense, since the SVMs run after the CNN. The claim that one pass is always slow ignores that each pass is only about $20$ ms. The warp does not enlarge a crop beyond the full image.",
+    "explanation": "Total time is the single-pass time times the number of proposals, and nothing is shared between overlapping crops. In the note's example, $0.02$ s times $2{,}000$ is $40$ s. The claim that passes get slower because the support vector machines (SVMs) share weights makes no sense, since the SVMs run after the CNN. The claim that one pass is always slow ignores that each pass is only about $20$ ms. The warp does not enlarge a crop beyond the full image.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "eli5": "A single short errand is quick, but 2,000 separate trips to the same shop add up to a whole day.",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
@@ -9560,7 +9560,7 @@
       "D": "Unsupervised k-means clustering loss over superpixel color histograms"
     },
     "answer": "C",
-    "explanation": "The regressor is a linear ridge regression, which minimizes squared L2 error between predicted and target offsets plus a penalty on the weights. A hinge loss is the margin objective for the SVM classifiers, which is the tempting mix-up since both heads sit on the same features. Softmax cross-entropy over classes is the later Fast R-CNN classification head. K-means is unsupervised and does not fit offsets.",
+    "explanation": "The regressor is a linear ridge regression, which minimizes squared L2 error between predicted and target offsets plus a penalty on the weights. A hinge loss is the margin objective for the support vector machine (SVM) classifiers, which is the tempting mix-up since both heads sit on the same features. Softmax cross-entropy over classes is the later Fast R-CNN classification head. K-means is unsupervised and does not fit offsets.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
   },
@@ -9586,13 +9586,13 @@
     "question": "What change to Stage 4 is necessary to let detection losses backpropagate into R-CNN's CNN backbone?",
     "tier": "Tier 1 — High Probability",
     "options": {
-      "A": "Replacing offline SVMs and regressors with joint differentiable detection heads",
+      "A": "Replacing offline support vector machines (SVMs) and regressors with joint differentiable detection heads",
       "B": "Warping proposals to $512 \\times 512$ instead of $227 \\times 227$ before caching features to disk",
       "C": "Increasing Selective Search from $2{,}000$ proposals to $10{,}000$ proposals per image",
-      "D": "Running binary SVMs directly on raw RGB pixel crops without any CNN backbone"
+      "D": "Running binary support vector machines (SVMs) directly on raw RGB pixel crops without any CNN backbone"
     },
     "answer": "A",
-    "explanation": "End-to-end training needs gradients to reach the backbone, so the offline SVMs and separate regressors must be replaced by differentiable heads (softmax and Smooth L1) on a shared feature map. Warping to a larger size and still caching features keeps the frozen-feature break. More proposals add more redundant passes. Running SVMs on raw pixels with no CNN removes the learned features that made R-CNN accurate.",
+    "explanation": "End-to-end training needs gradients to reach the backbone, so the offline support vector machines (SVMs) and separate regressors must be replaced by differentiable heads (softmax and Smooth L1) on a shared feature map. Warping to a larger size and still caching features keeps the frozen-feature break. More proposals add more redundant passes. Running SVMs on raw pixels with no CNN removes the learned features that made R-CNN accurate.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "eli5": "To let a coach's feedback improve a player, the coach and the player have to train together, not on separate days with locked-away tapes.",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
@@ -9618,7 +9618,7 @@
     "type": "sa",
     "question": "List the four stages of the original R-CNN pipeline in exact order and explain what occurs at each stage.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "(1) **Input image:** a raw RGB frame enters the pipeline; (2) **Region proposals:** Selective Search runs on CPU to generate $\\approx 2{,}000$ class-agnostic candidate boxes; (3) **Warp + CNN:** each proposal is cropped, warped to fixed input dimensions (e.g., $227 \\times 227$), and run independently through a CNN to extract a $4{,}096$-d feature vector; (4) **SVM + BBox regression:** per-class linear SVMs score object categories and linear ridge regressors predict four continuous adjustments $(\\Delta x, \\Delta y, \\Delta w, \\Delta h)$ to refine each box.\n\nThe warp exists because the CNN's fully connected layers need a fixed input size. The stages are sequential and separate, so each one consumes the output of the one before. A common mistake is to think the SVM finds the boxes, when the proposals come from Selective Search and the regressor only adjusts them.",
+    "answerText": "(1) **Input image:** a raw RGB frame enters the pipeline; (2) **Region proposals:** Selective Search runs on CPU to generate $\\approx 2{,}000$ class-agnostic candidate boxes; (3) **Warp + CNN:** each proposal is cropped, warped to fixed input dimensions (e.g., $227 \\times 227$), and run independently through a CNN to extract a $4{,}096$-d feature vector; (4) **Support vector machine (SVM) + BBox regression:** per-class linear SVMs score object categories and linear ridge regressors predict four continuous adjustments $(\\Delta x, \\Delta y, \\Delta w, \\Delta h)$ to refine each box.\n\nThe warp exists because the CNN's fully connected layers need a fixed input size. The stages are sequential and separate, so each one consumes the output of the one before. A common mistake is to think the support vector machine (SVM) finds the boxes, when the proposals come from Selective Search and the regressor only adjusts them.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "eli5": "It is a mail room. Spot parcels, repack each into a standard box, read its label, then sort it and fix its address slightly.",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
@@ -9628,7 +9628,7 @@
     "type": "sa",
     "question": "Explain R-CNN's primary computational bottleneck quantitatively and state why R-CNN cannot be trained end-to-end.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "R-CNN executes an independent CNN forward pass on each of $\\approx 2{,}000$ heavily overlapping proposals; at $0.02\\text{ s}$ per pass, CNN extraction takes $40\\text{ s}$ out of a $\\approx 42\\text{ s}$ frame ($\\approx 95\\%$ of total runtime), redundantly recomputing features on the same pixels. It cannot train end-to-end because Selective Search is non-differentiable and CNN features are cached and frozen offline before separate SVM and ridge-regressor training, blocking gradient flow back into the CNN backbone.\n\nThe $42$ s total is $1.5$ s of proposals, $40$ s of CNN, and $0.5$ s of post-processing. Because only the CNN term scales with the proposal count, a faster proposal stage cannot fix it. Sharing one full-image feature map and using differentiable heads removes both problems.",
+    "answerText": "R-CNN executes an independent CNN forward pass on each of $\\approx 2{,}000$ heavily overlapping proposals; at $0.02\\text{ s}$ per pass, CNN extraction takes $40\\text{ s}$ out of a $\\approx 42\\text{ s}$ frame ($\\approx 95\\%$ of total runtime), redundantly recomputing features on the same pixels. It cannot train end-to-end because Selective Search is non-differentiable and CNN features are cached and frozen offline before separate support vector machine (SVM) and ridge-regressor training, blocking gradient flow back into the CNN backbone.\n\nThe $42$ s total is $1.5$ s of proposals, $40$ s of CNN, and $0.5$ s of post-processing. Because only the CNN term scales with the proposal count, a faster proposal stage cannot fix it. Sharing one full-image feature map and using differentiable heads removes both problems.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "eli5": "It is like repainting the same wall 2,000 times in slightly different spots, with the painters never hearing how the final room looked.",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
@@ -9636,9 +9636,9 @@
   {
     "num": 638,
     "type": "sa",
-    "question": "What does R-CNN's bounding-box regression stage output, what loss trains it, and how does it contrast with the SVM classification stage?",
+    "question": "What does R-CNN's bounding-box regression stage output, what loss trains it, and how does it contrast with the support vector machine (SVM) classification stage?",
     "tier": "Tier 1 — High Probability",
-    "answerText": "The bounding-box regressor predicts four continuous real-valued adjustments $(\\Delta x, \\Delta y, \\Delta w, \\Delta h)$ that refine a proposal's position and size $(x_0, y_0, w, h)$, trained with regularized squared L2 loss ($L_{\\text{reg}} = \\lVert t - r \\rVert_2^2 + \\lambda \\lVert w \\rVert_2^2 $). Whereas the SVM classification branch maps region features to discrete categorical class labels, the regression branch outputs continuous geometric numbers.\n\nBoth heads read the same cached $4{,}096$-d CNN feature, but they answer different questions. The SVM says what the region is, and the regressor says how to shift and resize the box so it fits the object better. The ridge term $\\lambda \\lVert w \\rVert_2^2$ penalizes large weights. A common mistake is to treat regression as another classification.",
+    "answerText": "The bounding-box regressor predicts four continuous real-valued adjustments $(\\Delta x, \\Delta y, \\Delta w, \\Delta h)$ that refine a proposal's position and size $(x_0, y_0, w, h)$, trained with regularized squared L2 loss ($L_{\\text{reg}} = \\lVert t - r \\rVert_2^2 + \\lambda \\lVert w \\rVert_2^2 $). Whereas the support vector machine (SVM) classification branch maps region features to discrete categorical class labels, the regression branch outputs continuous geometric numbers.\n\nBoth heads read the same cached $4{,}096$-d CNN feature, but they answer different questions. The support vector machine (SVM) says what the region is, and the regressor says how to shift and resize the box so it fits the object better. The ridge term $\\lambda \\lVert w \\rVert_2^2$ penalizes large weights. A common mistake is to treat regression as another classification.",
     "lectureReference": "Part 30: R-CNN Pipeline (2014) and Its Bottleneck",
     "eli5": "One helper tells you whether a picture frame holds a cat or a dog. The other tells you how many inches to slide the frame left or right.",
     "studyGuideFile": "guides/cmpe249/topics/30-rcnn-pipeline.md"
@@ -9682,7 +9682,7 @@
       "B": "False"
     },
     "answer": "A",
-    "explanation": "Fast R-CNN adds a log-loss classification term and a Smooth L1 box term into one multi-task loss, and the network is trained jointly. Because region of interest (RoI) Pooling and the sibling heads are differentiable, gradients from both terms flow into the shared backbone. R-CNN instead fit SVMs and ridge regressors offline on frozen features.",
+    "explanation": "Fast R-CNN adds a log-loss classification term and a Smooth L1 box term into one multi-task loss, and the network is trained jointly. Because region of interest (RoI) Pooling and the sibling heads are differentiable, gradients from both terms flow into the shared backbone. R-CNN instead fit support vector machines (SVMs) and ridge regressors offline on frozen features.",
     "lectureReference": "Part 31: Fast R-CNN: Sharing Computation",
     "studyGuideFile": "guides/cmpe249/topics/31-fast-rcnn.md"
   },
@@ -9725,11 +9725,11 @@
     "options": {
       "A": "Independent CNN passes run separately on each $227 \\times 227$ warped proposal",
       "B": "A single convolutional feature map computed once over the entire input image",
-      "C": "Intermediate weight vectors stored inside offline per-class binary SVMs",
+      "C": "Intermediate weight vectors stored inside offline per-class binary support vector machines (SVMs)",
       "D": "Raw RGB pixel crops passed directly into fully connected layers without convolutions"
     },
     "answer": "B",
-    "explanation": "The features come from one convolutional feature map computed once over the whole image, and each proposal is projected onto it. Independent passes on warped crops are R-CNN's approach, which is the tempting wrong choice and exactly what is eliminated. Weight vectors of SVMs are not image features. Feeding raw pixel crops into fully connected layers skips the convolutional features altogether.",
+    "explanation": "The features come from one convolutional feature map computed once over the whole image, and each proposal is projected onto it. Independent passes on warped crops are R-CNN's approach, which is the tempting wrong choice and exactly what is eliminated. Weight vectors of support vector machines (SVMs) are not image features. Feeding raw pixel crops into fully connected layers skips the convolutional features altogether.",
     "lectureReference": "Part 31: Fast R-CNN: Sharing Computation",
     "studyGuideFile": "guides/cmpe249/topics/31-fast-rcnn.md"
   },
@@ -9841,10 +9841,10 @@
       "A": "It optimizes the backbone, softmax classifier, and Smooth L1 box regressor jointly in a single training stage",
       "B": "It removes bounding-box regression altogether because Selective Search boxes need no refinement",
       "C": "It trains two completely separate CNN backbones, one for classification and one for box offsets",
-      "D": "It trains only the box regressor end-to-end while keeping offline binary SVMs for classification"
+      "D": "It trains only the box regressor end-to-end while keeping offline binary support vector machines (SVMs) for classification"
     },
     "answer": "A",
-    "explanation": "The backbone, the softmax classifier, and the Smooth L1 regressor are trained together under one multi-task loss, instead of R-CNN's separate offline steps. The claim of removing box regression is false, since Selective Search boxes are rough and the regressor refines them. Two separate backbones would still be disjoint. Keeping offline SVMs for classification retains the very ad hoc step that Fast R-CNN replaces with a softmax head.",
+    "explanation": "The backbone, the softmax classifier, and the Smooth L1 regressor are trained together under one multi-task loss, instead of R-CNN's separate offline steps. The claim of removing box regression is false, since Selective Search boxes are rough and the regressor refines them. Two separate backbones would still be disjoint. Keeping offline support vector machines (SVMs) for classification retains the very ad hoc step that Fast R-CNN replaces with a softmax head.",
     "lectureReference": "Part 31: Fast R-CNN: Sharing Computation",
     "studyGuideFile": "guides/cmpe249/topics/31-fast-rcnn.md"
   },
@@ -9871,12 +9871,12 @@
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Fast R-CNN kept $2{,}000$ separate CNN passes per frame and added a learned Region Proposal Network (RPN) to generate proposals",
-      "B": "Fast R-CNN eliminated Selective Search completely while keeping offline binary SVMs frozen on disk",
+      "B": "Fast R-CNN eliminated Selective Search completely while keeping offline binary support vector machines (SVMs) frozen on disk",
       "C": "Fast R-CNN shared one CNN pass and unified loss, leaving external proposals for Faster R-CNN",
       "D": "Fast R-CNN is a single-stage dense anchor detector with no region-proposal step or region of interest (RoI) Pooling"
     },
     "answer": "C",
-    "explanation": "Fast R-CNN sits between the two. It shares one CNN pass and unifies the loss, but it still takes external Selective Search proposals, which Faster R-CNN later replaces with a learned network. The claim of keeping $2{,}000$ passes and adding an Region Proposal Network (RPN) mixes up the two models. The claim of removing Selective Search while keeping offline SVMs mixes features from different models. A single-stage anchor detector without region of interest (RoI) Pooling is a different family.",
+    "explanation": "Fast R-CNN sits between the two. It shares one CNN pass and unifies the loss, but it still takes external Selective Search proposals, which Faster R-CNN later replaces with a learned network. The claim of keeping $2{,}000$ passes and adding an Region Proposal Network (RPN) mixes up the two models. The claim of removing Selective Search while keeping offline support vector machines (SVMs) mixes features from different models. A single-stage anchor detector without region of interest (RoI) Pooling is a different family.",
     "lectureReference": "Part 31: Fast R-CNN: Sharing Computation",
     "eli5": "A relay race has stages. Fast R-CNN fixes the first runner and the baton handoff, but still waits for the slow starter to arrive.",
     "studyGuideFile": "guides/cmpe249/topics/31-fast-rcnn.md"
@@ -10456,11 +10456,11 @@
     "options": {
       "A": "Decoupled, anchor-free heads using distributional box regression (DFL) and dynamic assignment (TAL)",
       "B": "Coupled, anchor-based heads relying on k-means anchor clustering and objectness scores",
-      "C": "Non-learned Selective Search region proposals followed by linear SVMs",
+      "C": "Non-learned Selective Search region proposals followed by linear support vector machines (SVMs)",
       "D": "Single-scale $7 \\times 7$ grids restricted to one object per cell"
     },
     "answer": "A",
-    "explanation": "Newer YOLO heads separate classification from regression, drop hand-tuned anchors, and use distributional box regression (DFL) and dynamic assignment (TAL). The coupled anchor-based description with k-means anchors and objectness is the older design, and is the tempting wrong choice. Selective Search plus SVMs is R-CNN. A single-scale $7 \\times 7$ grid with one object per cell is closer to the very first YOLO and not YOLOv8 to YOLO11.",
+    "explanation": "Newer YOLO heads separate classification from regression, drop hand-tuned anchors, and use distributional box regression (DFL) and dynamic assignment (TAL). The coupled anchor-based description with k-means anchors and objectness is the older design, and is the tempting wrong choice. Selective Search plus support vector machines (SVMs) is R-CNN. A single-scale $7 \\times 7$ grid with one object per cell is closer to the very first YOLO and not YOLOv8 to YOLO11.",
     "lectureReference": "Part 33: Two-Stage vs. One-Stage Detectors",
     "studyGuideFile": "guides/cmpe249/topics/33-two-stage-vs-one-stage-detectors.md"
   },
@@ -15701,12 +15701,12 @@
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "Heatmap peak detection predicting object centers first, then regressing box size/attributes at peak locations",
-      "B": "Two-stage Selective Search region proposals classified by linear SVMs",
+      "B": "Two-stage Selective Search region proposals classified by linear support vector machines (SVMs)",
       "C": "Sliding-window HOG feature pyramids evaluated at $20$ fixed scales",
       "D": "Dense $3$-anchor-per-cell Region Proposal Network (RPN) heads with $0.7/0.3$ intersection over union (IoU) thresholds"
     },
     "answer": "A",
-    "explanation": "Center-heatmap detectors locate objects as local maxima on a Gaussian center heatmap and regress box extents directly at each detected peak without anchors. This is a different anchor-free family from the dense per-cell distance approach. The tempting wrong choices describe older methods: Selective Search with SVMs, sliding-window HOG pyramids, and an anchor-based Region Proposal Network (RPN). None of them is anchor-free.",
+    "explanation": "Center-heatmap detectors locate objects as local maxima on a Gaussian center heatmap and regress box extents directly at each detected peak without anchors. This is a different anchor-free family from the dense per-cell distance approach. The tempting wrong choices describe older methods: Selective Search with support vector machines (SVMs), sliding-window HOG pyramids, and an anchor-based Region Proposal Network (RPN). None of them is anchor-free.",
     "lectureReference": "Part 47: Anchor-Free Detection",
     "studyGuideFile": "guides/cmpe249/topics/47-anchor-free-detection.md"
   },
@@ -17587,10 +17587,10 @@
       "A": "Split the image into fixed-size patches, linearly embed them, prepend `[CLS]`, add position embeddings, and run a standard Transformer encoder",
       "B": "Run 3D convolutions across multi-frame video stacks and average-pool into a classifier",
       "C": "Scan raw pixels left-to-right through a bidirectional recurrent LSTM network",
-      "D": "Extract region proposals with Selective Search and classify each crop via an SVM"
+      "D": "Extract region proposals with Selective Search and classify each crop via an support vector machine (SVM)"
     },
     "answer": "A",
-    "explanation": "ViT cuts the image into fixed patches, embeds each one, prepends `[CLS]`, adds position embeddings, and runs a standard Transformer encoder. That is the reuse of the text Transformer on vision. The tempting alternative is the region-proposal route with Selective Search and an SVM, which is a CNN-era detection pipeline and has no patch tokens. A recurrent scan over pixels or 3D convolution over video stacks belong to other designs.",
+    "explanation": "ViT cuts the image into fixed patches, embeds each one, prepends `[CLS]`, adds position embeddings, and runs a standard Transformer encoder. That is the reuse of the text Transformer on vision. The tempting alternative is the region-proposal route with Selective Search and an support vector machine (SVM), which is a CNN-era detection pipeline and has no patch tokens. A recurrent scan over pixels or 3D convolution over video stacks belong to other designs.",
     "lectureReference": "Part 52: Vision Transformer (ViT)",
     "studyGuideFile": "guides/cmpe249/topics/52-vision-transformer-vit.md"
   },
@@ -29865,7 +29865,7 @@
       "A": "905 nm with InGaAs detectors",
       "B": "1550 nm with silicon avalanche photodiodes (APDs)",
       "C": "905 nm with silicon avalanche photodiode (APD), single-photon avalanche diode (SPAD), or silicon photomultiplier (SiPM) detectors",
-      "D": "1550 nm with CMOS-compatible silicon silicon photomultiplier (SiPM) arrays"
+      "D": "1550 nm with Complementary Metal-Oxide-Semiconductor (CMOS)-compatible silicon silicon photomultiplier (SiPM) arrays"
     },
     "answer": "C",
     "explanation": "905 nm near-infrared (NIR) pairs with the mature silicon ecosystem (avalanche photodiode (APD), single-photon avalanche diode (SPAD), silicon photomultiplier (SiPM)), while 1550 nm short-wave infrared (SWIR) needs InGaAs or coherent receivers. The pairing of 905 nm with InGaAs gets the usual match backwards, and the two pairings that put silicon at 1550 nm fail for the same reason, that silicon is not the detector for that wavelength.",
@@ -29884,7 +29884,7 @@
       "D": "905 nm with silicon detectors from a mature supply chain"
     },
     "answer": "D",
-    "explanation": "The deck says passenger-car advanced driver-assistance systems (ADAS) often prioritizes cost and manufacturability, which favors 905 nm with silicon detectors from a mature, CMOS-compatible supply chain. A 1550 nm coherent receiver buys range but at the price of detector and laser cost and integration complexity. Saying wavelength does not affect cost ignores the detector ecosystem. A spinning roof unit is a costly mechanical design.",
+    "explanation": "The deck says passenger-car advanced driver-assistance systems (ADAS) often prioritizes cost and manufacturability, which favors 905 nm with silicon detectors from a mature, Complementary Metal-Oxide-Semiconductor (CMOS)-compatible supply chain. A 1550 nm coherent receiver buys range but at the price of detector and laser cost and integration complexity. Saying wavelength does not affect cost ignores the detector ecosystem. A spinning roof unit is a costly mechanical design.",
     "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
     "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
     "focus": true
@@ -30105,7 +30105,7 @@
     "type": "sa",
     "question": "Compare 905 nm and 1550 nm light detection and ranging (LiDAR) in a table-style answer covering detector, eye-safety, cost, and best-fit application.",
     "tier": "Tier 1 — High Probability",
-    "answerText": "905 nm near-infrared (NIR) uses silicon avalanche photodiode (APD), single-photon avalanche diode (SPAD), or silicon photomultiplier (SiPM) detectors from a mature CMOS-compatible supply chain, so it is low cost and common in advanced driver-assistance systems (ADAS), but it has a lower maximum permissible exposure and more ambient sunlight sensitivity. 1550 nm short-wave infrared (SWIR) uses InGaAs or coherent receivers, allows higher eye-safe transmit power and long range, and is compatible with frequency-modulated continuous wave (FMCW), but detector and laser cost and integration complexity are higher. The deck's takeaway is that passenger-car ADAS favors cost and manufacturability (905 nm), while robotaxi and long-range highway systems may justify 1550 nm for range, redundancy, and velocity.\n\nThe two choices are linked by the detector. The wavelength decides which detector family works, and that family decides the cost. The eye-safety limit then decides how much power can be sent, which decides range. A common mistake is to call 1550 nm simply better, when it trades cost for range.",
+    "answerText": "905 nm near-infrared (NIR) uses silicon avalanche photodiode (APD), single-photon avalanche diode (SPAD), or silicon photomultiplier (SiPM) detectors from a mature Complementary Metal-Oxide-Semiconductor (CMOS)-compatible supply chain, so it is low cost and common in advanced driver-assistance systems (ADAS), but it has a lower maximum permissible exposure and more ambient sunlight sensitivity. 1550 nm short-wave infrared (SWIR) uses InGaAs or coherent receivers, allows higher eye-safe transmit power and long range, and is compatible with frequency-modulated continuous wave (FMCW), but detector and laser cost and integration complexity are higher. The deck's takeaway is that passenger-car ADAS favors cost and manufacturability (905 nm), while robotaxi and long-range highway systems may justify 1550 nm for range, redundancy, and velocity.\n\nThe two choices are linked by the detector. The wavelength decides which detector family works, and that family decides the cost. The eye-safety limit then decides how much power can be sent, which decides range. A common mistake is to call 1550 nm simply better, when it trades cost for range.",
     "lectureReference": "Part 90: LiDAR Time-of-Flight, Wavelength, and Receivers",
     "studyGuideFile": "guides/cmpe249/topics/90-lidar-time-of-flight-wavelength-and-receivers.md",
     "focus": true
