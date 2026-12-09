@@ -534,7 +534,6 @@ export default function App() {
           onStartMissed={handleStartMissed}
           onStartQuiz={handleStartQuiz}
           onStartExam={handleStartExam}
-          onOpenShortAnswers={() => setShowShortAnswers(true)}
           onBack={handleBackToCourses}
         />
       )}

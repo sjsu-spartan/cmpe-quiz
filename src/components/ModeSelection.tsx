@@ -16,7 +16,6 @@ interface ModeSelectionProps {
   onStartMissed?: (shouldShuffle: boolean, skipSA: boolean) => void;
   onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string, focus?: boolean, skipSA?: boolean) => void;
   onStartExam: (paper: ExamPaper) => void;
-  onOpenShortAnswers?: () => void;
   onBack: () => void;
 }
 
@@ -223,7 +222,6 @@ export function ModeSelection({
   onStartMissed,
   onStartQuiz,
   onStartExam,
-  onOpenShortAnswers,
   onBack,
 }: ModeSelectionProps) {
   const shuffle = prefs.shuffle;
@@ -690,19 +688,12 @@ export function ModeSelection({
                 </div>
               </label>
               {saCount > 0 && (
-                <>
-                  <label className="toggle-row">
-                    <span className="toggle-label-text">Skip short answers ({saCount})</span>
-                    <div className="toggle" onClick={() => setSkipSA((s) => !s)}>
-                      <div className={`toggle-knob ${skipSA ? 'on' : ''}`} />
-                    </div>
-                  </label>
-                  {onOpenShortAnswers && (
-                    <button type="button" className="sa-view-all-btn" onClick={onOpenShortAnswers}>
-                      📖 View All Short Answers ({saCount})
-                    </button>
-                  )}
-                </>
+                <label className="toggle-row">
+                  <span className="toggle-label-text">Skip short answers ({saCount})</span>
+                  <div className="toggle" onClick={() => setSkipSA((s) => !s)}>
+                    <div className={`toggle-knob ${skipSA ? 'on' : ''}`} />
+                  </div>
+                </label>
               )}
             </div>
           </div>
