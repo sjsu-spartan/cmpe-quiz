@@ -9,7 +9,7 @@ interface SyncModalProps {
   errorMsg: string | null;
   clientId: string;
   onSaveClientId: (id: string) => void;
-  onConnectDrive: () => void;
+  onConnectDrive: (overrideClientId?: string) => void;
   onDisconnectDrive: () => void;
   onSyncNow: () => void;
   state: PersistedAppState;
@@ -128,16 +128,20 @@ export function SyncModal({
               <button
                 type="button"
                 className="exam-weight-practice"
-                disabled={!draftId.trim()}
                 onClick={() => {
-                  if (draftId.trim() !== clientId) onSaveClientId(draftId);
-                  onConnectDrive();
+                  const trimmed = draftId.trim();
+                  if (trimmed !== clientId) onSaveClientId(trimmed);
+                  onConnectDrive(trimmed);
                 }}
               >
                 Sign in with Google Drive
               </button>
             )}
           </div>
+          <p className="type-filter-note">
+            Requires a Google OAuth 2.0 Web Client ID with authorized origin{' '}
+            <code>{window.location.origin}</code> and Drive API enabled.
+          </p>
         </div>
 
         <div className="sync-section sync-backup">

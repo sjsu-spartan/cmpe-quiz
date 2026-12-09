@@ -404,10 +404,10 @@ export default function App() {
     timer.elapsed,
   ]);
 
-  const handleSyncWithDrive = useCallback(async (interactive = true) => {
-    const cid = clientId || getStoredClientId(config?.googleClientId);
+  const handleSyncWithDrive = useCallback(async (interactive = true, overrideClientId?: string) => {
+    const cid = (overrideClientId ?? clientId).trim() || getStoredClientId(config?.googleClientId);
     if (!cid) {
-      setDriveError('Enter a Google OAuth Web Client ID first.');
+      setDriveError('Enter a Google OAuth Web Client ID above first.');
       return;
     }
     try {
@@ -613,7 +613,7 @@ export default function App() {
           errorMsg={driveError}
           clientId={clientId}
           onSaveClientId={handleSaveClientId}
-          onConnectDrive={() => void handleSyncWithDrive(true)}
+          onConnectDrive={(overrideId) => void handleSyncWithDrive(true, overrideId)}
           onDisconnectDrive={handleDisconnectDrive}
           onSyncNow={() => void handleSyncWithDrive(false)}
           state={persisted}

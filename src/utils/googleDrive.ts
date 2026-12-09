@@ -19,6 +19,7 @@ declare global {
             client_id: string;
             scope: string;
             callback: (resp: TokenResponse) => void;
+            error_callback?: (err: { type?: string; message?: string }) => void;
           }) => { requestAccessToken: (opts?: { prompt?: string }) => void };
         };
       };
@@ -59,7 +60,10 @@ function loadGisScript(): Promise<void> {
     script.async = true;
     script.defer = true;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error('Failed to load Google Identity Services'));
+    script.onerror = () => {
+      gisLoadPromise = null;
+      reject(new Error('Failed to load Google Identity Services'));
+    };
     document.head.appendChild(script);
   });
   return gisLoadPromise;
@@ -98,6 +102,9 @@ export async function requestDriveToken(clientId: string, interactive = true): P
         const ttl = (resp.expires_in ?? 3600) * 1000;
         cachedToken = { token: resp.access_token, expiresAt: Date.now() + ttl };
         resolve(resp.access_token);
+      },
+      error_callback: (err) => {
+        reject(new Error(err.message || err.type || 'Google sign-in popup closed or blocked'));
       },
     });
     tc.requestAccessToken({ prompt: interactive ? 'consent' : '' });
