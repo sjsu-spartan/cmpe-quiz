@@ -524,13 +524,6 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                   <span className="preset-label">Quick {n}</span>
                 </button>
               ))}
-              <button
-                className="mode-preset-btn mode-preset-all"
-                onClick={() => onStartQuiz(total, undefined, undefined, shuffle)}
-              >
-                <span className="preset-icon">📋</span>
-                <span className="preset-label">All {total}</span>
-              </button>
               {allFocusQuestions.length > 0 && (
                 <button
                   className="mode-preset-btn mode-preset-focus"
@@ -551,6 +544,13 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                   <span className="preset-label">Focus {allFocusQuestions.length}</span>
                 </button>
               )}
+              <button
+                className="mode-preset-btn mode-preset-all"
+                onClick={() => onStartQuiz(total, undefined, undefined, shuffle)}
+              >
+                <span className="preset-icon">📋</span>
+                <span className="preset-label">All {total}</span>
+              </button>
             </div>
           </div>
         )}
