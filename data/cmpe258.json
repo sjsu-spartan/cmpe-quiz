@@ -13,7 +13,7 @@
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "eli5": "A recipe card turns ingredients into a cake. Machine learning works backward: you show it many ingredients and finished cakes, and it figures out the recipe card.",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -30,7 +30,7 @@
     "explanation": "These three conditions (an existing pattern, no simple programmable definition, and available empirical data) define when machine learning is appropriate. With no pattern, the data is noise and there is nothing to learn. With a simple rule, ordinary code is cheaper and exact, as with payroll tax brackets. With no data, the algorithm has nothing to infer the pattern from. All three must hold at once.",
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -47,7 +47,7 @@
     "explanation": "Generalization is the ability to apply learned patterns to new, unseen real-world data; memorizing training data without generalizing is overfitting. A lookup table can reach zero training error and still fail on every new input, so a perfect training score says nothing about usefulness. The correct claim is that generalization is measured on unseen data, not on the training set.",
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -67,7 +67,7 @@
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "eli5": "Picture nested boxes. The biggest box holds every smart machine, a smaller one inside holds those that learn from examples, then those with many-layered networks, and the smallest holds the big text models.",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -87,7 +87,7 @@
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "eli5": "A new driver does not memorize a rule for every possible street. They see lots of roads and pick up the general feel, so a strange situation still makes sense.",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -107,7 +107,7 @@
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "eli5": "A kid learns to ride a bike by watching a parent and copying them, instead of being handed a score after every wobble.",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -127,7 +127,7 @@
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "eli5": "Shallow learning is a mapmaker who draws every road by hand. Deep learning is a satellite camera that finds the roads on its own from raw photos.",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -146,7 +146,7 @@
     "explanation": "Low training error with high test error means the model memorized training examples and noise instead of the pattern that carries over to new data, which is overfitting. Underfitting, the tempting choice, is the opposite: too little capacity, so the model does poorly even on the training data. Feature engineering and imitation learning are methods, not names for a gap between training and test performance.",
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -165,7 +165,7 @@
     "explanation": "A deep image classifier stacks layers that learn from raw pixels. Early layers pick up simple things like edges, and later layers combine them into larger shapes such as lane lines or pedestrians, all learned during training. Manually coding edge, corner, and texture formulas describes shallow ML with feature engineering. Frozen random features cannot adapt to the task, and a lookup table stores images without extracting any features, so it cannot generalize.",
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -178,7 +178,7 @@
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "eli5": "Think of tools. \"Tools\" is everything, \"power tools\" is a smaller set, \"drills\" smaller still, and \"cordless drills\" the smallest. Each name is a narrower kind of the one before.",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -191,7 +191,7 @@
     "lectureReference": "Part 1: AI/ML/DL/GenAI/LLM Taxonomy",
     "eli5": "A written recipe lets you check every step. A chef who learned by tasting thousands of dishes cooks well but cannot list the rules they follow.",
     "studyGuideFile": "guides/cmpe258/topics/01-ai-ml-dl-genai-llm-taxonomy.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -209,7 +209,7 @@
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "eli5": "A gardener chooses the soil and the watering schedule, but never decides the exact shape of each leaf. The shape comes out of the growing.",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -226,7 +226,7 @@
     "explanation": "While overall loss decreases smoothly with scale, certain downstream tasks exhibit sharp accuracy jumps at specific parameter thresholds. The two facts do not conflict, because they describe different measures. Next-token loss averages over all tokens and improves steadily, while exact-match accuracy on a multi-step task can stay near zero and then rise quickly. The misconception to avoid is that a smooth loss curve implies smooth task skills.",
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -243,7 +243,7 @@
     "explanation": "Engineers only specify the architecture and training algorithm; intermediate representations and task capabilities emerge automatically from training. The claim reverses the situation: deep learning depends on emergence precisely because nobody hand-codes edge detectors or grammar rules. Hand-coding every feature is the rule-based approach that deep learning replaced. The false statement sounds right because people assume a working system must have had every part designed.",
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -263,7 +263,7 @@
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "eli5": "In a Swiss watch every gear is meant to do one exact job. If the watch starts chirping, nobody celebrates, they open it up to find the fault.",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -283,7 +283,7 @@
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "eli5": "A flock of starlings follows tiny local rules, yet the whole flock draws huge shapes in the sky that nobody planned. Deep learning counts on that kind of surprise.",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -303,7 +303,7 @@
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "eli5": "Water warms up a degree at a time, then at one exact temperature it suddenly boils. The model's skill score creeps up the same way and then suddenly a new trick works.",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -323,7 +323,7 @@
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "eli5": "Practicing more hours, with more books and a bigger brain, makes you steadily better at guessing the next word in a sentence, and you can predict roughly how much better.",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -343,7 +343,7 @@
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "eli5": "Getting each step of a recipe a bit better barely changes how often the whole dish comes out right, until the steps are good enough that suddenly most dishes work.",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -362,7 +362,7 @@
     "explanation": "Perplexity ($\\text{PPL} = e^L$, the exponential of cross-entropy loss) measures uncertainty in next-token prediction; lower perplexity indicates better next-word prediction. It is computed from the probabilities a language model gives to the actual next tokens, so it says nothing about image segmentation, hardware memory use, or how many layers a network has. The common confusion is to treat perplexity as a size or speed measure when it is a prediction-quality measure.",
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -381,7 +381,7 @@
     "explanation": "Capabilities and failure modes are not specified by humans, and they can switch on abruptly at a threshold. So behavior seen in small-scale runs may not predict what a larger model does. The tempting claim that scaling laws rule out new capabilities above a size fails because the laws describe smooth loss, not task abilities. Claims that engineers can prove larger models never gain unexpected behavior, or that smaller models always do more, also contradict the emergence picture.",
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -394,7 +394,7 @@
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "eli5": "A watchmaker plans every gear and treats surprises as faults. A flock of starlings follows simple rules and still makes big swirling shapes, and those surprises are the whole point.",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -407,7 +407,7 @@
     "lectureReference": "Part 2: Emergence (General CS vs. Deep Learning)",
     "eli5": "Hitting three light switches in a row is hard when you hit each one only some of the time. Get a bit better at each switch and suddenly you often hit all three.",
     "studyGuideFile": "guides/cmpe258/topics/02-emergence-general-cs-vs-deep-learning.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -425,7 +425,7 @@
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "eli5": "Think of a fad toy that everyone buys, then stops buying when it does not do what the ads promised. Stores cut their orders, and that quiet stretch is the winter.",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -442,7 +442,7 @@
     "explanation": "While Hinton's 2006 paper marked the beginning of the Deep Learning era, deep learning did not gain widespread popularity until 2012 when AlexNet won ImageNet. The correct claim separates the start of the era from its breakthrough: a gap of about six years sits between them. The misconception comes from treating a seminal paper as the moment of adoption, when it was the 2012 contest result that persuaded the field.",
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -459,7 +459,7 @@
     "explanation": "Their 2012 ImageNet victory catalyzed the modern deep learning boom. AlexNet was built by Ilya Sutskever, Alex Krizhevsky, and Geoffrey Hinton at the University of Toronto, and it beat traditional computer vision methods by a dramatic margin on the ImageNet challenge. The result validated the deep learning agenda Hinton had started in 2006.",
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -478,7 +478,7 @@
     "explanation": "The note dates backpropagation to the mid-1980s (1986), which is more than 40 years ago, and the first computational neural network model to 1943 (McCulloch and Pitts), which is almost 80 years ago. The tempting claim that backpropagation came first fails because 1943 is earlier than 1986, so the model is the older of the two. Ages of 10 and 20 years, or under 15 years, ignore that these ideas are decades old and only became practical later.",
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -497,7 +497,7 @@
     "explanation": "Rina Dechter used the term \"Deep Learning\" in 1986 for the machine learning community, in the context of constraint satisfaction and search. The tempting choice is Geoffrey Hinton in 2006, but his paper on training deep belief networks marked the start of the modern deep learning era, not the first use of the phrase. Sutskever in 2012 is tied to AlexNet, and LeCun in 1998 is not tied to the term in the note.",
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -516,7 +516,7 @@
     "explanation": "Igor Aizenberg and colleagues introduced the phrase for artificial neural networks in 2000, working with Boolean and multi-valued threshold neurons. The tempting choice is Dechter in 1986, who used the phrase first, but for the broader machine learning community in constraint satisfaction and search rather than neural networks. Hinton in 1986 is wrong because his place in the term's history is the 2006 deep belief network paper, not a 1986 introduction of the phrase, and Sutskever in 2012 is linked to AlexNet.",
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -535,7 +535,7 @@
     "explanation": "The 2018 ACM A.M. Turing Award went jointly to Yoshua Bengio, Geoffrey Hinton, and Yann LeCun, often called the Fathers of the Deep Learning Revolution. The tempting wrong sets swap in Ilya Sutskever or Alex Krizhevsky. Both are famous for building AlexNet with Hinton in 2012, but neither was a recipient, so being central to the 2012 breakthrough does not make someone an award winner.",
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -554,7 +554,7 @@
     "explanation": "After the 2012 ImageNet win, Hinton, Sutskever, and Krizhevsky spun off DNNResearch, and Google acquired it for 5 million USD. The tempting claim of a Microsoft purchase for 100 million USD gets both the buyer and the price wrong. The claims of an OpenAI merger or an IPO are also wrong: OpenAI was founded at the end of 2015 and Sutskever joined it later, after working at Google Brain.",
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -573,7 +573,7 @@
     "explanation": "The sequence is about 1943 (first neural network model), 1986 (Dechter), 2000 (Aizenberg), then 2006 (Hinton). The full timeline continues with 2012 (AlexNet and the Google acquisition), 2015 (OpenAI) and 2018 (Turing Award). The tempting wrong sequences place AlexNet before 1986 or put the 2006 paper before the first neural network model, which breaks the order. Another puts the 2018 award first, though it is the latest event listed.",
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -585,7 +585,7 @@
     "answerText": "In 2012, the deep convolutional network **AlexNet**, built by **Geoffrey Hinton, Ilya Sutskever, and Alex Krizhevsky** at the University of Toronto, won the **ImageNet** competition by a huge margin. Immediately afterward, they formed the startup **DNNResearch**, which **Google acquired for 5 million USD**.\n\nThe 2012 win mattered because the margin over traditional computer vision methods was large, which turned the 2006 deep learning proposal from a research idea into the approach the field adopted. The paper in 2006 started the era, but 2012 is when it became widely popular. The acquisition shows that industry noticed at once: the three-person company was bought shortly after the contest. A common mistake is to credit the 2006 paper alone with the boom, or to misattribute the buyer or the price. Google paid 5 million USD.",
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -598,7 +598,7 @@
     "lectureReference": "Part 3: Deep Learning History and Key Figures",
     "eli5": "When the weather stays cold for years, most farmers stop planting. A few keep tending their seeds, and when spring finally comes their fields are ready.",
     "studyGuideFile": "guides/cmpe258/topics/03-deep-learning-history-and-key-figures.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -616,7 +616,7 @@
     "lectureReference": "Part 4: Major Learning Paradigms",
     "eli5": "In one case a teacher translates a few flashcards and you work out the rest from newspapers. In the other, nobody helps: you cover a word in a newspaper and guess it.",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -633,7 +633,7 @@
     "explanation": "The correct order is: (1) self-supervised pre-training $\\to$ (2) supervised fine-tuning $\\to$ (3) preference alignment / Reinforcement Learning from Human Feedback (RLHF). Each stage builds on the one before. Pre-training on massive unlabeled text gives general language representations, fine-tuning on curated labeled examples teaches instruction following, and RLHF then aligns outputs with human preferences. Running RLHF first would have no pre-trained model to align, which is why the reversed order cannot work.",
     "lectureReference": "Part 4: Major Learning Paradigms",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -650,7 +650,7 @@
     "explanation": "Predicting missing or subsequent parts of an unlabeled sequence is a canonical self-supervised learning objective. In next-token prediction the text is split at each position into a context and the token that follows, so the target is already in the data and no human annotation is needed. A sequence of $T$ tokens yields $T - 1$ such targets automatically, which is why this task scales to web-sized corpora.",
     "lectureReference": "Part 4: Major Learning Paradigms",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -670,7 +670,7 @@
     "lectureReference": "Part 4: Major Learning Paradigms",
     "eli5": "After tasting a few ripe and unripe fruits you form a general rule about what ripe feels like, then use it on fruit you have never tried.",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -690,7 +690,7 @@
     "lectureReference": "Part 4: Major Learning Paradigms",
     "eli5": "Cover a word in a sentence with your thumb and try to guess it. The page already holds the answer, so nobody had to write a label.",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -709,7 +709,7 @@
     "explanation": "A paradigm is defined by its supervision signal: labels, no labels, a reward, or a self-made target. Gradient descent is only one way to fit the model, common in deep learning. Classical methods in every paradigm run without gradients, such as decision trees and the normal equation for supervised learning, $k$-means for unsupervised learning, and tabular Q-learning for reinforcement learning. The tempting claim that backpropagation defines supervised learning fails because those non-gradient supervised methods exist.",
     "lectureReference": "Part 4: Major Learning Paradigms",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -729,7 +729,7 @@
     "lectureReference": "Part 4: Major Learning Paradigms",
     "eli5": "First a student reads a whole library to learn the language. Then a tutor gives a few worked examples of how to answer questions properly. That tutoring is the second stage.",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -749,7 +749,7 @@
     "lectureReference": "Part 4: Major Learning Paradigms",
     "eli5": "At a party, friends from the same group stand close together while strangers stand farther apart.",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -768,7 +768,7 @@
     "explanation": "Paradigms differ by where supervision comes from: external labeled pairs $(x, y) $ for supervised learning, targets made automatically from raw $x$ by a pretext task for self-supervised learning, and a reward from the environment for reinforcement learning. The tempting claim that all three share one supervision source and differ only in optimizer fails because the supervision signal is the very thing that defines them. The other options swap sources, for example giving supervised learning environment rewards.",
     "lectureReference": "Part 4: Major Learning Paradigms",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -781,7 +781,7 @@
     "lectureReference": "Part 4: Major Learning Paradigms",
     "eli5": "Semi-supervised is a teacher who gives you a few answers and lets you study the rest. Self-supervised is covering a word in a book and guessing it, because the book keeps the answer.",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -794,7 +794,7 @@
     "lectureReference": "Part 4: Major Learning Paradigms",
     "eli5": "Three classes use the same pencil. One has you fill in blanks, one gives you worked examples, and one gives you thumbs-up or thumbs-down. The pencil is the same, but the lesson differs.",
     "studyGuideFile": "guides/cmpe258/topics/04-major-learning-paradigms.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1661,7 +1661,7 @@
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "eli5": "Instead of working out a route on paper, you leave a trail of breadcrumbs as you walk. When you need to go back, you just follow the trail in reverse.",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1678,7 +1678,7 @@
     "explanation": "Automatic differentiation (`grad`), vectorization (`vmap`), and XLA JIT compilation (`jit`) to GPU/TPU are JAX's signature transformations. They are composable function transformations applied to NumPy-style Python code. `grad` differentiates a function, `vmap` maps it across a batch dimension without a manual loop, and `jit` compiles it through XLA to run fast on GPUs and TPUs. The statement lists exactly the three capabilities the note highlights.",
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1695,7 +1695,7 @@
     "explanation": "Custom models in PyTorch subclass `torch.nn.Module`, defining layers in `__init__` and forward computation in `forward()`. Subclassing registers each layer's parameters so that they are visible to the optimizer and have `requires_grad=True` by default. The forward method then describes how data flows through those layers. Step 2 of the workflow is exactly this model-building step, after data is prepared and before training starts.",
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1714,7 +1714,7 @@
     "explanation": "A model cannot be built before there is data to shape it, it cannot be trained before it exists, and it cannot be evaluated before it is trained. Saving and loading come last, once there are learned weights worth keeping. The tempting orderings that train first, or save first, fail because each of these steps depends on the output of an earlier step. A sequence that evaluates a model before preparing data would have nothing to evaluate on.",
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1733,7 +1733,7 @@
     "explanation": "Setting `requires_grad=True` tells `autograd` to record every operation on that tensor so it can differentiate later. It is on by default for `nn.Parameter` tensors, which is why model weights are tracked without extra code. The other flags do not exist in PyTorch for this purpose, and the tempting idea of a graph-compile flag belongs to the static-graph style, whereas PyTorch builds its graph dynamically as operations run.",
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1753,7 +1753,7 @@
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "eli5": "If you keep adding to a running tally without wiping the whiteboard, each new total includes old scores. You wipe the board before every new count.",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1773,7 +1773,7 @@
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "eli5": "Taking notes for a test you will never study from is wasted effort. Putting the pencil down saves time and paper.",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1792,7 +1792,7 @@
     "explanation": "TensorFlow 2.0 moved from static graphs to eager execution by default and made Keras (`tf.keras`) its standard high-level API for building models. The tempting choice of TorchScript belongs to PyTorch, not TensorFlow. OpenGL is a graphics interface and Apple Metal is a graphics and compute layer for Apple devices, so neither is a model-building API.",
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1811,7 +1811,7 @@
     "explanation": "PyTorch came out of Meta (Facebook) AI and is known for dynamic `autograd`. JAX is differentiable, vectorized, JIT-compiled NumPy-style code, and MLX is an array framework for Apple silicon with NumPy-like Python and C++ APIs. The tempting claim that all three share a University of Toronto origin in 1986 is wrong. The other options assign wrong hardware or roles, such as calling PyTorch static-only or JAX a game engine, which do not match the note.",
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1824,7 +1824,7 @@
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "eli5": "A static graph is a factory blueprint approved before any brick is laid. A dynamic graph is dropping breadcrumbs as you walk through a maze, choosing a turn at each junction.",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1837,7 +1837,7 @@
     "lectureReference": "Part 9: Deep Learning Frameworks and PyTorch",
     "eli5": "Autograd is a careful note-taker. It writes down each step of a calculation as you go, and when you ask for the answer's sensitivity it reads the notes backward.",
     "studyGuideFile": "guides/cmpe258/topics/09-deep-learning-frameworks-and-pytorch.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1854,7 +1854,7 @@
     "explanation": "Autograd builds the computation graph on the fly during the forward pass by computing the output value and attaching the backward function reference to the resulting tensor. Each operation does two jobs at once: it produces the numbers and it leaves a `grad_fn` behind that says how to take its local derivative. The backward pass later only has to follow these stored references in reverse, so no separate graph-building step is needed.",
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1872,7 +1872,7 @@
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "eli5": "Backward is the person who reads the map and points the way. The optimizer is the person who actually walks one step in that direction.",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1889,7 +1889,7 @@
     "explanation": "If any input tensor to an operation has `requires_grad=True`, the output tensor automatically has `requires_grad=True` so that the chain-rule gradient path back to that input remains intact. The output needs the flag because the gradient must flow from the root back to the input that requires it. Setting it to `False` would cut the path and the tracked input would receive no gradient. A single tracked input is enough, and an untracked input just does not get a gradient.",
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1908,7 +1908,7 @@
     "explanation": "Leaves are tensors created by the user or by module initialization, such as weights and biases. They are not the result of a tracked operation, so `grad_fn` is `None`, and `.backward()` accumulates gradients into their `.grad`. The tempting claim that leaves are the root nodes at the top reverses the picture: `.backward()` starts at the root, which is the scalar loss, and works down to the leaves. The `grad_fn` functions are stored on the intermediate nodes, and leaves are kept so their gradients can be read after the backward pass.",
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1928,7 +1928,7 @@
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "eli5": "If you only want to repaint one room, you do not take notes on how every other room is built. You leave those alone and save time.",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1947,7 +1947,7 @@
     "explanation": "A step first runs the forward pass and loss, then clears old gradients, then runs `backward` to fill `.grad` with new gradients, and finally calls `step` to use them. Clearing must come before `backward`, because `backward` adds into `.grad`. The tempting ordering that puts `zero_grad` after `backward` would erase the fresh gradients before use. Calling `step` before `backward` would update with stale or empty gradients, and `backward` cannot run before the forward pass and loss exist.",
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1966,7 +1966,7 @@
     "explanation": "`model.eval()` switches layers such as Dropout and BatchNorm to their evaluation behavior, and `torch.inference_mode()` turns off autograd tracking so no graph is built, which cuts memory and time. The tempting claim that it deletes parameters is wrong, since the weights remain and training can resume. The loss function is not changed by either call, and the evaluation batch size is chosen by the data loader, not by these settings.",
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -1985,7 +1985,7 @@
     "explanation": "For a scalar loss, PyTorch can start the backward pass with the implicit seed $v = [1.0]$ and compute $v^T J$. For a vector there is no obvious seed, so it raises a `RuntimeError` unless you pass `gradient=v` of matching shape. The tempting claim that PyTorch silently sums the entries is wrong, because it never guesses how to combine outputs. It also does not keep only the first entry, and it does not store the full Jacobian in `.grad`, since forming $J$ is the cost the vector-Jacobian product (VJP) avoids.",
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2004,7 +2004,7 @@
     "explanation": "A manual update such as `w -= lr * w.grad` is a bookkeeping step, not part of the model's forward computation. Without `torch.no_grad()`, autograd would record it as an operation on a tracked leaf tensor, which either raises an error for an in-place change to a leaf or attaches the update to the next iteration's graph. The tempting claim that Python forbids in-place subtraction is wrong, since the operator is legal. Reading `.grad` is allowed outside the context, and `no_grad` does not zero gradients.",
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2023,7 +2023,7 @@
     "explanation": "`.backward()` adds into `.grad` instead of replacing it, so after two backward calls, `w.grad` holds $\\frac{\\partial L_1}{\\partial w} + \\frac{\\partial L_2}{\\partial w}$. The tempting claim that the second call overwrites the first is the behavior people expect from assignment, but PyTorch accumulates. Gradients are not multiplied across separate losses, since the chain rule multiplies along one path and sums over separate contributions. This is the reason `optimizer.zero_grad()` is needed between mini-batches.",
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2036,7 +2036,7 @@
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "eli5": "While baking you write down every step in a notebook. If the cake tastes wrong, you read the notebook backward to see how much each ingredient mattered.",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2049,7 +2049,7 @@
     "lectureReference": "Part 10: Autograd and Computational Graph Mechanics",
     "eli5": "If one judge scores a huge crowd, it is quicker to ask the judge how each person affected the score in one pass than to test every person separately.",
     "studyGuideFile": "guides/cmpe258/topics/10-autograd-and-computational-graph-mechanics.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2067,7 +2067,7 @@
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "eli5": "A train track bolted down before the train leaves cannot bend when the driver wants a detour. A new track has to be built.",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2084,7 +2084,7 @@
     "explanation": "PyTorch records executed operations onto a dynamic tape during the forward pass and replays that tape in reverse during `.backward()`. Because the tape holds exactly the operations that ran on this input, the replay differentiates the path actually taken. Reverse-mode automatic differentiation works this way, and the analogy to a recorder is a good fit: it records as the forward pass goes, and it is played back in the opposite direction to get gradients.",
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2101,7 +2101,7 @@
     "explanation": "Dynamic graphs trade per-iteration graph construction overhead for runtime structural flexibility and ease of debugging. A static graph is compiled once and can be optimized as a whole, with no graph-building cost per step. A dynamic graph rebuilds its metadata every forward pass, so it pays that cost each time, and in return it can change shape, loops, and branches from one iteration to the next.",
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2121,7 +2121,7 @@
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "eli5": "A static graph is a printed map, and a dynamic graph is a trail of breadcrumbs drawn as you walk, so each walk can take a different route.",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2140,7 +2140,7 @@
     "explanation": "When shapes, loop counts, and operations can change each iteration, models that need them are natural to write. Examples are variable-length sequences, tree-structured models, and conditional computation, and none of them needs the graph to be redefined. The tempting claim that dynamic graphs guarantee lower peak memory than every static compiler is false, since static graphs can be optimized as a whole. The loss is still needed before `.backward()`, and gradient descent is not replaced by closed-form updates.",
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2159,7 +2159,7 @@
     "explanation": "In a dynamic framework each line of `forward()` runs right away on real tensors. So `print()` and `pdb` can show actual values and shapes at the exact line where something goes wrong. In a static framework, errors appear inside a compiled session, away from the line you wrote. The tempting claim that static frameworks give no error messages is wrong, they do, but they are harder to trace. Dynamic frameworks do not resize mismatched tensors or repair `NaN` gradients for you.",
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2179,7 +2179,7 @@
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "eli5": "Using the same recipe card seven times means you add up the notes from all seven uses on that one card. You do not make seven different cards.",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2198,7 +2198,7 @@
     "explanation": "The autograd tape only tracks PyTorch tensor operations. Moving a tensor to NumPy leaves the tape, and wrapping the result in a new `torch.tensor()` creates a leaf with no `.grad_fn`, so gradients cannot pass back to earlier layers. The tempting claim that a Python `if/else` breaks the graph is wrong, because the branch only picks which differentiable operations run. A loop with a batch-dependent count and multiplying by a Python float are both ordinary tracked operations.",
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2217,7 +2217,7 @@
     "explanation": "Only layers that actually ran during the forward pass enter that iteration's graph. If `x.mean() > 0`, then only `self.branch_pos` was used, so `self.branch_neg` receives no gradient contribution and its `.grad` is zero or `None`. The tempting claim that both branches share the loss and so share the gradient fails because a branch gets gradient only through operations that were recorded. Unexecuted weights are not reinitialized, and no division by zero occurs.",
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2230,7 +2230,7 @@
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "eli5": "It is like recording a trip as you drive. To undo it, you play the recording backward. Next trip, you start a fresh recording, even if you take another road.",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -2243,7 +2243,7 @@
     "lectureReference": "Part 11: Dynamic vs Static Computation Graphs",
     "eli5": "A dynamic graph is like choosing a turn when you reach the junction. A static graph is like having to plan every possible turn in advance on paper.",
     "studyGuideFile": "guides/cmpe258/topics/11-dynamic-vs-static-computation-graphs.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7103,7 +7103,7 @@
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "eli5": "A hard label is a bare \"right answer.\" A soft label is a teacher saying how sure they are and what else it might have been.",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7120,7 +7120,7 @@
     "explanation": "The hard loss is cross-entropy between the true labels $y$ and the student's predictions, so it keeps the student tied to the ground truth. The soft loss is the Kullback-Leibler (KL) divergence between the teacher's softened distribution and the student's softened distribution, so it carries what the teacher has learned about class similarity. The two terms are mixed with the weight $\\alpha$. A student trained on the hard loss alone sees only one-hot targets and misses the similarity information.",
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7137,7 +7137,7 @@
     "explanation": "Dark knowledge is the teacher's learned class-similarity structure, stored in the relative probabilities it gives to wrong classes. For example, an image of a cat gets a higher probability for dog than for car. The softened outputs make these ratios visible. A one-hot label gives zero to every wrong class and hides all of it. The misconception to avoid is that wrong-class probabilities are just noise to be ignored.",
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7156,7 +7156,7 @@
     "explanation": "Distillation trains a small student to match a larger teacher's (or ensemble's) softened outputs, so the student reaches similar accuracy at a lower compute cost. The tempting wrong choice, averaging two independently trained models at test time, is ensembling. It does not shrink the model, and nothing is transferred from one to another. Pruning and retraining on one-hot labels uses no teacher, and quantizing weights to 8 bits changes numeric precision without training a student on teacher outputs.",
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7176,7 +7176,7 @@
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "eli5": "Turning up the \"speak up\" dial lets you hear the quiet runner-up guesses. Because that also makes the lesson quieter, you turn the volume back up by the matching amount.",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7196,7 +7196,7 @@
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "eli5": "The teacher writes the answer key in a quiet room, and the student has to learn from it in a noisy room. Learning under distraction makes the student tougher.",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7216,7 +7216,7 @@
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "eli5": "A tutor who sees how the student did on a real quiz, then changes how the practice questions are written, keeps improving. A tutor who never looks at the quiz repeats the same mistakes.",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7235,7 +7235,7 @@
     "explanation": "As $T \\to \\infty$, every $z_i/T$ goes to $0$ and $\\exp(0) = 1$, so all classes get equal probability (uniform). As $T \\to 0^+$, the gaps between logits are magnified, so the largest logit takes essentially all the probability (one-hot argmax). The tempting wrong choice swaps the two limits. The claim that softmax is scale-invariant is false, because dividing the logits by $T$ changes the ratios of the exponentials. The outputs still sum to $1$ for every $T > 0$ since the denominator renormalizes them.",
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7254,7 +7254,7 @@
     "explanation": "A well-trained, confident teacher puts nearly all the probability on the top class at $T = 1$, and the other classes get tiny values such as $10^{-6}$ versus $10^{-9}$. Those differences barely change the Kullback-Leibler (KL) divergence, so the student learns almost nothing about class similarity. Raising $T > 1$ lifts the small values so their ratios matter. The claim that standard softmax only works for binary tasks is false. The claims that it is non-differentiable or fails to sum to $1$ without a temperature are also false, since it is differentiable and normalized for any $T$.",
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7267,7 +7267,7 @@
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "eli5": "The temperature makes a confident teacher speak up about its runner-up guesses. The $T^2$ factor then turns the lesson's volume back up to match the right-answer loss.",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
@@ -7280,7 +7280,7 @@
     "lectureReference": "Part 30: Knowledge Distillation (Teacher/Student, Soft Labels, KD Loss)",
     "eli5": "If a student copies a teacher's answer key word for word, any typo gets copied too. Making the student practice under distractions pushes them to understand the material, not just copy it.",
     "studyGuideFile": "guides/cmpe258/topics/30-knowledge-distillation.md",
-    "module": "unmapped",
+    "module": "Cumulative",
     "phase": "pre",
     "topic": "Cumulative Review"
   },
