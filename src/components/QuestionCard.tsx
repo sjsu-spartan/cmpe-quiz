@@ -1,4 +1,5 @@
 import type { Question } from '../types';
+import { MathText } from './MathText';
 
 interface QuestionCardProps {
   question: Question;
@@ -50,7 +51,7 @@ export function QuestionCard({
           </button>
         )}
       </div>
-      <p className="q-text">{question.question}</p>
+      <MathText text={question.question} as="p" className="q-text" />
       <div className="q-options">
         {letters.map((letter) => {
           const isSelected = selectedAnswer === letter;
@@ -70,7 +71,7 @@ export function QuestionCard({
               disabled={isLocked}
             >
               <span className="option-letter">{letter}</span>
-              <span className="option-text">{question.options?.[letter]}</span>
+              <MathText text={question.options?.[letter] ?? ''} className="option-text" />
               {showResult && (
                 <span className={`option-status ${isCorrect ? 'status-correct' : isWrong ? 'status-wrong' : ''}`}>
                   {isCorrect ? '✓' : isWrong ? '✗' : ''}

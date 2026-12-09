@@ -4,7 +4,7 @@
 
 ## Overview
 
-This topic covers **Low-Rank Adaptation (LoRA)**, a parameter-efficient fine-tuning (PEFT) method that eliminates the GPU VRAM bottleneck of full fine-tuning by freezing pre-trained weights $W_0$ and learning a low-rank update $\Delta W = BA$. It covers the low intrinsic-rank hypothesis, exact matrix shapes and parameter counts, the $\frac{\alpha}{r}$ scaling factor, the Gaussian-$A$ / zero-$B$ initialization strategy, and zero-latency linear weight merging for deployment.
+This topic covers **Low-Rank Adaptation (LoRA)**, a parameter-efficient fine-tuning (PEFT) method that eliminates the GPU VRAM bottleneck of full fine-tuning by freezing pre-trained weights $W_0$ and learning a low-rank update $\Delta W = BA$. It covers the low intrinsic-rank hypothesis, exact matrix shapes and parameter counts, the $\frac{\alpha}{r}$ scaling factor, the Gaussian-A / zero-B initialization strategy, and zero-latency linear weight merging for deployment.
 
 ## Key Concepts
 

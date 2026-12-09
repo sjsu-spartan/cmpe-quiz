@@ -1,5 +1,5 @@
 import type { Question } from '../types';
-import { renderMarkdown } from '../utils/markdown';
+import { MathText } from './MathText';
 
 interface ExamSACardProps {
   question: Question;
@@ -21,10 +21,7 @@ export function ExamSACard({ question, value, onChange }: ExamSACardProps) {
         {tierLabel && <span className="q-tier">{tierLabel}</span>}
         {question.points != null && <span className="q-points">{question.points} pts</span>}
       </div>
-      <div
-        className="q-text sa-question-text"
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(question.question) }}
-      />
+      <MathText text={question.question} as="div" block className="q-text sa-question-text" />
       <textarea
         className="exam-sa-input"
         placeholder="Type your answer here (optional; you'll compare it against the model answer after the exam)…"

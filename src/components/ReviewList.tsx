@@ -1,8 +1,7 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo } from 'react';
 import type { Answer, Question } from '../types';
 import { formatTime } from '../utils/formatTime';
-import { typesetMath } from '../utils/mathjax';
-import { renderMarkdown } from '../utils/markdown';
+import { MathText } from './MathText';
 
 interface ReviewListProps {
   answers: Answer[];
@@ -18,14 +17,6 @@ type Filter = 'all' | 'correct' | 'wrong';
 export function ReviewList({ answers, onGradeExamSA, onOpenStudyGuide }: ReviewListProps) {
   const [filter, setFilter] = useState<Filter>('all');
   const [searchTier, setSearchTier] = useState<string>('all');
-  const listRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      typesetMath(listRef.current);
-    }, 50);
-    return () => clearTimeout(timer);
-  }, [answers, filter, searchTier]);
 
   const tiers = useMemo(() => {
     const t = new Set(answers.map((a) => a.question.tier?.replace(/^Tier \d+ — /, '') || 'General'));
@@ -43,7 +34,7 @@ export function ReviewList({ answers, onGradeExamSA, onOpenStudyGuide }: ReviewL
   }, [answers, filter, searchTier]);
 
   return (
-    <div className="review-section" ref={listRef}>
+    <div className="review-section">
       <h3 className="review-title">Review Answers</h3>
       <div className="review-controls">
         <div className="review-filters">
@@ -91,12 +82,9 @@ export function ReviewList({ answers, onGradeExamSA, onOpenStudyGuide }: ReviewL
               )}
             </div>
             {a.question.type === 'sa' ? (
-              <div
-                className="review-q-text"
-                dangerouslySetInnerHTML={{ __html: renderMarkdown(a.question.question) }}
-              />
+              <MathText text={a.question.question} as="div" block className="review-q-text" />
             ) : (
-              <p className="review-q-text">{a.question.question}</p>
+              <MathText text={a.question.question} as="p" className="review-q-text" />
             )}
             {a.question.type === 'sa' && a.pendingSelfGrade ? (
               <div className="review-answers">
@@ -119,29 +107,26 @@ export function ReviewList({ answers, onGradeExamSA, onOpenStudyGuide }: ReviewL
                 <div className="review-answer-row">
                   <span className="review-answer-label">Your answer:</span>
                   <span className={a.isCorrect ? 'text-correct' : 'text-wrong'}>
-                    {a.selected}) {a.question.options?.[a.selected]}
+                    {a.selected}) <MathText text={a.question.options?.[a.selected] ?? ''} />
                   </span>
                 </div>
                 {!a.isCorrect && (
                   <div className="review-answer-row">
                     <span className="review-answer-label">Correct:</span>
-                    <span className="text-correct">{a.correct}) {a.question.options?.[a.correct]}</span>
+                    <span className="text-correct">{a.correct}) <MathText text={a.question.options?.[a.correct] ?? ''} /></span>
                   </div>
                 )}
               </div>
             )}
             {a.question.type === 'sa' ? (
-              <div
-                className="review-explanation"
-                dangerouslySetInnerHTML={{ __html: renderMarkdown(a.question.answerText || '') }}
-              />
+              <MathText text={a.question.answerText || ''} as="div" block className="review-explanation" />
             ) : (
-              a.question.explanation && <p className="review-explanation">{a.question.explanation}</p>
+              a.question.explanation && <MathText text={a.question.explanation} as="p" className="review-explanation" />
             )}
             {a.question.eli5 && (
               <div className="eli5-box">
                 <div className="eli5-title">ELI5</div>
-                <div className="eli5-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(a.question.eli5) }} />
+                <MathText text={a.question.eli5} as="div" block className="eli5-text" />
               </div>
             )}
             {a.pendingSelfGrade && onGradeExamSA && (
@@ -166,8 +151,8 @@ export function ReviewList({ answers, onGradeExamSA, onOpenStudyGuide }: ReviewL
                       <div key={letter} className={`breakdown-row ${isOptCorrect ? 'breakdown-row-correct' : 'breakdown-row-distractor'}`}>
                         <span className="breakdown-tag">{letter}</span>
                         <div className="breakdown-info">
-                          <span className="breakdown-choice-text">{a.question.options?.[letter]}</span>
-                          <span className="breakdown-reason">{ctx}</span>
+                          <MathText text={a.question.options?.[letter] ?? ''} className="breakdown-choice-text" />
+                          <MathText text={ctx} className="breakdown-reason" />
                         </div>
                       </div>
                     );

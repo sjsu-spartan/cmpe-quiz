@@ -1,9 +1,9 @@
-import { renderMarkdown } from '../utils/markdown';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import type { Question, Answer, QuestionType } from '../types';
 import { QuestionCard } from './QuestionCard';
 import { SACard } from './SACard';
 import { ExamSACard } from './ExamSACard';
+import { MathText } from './MathText';
 import { formatTime } from '../utils/formatTime';
 
 interface QuizScreenProps {
@@ -30,8 +30,6 @@ interface QuizScreenProps {
   onExit: () => void;
   onOpenStudyGuide?: (question: Question) => void;
 }
-
-import { typesetMath } from '../utils/mathjax';
 
 const TYPE_OPTIONS: { id: QuestionType | 'all'; label: string }[] = [
   { id: 'all', label: 'All types' },
@@ -103,17 +101,6 @@ export function QuizScreen({
     questionStartRef.current = Date.now();
   }, [typeFilter]);
 
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (q) {
-      const timer = setTimeout(() => {
-        typesetMath(containerRef.current);
-      }, 50);
-      return () => clearTimeout(timer);
-    }
-  }, [q, currentIndex, prevAnswer, hasAnswered]);
-
   const handleSelect = useCallback((letter: string) => {
     if (hasAnswered) return;
     setHasAnswered(true);
@@ -148,7 +135,7 @@ export function QuizScreen({
   if (!q) return null;
 
   return (
-    <div className="screen-content" ref={containerRef}>
+    <div className="screen-content">
       {!isExamMode && onTypeFilterChange && (
         <div className="type-filter type-filter-quiz" role="group" aria-label="Question type">
           {TYPE_OPTIONS.map((t) => {
@@ -223,11 +210,11 @@ export function QuizScreen({
             </span>
             <span className="feedback-time">⏱ {formatTime(prevAnswer.timeSpent)}</span>
           </div>
-          {q.explanation && <p className="feedback-explanation">{q.explanation}</p>}
+          {q.explanation && <MathText text={q.explanation} as="p" className="feedback-explanation" />}
           {q.eli5 && (
             <div className="eli5-box">
               <div className="eli5-title">ELI5</div>
-              <div className="eli5-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(q.eli5) }} />
+              <MathText text={q.eli5} as="div" block className="eli5-text" />
             </div>
           )}
           {q.optionContext && Object.keys(q.optionContext).length > 0 && (
@@ -242,8 +229,8 @@ export function QuizScreen({
                     <div key={letter} className={`breakdown-row ${isOptCorrect ? 'breakdown-row-correct' : 'breakdown-row-distractor'}`}>
                       <span className="breakdown-tag">{letter}</span>
                       <div className="breakdown-info">
-                        <span className="breakdown-choice-text">{q.options?.[letter]}</span>
-                        <span className="breakdown-reason">{ctx}</span>
+                        <MathText text={q.options?.[letter] ?? ''} className="breakdown-choice-text" />
+                        <MathText text={ctx} className="breakdown-reason" />
                       </div>
                     </div>
                   );
@@ -273,7 +260,7 @@ export function QuizScreen({
               {q.keyConcept && (
                 <div className="context-item">
                   <span className="context-item-label">💡 Key Takeaway:</span>
-                  <span className="context-item-val">{q.keyConcept}</span>
+                  <MathText text={q.keyConcept} className="context-item-val" />
                 </div>
               )}
             </div>

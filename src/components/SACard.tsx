@@ -1,7 +1,5 @@
-import { useEffect, useRef } from 'react';
 import type { Question } from '../types';
-import { renderMarkdown } from '../utils/markdown';
-import { typesetMath } from '../utils/mathjax';
+import { MathText } from './MathText';
 
 interface SACardProps {
   question: Question;
@@ -14,14 +12,6 @@ interface SACardProps {
 
 export function SACard({ question, revealed, gotIt, onReveal, onGrade, onOpenStudyGuide }: SACardProps) {
   const tierLabel = question.tier?.replace(/^Tier \d+ — /, '') || '';
-  const answerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (revealed && answerRef.current) {
-      const timer = setTimeout(() => typesetMath(answerRef.current), 20);
-      return () => clearTimeout(timer);
-    }
-  }, [revealed]);
 
   return (
     <div className="question-card sa-card">
@@ -40,10 +30,7 @@ export function SACard({ question, revealed, gotIt, onReveal, onGrade, onOpenStu
           </button>
         )}
       </div>
-      <div
-        className="q-text sa-question-text"
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(question.question) }}
-      />
+      <MathText text={question.question} as="div" block className="q-text sa-question-text" />
 
       {!revealed && (
         <button className="sa-reveal-btn" onClick={onReveal}>
@@ -53,16 +40,13 @@ export function SACard({ question, revealed, gotIt, onReveal, onGrade, onOpenStu
 
       {revealed && (
         <>
-          <div className="sa-answer" ref={answerRef}>
+          <div className="sa-answer">
             <div className="sa-answer-label">Answer / Approach</div>
-            <div
-              className="sa-answer-text"
-              dangerouslySetInnerHTML={{ __html: renderMarkdown(question.answerText || '') }}
-            />
+            <MathText text={question.answerText || ''} as="div" block className="sa-answer-text" />
             {question.eli5 && (
               <div className="eli5-box">
                 <div className="eli5-title">ELI5</div>
-                <div className="eli5-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(question.eli5) }} />
+                <MathText text={question.eli5} as="div" block className="eli5-text" />
               </div>
             )}
           </div>

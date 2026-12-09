@@ -22,9 +22,7 @@ function formatInline(str: string): string {
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 }
 
-export function renderMarkdown(md: string): string {
-  // 1. Preserve Math blocks: display math $$...$$ and inline math $...$
-  // Escape <, >, & so innerHTML never treats expressions like x_{<t} as HTML tags before MathJax runs.
+function extractMathBlocks(md: string): { text: string; mathBlocks: string[] } {
   const mathBlocks: string[] = [];
   let text = md.replace(/\$\$([\s\S]*?)\$\$/g, (_, eq) => {
     mathBlocks.push(`$$${escapeMathHtml(eq)}$$`);
@@ -34,6 +32,20 @@ export function renderMarkdown(md: string): string {
     mathBlocks.push(`$${escapeMathHtml(eq)}$`);
     return `%%MATH_${mathBlocks.length - 1}%%`;
   });
+  return { text, mathBlocks };
+}
+
+export function renderInlineMarkdown(md: string): string {
+  const { text, mathBlocks } = extractMathBlocks(md);
+  let html = formatInline(escapeHtml(text));
+  return html.replace(/%%MATH_(\d+)%%/g, (_, idx) => mathBlocks[parseInt(idx, 10)]);
+}
+
+export function renderMarkdown(md: string): string {
+  // 1. Preserve Math blocks: display math $$...$$ and inline math $...$
+  // Escape <, >, & so innerHTML never treats expressions like x_{<t} as HTML tags before MathJax runs.
+  const { text: mathSafeText, mathBlocks } = extractMathBlocks(md);
+  let text = mathSafeText;
 
   // 2. Preserve Code blocks
   const codeBlocks: string[] = [];
