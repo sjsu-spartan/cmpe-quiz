@@ -374,7 +374,7 @@ export default function App() {
       const tok = getActiveDriveToken();
       if (tok) {
         if (driveSaveTimerRef.current) window.clearTimeout(driveSaveTimerRef.current);
-        const delayMs = screen === 'summary' ? 500 : 15_000;
+        const delayMs = screen === 'summary' ? 500 : 75_000;
         driveSaveTimerRef.current = window.setTimeout(() => {
           setDriveStatus('syncing');
           saveToDrive(tok, next)
