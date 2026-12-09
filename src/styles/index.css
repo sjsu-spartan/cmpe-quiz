@@ -670,6 +670,18 @@ body {
 .stats-history-pct.mid { color: var(--color-warning); }
 .stats-history-pct.low { color: var(--color-error); }
 .stats-history-time, .stats-history-date { color: var(--color-text-2); font-size: 0.76rem; }
+.stats-chart-card {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+}
+.stats-trend-svg { width: 100%; height: auto; display: block; }
+.stats-chart-axis { font-size: 10px; fill: var(--color-text-2); }
+.stats-chart-val { font-size: 10px; font-weight: 700; fill: var(--color-text); }
+.stats-trend-delta { font-size: 0.78rem; font-weight: 700; }
+.stats-trend-delta.good { color: var(--color-success); }
+.stats-trend-delta.low { color: var(--color-error); }
 .sync-status-card {
   padding: 12px 14px;
   border-radius: var(--radius-md);
