@@ -111,6 +111,20 @@ export async function requestDriveToken(clientId: string, interactive = true): P
   });
 }
 
+async function readDriveError(res: Response, action: string): Promise<Error> {
+  if (res.status === 401 || res.status === 403) {
+    cachedToken = null;
+  }
+  try {
+    const data = (await res.json()) as { error?: { message?: string } };
+    const detail = data.error?.message;
+    if (detail) return new Error(`Drive ${action} failed (${res.status}): ${detail}`);
+  } catch {
+    // ignore non-JSON body
+  }
+  return new Error(`Drive ${action} failed (${res.status})`);
+}
+
 async function findStateFileId(token: string): Promise<string | null> {
   if (cachedFileId) return cachedFileId;
   const url =
@@ -122,7 +136,7 @@ async function findStateFileId(token: string): Promise<string | null> {
       pageSize: '1',
     });
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
-  if (!res.ok) throw new Error(`Drive list failed (${res.status})`);
+  if (!res.ok) throw await readDriveError(res, 'list');
   const data = (await res.json()) as { files?: { id: string }[] };
   const id = data.files?.[0]?.id ?? null;
   cachedFileId = id;
@@ -135,7 +149,7 @@ export async function loadFromDrive(token: string): Promise<PersistedAppState | 
   const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (!res.ok) throw new Error(`Drive download failed (${res.status})`);
+  if (!res.ok) throw await readDriveError(res, 'download');
   return (await res.json()) as PersistedAppState;
 }
 
@@ -156,7 +170,7 @@ export async function saveToDrive(token: string, state: PersistedAppState): Prom
     );
     if (!res.ok) {
       cachedFileId = null;
-      throw new Error(`Drive update failed (${res.status})`);
+      throw await readDriveError(res, 'update');
     }
     return;
   }
@@ -177,7 +191,7 @@ export async function saveToDrive(token: string, state: PersistedAppState): Prom
       body: multipart,
     },
   );
-  if (!res.ok) throw new Error(`Drive create failed (${res.status})`);
+  if (!res.ok) throw await readDriveError(res, 'create');
   const created = (await res.json()) as { id?: string };
   cachedFileId = created.id ?? null;
 }
