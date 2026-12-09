@@ -312,7 +312,6 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
 
         {activeTab === 'modules' && examModules && (
           <div className="mode-section exam-weights">
-            <h3 className="mode-section-title">📊 Final Exam Weights</h3>
             <div className="exam-weight-list">
               {examModules.modules.map((m) => {
                 const refs = new Set(m.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p));
