@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal LLM and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="Multimodal LLM and VLA driving" | weight=20.0% -->
-
 ## Overview
 
 Before large language models matured, autonomous driving research centered on optimizing individual task heads: separate, narrow neural networks trained on task-specific labeled datasets for detection, tracking, prediction, and planning. LLM maturity expanded the toolkit available to driving engineers. Rather than relying solely on isolated task heads, modern autonomous driving systems can draw on large pretrained representations, prompting, memory, and iterative reasoning loops.

@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Activations and CNN architectures, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Activations and CNN architectures" | weight=25.0% -->
-
 ## Overview
 
 Following the breakthroughs of GoogLeNet (Inception) and ResNet, researchers explored how to make deep Convolutional Neural Networks even more parameter-efficient, accurate, and easy to design. Two landmark architectures from 2017, **ResNeXt** (Xie et al.) and **DenseNet** (Huang et al.), reimagined how residual blocks and cross-layer connections are structured.

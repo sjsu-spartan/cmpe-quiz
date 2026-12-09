@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Encoder-decoder vs decoder-only models, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M3 | phase=post | topic="Encoder-decoder vs decoder-only models" | weight=15.0% -->
-
 ## Overview
 
 Natural language processing (NLP) divides into two complementary problems: natural language understanding (NLU) and natural language generation (NLG). Within NLG, tasks fall along a spectrum from strongly constrained (non-open-ended) generation, where the input mostly determines the output, to open-ended generation, where many valid continuations exist. That distinction explains why encoder-decoder Transformers became the standard design for machine translation, and why their structural assumptions break down on multi-turn dialogue and general-purpose open-ended generation, motivating decoder-only architectures.

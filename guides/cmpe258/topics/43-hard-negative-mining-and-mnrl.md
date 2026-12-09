@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 2, Encoder-Only Models, Tokenization, Sentence Embeddings and RAG: **15% of the exam** (post-midterm), the instructor's figure. Topic: SBERT and RAG metrics, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M2 | phase=post | topic="SBERT and RAG metrics" | weight=15.0% -->
-
 ## Overview
 
 Although Triplet Loss enforces relative margin constraints and provides simultaneous pull-and-push gradients, it suffers from a major training bottleneck known as the **Easy Negative Problem**. Once an encoder becomes moderately competent, almost any randomly sampled negative sentence $N$ already lies far from the Anchor $A$, satisfying $d(A, P) + \alpha < d(A, N)$. Whenever that inequality holds, $L_{\text{triplet}} = 0$, zero gradients are backpropagated, and training stalls. Keeping Triplet Loss informative requires **Hard Negative Mining** (actively searching the corpus for negatives that still fool the model by lying close to $A$), which is computationally expensive and difficult to maintain.

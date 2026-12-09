@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 Routine driving accounts for the vast majority of miles driven by an autonomous fleet, but safety risk is concentrated in the **long tail** of rare, high-consequence events. A **data engine** is the end-to-end, closed-loop pipeline that converts raw operational experience and synthetic stress tests into continually improving, release-ready autonomous driving capability.

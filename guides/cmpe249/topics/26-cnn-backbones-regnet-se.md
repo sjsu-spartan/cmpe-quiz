@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
-
 ## Overview
 
 RegNet ("Designing Network Design Spaces", Radosavovic et al., CVPR 2020) shifts backbone engineering away from hand-crafting a single fixed CNN toward searching a low-dimensional family of regular networks. Rather than tuning one irregular architecture, RegNet parameterizes stage widths, depths, group widths, bottleneck ratios, and stage structure to produce a predictable, smoothly scalable model family across compute regimes. This design-space methodology aligns tightly with autonomous driving deployment, where real-time embedded hardware rewards high accuracy per FLOP, regular memory locality, and predictable latency scaling as compute budgets vary across vehicle platforms.

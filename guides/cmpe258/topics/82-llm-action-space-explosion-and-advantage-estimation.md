@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: RLHF and PPO, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M4 | phase=post | topic="RLHF and PPO" | weight=20.0% -->
-
 ## Overview
 
 In Lecture 21 (Week 11, pages 14 to 21), the RLHF section formulates autoregressive text generation as a Markov Decision Process (MDP) and explains a critical architectural bottleneck: why standard Q-learning cannot be applied directly to Large Language Models, and how InstructGPT and PPO bypass the Q-function using the Advantage function, Temporal Difference (TD) error, and Generalized Advantage Estimation (GAE). This topic bridges the RLHF pipeline (Part 52) and the Actor-Critic mechanics of PPO (Parts 53 and 55).

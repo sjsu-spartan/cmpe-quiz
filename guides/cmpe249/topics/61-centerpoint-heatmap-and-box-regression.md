@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M3 | phase=post | topic="PointPillars and CenterPoint" | weight=15.0% -->
-
 ## Overview
 
 CenterPoint (Yin et al., CVPR 2021) replaces dense 3D anchor grids with an anchor-free, center-based detection framework. Given a BEV feature map from a pillar or sparse-voxel backbone, CenterPoint predicts one center heatmap per object class where local peaks indicate object centers. A lightweight regression head then extracts features directly at each detected peak to regress the 3D bounding box dimensions, elevation, yaw orientation, and velocity.

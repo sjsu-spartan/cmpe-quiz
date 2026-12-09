@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Sequence models and the Transformer, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Sequence models and the Transformer" | weight=25.0% -->
-
 ## Overview
 
 While vanilla Recurrent Neural Networks can theoretically represent arbitrary sequential dependencies, in practice they fail to learn long-range dependencies because of the **vanishing gradient problem** during Backpropagation Through Time (BPTT). Every time step forces the hidden state through a multiplicative weight matrix $W_{hh}$ and a squashing $\tanh$ activation, causing gradients to decay exponentially over long horizons.

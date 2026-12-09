@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Activations and CNN architectures, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Activations and CNN architectures" | weight=25.0% -->
-
 ## Overview
 
 As convolutional neural networks matured beyond hand-crafted single architectures, three complementary paradigms emerged for scaling and transferring visual representations:

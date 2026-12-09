@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Activations and CNN architectures, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Activations and CNN architectures" | weight=25.0% -->
-
 ## Overview
 
 A Convolutional Neural Network (CNN) transforms spatial feature maps across layers by controlling how kernels sweep over inputs and how spatial resolution is progressively reduced. Depending on the choice of border padding ($P $), step size or stride ($S $), and kernel spacing or dilation ($D $), a convolution can shrink, preserve, or even expand spatial dimensions, or widen its receptive field without adding parameters.

@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D occupancy networks, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="3D occupancy networks" | weight=15.0% -->
-
 ## Overview
 
 Camera-based 3D semantic occupancy evolved in two clear steps: first proving that dense 3D semantic scenes can be inferred from 2D images without LiDAR priors, and then compressing the 3D representation to overcome the cubic memory bottleneck of dense voxel grids.

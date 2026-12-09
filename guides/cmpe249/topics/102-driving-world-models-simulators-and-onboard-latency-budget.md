@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal LLM and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="Multimodal LLM and VLA driving" | weight=20.0% -->
-
 ## Overview
 
 Part 101 covered how VLA driving models decode actions. This topic covers what surrounds the policy: the time it may take to run on the car, and the generative models used to train and test it. Part 86 listed the industry shift and Part 87 compared the stack paradigms. The Lecture 26 deck adds a latency formula and shows the different roles that "world model" plays. Its latency slide splits the cost into four terms, and its XPENG, Waymo, and Tesla slides show three different uses of a generative model next to a driving policy.

@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="Multi-camera BEV paradigms" | weight=15.0% -->
-
 ## Overview
 
 Explicit depth lifting transforms multi-camera 2D image features into a unified bird's-eye-view (BEV) feature map by predicting a discrete depth distribution for every pixel. Three architectures define this lineage. **Lift-Splat-Shoot (LSS)** introduces the view transform itself: lifting per-pixel context features along camera rays via an outer product with predicted depth probabilities, then splatting frustum points into a BEV grid. **BEVDet** packages the LSS view transform into a practical 3D object detector by adding a BEV encoder, a CenterPoint-style detection head, and optimized BEV pooling. **BEVDepth** addresses the primary bottleneck of implicit depth learning by adding explicit depth supervision from projected LiDAR points during training and a camera-aware DepthNet conditioned on camera intrinsics and extrinsics.

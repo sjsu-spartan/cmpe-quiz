@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 2, Encoder-Only Models, Tokenization, Sentence Embeddings and RAG: **15% of the exam** (post-midterm), the instructor's figure. Topic: BERT and RoBERTa, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M2 | phase=post | topic="BERT and RoBERTa" | weight=15.0% -->
-
 ## Overview
 
 A single pretrained BERT encoder adapts to diverse downstream NLP tasks by attaching a lightweight task-specific output head and fine-tuning all weights end-to-end on labeled data. This note covers the three primary fine-tuning paradigms:

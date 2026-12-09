@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="DETR family and RT-DETR" | weight=20.0% -->
-
 ## Overview
 
 DETR (Carion et al., 2020) reframes object detection as direct set prediction rather than proposal-then-classify (Faster R-CNN) or dense grid regression (YOLO). Because an image contains an unknown number $M$ of objects, DETR always predicts a fixed set of $N$ candidate slots (typically $N = 100 $) and uses Hungarian bipartite matching during training to establish a unique one-to-one pairing between predictions and ground-truth objects, removing hand-designed anchors and NMS post-processing.

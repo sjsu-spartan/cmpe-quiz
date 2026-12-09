@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Encoder-decoder vs decoder-only models, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M3 | phase=post | topic="Encoder-decoder vs decoder-only models" | weight=15.0% -->
-
 ## Overview
 
 The GPT family replaced the encoder-decoder Transformer with a uniform stack of decoder blocks containing only masked self-attention and a position-wise feed-forward network. Building on early evidence that decoder-only Transformers handle long sequences effectively (Liu et al., 2018), GPT-1 (2018), GPT-2 (2019), and GPT-3 (2020) demonstrated that framing every task as a single autoregressive sequence removes the need for a separate encoder and cross-attention layer. GPT-1 established the two-stage paradigm of unsupervised next-token pretraining followed by lightweight supervised finetuning, while GPT-2 and GPT-3 showed that scaling parameters and web text enables zero-shot transfer and in-context learning without gradient updates.

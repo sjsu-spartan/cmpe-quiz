@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 Image classification and object detection frequently share the exact same CNN backbone, yet they diverge sharply in how they consume that backbone's outputs. In the classification pathway, the deepest backbone stage $C_5$ passes through global adaptive average pooling ($\text{AdaptiveAvgPool2d}(1, 1) $), which collapses the entire 2D spatial grid down to a single scalar per channel. The resulting tensor is flattened and passed through a fully connected linear layer to emit one vector of class logits per image. By design, global pooling removes spatial position information because whole-image classification asks only "what is in this image" rather than "where are all the objects."

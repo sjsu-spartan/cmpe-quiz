@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: GRPO, DeepSeek-R1, and RLVR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M4 | phase=post | topic="GRPO, DeepSeek-R1, and RLVR" | weight=20.0% -->
-
 ## Overview
 
 Group Relative Policy Optimization (GRPO) removes the learned value critic by normalizing rewards within a group of sampled completions per prompt. While the clipped surrogate update is mathematically straightforward, practical post-training with GRPO runs into four core bottlenecks: whether RL expands capability or merely sharpens existing distributions (pass@1 versus pass@k), loss of output diversity (entropy collapse), delayed sequence-level credit assignment over long reasoning traces, and the high compute cost of autoregressive rollout generation. Alongside these limits, deterministic rule-based verifiers (as used in DeepSeek-R1) illustrate how verifiable tasks replace subjective neural reward models while introducing their own design considerations.

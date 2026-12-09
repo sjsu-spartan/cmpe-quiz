@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 4, Monocular, Self-Supervised and Foundation Depth Estimation: **15% of the exam** (post-midterm), the instructor's figure. Topic: Visual foundation models for depth, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M4 | phase=post | topic="Visual foundation models for depth" | weight=15.0% -->
-
 ## Overview
 
 A depth foundation model learns general-purpose scene geometry across diverse cameras, environments, and supervision sources, and is then reused or adapted for downstream perception tasks. Modern depth foundation recipes (from MiDaS through Depth Anything V2 and metric depth models) rest on three core pillars:

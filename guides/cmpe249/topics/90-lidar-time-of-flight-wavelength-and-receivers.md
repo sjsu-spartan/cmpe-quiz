@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: LiDAR time-of-flight sensing, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M2 | phase=post | topic="LiDAR time-of-flight sensing" | weight=15.0% -->
-
 ## Overview
 
 Every 3D LiDAR perception method starts from a sensor that turns light into range. The sensing deck (Week 9, Lectures 16 and 17) treats a LiDAR as a system-level compromise among a light source, a beam-steering scheme, a receiver, and timing electronics. Three ideas carry most of the exam weight: how a pulse's round-trip time becomes a range, why the choice of 905 nm or 1550 nm changes the detector and the cost, and how point formation turns scan angles into 3D coordinates. This topic sits before the representation and detector topics (Parts 57 to 63), which all assume a point cloud already exists.

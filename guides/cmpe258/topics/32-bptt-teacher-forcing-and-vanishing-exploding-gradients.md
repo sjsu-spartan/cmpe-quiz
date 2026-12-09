@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Sequence models and the Transformer, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Sequence models and the Transformer" | weight=25.0% -->
-
 ## Overview
 
 Training a Recurrent Neural Network requires propagating error signals backward through the unrolled computational graph across time steps, a procedure known as **Backpropagation Through Time (BPTT)**. How supervision is provided during training (dense **per-token loss** vs. sparse **final-token loss**, and **teacher forcing** vs. free-running rollouts) directly affects convergence speed and stability.

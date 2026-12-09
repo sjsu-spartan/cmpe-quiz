@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M3 | phase=post | topic="PointPillars and CenterPoint" | weight=15.0% -->
-
 ## Overview
 
 A dense 3D anchor head generates hundreds of thousands of candidate boxes per LiDAR frame, almost all of which correspond to background. Training requires two mechanisms: an assignment rule that determines which anchors supervise which ground-truth objects, and a residual parameterization that converts absolute 3D bounding boxes into scale-normalized regression targets. PointPillars combines two-threshold BEV IoU matching with normalized anchor-relative box coding and a separate direction classifier.

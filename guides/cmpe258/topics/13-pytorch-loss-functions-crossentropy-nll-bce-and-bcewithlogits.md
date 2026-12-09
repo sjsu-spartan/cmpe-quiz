@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
-
 ## Overview
 
 Classification tasks require loss functions that measure the divergence between a model's predicted class probability distribution and the true target labels. In PyTorch, the four primary classification losses are **`nn.CrossEntropyLoss`** and **`nn.NLLLoss`** (for multi-class classification) and **`nn.BCELoss`** and **`nn.BCEWithLogitsLoss`** (for binary and multi-label classification). A recurring principle in practical PyTorch engineering is matching each loss function to the exact format of the network's output layer (raw unnormalized logits vs. probabilities vs. log-probabilities) to preserve numerical stability and avoid redundant or broken activation layers.

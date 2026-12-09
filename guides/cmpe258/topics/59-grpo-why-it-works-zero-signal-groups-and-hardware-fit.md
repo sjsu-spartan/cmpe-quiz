@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: GRPO, DeepSeek-R1, and RLVR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M4 | phase=post | topic="GRPO, DeepSeek-R1, and RLVR" | weight=20.0% -->
-
 ## Overview
 
 Introduced in DeepSeekMath (Shao et al., 2024) and popularized at scale in DeepSeek-R1 (DeepSeek-AI, 2025), Group Relative Policy Optimization (GRPO) has become a standard reinforcement learning algorithm for reasoning LLMs. Its effectiveness rests on four mechanisms and engineering trade-offs: automatic difficulty calibration via group normalization, the zero-signal boundary condition when all group rewards match, elimination of PPO's critic memory and lag, and a hardware trade-off that exchanges scarce GPU memory for parallel rollout compute.

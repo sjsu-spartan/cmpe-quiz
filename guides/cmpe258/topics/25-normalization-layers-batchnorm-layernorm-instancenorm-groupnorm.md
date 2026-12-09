@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Activations and CNN architectures, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Activations and CNN architectures" | weight=25.0% -->
-
 ## Overview
 
 Training deep neural networks is significantly accelerated and stabilized by normalizing intermediate activation tensors to have zero mean ($\mu = 0 $) and unit variance ($\sigma^2 = 1 $), followed by a learnable affine transformation ($\gamma \hat{x} + \beta $). However, for a 4D convolutional activation tensor of shape $[N, C, H, W]$ (where $N$ is batch size, $C$ is channels, $H$ is height, and $W$ is width), there are four fundamentally different ways to choose **which axes to average over** when computing $\mu$ and $\sigma^2$: **Batch Normalization (BN)**, **Layer Normalization (LN)**, **Instance Normalization (IN)**, and **Group Normalization (GN)**.

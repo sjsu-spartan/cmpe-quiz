@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
-
 ## Overview
 
 Object detection in driving scenes requires recognizing targets spanning drastic scale ranges, from distant traffic lights covering a few pixels to nearby trucks spanning half the frame. Standard CNN backbones progressively downsample feature maps via strided convolutions and pooling as depth increases. This creates a structural mismatch across backbone depth: early (low-level) layers preserve high spatial resolution ("where" objects sit) but carry weak semantic abstraction, whereas deep (high-level) layers encode strong semantic identity ("what" objects are) but suffer low spatial resolution that degrades small-object localization. Feature pyramid necks fuse features across scales so that every prediction level gains both sharp spatial detail and rich semantic context.

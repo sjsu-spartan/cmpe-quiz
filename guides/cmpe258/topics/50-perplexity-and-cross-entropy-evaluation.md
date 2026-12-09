@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Evaluation metrics, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M3 | phase=post | topic="Evaluation metrics" | weight=15.0% -->
-
 ## Overview
 
 Language models are optimized by minimizing cross-entropy loss, yet intrinsic evaluation results are commonly reported as perplexity (PPL). Perplexity admits three equivalent interpretations: the inverse probability of a held-out test set normalized by length, the exponential of mean per-token cross-entropy, and an effective branching factor at each prediction step. Despite its popularity, per-token perplexity has a fundamental limitation: because different tokenizers segment identical text into different numbers of tokens, per-token perplexity cannot be compared across models that use different tokenizers.

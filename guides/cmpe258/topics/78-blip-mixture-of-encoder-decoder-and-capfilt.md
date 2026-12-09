@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, Multimodal Deep Learning and Vision-Language Models: **10% of the exam** (post-midterm), the instructor's figure. Topic: BLIP, BLIP-2, Flamingo, and modern VLMs, about **3.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="BLIP, BLIP-2, Flamingo, and modern VLMs" | weight=10.0% -->
-
 ## Overview
 
 CLIP aligns images and text but cannot generate text, and it needs very large, noisy web data. BLIP (Bootstrapping Language-Image Pre-training, Salesforce, 2022) has two ideas: one architecture that can both understand and generate, and a way to clean its own training data. This topic follows CLIP and InfoNCE (Parts 76 and 77) and leads into BLIP-2 (Part 79), which freezes the big models instead of training everything end to end.

@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 Average Precision (AP) is the area under the interpolated precision-recall (PR) curve at a fixed IoU threshold (commonly $0.50 $). To compute AP for a single class: sort all detections of that class in descending order of confidence score; mark each detection as TP or FP using greedy one-to-one IoU matching; compute cumulative precision and recall after each detection; plot the resulting $(r, p)$ points; and integrate under the monotone precision envelope.

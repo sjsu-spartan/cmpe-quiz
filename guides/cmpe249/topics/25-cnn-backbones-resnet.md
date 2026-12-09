@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
-
 ## Overview
 
 ResNet (He et al., 2015) solved the optimization degradation problem that previously prevented very deep convolutional networks from training effectively. Instead of forcing a stack of convolutional layers to approximate an entire target mapping $H(x)$ from scratch, residual learning reformulates each block to learn a residual correction $F(x) = H(x) - x$. A skip (identity) connection carries the input $x$ directly around the convolutional branch and adds it back, producing:

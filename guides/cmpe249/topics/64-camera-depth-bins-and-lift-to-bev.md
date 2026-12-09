@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="Multi-camera BEV paradigms" | weight=15.0% -->
-
 ## Overview
 
 Unlike LiDAR, which directly measures 3D range, a single camera pixel specifies a viewing direction (ray) without telling how far away the observed surface lies. To construct a bird's-eye-view (BEV) grid from surround cameras, a camera perception pipeline must lift 2D image features into 3D space.

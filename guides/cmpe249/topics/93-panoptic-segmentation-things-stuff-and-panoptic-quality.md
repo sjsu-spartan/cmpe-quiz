@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: Panoptic segmentation and PQ, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M2 | phase=post | topic="Panoptic segmentation and PQ" | weight=15.0% -->
-
 ## Overview
 
 Semantic segmentation labels every point or pixel with a class but cannot tell two cars apart. Instance segmentation separates objects but ignores amorphous regions such as road and vegetation. Panoptic segmentation unifies the two: every point gets a semantic class and, when the class is a countable object, an instance identity. This topic covers the things-versus-stuff split from the LiDAR deck (Lecture 17 and Lecture 24), the Panoptic Quality (PQ) metric from its original definition (Kirillov et al., "Panoptic Segmentation", CVPR 2019), and where panoptic outputs sit among the perception outputs in Part 84. It follows the range-image segmentation topic (Part 91).

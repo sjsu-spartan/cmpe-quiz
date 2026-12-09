@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 Fast R-CNN (Girshick, ICCV 2015) resolves two core flaws of the original R-CNN: redundant per-proposal CNN computation and disjoint offline training stages. Sitting between SPP-Net (which introduced shared feature extraction but could not fine-tune convolutional layers easily) and Faster R-CNN (which replaced external region proposals with a learned network), Fast R-CNN runs the CNN backbone once per full image, pools fixed-size per-region features with **RoI Pooling**, and trains classification and bounding-box regression jointly under a single differentiable multi-task loss.

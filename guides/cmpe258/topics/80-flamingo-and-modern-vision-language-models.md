@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, Multimodal Deep Learning and Vision-Language Models: **10% of the exam** (post-midterm), the instructor's figure. Topic: BLIP, BLIP-2, Flamingo, and modern VLMs, about **3.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="BLIP, BLIP-2, Flamingo, and modern VLMs" | weight=10.0% -->
-
 ## Overview
 
 After CLIP, BLIP, and BLIP-2, the lecture covers the models that turned vision-language work into assistants. Flamingo (2022) glues a frozen vision encoder to a frozen LLM with new trainable layers and learns from interleaved image and text. The lecture then surveys PaLI, Kosmos-1, LLaVA, InstructBLIP, and Qwen-VL, which differ mainly in which vision encoder, language model, and bridge they choose. This topic follows Part 79 and completes the multimodal module of the outline.

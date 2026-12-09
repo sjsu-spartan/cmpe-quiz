@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
-
 ## Overview
 
 Adding layers to a network does not always help. The lecture deck calls this the degradation problem: as blocks are stacked, accuracy gains shrink, and past a certain depth the deeper network is worse. The deck's example is ResNet, where a 200-layer network reports lower accuracy than ResNet-152. Residual connections (ResNet) reduce the vanishing-gradient part of this, but the deck argues that very deep networks still suffer from optimization difficulty and information loss.

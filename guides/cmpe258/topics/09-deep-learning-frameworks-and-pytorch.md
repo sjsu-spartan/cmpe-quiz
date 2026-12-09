@@ -2,8 +2,6 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
-<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
-
 ## Overview
 
 Modern deep learning research and production engineering depend on software frameworks that automate tensor computation on hardware accelerators (GPUs/TPUs) and compute gradients automatically via reverse-mode automatic differentiation. This topic surveys the major deep learning frameworks (PyTorch, TensorFlow 1.x vs. 2.0, JAX, and Apple MLX), explains the fundamental architectural distinction between static ("define-and-run") and dynamic ("define-by-run") computation graphs, details how PyTorch's `autograd` engine executes backpropagation, and establishes the canonical 5-step PyTorch training and evaluation workflow.

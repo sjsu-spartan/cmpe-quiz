@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and UniAD, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M6 | phase=post | topic="End-to-end driving and UniAD" | weight=20.0% -->
-
 ## Overview
 
 End-to-end autonomous driving is not a binary switch between hand-coded rules and a single black-box neural network. Instead, driving stacks occupy a five-level architectural spectrum running from Level A to Level E, each representing a different balance between learned representations and classical engineering structure. Level A sits at the most modular extreme, pairing learned perception with a classic rule-based or optimization-based planner. Moving toward greater end-to-end learning, Level B uses a shared BEV state with learned prediction, Level C uses a planning-oriented multi-task network, and Level D generates tokenized trajectory outputs from a multimodal large language model (MLLM). Level E sits at the most learned extreme: a world model paired with a policy trained via closed-loop learning.

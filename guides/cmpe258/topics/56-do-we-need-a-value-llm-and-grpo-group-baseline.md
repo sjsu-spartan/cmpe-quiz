@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: GRPO, DeepSeek-R1, and RLVR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M4 | phase=post | topic="GRPO, DeepSeek-R1, and RLVR" | weight=20.0% -->
-
 ## Overview
 
 Proximal Policy Optimization (PPO) relies on a per-token advantage estimate produced by a separate Value LLM (critic) that predicts expected future reward from each token state. Maintaining this critic alongside the policy, reference, and reward models makes standard RLHF memory-intensive and difficult to tune. Group Relative Policy Optimization (GRPO) removes the Value LLM and computes a relative baseline directly from a group of responses sampled for the same prompt. This note explains why PPO needs a value baseline, how the GRPO group baseline replaces it, and what assumptions and edge cases follow.

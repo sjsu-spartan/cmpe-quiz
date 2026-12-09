@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Encoder-decoder vs decoder-only models, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M3 | phase=post | topic="Encoder-decoder vs decoder-only models" | weight=15.0% -->
-
 ## Overview
 
 Encoder-decoder Transformers (such as T5 and BART) and encoder-only masked language models (such as BERT and RoBERTa) remain effective for specialized NLP workloads, yet decoder-only Transformers became the dominant architecture for general-purpose assistants. Four engineering and modeling advantages drive this convergence: alignment between training and inference objectives, serving efficiency via key-value (KV) caching, compatibility with massive unpaired web text, and lower per-layer attention overhead. Understanding both these strengths and where bidirectional or encoder-decoder architectures still excel is essential for selecting the right model family in practice.

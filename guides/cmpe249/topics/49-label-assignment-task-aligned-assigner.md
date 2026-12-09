@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Anchor-free detection and label assignment, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Anchor-free detection and label assignment" | weight=20.0% -->
-
 ## Overview
 
 Label assignment decides which predictions are trained as positives for each ground-truth object. The lecture deck calls it "the hidden engine of modern detectors." The old rule in anchor-based detectors is fixed: a box is positive if its anchor's IoU with the ground truth crosses a threshold. That rule is easy to implement but brittle, because it ignores how well the prediction actually scores.

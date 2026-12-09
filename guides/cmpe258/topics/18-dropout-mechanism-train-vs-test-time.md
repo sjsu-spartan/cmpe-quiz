@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
-
 ## Overview
 
 Proposed by **Nitish Srivastava, Geoffrey Hinton, and colleagues at the University of Toronto (JMLR 2014)**, **Dropout** is one of the most widely used regularization techniques for preventing overfitting in deep neural networks. During training, dropout randomly zeroes out ("drops") a fraction of neuron activations on each forward pass, temporarily severing their incoming and outgoing connections. This prevents neurons from **co-adapting** (relying fragilely on specific neighbor activations), forces the network to learn **redundant, distributed representations**, and implicitly approximates **training an exponential ensemble of $2^N$ thinned sub-networks** that share weights. Because more neurons are active at test time than during training, activation scaling (either at test time in classical dropout or at train time in **inverted dropout**) is mandatory to keep expected activation magnitudes consistent between training and inference.

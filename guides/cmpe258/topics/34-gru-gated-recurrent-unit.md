@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Sequence models and the Transformer, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Sequence models and the Transformer" | weight=25.0% -->
-
 ## Overview
 
 Introduced by Cho et al. (2014), the **Gated Recurrent Unit (GRU)** is a streamlined gated recurrent architecture designed to capture long-range sequential dependencies like an LSTM while reducing architectural complexity, parameter count, and training time.

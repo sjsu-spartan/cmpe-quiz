@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 5, On-Policy Distillation, Agentic RL, PRMs and LoRA: **15% of the exam** (post-midterm), the instructor's figure. Topic: LLM stages, multi-round RL, and PRMs, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M5 | phase=post | topic="LLM stages, multi-round RL, and PRMs" | weight=15.0% -->
-
 ## Overview
 
 This topic covers how multi-round agent trajectories are formulated for autoregressive LLMs as sliced $(x, y)$ pairs, why sparse end-of-episode rewards expose the fundamental **Credit Assignment Problem**, and how four training paradigms (**SFT**, **Standard RL PPO/GRPO**, **Process Reward Models**, and **On-Policy Distillation**) handle per-step supervision across long trajectories.

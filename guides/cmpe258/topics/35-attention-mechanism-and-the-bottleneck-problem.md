@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Sequence models and the Transformer, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M1 | phase=pre | topic="Sequence models and the Transformer" | weight=25.0% -->
-
 ## Overview
 
 In the classical sequence-to-sequence (seq2seq) encoder-decoder architecture (Sutskever et al., 2014), the encoder RNN reads an entire source sequence $x_1, \dots, x_T$ and compresses all of its meaning into a **single fixed-size context vector** $c = h_T$, which the decoder RNN then uses to generate the target sequence. When the input sequence is long (for example, a 100-word sentence or a full paragraph), cramming the entire sequence into one fixed-dimension vector creates a severe **information bottleneck**: early tokens get overwritten or forgotten, and translation or generation quality degrades sharply with sequence length.

@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: RLHF and PPO, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M4 | phase=post | topic="RLHF and PPO" | weight=20.0% -->
-
 ## Overview
 
 Applying Proximal Policy Optimization (PPO) to align a language model requires coordinating four distinct neural networks rather than training a single model in isolation: the trainable actor (policy), a frozen reference model, a frozen reward model, and a trainable critic (value model).

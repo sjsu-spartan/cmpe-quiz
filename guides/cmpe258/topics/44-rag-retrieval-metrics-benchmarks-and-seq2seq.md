@@ -2,8 +2,6 @@
 
 > **Final exam weight:** Module 2, Encoder-Only Models, Tokenization, Sentence Embeddings and RAG: **15% of the exam** (post-midterm), the instructor's figure. Topic: SBERT and RAG metrics, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
-<!-- tags: module=M2 | phase=post | topic="SBERT and RAG metrics" | weight=15.0% -->
-
 ## Overview
 
 In a Retrieval-Augmented Generation (RAG) system, answer quality depends directly on retrieval quality: if the retriever fetches irrelevant passages, the generator produces wrong or hallucinated answers ("Garbage in, Garbage out"). Evaluating dense embedding models therefore requires information-retrieval (IR) metrics that measure both whether relevant passages appear in the Top-K list and how high they are ranked. Core IR metrics include **Hit Rate / Recall@K**, **Precision@K**, **MAP (Mean Average Precision)**, **MRR (Mean Reciprocal Rank)**, and **NDCG (Normalized Discounted Cumulative Gain)**, paired with two standard evaluation suites: **SentEval** (for general sentence-representation transfer and similarity) and **BEIR** (Thakur et al., 2021, from UKP Lab, spanning 18+ datasets for zero-shot retrieval).
