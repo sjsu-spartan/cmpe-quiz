@@ -111,11 +111,11 @@ export default function App() {
     });
   }, []);
 
-  const handleStartMissed = useCallback((shouldShuffle: boolean, skipSA: boolean) => {
+  const handleStartMissed = useCallback((shouldShuffle: boolean) => {
     if (!quiz.courseId) return;
     const allQ = allQuestions[quiz.courseId] || [];
     const missedSet = new Set(persisted.missedIds[quiz.courseId] || []);
-    const subset = allQ.filter((q) => missedSet.has(q.num) && (!skipSA || q.type !== 'sa'));
+    const subset = allQ.filter((q) => missedSet.has(q.num));
     if (subset.length === 0) return;
     quiz.restoreQuiz({
       courseId: quiz.courseId,
@@ -133,12 +133,12 @@ export default function App() {
     setScreen('quiz');
   }, [quiz, allQuestions, persisted.missedIds, timer]);
 
-  const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true, parts?: string[], filterLabel?: string, focus = false, skipSA = false) => {
+  const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true, parts?: string[], filterLabel?: string, focus = false) => {
     if (!quiz.courseId) return;
     const allQ = allQuestions[quiz.courseId];
     if (!allQ || allQ.length === 0) return;
     const quizMode = focus ? 'focus' : (part || (parts && parts.length > 0)) ? 'part' : tier ? 'tier' : count >= allQ.length ? 'all' : 'quick';
-    quiz.initQuiz(quiz.courseId, allQ, count, quizMode, shouldShuffle, tier, part, parts, filterLabel, skipSA);
+    quiz.initQuiz(quiz.courseId, allQ, count, quizMode, shouldShuffle, tier, part, parts, filterLabel);
     timer.start();
     setScreen('quiz');
   }, [quiz, allQuestions, timer]);

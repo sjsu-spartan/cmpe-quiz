@@ -1,8 +1,7 @@
-import type { Answer, ExamPaper, Question, QuestionType, QuizMode } from '../types';
+import type { Answer, ExamPaper, Question, QuizMode, TypeFilter } from '../types';
 
 export interface QuizPrefs {
   shuffle: boolean;
-  skipSA: boolean;
   activeTab: 'modules' | 'practice' | 'mock';
   probScope: 'all' | 'focus';
 }
@@ -31,7 +30,7 @@ export interface SavedSession {
   mode: QuizMode;
   moduleFilter: string | null;
   tierFilter: string | null;
-  typeFilter: QuestionType | 'all';
+  typeFilter: TypeFilter;
   currentIndex: number;
   elapsed: number;
   totalElapsed: number;
@@ -53,7 +52,6 @@ const STORAGE_KEY = 'cmpe-quiz:state:v1';
 
 export const DEFAULT_PREFS: QuizPrefs = {
   shuffle: true,
-  skipSA: false,
   activeTab: 'modules',
   probScope: 'focus',
 };

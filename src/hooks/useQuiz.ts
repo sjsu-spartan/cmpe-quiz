@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
-import type { Question, Answer, QuizState, QuizMode, ExamPaper, QuestionType } from '../types';
+import type { Question, Answer, QuizState, QuizMode, ExamPaper, TypeFilter } from '../types';
+import { matchesTypeFilter } from '../types';
 import { shuffle } from '../utils/shuffle';
 
 const initial: Omit<QuizState, 'courseId'> = {
@@ -19,7 +20,7 @@ export function useQuiz() {
   /** The session's full question list as started (shuffled once). The type filter narrows this
    * without re-sampling, so switching back to 'all' restores the same order. */
   const [sessionPool, setSessionPool] = useState<Question[]>([]);
-  const [typeFilter, setTypeFilterState] = useState<QuestionType | 'all'>('all');
+  const [typeFilter, setTypeFilterState] = useState<TypeFilter>('all');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(0);
@@ -92,8 +93,8 @@ export function useQuiz() {
   /** Practice mode only: narrow the session to one question type (or back to all). Starts the
    * narrowed list from its first question and clears answers, because answers are keyed by
    * position in the list and positions change. Mock exams never call this. */
-  const setTypeFilter = useCallback((t: QuestionType | 'all') => {
-    const next = t === 'all' ? sessionPool : sessionPool.filter((q) => (q.type ?? 'mcq') === t);
+  const setTypeFilter = useCallback((t: TypeFilter) => {
+    const next = sessionPool.filter((q) => matchesTypeFilter(q, t));
     if (next.length === 0) return;
     setTypeFilterState(t);
     setQuestions(next);
@@ -127,7 +128,7 @@ export function useQuiz() {
   const restoreQuiz = useCallback((params: {
     courseId: string;
     pool: Question[];
-    typeFilter: QuestionType | 'all';
+    typeFilter: TypeFilter;
     currentIndex: number;
     answers: Answer[];
     mode: QuizMode;
@@ -136,10 +137,7 @@ export function useQuiz() {
     examPaper: ExamPaper | null;
     elapsed: number;
   }) => {
-    const filtered =
-      params.typeFilter === 'all'
-        ? params.pool
-        : params.pool.filter((q) => (q.type ?? 'mcq') === params.typeFilter);
+    const filtered = params.pool.filter((q) => matchesTypeFilter(q, params.typeFilter));
     const activeList = filtered.length > 0 ? filtered : params.pool;
     setCourseId(params.courseId);
     setSessionPool(params.pool);

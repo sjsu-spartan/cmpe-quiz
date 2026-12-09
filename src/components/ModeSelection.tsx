@@ -13,8 +13,8 @@ interface ModeSelectionProps {
   onPrefsChange: (patch: Partial<QuizPrefs>) => void;
   completedExams?: Record<string, CompletedExamRecord>;
   missedCount?: number;
-  onStartMissed?: (shouldShuffle: boolean, skipSA: boolean) => void;
-  onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string, focus?: boolean, skipSA?: boolean) => void;
+  onStartMissed?: (shouldShuffle: boolean) => void;
+  onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string, focus?: boolean) => void;
   onStartExam: (paper: ExamPaper) => void;
   onBack: () => void;
 }
@@ -225,9 +225,7 @@ export function ModeSelection({
   onBack,
 }: ModeSelectionProps) {
   const shuffle = prefs.shuffle;
-  const skipSA = prefs.skipSA;
   const setShuffle = (fn: (prev: boolean) => boolean) => onPrefsChange({ shuffle: fn(prefs.shuffle) });
-  const setSkipSA = (fn: (prev: boolean) => boolean) => onPrefsChange({ skipSA: fn(prefs.skipSA) });
   const tiers = useMemo(() => getAvailableTiers(questions), [questions]);
   const parts = useMemo(() => getAvailableParts(questions), [questions]);
   const [selectedPart, setSelectedPart] = useState('');
@@ -243,7 +241,6 @@ export function ModeSelection({
       : prefs.activeTab;
   const setActiveTab = (tab: 'modules' | 'practice' | 'mock') => onPrefsChange({ activeTab: tab });
   const total = questions.length;
-  const saCount = useMemo(() => questions.filter((q) => q.type === 'sa').length, [questions]);
   const allFocusQuestions = useMemo(() => questions.filter((q) => q.focus), [questions]);
   const probScope: 'all' | 'focus' = allFocusQuestions.length > 0 ? prefs.probScope : 'all';
   const setProbScope = (scope: 'all' | 'focus') => onPrefsChange({ probScope: scope });
@@ -371,7 +368,7 @@ export function ModeSelection({
                                 <button
                                   className="exam-weight-practice exam-weight-practice-small"
                                   onClick={() =>
-                                    onStartQuiz(tq.length, undefined, undefined, shuffle, [...trefs], `${t.name} (${(t.weight * 100).toFixed(1)}% of exam)`, false, skipSA)
+                                    onStartQuiz(tq.length, undefined, undefined, shuffle, [...trefs], `${t.name} (${(t.weight * 100).toFixed(1)}% of exam)`, false)
                                   }
                                 >
                                   Practice
@@ -399,8 +396,7 @@ export function ModeSelection({
                                   shuffle,
                                   focusRefs,
                                   `Module ${m.number} focus`,
-                                  true,
-                                  skipSA
+                                  true
                                 )
                               }
                               title="Shorter review set covering this module's key concepts"
@@ -418,8 +414,7 @@ export function ModeSelection({
                                 shuffle,
                                 [...refs],
                                 `Module ${m.number} (${Math.round(m.weight * 100)}% of exam)`,
-                                false,
-                                skipSA
+                                false
                               )
                             }
                           >
@@ -527,8 +522,7 @@ export function ModeSelection({
                     shuffle,
                     undefined,
                     probScope === 'focus' ? 'Focus Set (All Modules)' : undefined,
-                    probScope === 'focus',
-                    skipSA
+                    probScope === 'focus'
                   )
                 }
               >
@@ -541,7 +535,7 @@ export function ModeSelection({
               {missedCount > 0 && onStartMissed && (
                 <button
                   className="mode-tier-btn"
-                  onClick={() => onStartMissed(shuffle, skipSA)}
+                  onClick={() => onStartMissed(shuffle)}
                 >
                   <span className="tier-badge">🔄</span>
                   <span className="tier-label">Missed Questions (Review)</span>
@@ -565,8 +559,7 @@ export function ModeSelection({
                         shuffle,
                         undefined,
                         probScope === 'focus' ? `Focus Set · ${shortLabel}` : undefined,
-                        probScope === 'focus',
-                        skipSA
+                        probScope === 'focus'
                       )
                     }
                   >
@@ -647,7 +640,7 @@ export function ModeSelection({
                   <div className="mode-part-tier-pills">
                     <button
                       className="mode-part-tier-pill"
-                      onClick={() => onStartQuiz(partTotalCount, undefined, selectedPart, shuffle, undefined, undefined, false, skipSA)}
+                      onClick={() => onStartQuiz(partTotalCount, undefined, selectedPart, shuffle, undefined, undefined, false)}
                     >
                       All <span className="pill-count">{partTotalCount}q</span>
                     </button>
@@ -658,7 +651,7 @@ export function ModeSelection({
                         <button
                           key={tier}
                           className={`mode-part-tier-pill ${isHigh ? 'tier-high' : ''}`}
-                          onClick={() => onStartQuiz(partTierCount(tier), tier, selectedPart, shuffle, undefined, undefined, false, skipSA)}
+                          onClick={() => onStartQuiz(partTierCount(tier), tier, selectedPart, shuffle, undefined, undefined, false)}
                         >
                           {shortLabel} <span className="pill-count">{partTierCount(tier)}q</span>
                         </button>
@@ -687,14 +680,6 @@ export function ModeSelection({
                   <div className={`toggle-knob ${shuffle ? 'on' : ''}`} />
                 </div>
               </label>
-              {saCount > 0 && (
-                <label className="toggle-row">
-                  <span className="toggle-label-text">Skip short answers ({saCount})</span>
-                  <div className="toggle" onClick={() => setSkipSA((s) => !s)}>
-                    <div className={`toggle-knob ${skipSA ? 'on' : ''}`} />
-                  </div>
-                </label>
-              )}
             </div>
           </div>
         )}

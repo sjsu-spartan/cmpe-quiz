@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
-import type { Question, Answer, QuestionType } from '../types';
+import type { Question, Answer, TypeFilter } from '../types';
+import { matchesTypeFilter } from '../types';
 import { QuestionCard } from './QuestionCard';
 import { SACard } from './SACard';
 import { ExamSACard } from './ExamSACard';
@@ -19,9 +20,9 @@ interface QuizScreenProps {
   isExamMode?: boolean;
   /** Practice mode: every question in the session (before the type filter), used for the counts. */
   sessionPool?: Question[];
-  typeFilter?: QuestionType | 'all';
-  /** Practice mode: narrow the session to one type. Restarts the narrowed list from question 1. */
-  onTypeFilterChange?: (t: QuestionType | 'all') => void;
+  typeFilter?: TypeFilter;
+  /** Practice mode: narrow the session to one type or combination. Restarts the narrowed list from question 1. */
+  onTypeFilterChange?: (t: TypeFilter) => void;
   onSelectAnswer: (selected: string, timeSpent: number) => void;
   onSelfGrade: (isCorrect: boolean, timeSpent: number) => void;
   onRecordExamSAResponse: (response: string, timeSpent: number) => void;
@@ -32,8 +33,9 @@ interface QuizScreenProps {
   onOpenShortAnswers?: () => void;
 }
 
-const TYPE_OPTIONS: { id: QuestionType | 'all'; label: string }[] = [
+const TYPE_OPTIONS: { id: TypeFilter; label: string }[] = [
   { id: 'all', label: 'All types' },
+  { id: 'tf_mcq', label: 'T/F + MCQ' },
   { id: 'tf', label: 'True/False' },
   { id: 'mcq', label: 'Multiple choice' },
   { id: 'sa', label: 'Short answer' },
@@ -141,7 +143,7 @@ export function QuizScreen({
       {!isExamMode && onTypeFilterChange && (
         <div className="type-filter type-filter-quiz" role="group" aria-label="Question type">
           {TYPE_OPTIONS.map((t) => {
-            const count = t.id === 'all' ? sessionPool.length : sessionPool.filter((x) => (x.type ?? 'mcq') === t.id).length;
+            const count = sessionPool.filter((x) => matchesTypeFilter(x, t.id)).length;
             const active = typeFilter === t.id;
             return (
               <button

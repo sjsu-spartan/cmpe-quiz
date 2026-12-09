@@ -1,4 +1,12 @@
 export type QuestionType = 'mcq' | 'tf' | 'sa';
+export type TypeFilter = QuestionType | 'all' | 'tf_mcq';
+
+export function matchesTypeFilter(q: { type?: QuestionType }, filter: TypeFilter): boolean {
+  const t = q.type ?? 'mcq';
+  if (filter === 'all') return true;
+  if (filter === 'tf_mcq') return t !== 'sa';
+  return t === filter;
+}
 
 export interface Question {
   num: number;
