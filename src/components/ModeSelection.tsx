@@ -212,21 +212,6 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
   const [selectedGroupId, setSelectedGroupId] = useState('');
   const [showIndividualParts, setShowIndividualParts] = useState(false);
   const total = questions.length;
-  /** Focus sets: one shorter review set per exam module that has flagged questions. */
-  const focusModules = useMemo(() => {
-    if (!examModules) return [];
-    return examModules.modules
-      .map((m) => {
-        const nums = new Set(m.parts);
-        const inModule = questions.filter((q) => {
-          const n = q.lectureReference?.match(/^Part (\d+):/);
-          return !!n && nums.has(parseInt(n[1], 10));
-        });
-        const refs = new Set(inModule.filter((q) => q.focus).map((q) => q.lectureReference as string));
-        return { m, focus: inModule.filter((q) => q.focus).length, total: inModule.length, refs: [...refs] };
-      })
-      .filter((x) => x.focus > 0);
-  }, [questions, examModules]);
 
   const coarseGroups = COARSE_GROUPS_BY_COURSE[courseId];
   const partByNum = useMemo(() => {
@@ -348,34 +333,6 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           <p className="mode-subtitle">{total} questions available</p>
         </div>
 
-        {focusModules.length > 0 && (
-          <div className="mode-section focus-section">
-            <h3 className="mode-section-title">Focus sets</h3>
-            <p className="mode-section-hint">
-              A shorter review set for each module: the questions that cover its important concepts, with
-              near-duplicates and low-value items left out. The full question set is unchanged.
-            </p>
-            <div className="focus-list">
-              {focusModules.map(({ m, focus, total: modTotal, refs }) => (
-                <div key={m.id} className="focus-row">
-                  <div className="focus-row-text">
-                    <span className="focus-row-title">Module {m.number}: {m.name}</span>
-                    <span className="focus-row-meta">
-                      {Math.round(m.weight * 100)}% of the final, {m.phase === 'pre' ? 'pre-midterm' : 'post-midterm'}, {focus} of {modTotal} questions
-                    </span>
-                  </div>
-                  <button
-                    className="exam-weight-practice"
-                    onClick={() => onStartQuiz(focus, undefined, undefined, shuffle, refs, `Module ${m.number} focus`, true)}
-                  >
-                    Start ({focus})
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
         {examModules && (
           <div className="mode-section exam-weights">
             <h3 className="mode-section-title">📊 Final Exam Weights</h3>
@@ -392,6 +349,8 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
               {examModules.modules.map((m) => {
                 const refs = new Set(m.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p));
                 const modQuestions = questions.filter((q) => !!q.lectureReference && refs.has(q.lectureReference));
+                const focusQuestions = modQuestions.filter((q) => q.focus);
+                const focusRefs = [...new Set(focusQuestions.map((q) => q.lectureReference).filter((p): p is string => !!p))];
                 return (
                   <div key={m.id} className="exam-weight-row">
                     <div className="exam-weight-head">
@@ -431,21 +390,42 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                         {m.phase === 'pre' ? 'Pre-midterm' : 'Post-midterm'} · {m.topics ? m.topics.length : m.parts.length} topics · {modQuestions.length} questions
                       </span>
                       {refs.size > 0 && modQuestions.length > 0 && (
-                        <button
-                          className="exam-weight-practice"
-                          onClick={() =>
-                            onStartQuiz(
-                              modQuestions.length,
-                              undefined,
-                              undefined,
-                              shuffle,
-                              [...refs],
-                              `Module ${m.number} (${Math.round(m.weight * 100)}% of exam)`
-                            )
-                          }
-                        >
-                          Practice this module
-                        </button>
+                        <div className="exam-weight-actions">
+                          {focusQuestions.length > 0 && (
+                            <button
+                              className="exam-weight-practice"
+                              onClick={() =>
+                                onStartQuiz(
+                                  focusQuestions.length,
+                                  undefined,
+                                  undefined,
+                                  shuffle,
+                                  focusRefs,
+                                  `Module ${m.number} focus`,
+                                  true
+                                )
+                              }
+                              title="Shorter review set covering this module's key concepts"
+                            >
+                              Focus set ({focusQuestions.length})
+                            </button>
+                          )}
+                          <button
+                            className="exam-weight-practice"
+                            onClick={() =>
+                              onStartQuiz(
+                                modQuestions.length,
+                                undefined,
+                                undefined,
+                                shuffle,
+                                [...refs],
+                                `Module ${m.number} (${Math.round(m.weight * 100)}% of exam)`
+                              )
+                            }
+                          >
+                            Practice this module
+                          </button>
+                        </div>
                       )}
                     </div>
                     {m.gaps.length > 0 && (
