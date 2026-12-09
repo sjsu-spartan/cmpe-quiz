@@ -13099,7 +13099,7 @@
   {
     "num": 850,
     "type": "tf",
-    "question": "Pure step-level PRMs are immune to reward hacking because scoring every step guarantees global problem-solving progress.",
+    "question": "Pure step-level process reward models (PRMs) are immune to reward hacking because scoring every step guarantees global problem-solving progress.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -13129,7 +13129,7 @@
   {
     "num": 852,
     "type": "mcq",
-    "question": "Which group consists of **Multimodal PRMs** designed for step-by-step verification on visual reasoning and grounded image tasks?",
+    "question": "Which group consists of **Multimodal process reward models (PRMs)** designed for step-by-step verification on visual reasoning and grounded image tasks?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "VRPRM, Qwen-VL-PRM, and Athena-PRM",
@@ -13212,7 +13212,7 @@
   {
     "num": 857,
     "type": "sa",
-    "question": "Contrast traditional scalar PRMs with Chain-of-Thought Reward Models (CoT-RM), naming at least two CoT-RM examples and explaining why CoT-RMs perform better.",
+    "question": "Contrast traditional scalar process reward models (PRMs) with Chain-of-Thought Reward Models (CoT-RM), naming at least two CoT-RM examples and explaining why CoT-RMs perform better.",
     "tier": "Tier 1 — High Probability",
     "answerText": "Traditional PRMs act like bare scalar graders that stamp a number (such as `+0.1` or `-0.5`) on each step without explanation. CoT-RMs (such as `RRM`, `RM-R1`, and `Think-RM`) explicitly generate their own reasoning trace (a critique) before making a preference judgment. Writing out the critique before scoring substantially improves generalization and catches nuanced logical errors.\n\nWhy it works: a number alone gives the model no chance to check the argument. Writing the critique first makes the judgment depend on a worked-out justification, which helps on unusual proofs and subtle logical errors. A scalar PRM can flag a syntax slip but pass a flawed deduction that looks plausible. A common mistake is to confuse a CoT-RM with the policy's own chain of thought. In a CoT-RM it is the reward model itself that writes the reasoning before it judges a step or trajectory.",
     "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision",

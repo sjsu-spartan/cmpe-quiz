@@ -2613,7 +2613,7 @@
   {
     "num": 174,
     "type": "tf",
-    "question": "In Tesla's 2022 bird's-eye view (BEV) pipeline, RegNets and BiFPNs are placed after Spatial Attention to decode the final occupancy grid.",
+    "question": "In Tesla's 2022 bird's-eye view (BEV) pipeline, RegNets and Bidirectional Feature Pyramid Networks (BiFPNs) are placed after Spatial Attention to decode the final occupancy grid.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -5955,7 +5955,7 @@
   {
     "num": 395,
     "type": "tf",
-    "question": "**Auto-labeling question answering (QA)** audits existing labels by cross-checking them against four independent consistency sources: sensors, VLMs, maps, and rules.",
+    "question": "**Auto-labeling quality assurance (QA)** audits existing labels by cross-checking them against four independent consistency sources: sensors, vision-language models (VLMs), maps, and rules.",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
@@ -6012,7 +6012,7 @@
   {
     "num": 399,
     "type": "tf",
-    "question": "**Auto-labeling question answering (QA)** is operationally distinct from initial auto-labeling because QA verifies and audits already-generated labels rather than producing the initial annotations from raw logs.",
+    "question": "**Auto-labeling quality assurance (QA)** is operationally distinct from initial auto-labeling because QA verifies and audits already-generated labels rather than producing the initial annotations from raw logs.",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
@@ -28223,7 +28223,7 @@
   {
     "num": 1848,
     "type": "tf",
-    "question": "In Tesla's Lanes Neural Network, the Vision Component processes multiple camera feeds through RegNet backbones, FPNs, a Transformer, and a Video Module.",
+    "question": "In Tesla's Lanes Neural Network, the Vision Component processes multiple camera feeds through RegNet backbones, Feature Pyramid Networks (FPNs), a Transformer, and a Video Module.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -34099,7 +34099,7 @@
   {
     "num": 2239,
     "type": "tf",
-    "question": "The deck's shared recipe between driving and robot VLAs includes a vision-language model (VLM) backbone with a diffusion or flow action expert.",
+    "question": "The deck's shared recipe between driving and robot vision-language-action (VLA) models includes a vision-language model (VLM) backbone with a diffusion or flow action expert.",
     "tier": "Tier 1 — High Probability",
     "options": {
       "A": "True",
@@ -34259,7 +34259,7 @@
   {
     "num": 2249,
     "type": "mcq",
-    "question": "On the deck, what remains different between driving VLAs and robot VLAs even though they share a recipe?",
+    "question": "On the deck, what remains different between driving vision-language-action (VLA) models and robot VLAs even though they share a recipe?",
     "tier": "Tier 2 — Medium Probability",
     "options": {
       "A": "Data and action space: fleet video and a 2-D trajectory versus teleop demonstrations and 20 to 50 joints in contact.",
@@ -34344,7 +34344,7 @@
   {
     "num": 2255,
     "type": "sa",
-    "question": "Give the deck's three reasons driving went end-to-end first, and name two things driving and robot VLAs share and one thing that still differs.",
+    "question": "Give the deck's three reasons driving went end-to-end first, and name two things driving and robot vision-language-action (VLA) models share and one thing that still differs.",
     "tier": "Tier 2 — Medium Probability",
     "answerText": "Reasons: the long tail cannot be written rule by rule, fleets supply data at a scale no lab can, and no information is lost at hand-designed interfaces, which a modular stack of perception, prediction, rules, and control would pass through. Shared: a VLM backbone with a diffusion or flow action expert, reasoning before acting, and RL post-training with world models as simulators (any two). Still different: data and action space, which are fleet video with a 2-D trajectory for driving and teleop demonstrations with 20 to 50 joints in contact for robots. The recipe carries over, but the data and the action do not.",
     "lectureReference": "Part 101: VLA Driving Models: EMMA, OmniDrive, ORION, MindVLA, and Alpamayo",
