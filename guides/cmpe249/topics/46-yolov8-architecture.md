@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
+
 ## Overview
 
 Starting with YOLOX (2021), modern YOLO detectors moved away from pre-defined anchor boxes. Earlier versions (v2 through v5) regress offsets $(t_x, t_y, t_w, t_h)$ relative to fixed anchor priors, requiring $k$-means clustering on training boxes and dataset-specific anchor hyperparameters (scales, aspect ratios, counts).

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal LLM and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M6 | phase=post | topic="Multimodal LLM and VLA driving" | weight=20.0% -->
+
 ## Overview
 
 Part 14 introduced EMMA and MindVLA at the level of inputs, outputs, and EMMA's three reported limits. Part 16 gave the Vision, Language, Action, Feedback pipeline and the robot VLA lineage (RT-2, Open X-Embodiment, OpenVLA). Part 15 covered why LLM maturity changed driving, Part 86 the industry move to end-to-end stacks, Part 87 the four stack paradigms, and Part 94 the planning heads (regression, vocabulary, diffusion, RL). This topic adds what those parts leave out: the Lecture 26 slides that put EMMA, OmniDrive, Hydra-MDP, ORION, MindVLA, MindVLA-U1, and Alpamayo 2 Edge side by side, and the question each one answers differently, namely how the action is decoded.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal LLM and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M6 | phase=post | topic="Multimodal LLM and VLA driving" | weight=20.0% -->
+
 ## Overview
 
 LLM-style autonomous driving architectures adapt multimodal foundation models to map sensor observations and navigation context directly into driving outputs using a shared token representation. Waymo's EMMA (End-to-End Multimodal Model for Autonomous Driving) exemplifies this approach: it takes camera images together with navigation instructions and ego-state information, and outputs planner trajectories, object detections, and road-graph elements inside a unified text and token space. Rather than attaching separate, isolated task-specific heads to a visual backbone, EMMA co-trains perception and planning inside a single foundation model so world knowledge and reasoning structure transfer across tasks.

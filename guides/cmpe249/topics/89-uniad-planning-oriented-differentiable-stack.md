@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and UniAD, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M6 | phase=post | topic="End-to-end driving and UniAD" | weight=20.0% -->
+
 ## Overview
 
 This topic covers **UniAD** (CVPR 2023 Best Paper), the canonical "modular but end-to-end differentiable" autonomous driving stack. UniAD preserves interpretable perception and prediction modules (`TrackFormer`, `MapFormer`, `MotionFormer`, `OccFormer`, and `Planner`) as transformer decoders connected via continuous queries rather than thresholded boxes, allowing every module to be trained jointly toward planning while exposing its compute bottleneck (`1.8 FPS` on an A100) that motivated faster successors (`VAD`, `SparseDrive`, `PARA-Drive`).

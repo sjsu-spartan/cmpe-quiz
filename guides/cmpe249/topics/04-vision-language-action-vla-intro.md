@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 A Vision-Language-Action (VLA) model unifies three modalities, vision, language, and action, inside a single foundation model. Concretely, a VLA model ingests visual observations (such as camera images of a scene) alongside natural language instructions and outputs low-level tokenized actions directly in one forward pass. This design contrasts with traditional modular pipelines, which chain isolated software components such as a perception detector, a language parser, a separate motion planner, and a low-level controller.

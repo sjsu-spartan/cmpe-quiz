@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="PointPillars and CenterPoint" | weight=15.0% -->
+
 ## Overview
 
 PointPillars (Lang et al., CVPR 2019) detects oriented 3D bounding boxes from LiDAR point clouds by removing the vertical spatial dimension early in the pipeline. The horizontal $x$-$y$ plane is divided into a regular 2D grid where each cell spans the full vertical range as a column called a pillar. Each non-empty pillar is encoded into a fixed-length feature vector by a lightweight PointNet-style module, then scattered back onto the 2D grid to form a dense bird's-eye-view (BEV) pseudo-image.

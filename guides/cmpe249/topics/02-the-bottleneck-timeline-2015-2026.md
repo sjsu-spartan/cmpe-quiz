@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Between 2015 and 2026, the dominant technical bottleneck in autonomous systems shifted repeatedly as earlier engineering constraints became tractable. Rather than converging on a single static problem, autonomy has progressed through four distinct bottleneck eras:

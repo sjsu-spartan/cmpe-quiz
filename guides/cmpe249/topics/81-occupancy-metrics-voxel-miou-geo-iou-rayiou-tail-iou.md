@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D occupancy networks, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="3D occupancy networks" | weight=15.0% -->
+
 ## Overview
 
 Evaluating a 3D semantic occupancy network requires multiple metrics because each metric probes a different property of the predicted 3D grid.

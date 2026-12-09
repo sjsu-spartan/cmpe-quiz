@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Physical AI extends artificial intelligence beyond disembodied software into machines that perceive, reason, and act inside the physical world. Because training and testing physical agents directly on real hardware is slow, expensive, and potentially hazardous, Physical AI engineering relies on two distinct digital twins (as framed in NVIDIA Cosmos): a digital twin of the agent itself and a digital twin of the operating world.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
+
 ## Overview
 
 The YOLO family did not follow a single line of development. Each version borrowed a design idea from elsewhere and combined it with an engineering target, such as deployment speed, accuracy at a fixed latency, or a single framework for several tasks. The lecture deck compresses 2020 to 2025 into a timeline, and each entry names the idea that defined that year. Reading the timeline as a sequence of design choices, rather than a list of version numbers, is what makes the later notes (CSPNet, ELAN, anchor-free heads, dynamic assignment, DFL) easy to place.

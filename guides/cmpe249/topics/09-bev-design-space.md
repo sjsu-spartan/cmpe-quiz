@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="Multi-camera BEV paradigms" | weight=15.0% -->
+
 ## Overview
 
 Bird's-eye-view (BEV) perception frames autonomous driving perception as a spatial representation problem rather than a sensor-counting or video-compression problem. Tesla's 2022 BEV architecture centers on one core question: how to lift raw sensor evidence into a common metric 3D world. In Tesla's pipeline, cameras feed raw 4-channel imagery with no image signal processor (ISP) applied, bypassing conventional color-correction and tone-mapping pipelines to preserve raw sensor information and reduce latency. Each camera stream undergoes rectification, followed by per-camera image featurizers built from RegNets and BiFPNs. A Spatial Attention module then lifts and fuses multi-camera features into a shared metric coordinate frame. Next, a Temporal Alignment block uses the vehicle's ego-trajectory to warp and align past spatial features into the current coordinate frame, enforcing multi-frame consistency. The output supports Queryable Occupancy: given any 3D coordinate $(x, y, z)$, the model returns an occupancy probability and semantic class, acting like an answer retrieved from spatial memory rather than a fixed static box list.

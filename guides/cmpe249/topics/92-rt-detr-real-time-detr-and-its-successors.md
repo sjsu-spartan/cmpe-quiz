@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="DETR family and RT-DETR" | weight=20.0% -->
+
 ## Overview
 
 DETR made detection a set-prediction problem with Hungarian matching and no NMS, but it trained slowly and ran too slowly for real-time use. Deformable DETR and DINO fixed convergence (Part 55 and Part 56). RT-DETR (Zhao et al., CVPR 2024, "DETRs Beat YOLOs on Real-time Object Detection") fixes speed, so end-to-end detection becomes competitive with real-time YOLO-style detectors. This topic covers its three design moves (a hybrid encoder, uncertainty-minimal query selection, and a tunable decoder depth), its IoU-aware loss, how denoising groups stabilize training, and the family that followed (RT-DETRv2, D-FINE, DEIM, RF-DETR). It builds on Parts 53 to 56 and links to the DINOv2 foundation backbone used in Part 66.

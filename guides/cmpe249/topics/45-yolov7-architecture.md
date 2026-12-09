@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
+
 ## Overview
 
 YOLOv7 (Wang, Bochkovskiy, and Liao, CVPR 2023) is a real-time one-stage detector built on the ELAN design. Its main claims, as the lecture deck gives them, are an efficient backbone that controls gradient paths, and a training recipe (the trainable bag-of-freebies) that improves accuracy during training without adding inference cost. The deck places YOLOv7 in the 2022 deployment entries of the family timeline and contrasts it with YOLOv8, which keeps the ELAN idea and changes the head.

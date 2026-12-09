@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Object detection benchmarks and toolchains store bounding boxes in incompatible numeric and file-layout conventions. Mixing conventions silently corrupts coordinates and IoU calculations because the same four numbers carry different geometric meanings across formats.

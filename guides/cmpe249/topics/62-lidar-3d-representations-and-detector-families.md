@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M2 | phase=post | topic="3D representations and segmentation losses" | weight=15.0% -->
+
 ## Overview
 
 In 3D autonomous-driving perception, the choice of input representation shapes an architecture even more deeply than the loss function. The representation dictates what operators (2D CNNs, 3D sparse convolutions, set MLPs, or transformers) can run on the data, how memory scales with range and resolution, and what geometric or semantic cues are discarded before the first learned layer. Comparing the six primary 3D representations and five LiDAR detector families clarifies where PointPillars and CenterPoint sit in the broader design space.

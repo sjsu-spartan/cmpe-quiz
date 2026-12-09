@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Autonomous driving is the leading edge of a broader paradigm shift toward Physical AI (embodied intelligence operating in the real world), rather than a standalone niche isolated from robotics and manufacturing automation. Under this framing, on-road vehicles are one prominent instance of a wider class of embodied agents that share a common operational loop.

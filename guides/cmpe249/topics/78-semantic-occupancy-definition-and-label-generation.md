@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D occupancy networks, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="3D occupancy networks" | weight=15.0% -->
+
 ## Overview
 
 In 3D driving perception, bounding boxes describe discrete actors, whereas semantic occupancy describes the entire scene: free space, continuous surfaces, and irregular geometry. Rather than detecting only predefined object categories, 3D semantic occupancy assigns a geometric and semantic state to every voxel in a 3D volume around the vehicle.

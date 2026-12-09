@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Faster R-CNN (Ren et al., NeurIPS 2015 / TPAMI 2016) removes Fast R-CNN's final external bottleneck (Selective Search on CPU) by introducing a learned, fully convolutional **Region Proposal Network (RPN)** that shares feature maps directly with the Fast R-CNN detection head. This completes the end-to-end two-stage pipeline: $\text{Image} \to \text{Shared CNN Backbone} \to \text{RPN (learned proposals)} \to \text{RoI Pooling (fixed-size features)} \to \text{R-CNN Head (multi-class classification + box refinement)}$. Because both proposal generation and detection run on GPU over one shared convolutional map, Faster R-CNN achieves near-real-time GPU inference (roughly $20\text{ ms}$ to $50\text{ ms}$ per image depending on backbone and hardware, versus $\approx 45\text{ s}$ for R-CNN).

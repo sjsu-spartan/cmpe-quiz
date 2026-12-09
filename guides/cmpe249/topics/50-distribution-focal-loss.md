@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Anchor-free detection and label assignment, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Anchor-free detection and label assignment" | weight=20.0% -->
+
 ## Overview
 
 Standard box regression predicts one continuous number for each edge distance. Distribution Focal Loss (DFL) changes the target. It quantizes the continuous box target (for example, $x_{\min}$, $y_{\min}$, $x_{\max}$, $y_{\max}$) into discrete bins, and the network predicts a probability distribution over those bins instead of a single value. The predicted box edge is the expectation of that distribution, which gives sub-bin precision.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 R-CNN (Girshick et al., CVPR 2014) demonstrated that deep convolutional features dramatically outperform hand-crafted descriptors (such as HOG) for object detection. Its pipeline executes in four strictly sequential stages:

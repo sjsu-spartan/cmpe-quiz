@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
+
 ## Overview
 
 Almost every one-stage detector from YOLOv3 to YOLO11 follows the same pipeline: a backbone extracts features, a neck fuses them across scales, a dense head predicts a score and a box at every location, a label assignment step decides which predictions are trained as positives, a loss scores them, and non-maximum suppression (NMS) turns the dense output into a short list of boxes at inference. The architectures differ in which component they change, so the anatomy is a useful way to compare them. The lecture deck frames the YOLO family as "a stable grammar" of these stages.

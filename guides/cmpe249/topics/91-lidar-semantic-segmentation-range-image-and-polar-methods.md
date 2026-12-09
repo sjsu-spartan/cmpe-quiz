@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M2 | phase=post | topic="3D representations and segmentation losses" | weight=15.0% -->
+
 ## Overview
 
 LiDAR semantic segmentation gives every LiDAR return a class label. Lecture 17 covers how methods get there by changing the representation of the point cloud so a 2D network can process it: the SqueezeSeg family and RangeNet++ project points into a range image, and PolarNet and Cylinder3D bin points on a polar or cylindrical grid. The tradeoffs (speed against projection artifacts, and Cartesian against polar occupancy) are the exam material. This topic follows the sensing topic (Part 90) and the 3D representation topic (Part 62), and it feeds the panoptic topic (Part 93), which adds instance identity on top of semantic labels.

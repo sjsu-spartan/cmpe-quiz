@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 4, Monocular, Self-Supervised and Foundation Depth Estimation: **15% of the exam** (post-midterm), the instructor's figure. Topic: Projective geometry and depth ground truth, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M4 | phase=post | topic="Projective geometry and depth ground truth" | weight=15.0% -->
+
 ## Overview
 
 A single camera image measures appearance, not metric distance. One pixel corresponds to a whole 3D ray, and a small nearby object can look like a large distant one, so metric depth from one image needs learned priors and calibration (Lecture 20, deck pages 16 and 17). Training and scoring such a network needs ground truth in metres. The deck builds it from LiDAR with no manual labels: transform each LiDAR point into the camera frame, project it with the camera matrix, and write the point's forward distance $z$ into the pixel it hits. The result is a sparse depth map $D$ plus a valid mask $M$.

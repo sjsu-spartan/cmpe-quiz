@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="Multi-camera BEV paradigms" | weight=15.0% -->
+
 ## Overview
 
 Building an accurate bird's-eye-view (BEV) perception stack requires more than choosing a backbone or attention block; it requires identifying which pipeline stage introduces errors and verifying whether upgrades such as depth supervision or sensor fusion genuinely add information. Errors in BEV perception arise across four distinct stages: **depth estimation**, **sensor calibration**, **spatial discretization**, and **learning dynamics**. Because a single aggregate benchmark score (such as mAP or NDS) rarely identifies which stage broke, engineers diagnose failures sequentially across **image space**, **ray space**, and **BEV space**.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 4, Monocular, Self-Supervised and Foundation Depth Estimation: **15% of the exam** (post-midterm), the instructor's figure. Topic: Visual foundation models for depth, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M4 | phase=post | topic="Visual foundation models for depth" | weight=15.0% -->
+
 ## Overview
 
 Dense prediction tasks, such as monocular depth estimation and semantic segmentation, require predicting an output value for every pixel in an image. A standard Vision Transformer (ViT) divides an image into patches and processes them as a flat 1D sequence of tokens with a global receptive field from the very first layer, avoiding the progressive spatial downsampling of CNNs. However, because a ViT outputs a flat token sequence rather than a multi-scale 2D feature pyramid, it cannot directly feed a standard convolutional dense prediction head.
