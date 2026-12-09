@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 4, Monocular, Self-Supervised and Foundation Depth Estimation: **15% of the exam** (post-midterm), the instructor's figure. Topic: Projective geometry and depth ground truth, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M4 | phase=post | topic="Projective geometry and depth ground truth" | weight=15.0% -->
+
 ## Overview
 
 In KITTI, each sensor uses its own native 3D coordinate convention. Because camera and LiDAR axes point in different physical directions and the sensors sit at different mounting poses on the vehicle, a 3D LiDAR point cannot be treated as a camera coordinate directly; it must pass through a strict chain of rigid-body, rectification, and projection matrices.

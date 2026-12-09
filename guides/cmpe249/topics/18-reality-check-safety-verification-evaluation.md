@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 End-to-end (E2E) and foundation-model-based driving architectures increase driving capability and generalization, but they reduce internal transparency compared to traditional modular pipelines. Because internal reasoning is distributed across opaque neural weights rather than explicit intermediate interfaces, safety cannot be established from open-loop prediction metrics alone. Safe deployment requires **closed-loop evaluation**, where the autonomous vehicle's own actions alter future states and surrounding road users react dynamically.

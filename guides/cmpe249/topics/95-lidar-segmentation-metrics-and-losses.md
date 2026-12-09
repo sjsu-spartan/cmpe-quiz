@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M2 | phase=post | topic="3D representations and segmentation losses" | weight=15.0% -->
+
 ## Overview
 
 LiDAR semantic segmentation gives every point a class label, and most scenes are dominated by a few large classes such as road, building, and vegetation. Pedestrians and cyclists are a small fraction of the points but matter most for safety. Overall point accuracy therefore rewards a model that predicts the big classes and ignores the small ones. The deck (Lecture 18) answers this on two fronts. For evaluation it uses mean Intersection over Union (mIoU), which averages per-class overlap so each class counts equally. For training it moves from plain cross-entropy to weighted cross-entropy, focal loss, and Lovasz-Softmax, which pushes optimization closer to the mIoU metric.

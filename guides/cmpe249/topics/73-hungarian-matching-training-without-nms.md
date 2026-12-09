@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="Multi-camera BEV paradigms" | weight=15.0% -->
+
 ## Overview
 
 Query-based 3D object detectors such as DETR3D, PETR, and PETRv2 output an unordered set of $N$ predicted boxes rather than a spatial grid of anchor or heatmap predictions. Computing a supervised training loss requires deciding which predicted box corresponds to each ground-truth object in the scene.

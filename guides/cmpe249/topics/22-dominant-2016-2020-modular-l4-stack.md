@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 From roughly 2016 through 2020, nearly every Level 4 (L4) robotaxi program converged on a single high-level software architecture: a **modular six-stage autonomy stack**. Data flows strictly through six sequential stages, each separated by a well-defined input/output contract:

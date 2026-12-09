@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D detection benchmarks and metrics, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="3D detection benchmarks and metrics" | weight=15.0% -->
+
 ## Overview
 
 A 3D detector's reported accuracy depends heavily on how predictions are matched to ground truth and how localization, orientation, and velocity errors are weighted. The three standard autonomous-driving benchmarks (KITTI, nuScenes, and Waymo Open Dataset) evaluate fundamentally different criteria and use distinct LiDAR and camera sensor suites. Comparing numbers across benchmarks or checkpoints without verifying both the matching rule and the dataset split leads to invalid conclusions.

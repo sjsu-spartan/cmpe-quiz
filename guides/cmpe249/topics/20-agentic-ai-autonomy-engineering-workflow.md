@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 In autonomy engineering, agentic AI is **not just a chat interface**. Its core engineering role is acting as an active **controller for data, tools, memory, simulation, and evaluation**. Rather than passively answering conversational prompts outside the development stack, an agentic controller orchestrates multi-step engineering workflows across fleet logs, annotation pipelines, simulators, and verification records.

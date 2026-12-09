@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Post-UniAD planning paradigms, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M6 | phase=post | topic="Post-UniAD planning paradigms" | weight=20.0% -->
+
 ## Overview
 
 Lecture 26 opens its research-methods section with a slide called "After UniAD: three design decisions". The three axes are scene representation (which evidence reaches the planner), action distribution (how valid alternatives are represented), and training and validation (where labels and outcome feedback come from). This topic covers the second axis, plus the PARA-Drive slide that sits next to it. The deck's own caution applies to all of it: an end-to-end label alone does not identify the model's representation, decoder, or training method.

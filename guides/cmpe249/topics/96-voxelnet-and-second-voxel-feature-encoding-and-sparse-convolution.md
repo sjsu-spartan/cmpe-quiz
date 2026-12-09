@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="PointPillars and CenterPoint" | weight=15.0% -->
+
 ## Overview
 
 VoxelNet (Zhou and Tuzel, CVPR 2018) is an end-to-end trainable 3D detector that learns its own features from raw LiDAR points instead of hand-crafted bird's-eye-view (BEV) channels. It cuts space into equal voxels, groups the points inside each voxel, encodes each group with stacked Voxel Feature Encoding (VFE) layers, runs 3D convolutions over the resulting voxel tensor, and finishes with a Region Proposal Network (RPN) that predicts boxes. The cost is that most voxels are empty, so dense 3D convolution wastes work on air.

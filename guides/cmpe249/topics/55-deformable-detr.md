@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="DETR family and RT-DETR" | weight=20.0% -->
+
 ## Overview
 
 Deformable DETR (Zhu et al., 2021) directly solves the two main engineering bottlenecks of original DETR (slow $500$-epoch convergence and weak small-object detection) while keeping set prediction and Hungarian bipartite matching intact. Both bottlenecks stem from the cost of running dense global self-attention over high-resolution feature maps.

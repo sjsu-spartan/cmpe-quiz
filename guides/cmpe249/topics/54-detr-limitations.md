@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="DETR family and RT-DETR" | weight=20.0% -->
+
 ## Overview
 
 Despite introducing a clean, NMS-free set-prediction paradigm, the original DETR (Carion et al., 2020) exhibits three interrelated engineering bottlenecks that directly motivated Deformable DETR, DAB-DETR, DN-DETR, and DINO: slow training convergence, weak small-object detection, and quadratic encoder attention cost.

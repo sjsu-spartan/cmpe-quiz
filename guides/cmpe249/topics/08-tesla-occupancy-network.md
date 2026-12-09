@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D occupancy networks, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="3D occupancy networks" | weight=15.0% -->
+
 ## Overview
 
 Tesla extended its HydraNet-based perception stack by adding a dedicated occupancy block, dividing the Perception module into two cooperating parts: HydraNet, which detects objects, signs, and lane lines, and the Occupancy Network, which predicts physical occupancy in 3D space. This split moves the world representation beyond class-based object detection toward a direct geometric map of which 3D regions around the vehicle are occupied.

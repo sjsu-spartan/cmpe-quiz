@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Tesla's HydraNet applies multi-task learning to automotive vision by sharing a single large visual backbone across many perception tasks and attaching lightweight, specialized heads for each task. Rather than training and running a separate neural network for each perception output or each camera, HydraNet extracts multi-scale image features once through a shared trunk and branches into five named task-specific heads: object detection, lanes, semantics, depth, and traffic lights.

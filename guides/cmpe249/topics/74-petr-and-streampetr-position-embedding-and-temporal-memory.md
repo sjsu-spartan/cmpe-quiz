@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="Multi-camera BEV paradigms" | weight=15.0% -->
+
 ## Overview
 
 Sparse 3D query detectors such as DETR3D avoid dense BEV grids by projecting predicted 3D reference points into 2D camera feature maps, but that point-sampling design is fragile whenever a predicted reference point misses the true object. **PETR** (Position Embedding Transformation for 3D Object Detection) removes explicit 3D-to-2D feature sampling by encoding 3D frustum coordinates directly into every 2D image feature token, turning multi-view image maps into 3D position-aware features that object queries can attend to globally.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=post | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 This topic covers Tesla's Lanes Neural Network, which reframes 3D lane topology prediction as an autoregressive sequence-generation problem called the "Language of Lanes." Instead of fitting independent pixel masks or post-processing noisy lane polylines with heuristics, the network encodes multi-camera video and navigation maps into a Dense World Tensor and decodes sparse lane instances and their connectivity graph token by token, trained at scale via an auto-labeling and multi-trip reconstruction data engine.

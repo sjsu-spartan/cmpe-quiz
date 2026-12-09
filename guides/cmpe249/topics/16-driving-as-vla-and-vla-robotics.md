@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal LLM and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M6 | phase=post | topic="Multimodal LLM and VLA driving" | weight=20.0% -->
+
 ## Overview
 
 Framing autonomous driving as a Vision-Language-Action (VLA) problem does not mean a conversational chatbot literally drives the car by issuing spoken instructions. Instead, VLA means that perception, semantics, goals, and physical actions are trained inside a unified representation. In driving, this architecture follows a four-stage closed-loop pipeline: **Vision** (cameras, LiDAR, radar), **Language** (goals, rules, explanations), **Action** (trajectory, control), and **Feedback** (closed-loop outcomes).

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="CNN backbones and feature aggregation" | weight=20.0% -->
+
 ## Overview
 
 YOLO11 is the Ultralytics release that the lecture deck places in 2024 with YOLOv9 and YOLOv10. The deck describes it as a practical production stack: detection, segmentation, classification, pose, oriented boxes, tracking, export, and deployment workflows. Its architecture changes the YOLOv8 building blocks in two main ways. The C3 blocks become C3k2 blocks, which allow a custom kernel size inside the bottleneck, and a C2PSA block adds parallel spatial attention at the end of the backbone.

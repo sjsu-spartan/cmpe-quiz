@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: Panoptic segmentation and PQ, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M2 | phase=post | topic="Panoptic segmentation and PQ" | weight=15.0% -->
+
 ## Overview
 
 Autonomous driving stacks rarely rely on a single perception representation. Different downstream modules (tracking, behavior forecasting, static mapping, and trajectory planning) require different scene abstractions:

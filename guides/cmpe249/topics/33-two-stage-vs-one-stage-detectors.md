@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Modern object detection splits into three major architectural paradigms: **two-stage detectors** (the R-CNN to Faster R-CNN lineage), **one-stage detectors** (YOLO, SSD, RetinaNet), and **Transformer-based set-prediction detectors** (DETR, Deformable DETR, DINO). In autonomous driving perception, the central deployment decision has historically centered on the **two-stage versus one-stage tradeoff**, alongside the rapid maturation of YOLO's architecture and newer set-prediction models.

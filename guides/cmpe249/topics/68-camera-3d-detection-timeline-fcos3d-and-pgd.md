@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="Multi-camera BEV paradigms" | weight=15.0% -->
+
 ## Overview
 
 Camera-only 3D object detection asks how a perception model can predict metric 3D bounding boxes in meters from RGB images alone, without LiDAR range measurements. Across the autonomous driving literature, camera-only approaches fall into five families: monocular per-camera detectors, lift-splat explicit depth methods, 3D query methods, sparse or streaming temporal query methods, and production multi-camera systems.
