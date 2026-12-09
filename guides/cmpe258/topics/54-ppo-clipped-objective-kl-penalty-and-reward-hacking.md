@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: RLHF and PPO, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M4 | phase=post | topic="RLHF and PPO" | weight=20.0% -->
+
 ## Overview
 
 When a policy directly maximizes a learned reward model without constraints, it inevitably exploits approximation errors in that scorer, producing outputs that receive high scalar scores while degrading in actual quality. This failure mode is known as reward hacking (an instance of Goodhart's Law).

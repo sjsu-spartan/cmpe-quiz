@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
+
 ## Overview
 
 **Adam (Adaptive Moment Estimation, Kingma & Ba, 2015)** is the default general-purpose optimizer across modern deep learning. It unifies two major ideas in first-order optimization: **Momentum** (tracking the first moment $m_t$, an exponentially weighted mean of gradients to build directional velocity and dampen oscillations) and **RMSprop** (tracking the second raw moment $v_t$, an exponentially weighted average of squared gradients to adapt the learning rate per parameter). To prevent initialization bias at the start of training, Adam introduces an explicit **bias correction** step. Prominent variants (**AdaMax**, **Nadam**, and **AdaBelief**) refine either the norm used in the second moment, the type of momentum in the first moment, or how gradient variance is measured around the predicted gradient direction.

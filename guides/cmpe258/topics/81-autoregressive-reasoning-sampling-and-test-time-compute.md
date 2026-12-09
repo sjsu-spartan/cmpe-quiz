@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Decoding strategies, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="Decoding strategies" | weight=15.0% -->
+
 ## Overview
 
 In Lecture 21 (Week 11), immediately after reviewing decoding knobs (temperature, top-k, top-p, and beam search), the slides examine why standard autoregressive generation struggles on multi-step reasoning tasks like math and code, why nonzero sampling temperature is still useful despite error accumulation, and how test-time compute models (such as o1 and DeepSeek-R1) shift computation from training to inference.

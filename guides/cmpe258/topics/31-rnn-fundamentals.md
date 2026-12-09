@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Sequence models and the Transformer, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Sequence models and the Transformer" | weight=25.0% -->
+
 ## Overview
 
 Standard feedforward neural networks (MLPs) and convolutional neural networks (CNNs) assume that inputs are **independent** and of **fixed spatial or feature size**. That assumption breaks down for sequential domains such as natural language, speech/audio, financial time series, and video, where input length varies and the meaning of an element at step $t$ depends on earlier elements in the sequence.

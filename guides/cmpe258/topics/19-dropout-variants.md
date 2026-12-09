@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
+
 ## Overview
 
 Standard (Bernoulli) dropout regularizes neural networks by randomly zeroing out unit activations with probability $p$ during training, preventing feature co-adaptation and forcing redundant representations across sub-networks. However, unit-wise Bernoulli dropout is not equally effective across all layer types, tensor shapes, or training workflows. Scaling test-time weights adds deployment complexity, dropping independent masks at every recurrent timestep disrupts temporal memory, and zeroing scattered individual pixels in convolutional feature maps fails to suppress spatially correlated activations.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Activations and CNN architectures, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Activations and CNN architectures" | weight=25.0% -->
+
 ## Overview
 
 While ReLU enabled the first generation of deep convolutional networks by solving positive-regime saturation, its hard cutoff at zero ($z \le 0 \implies 0 $) discards negative gradient information and causes dying neurons. Modern smooth, non-monotonic, and gated activation functions power contemporary Transformer architectures and Large Language Models (LLMs). Understanding Swish (SiLU), GELU, Gated Linear Units (GLU), SwiGLU, GeGLU, and Mixture-of-Experts (MoE) sparse top-k routing explains how models like BERT, GPT-3, PaLM, and LLaMA achieve superior gradient flow and parameter efficiency.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: GRPO, DeepSeek-R1, and RLVR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M4 | phase=post | topic="GRPO, DeepSeek-R1, and RLVR" | weight=20.0% -->
+
 ## Overview
 
 Group Relative Policy Optimization (GRPO) combines three building blocks into a single policy objective: group-relative advantage normalization (replacing the PPO value model), a PPO-style clipped probability ratio surrogate, and a token-level KL divergence penalty against a frozen reference policy. This note examines every term in the objective, how sequence-level advantages interact with per-token ratios and clipping, and how standard deviation and length-normalization conventions affect updates.

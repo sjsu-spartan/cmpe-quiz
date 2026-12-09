@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Although modern deep learning dominates contemporary artificial intelligence, its mathematical and algorithmic foundations stretch back nearly eight decades. Studying the history of deep learning contextualizes why neural networks experienced multiple "boom-and-bust" cycles (AI Winters) before achieving breakthrough success in 2012. This topic tracks the key milestones, terminology origins, and pioneering researchers whose work on backpropagation, convolutional architectures, representation learning, and GPU-scaled training launched the modern deep learning revolution.

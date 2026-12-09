@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, On-Policy Distillation, Agentic RL, PRMs and LoRA: **15% of the exam** (post-midterm), the instructor's figure. Topic: LLM stages, multi-round RL, and PRMs, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="LLM stages, multi-round RL, and PRMs" | weight=15.0% -->
+
 ## Overview
 
 This topic covers the shift from single-round static code generation ("The Copilot Era") to multi-round tool-using agent training ("The Autonomous Agent Era"). It explains why multi-round Supervised Fine-Tuning (Behavioral Cloning) breaks down under **exposure bias** once a deployed agent enters an unexpected error state, and how multi-round on-policy Reinforcement Learning in an execution sandbox unlocks **self-correction**.

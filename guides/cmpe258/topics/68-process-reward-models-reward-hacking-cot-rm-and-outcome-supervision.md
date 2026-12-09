@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, On-Policy Distillation, Agentic RL, PRMs and LoRA: **15% of the exam** (post-midterm), the instructor's figure. Topic: LLM stages, multi-round RL, and PRMs, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="LLM stages, multi-round RL, and PRMs" | weight=15.0% -->
+
 ## Overview
 
 This topic covers modern **Process Reward Models (PRMs)** as core infrastructure for "System 2" reasoning models. It examines four major developments: expansion beyond text math/coding into multimodal and specialized domains, defeating step-level **reward hacking** through step-versus-trajectory balancing, transitioning from bare scalar graders to **Chain-of-Thought Reward Models (CoT-RM)**, and bypassing manual step-annotation costs via **Outcome-Supervised Process Rewards**.

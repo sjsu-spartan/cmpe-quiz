@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 2, Encoder-Only Models, Tokenization, Sentence Embeddings and RAG: **15% of the exam** (post-midterm), the instructor's figure. Topic: SBERT and RAG metrics, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M2 | phase=post | topic="SBERT and RAG metrics" | weight=15.0% -->
+
 ## Overview
 
 Training a Sentence-BERT (SBERT) bi-encoder to produce useful semantic vectors requires matching the loss function to the structure of the supervision signal. Four classic training objectives cover the main supervision regimes:

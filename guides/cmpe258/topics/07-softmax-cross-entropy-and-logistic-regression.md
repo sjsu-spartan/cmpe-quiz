@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
+
 ## Overview
 
 How do neural networks turn unbounded real-valued layer outputs (logits) into calibrated probability distributions over two or more classes, and how should we measure the error between predicted probabilities and ground-truth labels? This topic bridges statistical modeling and multi-layer neural classification. It establishes that a single binary classification neuron with a sigmoid output and binary cross-entropy loss is mathematically identical to classical Logistic Regression (a Generalized Linear Model derived from log-odds and Bernoulli MLE). It then generalizes this framework to $K$ classes via the Softmax function and information-theoretic Cross-Entropy loss, explaining why Mean Squared Error (MSE) fails for classification due to non-convexity and saturation.

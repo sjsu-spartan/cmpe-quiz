@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Deep learning frameworks fall into two historical paradigms for representing and executing neural network computation graphs: **define-and-run (static graphs)**, exemplified by TensorFlow 1.x, Theano, Caffe, and CNTK, and **define-by-run (dynamic graphs)**, pioneered at scale by PyTorch (following Chainer). Understanding how PyTorch uses a reverse-mode automatic differentiation "tape recorder" to construct a fresh graph on every forward pass explains why models with input-dependent control flow, variable-length sequences, and Pythonic debugging work seamlessly in PyTorch.

@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Activations and CNN architectures, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Activations and CNN architectures" | weight=25.0% -->
+
 ## Overview
 
 Before 2015, scaling Convolutional Neural Networks beyond roughly 20 layers (such as VGG19 or 22-layer GoogLeNet) hit a fundamental barrier: as plain networks were stacked deeper, gradients backpropagating from the output layer back to the earliest layers were repeatedly multiplied by weight matrices at every step, causing the gradient magnitude to shrink exponentially toward zero (**vanishing gradients**) and stalling learning in early layers. Consequently, a 56-layer or 152-layer plain CNN performed worse on both training and test error than a shallower 20-layer CNN.

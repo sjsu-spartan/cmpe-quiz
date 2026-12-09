@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
+
 ## Overview
 
 In continuous regression tasks (such as predicting housing prices, sensor readings, or bounding-box coordinates in object detection), the choice of loss function governs how the model penalizes small versus large prediction errors and how sensitive training is to noisy targets and outliers. PyTorch provides three foundational regression losses: **Mean Absolute Error (`nn.L1Loss`)**, **Mean Squared Error (`nn.MSELoss`)**, and **Huber / Smooth L1 (`nn.SmoothL1Loss`)**. Understanding their piecewise mathematical formulas, their gradients with respect to predictions, their probabilistic grounding in Maximum Likelihood Estimation (MLE), and the effect of the `reduction` parameter is critical for stable optimization.

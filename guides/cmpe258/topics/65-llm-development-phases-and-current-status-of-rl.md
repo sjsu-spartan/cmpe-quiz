@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 5, On-Policy Distillation, Agentic RL, PRMs and LoRA: **15% of the exam** (post-midterm), the instructor's figure. Topic: LLM stages, multi-round RL, and PRMs, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M5 | phase=post | topic="LLM stages, multi-round RL, and PRMs" | weight=15.0% -->
+
 ## Overview
 
 Modern LLM post-training splits along a practical engineering boundary: **stylistic alignment** (System 1 behaviors such as tone, formatting, and persona) versus **deliberate reasoning** (System 2 behaviors such as competition math and multi-step coding). Alongside this split, LLM adaptation spans six distinct phases from zero-weight prompting through continual memory infrastructure. Understanding what each phase modifies and its fundamental **capability ceiling** guides which post-training algorithm to deploy for a given engineering objective.

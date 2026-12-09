@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 3, Encoder-Decoder vs. Decoder-Only LLMs, Evaluation, Scaling Laws and Decoding: **15% of the exam** (post-midterm), the instructor's figure. Topic: Scaling laws and data engineering, about **3.8% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M3 | phase=post | topic="Scaling laws and data engineering" | weight=15.0% -->
+
 ## Overview
 
 Architecture decides how cheaply a model can run, but data decides what it knows. Lecture 20 covers how pre-training corpora are built: where the tokens come from, the pipeline that filters them, how domains are mixed, and why leaked benchmark questions must be removed. It also covers why next-word prediction can lead to reasoning (compression), and the difference between memorizing and generalizing. This topic follows Part 71 and completes the scaling-law and data bullet of the outline.

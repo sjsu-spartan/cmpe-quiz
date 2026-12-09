@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
+
 ## Overview
 
 Backpropagation is the foundational gradient computation algorithm in deep learning. Every neural network training algorithm relies on computing the gradient of a scalar loss $\mathcal{L}$ with respect to millions or billions of early-layer weights. This topic formalizes how the calculus chain rule decomposes distant parameter gradients into products of local derivatives along a computational graph, how vector-valued layers are differentiated via the Jacobian matrix, how gradients split and add at skip-connection branches (as in ResNet), and why Softmax and Cross-Entropy are fused together for numerical stability and clean $(\hat{p} - y)$ gradients.

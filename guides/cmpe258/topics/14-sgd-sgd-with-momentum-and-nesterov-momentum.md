@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 1, Pre-Midterm Deep Learning Foundations: **25% of the exam** (pre-midterm), the instructor's figure. Topic: Optimization, regularization, and losses, about **8.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M1 | phase=pre | topic="Optimization, regularization, and losses" | weight=25.0% -->
+
 ## Overview
 
 First-order gradient descent methods form the backbone of neural network optimization because second-order methods (like Newton-Raphson, which requires $O(d^2)$ memory to store the Hessian $H$ and $O(d^3)$ compute to invert it) are intractable for models with millions of parameters. However, vanilla **Stochastic Gradient Descent (SGD)** struggles on deep learning loss surfaces due to noisy mini-batch gradients, ravines with high curvature along one axis, and flat regions such as local minima or saddle points where gradients vanish. **SGD with Momentum** and **Nesterov Accelerated Gradient (NAG)** address these limitations by introducing a physical velocity state that accumulates a friction-decayed running mean of past gradients.

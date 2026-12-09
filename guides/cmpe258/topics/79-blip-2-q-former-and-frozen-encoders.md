@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 6, Multimodal Deep Learning and Vision-Language Models: **10% of the exam** (post-midterm), the instructor's figure. Topic: BLIP, BLIP-2, Flamingo, and modern VLMs, about **3.3% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M6 | phase=post | topic="BLIP, BLIP-2, Flamingo, and modern VLMs" | weight=10.0% -->
+
 ## Overview
 
 Training a giant vision-and-language model end to end, as BLIP does, is expensive. BLIP-2 (Salesforce, 2023, arXiv 2301.12597) uses off-the-shelf models instead: a frozen image encoder and a frozen large language model, joined by one small trainable module, the Q-Former. This is the template that later vision-language models copy. This topic follows BLIP (Part 78) and leads into Flamingo and the modern VLMs (Part 80).

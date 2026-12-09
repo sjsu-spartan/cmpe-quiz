@@ -2,6 +2,8 @@
 
 > **Final exam weight:** this topic is not named in the instructor's final-exam outline, so it carries no stated weight. It is kept for cumulative review.
 
+<!-- tags: module=unmapped | phase=pre | topic="Cumulative Review" | weight=0% -->
+
 ## Overview
 
 Artificial Intelligence (AI), Machine Learning (ML), Deep Learning (DL), Generative AI (GenAI), and Large Language Models (LLMs) form a nested hierarchy of capabilities and modeling approaches. This classification establishes the foundational boundary between classical rule-based systems, feature-engineered machine learning, and multi-layer representation learning. Understanding where each paradigm sits, how data flows through the ML lifecycle, and why generalization is the central objective provides the conceptual framework for every neural architecture studied in deep learning.

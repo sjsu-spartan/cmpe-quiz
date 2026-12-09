@@ -2,6 +2,8 @@
 
 > **Final exam weight:** Module 4, Post-Training Alignment: RLHF (PPO), GRPO and DPO: **20% of the exam** (post-midterm), the instructor's figure. Topic: RLHF and PPO, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
+<!-- tags: module=M4 | phase=post | topic="RLHF and PPO" | weight=20.0% -->
+
 ## Overview
 
 A reward model supplies only one scalar preference score at the end of a response. Updating every token in a $500$-token sequence with that single number gives identical credit or blame to helpful reasoning steps and irrelevant mistakes alike. PPO resolves this credit-assignment problem by introducing a trainable value model (critic) $V_\omega(s_t)$ that estimates expected future return at every token position, enabling per-token advantage estimates $A_t$.
