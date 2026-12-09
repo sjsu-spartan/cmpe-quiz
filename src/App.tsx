@@ -310,6 +310,9 @@ export default function App() {
     }
   }, [configLoading, dataLoading, persisted.session, allQuestions, exams, config, quiz, timer]);
 
+  const elapsedRef = useRef(timer.elapsed);
+  elapsedRef.current = timer.elapsed;
+
   // Persist active session, completed mock exams, and missed question IDs locally + debounced to Drive
   useEffect(() => {
     if (!hydratedRef.current) return;
@@ -324,7 +327,7 @@ export default function App() {
               tierFilter: quiz.tierFilter,
               typeFilter: quiz.typeFilter,
               currentIndex: quiz.currentIndex,
-              elapsed: timer.elapsed,
+              elapsed: elapsedRef.current,
               totalElapsed: quiz.totalElapsed,
               examPaperNum: quiz.examPaper?.paperNum,
               poolNums: quiz.sessionPool.map((q) => q.num),
@@ -371,6 +374,7 @@ export default function App() {
       const tok = getActiveDriveToken();
       if (tok) {
         if (driveSaveTimerRef.current) window.clearTimeout(driveSaveTimerRef.current);
+        const delayMs = screen === 'summary' ? 500 : 15_000;
         driveSaveTimerRef.current = window.setTimeout(() => {
           setDriveStatus('syncing');
           saveToDrive(tok, next)
@@ -383,7 +387,7 @@ export default function App() {
               setDriveStatus('error');
               setDriveError(err instanceof Error ? err.message : 'Drive sync failed');
             });
-        }, 1800);
+        }, delayMs);
       }
       return next;
     });
@@ -401,7 +405,6 @@ export default function App() {
     quiz.examPaper,
     quiz.pointsEarned,
     quiz.pointsTotal,
-    timer.elapsed,
   ]);
 
   const handleSyncWithDrive = useCallback(async (interactive = true, overrideClientId?: string) => {
