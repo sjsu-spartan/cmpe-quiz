@@ -13114,14 +13114,14 @@
   {
     "num": 851,
     "type": "tf",
-    "question": "Outcome-Supervised Process Rewards (such as the LCA method) mathematically extract and project dense, step-level process rewards using solely cheap final-outcome (pass/fail) data.",
+    "question": "Outcome-Supervised Process Rewards (such as the Long-Chain Bias adjusted rewards (LCA) method) mathematically extract and project dense, step-level process rewards using solely cheap final-outcome (pass/fail) data.",
     "tier": "Tier 3 — Low Probability",
     "options": {
       "A": "True",
       "B": "False"
     },
     "answer": "A",
-    "explanation": "Outcome-Supervised Process Rewards, such as the LCA method, extract dense step-level rewards using only cheap final pass/fail data. This bypasses the older bottleneck of paying human experts to grade tens of thousands of individual steps. The common mistake is to assume every process reward model (PRM) needs hand-labeled steps.",
+    "explanation": "Outcome-Supervised Process Rewards, such as the Long-Chain Bias adjusted rewards (LCA) method, extract dense step-level rewards using only cheap final pass/fail data. This bypasses the older bottleneck of paying human experts to grade tens of thousands of individual steps. The common mistake is to assume every process reward model (PRM) needs hand-labeled steps.",
     "lectureReference": "Part 68: Process Reward Models: Domain Expansion, Reward Hacking, CoT-RM, and Outcome Supervision",
     "studyGuideFile": "guides/cmpe258/topics/68-process-reward-models-reward-hacking-cot-rm-and-outcome-supervision.md",
     "focus": true
