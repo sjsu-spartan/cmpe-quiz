@@ -1,4 +1,5 @@
 import { formatTime } from '../utils/formatTime';
+import type { DriveSyncStatus } from './SyncModal';
 
 interface HeaderProps {
   title: string;
@@ -17,6 +18,8 @@ interface HeaderProps {
   showHome?: boolean;
   minimal?: boolean;
   gradient?: string;
+  syncStatus?: DriveSyncStatus;
+  onSync?: () => void;
 }
 
 export function Header({
@@ -36,6 +39,8 @@ export function Header({
   showHome,
   minimal,
   gradient,
+  syncStatus,
+  onSync,
 }: HeaderProps) {
   const hasGrad = !minimal && !!gradient;
   const style = hasGrad ? { background: gradient } as React.CSSProperties : undefined;
@@ -78,6 +83,15 @@ export function Header({
         )}
         {showTimer && (
           <span className="header-timer">{formatTime(elapsed)}</span>
+        )}
+        {onSync && (
+          <button
+            className={`header-btn sync-header-btn ${syncStatus === 'connected' ? 'sync-ok' : syncStatus === 'error' ? 'sync-err' : ''}`}
+            onClick={onSync}
+            title="Sync & Backup (Google Drive + Local)"
+          >
+            ☁️
+          </button>
         )}
         <button className="header-btn theme-btn" onClick={onToggleTheme} title="Toggle theme">
           {theme === 'dark' ? '☀️' : '🌙'}

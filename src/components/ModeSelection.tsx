@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import type { ExamModulesInfo, ExamPaper, Question } from '../types';
+import type { CompletedExamRecord, QuizPrefs } from '../utils/storage';
 
 interface ModeSelectionProps {
   courseId: string;
@@ -8,6 +9,11 @@ interface ModeSelectionProps {
   examPapers?: ExamPaper[];
   /** The instructor's final-exam module weights (CMPE 249 and CMPE 258 only). */
   examModules?: ExamModulesInfo;
+  prefs: QuizPrefs;
+  onPrefsChange: (patch: Partial<QuizPrefs>) => void;
+  completedExams?: Record<string, CompletedExamRecord>;
+  missedCount?: number;
+  onStartMissed?: (shouldShuffle: boolean, skipSA: boolean) => void;
   onStartQuiz: (count: number, tier?: string, part?: string, shouldShuffle?: boolean, parts?: string[], filterLabel?: string, focus?: boolean, skipSA?: boolean) => void;
   onStartExam: (paper: ExamPaper) => void;
   onOpenShortAnswers?: () => void;
@@ -204,25 +210,49 @@ function getPartTierLabel(courseId: string, part: string, partTiers: string[], p
   return dominant.replace(/^Tier \S+ — /, '');
 }
 
-export function ModeSelection({ courseId, courseTitle, questions, examPapers, examModules, onStartQuiz, onStartExam, onOpenShortAnswers, onBack }: ModeSelectionProps) {
-  const [shuffle, setShuffle] = useState(true);
-  const [skipSA, setSkipSA] = useState(false);
+export function ModeSelection({
+  courseId,
+  courseTitle,
+  questions,
+  examPapers,
+  examModules,
+  prefs,
+  onPrefsChange,
+  completedExams,
+  missedCount = 0,
+  onStartMissed,
+  onStartQuiz,
+  onStartExam,
+  onOpenShortAnswers,
+  onBack,
+}: ModeSelectionProps) {
+  const shuffle = prefs.shuffle;
+  const skipSA = prefs.skipSA;
+  const setShuffle = (fn: (prev: boolean) => boolean) => onPrefsChange({ shuffle: fn(prefs.shuffle) });
+  const setSkipSA = (fn: (prev: boolean) => boolean) => onPrefsChange({ skipSA: fn(prefs.skipSA) });
   const tiers = useMemo(() => getAvailableTiers(questions), [questions]);
   const parts = useMemo(() => getAvailableParts(questions), [questions]);
   const [selectedPart, setSelectedPart] = useState('');
   const hasModules = !!examModules;
   const hasMocks = !!examPapers && examPapers.length > 0;
-  const [activeTab, setActiveTab] = useState<'modules' | 'practice' | 'mock'>(hasModules ? 'modules' : 'practice');
+  const activeTab: 'modules' | 'practice' | 'mock' =
+    prefs.activeTab === 'modules' && !hasModules
+      ? 'practice'
+      : prefs.activeTab === 'mock' && !hasMocks
+      ? hasModules
+        ? 'modules'
+        : 'practice'
+      : prefs.activeTab;
+  const setActiveTab = (tab: 'modules' | 'practice' | 'mock') => onPrefsChange({ activeTab: tab });
   const total = questions.length;
   const saCount = useMemo(() => questions.filter((q) => q.type === 'sa').length, [questions]);
   const allFocusQuestions = useMemo(() => questions.filter((q) => q.focus), [questions]);
-  const [probScope, setProbScope] = useState<'all' | 'focus'>(allFocusQuestions.length > 0 ? 'focus' : 'all');
+  const probScope: 'all' | 'focus' = allFocusQuestions.length > 0 ? prefs.probScope : 'all';
+  const setProbScope = (scope: 'all' | 'focus') => onPrefsChange({ probScope: scope });
 
   useEffect(() => {
-    setActiveTab(examModules ? 'modules' : 'practice');
-    setProbScope(allFocusQuestions.length > 0 ? 'focus' : 'all');
     setSelectedPart('');
-  }, [courseId, examModules, allFocusQuestions.length]);
+  }, [courseId]);
 
   const partByNum = useMemo(() => {
     const map = new Map<number, string>();
@@ -426,18 +456,26 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
               {sortedExamPapers[0].totalQuestions} questions · {sortedExamPapers[0].totalPoints} pts · {examModules ? "drawn by the instructor's module weights" : 'cumulative, weighted toward recent material'}. Answers are graded when you finish.
             </p>
             <div className="mode-exam-grid">
-              {sortedExamPapers.map((paper) => (
+              {sortedExamPapers.map((paper) => {
+                const done = completedExams?.[String(paper.paperNum)];
+                return (
                 <button
                   key={paper.paperNum}
-                  className="mode-exam-btn"
+                  className={`mode-exam-btn ${done ? 'exam-done' : ''}`}
                   onClick={() => onStartExam(paper)}
                 >
                   <div className="exam-paper-top">
                     <span className="exam-paper-label">Exam {paper.paperNum}</span>
-                    <span className="exam-paper-badge">{Math.round(paper.postMidtermShare * 100)}% post-midterm</span>
+                    {done ? (
+                      <span className="exam-paper-done-badge" title={`Completed ${new Date(done.completedAt).toLocaleDateString()}`}>
+                        ✓ {done.pct}%
+                      </span>
+                    ) : (
+                      <span className="exam-paper-badge">{Math.round(paper.postMidtermShare * 100)}% post-midterm</span>
+                    )}
                   </div>
                   <div className="exam-paper-sub">
-                    {paper.totalQuestions} questions · {paper.totalPoints} pts
+                    {paper.totalQuestions} questions · {paper.totalPoints} pts{done ? ` · ${Math.round(paper.postMidtermShare * 100)}% post-midterm` : ''}
                   </div>
                   {paper.moduleCounts && (
                     <div className="exam-paper-chips" title="Questions per module in this paper">
@@ -451,7 +489,8 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                     </div>
                   )}
                 </button>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -501,6 +540,16 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                 </span>
                 <span className="tier-count">{probPool.length}q</span>
               </button>
+              {missedCount > 0 && onStartMissed && (
+                <button
+                  className="mode-tier-btn"
+                  onClick={() => onStartMissed(shuffle, skipSA)}
+                >
+                  <span className="tier-badge">🔄</span>
+                  <span className="tier-label">Missed Questions (Review)</span>
+                  <span className="tier-count">{missedCount}q</span>
+                </button>
+              )}
               {tiers.map((tier) => {
                 const count = probPool.filter((q) => q.tier === tier).length;
                 if (count === 0) return null;

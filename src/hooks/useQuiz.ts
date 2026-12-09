@@ -124,6 +124,38 @@ export function useQuiz() {
     setStartTime(Date.now());
   }, []);
 
+  const restoreQuiz = useCallback((params: {
+    courseId: string;
+    pool: Question[];
+    typeFilter: QuestionType | 'all';
+    currentIndex: number;
+    answers: Answer[];
+    mode: QuizMode;
+    moduleFilter: string | null;
+    tierFilter: string | null;
+    examPaper: ExamPaper | null;
+    elapsed: number;
+  }) => {
+    const filtered =
+      params.typeFilter === 'all'
+        ? params.pool
+        : params.pool.filter((q) => (q.type ?? 'mcq') === params.typeFilter);
+    const activeList = filtered.length > 0 ? filtered : params.pool;
+    setCourseId(params.courseId);
+    setSessionPool(params.pool);
+    setTypeFilterState(filtered.length > 0 ? params.typeFilter : 'all');
+    setQuestions(activeList);
+    setCurrentIndex(Math.min(params.currentIndex, Math.max(0, activeList.length - 1)));
+    setAnswers(params.answers);
+    setAnswered(params.answers.length);
+    setScore(params.answers.filter((a) => a.isCorrect).length);
+    setMode(params.mode);
+    setModuleFilter(params.moduleFilter);
+    setTierFilter(params.tierFilter);
+    setExamPaper(params.examPaper);
+    setStartTime(Date.now() - params.elapsed * 1000);
+  }, []);
+
   /** Replaces any existing answer for this question index with a new one (so revisiting
    * an already-answered question via Prev/Next and picking a different option corrects
    * the record instead of appending a duplicate), then recomputes score/answered from
@@ -219,6 +251,7 @@ export function useQuiz() {
     totalElapsed,
     initQuiz,
     initExam,
+    restoreQuiz,
     setTypeFilter,
     selectAnswer,
     selfGradeAnswer,

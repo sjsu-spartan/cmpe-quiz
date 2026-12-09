@@ -615,6 +615,43 @@ body {
   background: var(--color-surface);
   border-left: 3px solid var(--color-success);
 }
+.exam-paper-done-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  white-space: nowrap;
+}
+.mode-exam-btn.exam-done { border-color: var(--color-success); }
+.sync-header-btn.sync-ok { border-color: var(--color-success); }
+.sync-header-btn.sync-err { border-color: var(--color-warning); }
+.modal-sync { max-width: 560px; }
+.sync-status-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+.sync-status-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sync-status-label { color: var(--color-text-2); font-weight: 600; }
+.sync-badge { font-weight: 600; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; }
+.sync-badge.sync-connected { background: var(--color-success-bg); color: var(--color-success); }
+.sync-badge.sync-error { background: var(--color-error-bg); color: var(--color-warning); }
+.sync-badge.sync-local, .sync-badge.sync-syncing { background: var(--color-surface); color: var(--color-text-2); }
+.sync-error-msg { margin: 4px 0 0; font-size: 0.76rem; color: var(--color-error); }
+.sync-section { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.sync-backup { padding-top: 14px; border-top: 1px solid var(--color-border); margin-bottom: 0; }
+.sync-field-label { font-size: 0.78rem; font-weight: 600; color: var(--color-text-2); }
+.sync-id-row { display: flex; gap: 8px; align-items: center; }
+.sync-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sync-import-label { display: inline-flex; align-items: center; }
 .mode-tab {
   flex: 1;
   display: inline-flex;

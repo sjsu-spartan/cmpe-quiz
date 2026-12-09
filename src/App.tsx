@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useConfig } from './hooks/useConfig';
 import { useQuestions } from './hooks/useQuestions';
 import { useTheme } from './hooks/useTheme';
@@ -12,7 +12,27 @@ import { QuizScreen } from './components/QuizScreen';
 import { SummaryScreen } from './components/SummaryScreen';
 import { FormulaSheet } from './components/FormulaSheet';
 import { ShortAnswerSheet } from './components/ShortAnswerSheet';
+import { SyncModal, type DriveSyncStatus } from './components/SyncModal';
 import { StudyGuide, type DirectGuideTarget } from './components/StudyGuide';
+import {
+  loadLocalState,
+  mergeStates,
+  rehydrateAnswers,
+  rehydrateSessionPool,
+  saveLocalState,
+  serializeAnswers,
+  type PersistedAppState,
+  type QuizPrefs,
+} from './utils/storage';
+import {
+  clearDriveToken,
+  getActiveDriveToken,
+  getStoredClientId,
+  loadFromDrive,
+  requestDriveToken,
+  saveToDrive,
+  setStoredClientId,
+} from './utils/googleDrive';
 import type { ExamPaper, Question, Screen } from './types';
 
 export default function App() {
@@ -26,7 +46,22 @@ export default function App() {
   const [showFormula, setShowFormula] = useState(false);
   const [showShortAnswers, setShowShortAnswers] = useState(false);
   const [showStudyGuide, setShowStudyGuide] = useState(false);
+  const [showSyncModal, setShowSyncModal] = useState(false);
   const [directStudyGuide, setDirectStudyGuide] = useState<DirectGuideTarget | null>(null);
+
+  const [persisted, setPersisted] = useState<PersistedAppState>(() => loadLocalState());
+  const [driveStatus, setDriveStatus] = useState<DriveSyncStatus>('local');
+  const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
+  const [driveError, setDriveError] = useState<string | null>(null);
+  const [clientId, setClientId] = useState<string>(() => getStoredClientId());
+  const hydratedRef = useRef(false);
+  const driveSaveTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (config?.googleClientId) {
+      setClientId(getStoredClientId(config.googleClientId));
+    }
+  }, [config?.googleClientId]);
 
   const course = config?.courses.find((c) => c.id === quiz.courseId);
   const courseTitle = course ? `${course.code} — ${course.name}` : '';
@@ -60,8 +95,43 @@ export default function App() {
 
   const handleSelectCourse = useCallback((courseId: string) => {
     quiz.initQuiz(courseId, [], 0, 'all', true);
+    window.location.hash = courseId;
     setScreen('mode');
   }, [quiz]);
+
+  const handlePrefsChange = useCallback((patch: Partial<QuizPrefs>) => {
+    setPersisted((prev) => {
+      const next: PersistedAppState = {
+        ...prev,
+        updatedAt: Date.now(),
+        prefs: { ...prev.prefs, ...patch },
+      };
+      saveLocalState(next);
+      return next;
+    });
+  }, []);
+
+  const handleStartMissed = useCallback((shouldShuffle: boolean, skipSA: boolean) => {
+    if (!quiz.courseId) return;
+    const allQ = allQuestions[quiz.courseId] || [];
+    const missedSet = new Set(persisted.missedIds[quiz.courseId] || []);
+    const subset = allQ.filter((q) => missedSet.has(q.num) && (!skipSA || q.type !== 'sa'));
+    if (subset.length === 0) return;
+    quiz.restoreQuiz({
+      courseId: quiz.courseId,
+      pool: shouldShuffle ? [...subset].sort(() => Math.random() - 0.5) : subset,
+      typeFilter: 'all',
+      currentIndex: 0,
+      answers: [],
+      mode: 'custom',
+      moduleFilter: 'Missed Questions',
+      tierFilter: null,
+      examPaper: null,
+      elapsed: 0,
+    });
+    timer.start(0);
+    setScreen('quiz');
+  }, [quiz, allQuestions, persisted.missedIds, timer]);
 
   const handleStartQuiz = useCallback((count: number, tier?: string, part?: string, shouldShuffle = true, parts?: string[], filterLabel?: string, focus = false, skipSA = false) => {
     if (!quiz.courseId) return;
@@ -157,6 +227,7 @@ export default function App() {
     setShowFormula(false);
     setShowStudyGuide(false);
     setDirectStudyGuide(null);
+    window.location.hash = '';
     setScreen('course');
   }, [timer]);
 
@@ -201,6 +272,180 @@ export default function App() {
   }, []);
 
   // Escape key to close modals
+  // Restore saved session or URL hash once questions finish loading
+  useEffect(() => {
+    if (configLoading || dataLoading || hydratedRef.current) return;
+    hydratedRef.current = true;
+    const s = persisted.session;
+    if (s && s.courseId && allQuestions[s.courseId]?.length) {
+      const pool = rehydrateSessionPool(s, allQuestions[s.courseId], exams[s.courseId]);
+      if (pool.length > 0) {
+        const answers = rehydrateAnswers(s.answers, pool);
+        const paper =
+          s.mode === 'exam' && s.examPaperNum != null
+            ? exams[s.courseId]?.find((p) => p.paperNum === s.examPaperNum) ?? null
+            : null;
+        quiz.restoreQuiz({
+          courseId: s.courseId,
+          pool,
+          typeFilter: s.typeFilter,
+          currentIndex: s.currentIndex,
+          answers,
+          mode: s.mode,
+          moduleFilter: s.moduleFilter,
+          tierFilter: s.tierFilter,
+          examPaper: paper,
+          elapsed: s.elapsed,
+        });
+        window.location.hash = s.courseId;
+        if (s.screen === 'quiz') timer.start(s.elapsed);
+        setScreen(s.screen);
+        return;
+      }
+    }
+    const hashId = window.location.hash.replace(/^#/, '');
+    if (hashId && config?.courses.some((c) => c.id === hashId)) {
+      quiz.initQuiz(hashId, [], 0, 'all', true);
+      setScreen('mode');
+    }
+  }, [configLoading, dataLoading, persisted.session, allQuestions, exams, config, quiz, timer]);
+
+  // Persist active session, completed mock exams, and missed question IDs locally + debounced to Drive
+  useEffect(() => {
+    if (!hydratedRef.current) return;
+    setPersisted((prev) => {
+      const nextSession =
+        (screen === 'quiz' || screen === 'summary') && quiz.courseId && quiz.sessionPool.length > 0
+          ? {
+              screen,
+              courseId: quiz.courseId,
+              mode: quiz.mode,
+              moduleFilter: quiz.moduleFilter,
+              tierFilter: quiz.tierFilter,
+              typeFilter: quiz.typeFilter,
+              currentIndex: quiz.currentIndex,
+              elapsed: timer.elapsed,
+              totalElapsed: quiz.totalElapsed,
+              examPaperNum: quiz.examPaper?.paperNum,
+              poolNums: quiz.sessionPool.map((q) => q.num),
+              answers: serializeAnswers(quiz.answers),
+            }
+          : null;
+
+      const nextCompleted = { ...prev.completedExams };
+      const nextMissed = { ...prev.missedIds };
+      if (quiz.courseId && quiz.answers.length > 0) {
+        const curSet = new Set(nextMissed[quiz.courseId] || []);
+        for (const a of quiz.answers) {
+          if (a.pendingSelfGrade) continue;
+          if (a.isCorrect) curSet.delete(a.question.num);
+          else curSet.add(a.question.num);
+        }
+        nextMissed[quiz.courseId] = [...curSet];
+      }
+      if (screen === 'summary' && quiz.courseId && quiz.mode === 'exam' && quiz.examPaper && quiz.pointsTotal > 0) {
+        const pct = Math.round((quiz.pointsEarned / quiz.pointsTotal) * 100);
+        const courseMap = { ...(nextCompleted[quiz.courseId] || {}) };
+        const key = String(quiz.examPaper.paperNum);
+        const existing = courseMap[key];
+        if (!existing || pct >= existing.pct) {
+          courseMap[key] = {
+            pct,
+            earned: quiz.pointsEarned,
+            total: quiz.pointsTotal,
+            completedAt: Date.now(),
+          };
+          nextCompleted[quiz.courseId] = courseMap;
+        }
+      }
+
+      const next: PersistedAppState = {
+        ...prev,
+        updatedAt: Date.now(),
+        completedExams: nextCompleted,
+        missedIds: nextMissed,
+        session: nextSession,
+      };
+      saveLocalState(next);
+
+      const tok = getActiveDriveToken();
+      if (tok) {
+        if (driveSaveTimerRef.current) window.clearTimeout(driveSaveTimerRef.current);
+        driveSaveTimerRef.current = window.setTimeout(() => {
+          setDriveStatus('syncing');
+          saveToDrive(tok, next)
+            .then(() => {
+              setDriveStatus('connected');
+              setLastSyncedAt(Date.now());
+              setDriveError(null);
+            })
+            .catch((err) => {
+              setDriveStatus('error');
+              setDriveError(err instanceof Error ? err.message : 'Drive sync failed');
+            });
+        }, 1800);
+      }
+      return next;
+    });
+  }, [
+    screen,
+    quiz.courseId,
+    quiz.mode,
+    quiz.moduleFilter,
+    quiz.tierFilter,
+    quiz.typeFilter,
+    quiz.currentIndex,
+    quiz.sessionPool,
+    quiz.answers,
+    quiz.totalElapsed,
+    quiz.examPaper,
+    quiz.pointsEarned,
+    quiz.pointsTotal,
+    timer.elapsed,
+  ]);
+
+  const handleSyncWithDrive = useCallback(async (interactive = true) => {
+    const cid = clientId || getStoredClientId(config?.googleClientId);
+    if (!cid) {
+      setDriveError('Enter a Google OAuth Web Client ID first.');
+      return;
+    }
+    try {
+      setDriveStatus('syncing');
+      setDriveError(null);
+      const token = await requestDriveToken(cid, interactive);
+      const remote = await loadFromDrive(token);
+      const local = loadLocalState();
+      const merged = mergeStates(local, remote);
+      saveLocalState(merged);
+      setPersisted(merged);
+      await saveToDrive(token, merged);
+      setDriveStatus('connected');
+      setLastSyncedAt(Date.now());
+    } catch (err) {
+      setDriveStatus('error');
+      setDriveError(err instanceof Error ? err.message : 'Google Drive unavailable; using local storage.');
+    }
+  }, [clientId, config?.googleClientId]);
+
+  const handleDisconnectDrive = useCallback(() => {
+    clearDriveToken();
+    setDriveStatus('local');
+    setDriveError(null);
+  }, []);
+
+  const handleSaveClientId = useCallback((id: string) => {
+    setStoredClientId(id);
+    setClientId(id.trim());
+  }, []);
+
+  const handleImportState = useCallback((imported: PersistedAppState) => {
+    const merged = mergeStates(loadLocalState(), imported);
+    saveLocalState(merged);
+    setPersisted(merged);
+    setShowSyncModal(false);
+  }, []);
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -262,6 +507,8 @@ export default function App() {
         showHome={screen !== 'course'}
         onExit={handleExit}
         showExit={screen === 'quiz'}
+        syncStatus={driveStatus}
+        onSync={() => setShowSyncModal(true)}
       />
 
       {screen === 'course' && config && (
@@ -280,6 +527,11 @@ export default function App() {
           questions={allQuestions[quiz.courseId] || []}
           examPapers={exams[quiz.courseId]}
           examModules={quiz.courseId ? examModules[quiz.courseId] : undefined}
+          prefs={persisted.prefs}
+          onPrefsChange={handlePrefsChange}
+          completedExams={persisted.completedExams[quiz.courseId]}
+          missedCount={(persisted.missedIds[quiz.courseId] || []).length}
+          onStartMissed={handleStartMissed}
           onStartQuiz={handleStartQuiz}
           onStartExam={handleStartExam}
           onOpenShortAnswers={() => setShowShortAnswers(true)}
@@ -352,6 +604,22 @@ export default function App() {
           directGuide={directStudyGuide}
           onClearDirectGuide={handleClearDirectStudyGuide}
           onClose={handleCloseStudyGuide}
+        />
+      )}
+
+      {showSyncModal && (
+        <SyncModal
+          status={driveStatus}
+          lastSyncedAt={lastSyncedAt}
+          errorMsg={driveError}
+          clientId={clientId}
+          onSaveClientId={handleSaveClientId}
+          onConnectDrive={() => void handleSyncWithDrive(true)}
+          onDisconnectDrive={handleDisconnectDrive}
+          onSyncNow={() => void handleSyncWithDrive(false)}
+          state={persisted}
+          onImportState={handleImportState}
+          onClose={() => setShowSyncModal(false)}
         />
       )}
     </div>

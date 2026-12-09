@@ -6,8 +6,9 @@ export function useTimer() {
   const startRef = useRef<number | null>(null);
   const intervalRef = useRef<number | null>(null);
 
-  const start = useCallback(() => {
-    startRef.current = Date.now();
+  const start = useCallback((initialSeconds = 0) => {
+    startRef.current = Date.now() - initialSeconds * 1000;
+    setElapsed(initialSeconds);
     setRunning(true);
   }, []);
 

@@ -112,6 +112,7 @@ export interface AppConfig {
   subtitle: string;
   enableBackButton: boolean;
   showFormulas: boolean;
+  googleClientId?: string;
   courses: Course[];
 }
 
