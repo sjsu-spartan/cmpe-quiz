@@ -377,13 +377,13 @@
           {
             "num": 19,
             "type": "mcq",
-            "question": "What happens to Task-Aligned Assigner (TAL)'s alignment metric $t = s^\\alpha u^\\beta$ if someone sets $\\alpha = 0$ and $\\beta = 1$? *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU.)*",
+            "question": "What happens to Task-Aligned Assigner (TAL)'s alignment metric $t = s^\\alpha u^\\beta$ if someone sets $\\alpha = 0$ and $\\beta = 1$? *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth intersection over union (IoU).)*",
             "tier": "Tier 1 — High Probability",
             "options": {
               "A": "$t$ becomes identically zero for every candidate cell",
               "B": "$t$ depends purely on classification score $s$ and ignores box overlap",
               "C": "$t$ switches automatically to Hungarian one-to-one matching",
-              "D": "$t$ reduces to pure predicted complete IoU (CIoU) ($t = u $), dropping classification quality from assignment"
+              "D": "$t$ reduces to pure predicted complete intersection over union (IoU) (CIoU) ($t = u $), dropping classification quality from assignment"
             },
             "answer": "D",
             "explanation": "Since $s^0 = 1$, setting $\\alpha = 0$ removes classification confidence from $t$, re-introducing task misalignment between class and box branches. With $\\beta = 1$ the score is $t = u$. The tempting wrong choice that $t$ depends purely on the class score reverses the roles, because the zero exponent is on $s$. The value does not become zero for every cell, and it does not switch to Hungarian matching.",
@@ -543,7 +543,7 @@
           {
             "num": 27,
             "type": "sa",
-            "question": "Explain the spatial-resolution versus semantic-depth mismatch across a CNN backbone and how Feature Pyramid Networks (FPN) address it.",
+            "question": "Explain the spatial-resolution versus semantic-depth mismatch across a convolutional neural network (CNN) backbone and how Feature Pyramid Networks (FPN) address it.",
             "tier": "Tier 1 — High Probability",
             "answerText": "Progressive downsampling gives shallow backbone layers high spatial resolution with weak semantics (\"where\" without \"what\") and deep layers strong semantics with coarse resolution (\"what\" without precise \"where\"). Using only the deep map loses small objects, and using only the shallow map cannot recognize them. Feature Pyramid Network (FPN) resolves this by introducing a top-down pathway that $2\\times$-upsamples deep semantic maps and merges them via lateral $1 \\times 1$ convolutions into higher-resolution shallow maps, giving every scale both fine resolution and strong semantics.\n\nThe lateral $1 \\times 1$ layers first project each stage to a shared width (256 in the note's example) so the maps can be added. On a $640 \\times 640$ frame, $P_3$, $P_4$, and $P_5$ are $80 \\times 80$, $40 \\times 40$, and $20 \\times 20$. A common mistake is to think fusion keeps only the coarse map.",
             "lectureReference": "Part 27: CNN Backbones: Feature Pyramids (FPN, PANet, BiFPN)",
@@ -909,7 +909,7 @@
               "A": "To counter gradient dilution across P3's $16\\times$ larger count of background cells",
               "B": "To disable P5 predictions when input resolution exceeds $640 \\times 640$",
               "C": "To force P5 to predict four times more anchor boxes per cell than P3",
-              "D": "To replace complete IoU (CIoU) box regression loss on small objects with binary cross-entropy (BCE) loss"
+              "D": "To replace complete intersection over union (IoU) (CIoU) box regression loss on small objects with binary cross-entropy (BCE) loss"
             },
             "answer": "A",
             "explanation": "Mean binary cross-entropy (BCE) over the $80 \\times 80$ P3 cells averages the few positive small objects against far more negative cells than at the $20 \\times 20$ P5 map, because P3 has $16\\times$ more cells. Up-weighting P3 by $4.0$ and down-weighting P5 by $0.4$ keeps small-object supervision strong. The claim that P5 is disabled at high resolution fails because the weights only scale the loss. The claim that P5 predicts four times more anchors fails because each scale uses the same anchors per cell. Objectness does not replace the box loss.",
@@ -963,7 +963,7 @@
           {
             "num": 18,
             "type": "mcq",
-            "question": "Why does Dense Prediction Transformer (DPT) require Reassemble modules between the ViT encoder stages and the convolutional Fusion decoder?",
+            "question": "Why does Dense Prediction Transformer (DPT) require Reassemble modules between the Vision Transformer (ViT) encoder stages and the convolutional Fusion decoder?",
             "tier": "Tier 1 — High Probability",
             "options": {
               "A": "To convert flat 1D token sequences back into multi-scale 2D feature maps",
@@ -972,9 +972,9 @@
               "D": "To replace self-attention inside the encoder with strided convolutions"
             },
             "answer": "A",
-            "explanation": "A ViT outputs a flat sequence of tokens with no explicit height and width, while the convolutional Fusion blocks need 2D feature maps. Reassemble reshapes the tokens onto a grid and resamples them to scales $1/4$ through $1/32$. The tempting wrong choice is that it computes the depth loss on tokens, but the loss is applied to the final per-pixel output. Positional embeddings are added before the first layer, and Reassemble does not replace self-attention.",
+            "explanation": "A Vision Transformer (ViT) outputs a flat sequence of tokens with no explicit height and width, while the convolutional Fusion blocks need 2D feature maps. Reassemble reshapes the tokens onto a grid and resamples them to scales $1/4$ through $1/32$. The tempting wrong choice is that it computes the depth loss on tokens, but the loss is applied to the final per-pixel output. Positional embeddings are added before the first layer, and Reassemble does not replace self-attention.",
             "lectureReference": "Part 65: DPT: Vision Transformer for Dense Prediction",
-            "eli5": "A ViT hands you a long row of stickers with no sense of where each one goes. Reassemble puts each sticker back on a grid so you can read it like a picture.",
+            "eli5": "A Vision Transformer (ViT) hands you a long row of stickers with no sense of where each one goes. Reassemble puts each sticker back on a grid so you can read it like a picture.",
             "studyGuideFile": "guides/cmpe249/topics/65-dpt-vision-transformer-for-dense-prediction.md",
             "focus": true,
             "points": 4,
@@ -1275,16 +1275,16 @@
           {
             "num": 3,
             "type": "tf",
-            "question": "Because a ViT maintains global self-attention over all patch tokens from the first layer, Dense Prediction Transformer (DPT) has a global receptive field throughout its encoder stages.",
+            "question": "Because a Vision Transformer (ViT) maintains global self-attention over all patch tokens from the first layer, Dense Prediction Transformer (DPT) has a global receptive field throughout its encoder stages.",
             "tier": "Tier 1 — High Probability",
             "options": {
               "A": "True",
               "B": "False"
             },
             "answer": "A",
-            "explanation": "ViT self-attention lets every patch token look at every other one from the very first layer, so the receptive field is global from the start. A CNN builds its receptive field gradually, because each local kernel sees only a small neighborhood and downsampling widens it layer by layer. This is why the encoder of Dense Prediction Transformer (DPT) captures scene layout early. The misconception is that global context needs a deep stack. In a ViT it is present from layer 1.",
+            "explanation": "Vision Transformer (ViT) self-attention lets every patch token look at every other one from the very first layer, so the receptive field is global from the start. A convolutional neural network (CNN) builds its receptive field gradually, because each local kernel sees only a small neighborhood and downsampling widens it layer by layer. This is why the encoder of Dense Prediction Transformer (DPT) captures scene layout early. The misconception is that global context needs a deep stack. In a ViT it is present from layer 1.",
             "lectureReference": "Part 65: DPT: Vision Transformer for Dense Prediction",
-            "eli5": "In a ViT everyone in the room can talk to everyone at once. In a CNN, a message passes only to neighbors and takes many rounds to cross the room.",
+            "eli5": "In a Vision Transformer (ViT) everyone in the room can talk to everyone at once. In a convolutional neural network (CNN), a message passes only to neighbors and takes many rounds to cross the room.",
             "studyGuideFile": "guides/cmpe249/topics/65-dpt-vision-transformer-for-dense-prediction.md",
             "focus": true,
             "points": 2,
@@ -1657,18 +1657,20 @@
           {
             "num": 23,
             "type": "mcq",
-            "question": "In detection transformer (DETR)'s Hungarian matching cost between ground truth $y_i = (c_i, b_i)$ and prediction $\\hat{y}_j = (\\hat{p}_j, \\hat{b}_j)$, why does the matching cost use $-\\hat{p}_j(c_i)$ (linear probability) rather than $-\\log \\hat{p}_j(c_i)$ (used in the final training loss)?",
+            "question": "Why did original detection transformer (DETR) perform poorly on small objects ($\\text{AP}_S $) relative to Feature Pyramid Network (FPN)-based detectors?",
             "tier": "Tier 1 — High Probability",
             "options": {
-              "A": "Logarithms cannot be computed inside the Hungarian algorithm",
-              "B": "Linear probabilities guarantee that every box receives $\\text{GIoU} = 1.0$",
-              "C": "Linear probability $-\\hat{p}_j(c_i)$ sits on a commensurable $[0, 1]$ scale with $\\mathcal{L}_{\\text{box}}$, stabilizing matching",
-              "D": "Negative log-likelihood is strictly bounded between $0$ and $1$"
+              "A": "Detection transformer (DETR)'s Hungarian loss explicitly zeros gradients for boxes smaller than $32 \\times 32$ pixels",
+              "B": "Detection transformer (DETR) removes the convolutional neural network (CNN) backbone and cannot extract high-frequency edges",
+              "C": "Detection transformer (DETR) uses only a single coarse stride-$32$ feature map without fine multi-scale pyramid levels",
+              "D": "Detection transformer (DETR)'s box multilayer perceptron (MLP) cannot output normalized widths smaller than $0.10$"
             },
             "answer": "C",
-            "explanation": "The matching cost uses $-\\hat{p}_j(c_i)$, which lies on a $[0, 1]$ scale like the box cost, so class and box terms are comparable and early extreme log values cannot distort the assignment. The claim that logarithms cannot be computed in the Hungarian algorithm is false. The matcher accepts any cost numbers. Linear probabilities do not set generalized IoU (GIoU) to $1$, and negative log-likelihood is not bounded in $[0, 1]$.",
-            "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
-            "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
+            "explanation": "The encoder sees only the stride-$32$ map, where each token covers $32 \\times 32$ input pixels, so small objects occupy too few tokens to localize well. Detection transformer (DETR) does not zero gradients for small boxes. It also keeps a convolutional neural network (CNN) backbone, so the claim that the backbone was removed is false. The box multilayer perceptron (MLP) can output small normalized widths. Resolution is the limit, not the output range.",
+            "lectureReference": "Part 54: DETR Limitations",
+            "eli5": "A coarse map with large squares can show a city but not a single lamp post. Small objects need a finer grid.",
+            "studyGuideFile": "guides/cmpe249/topics/54-detr-limitations.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -1743,9 +1745,9 @@
           {
             "num": 27,
             "type": "sa",
-            "question": "Trace OccNet's four-step planning pipeline, and explain how the collision and smoothness terms decide between a smooth candidate that enters an occupied cell and a free-space candidate with larger acceleration. State why GRU refinement follows.",
+            "question": "Trace OccNet's four-step planning pipeline, and explain how the collision and smoothness terms decide between a smooth candidate that enters an occupied cell and a free-space candidate with larger acceleration. State why gated recurrent unit (GRU) refinement follows.",
             "tier": "Tier 2 — Medium Probability",
-            "answerText": "OccNet compresses $V_t$ along $Z$ into $M_{\\text{bev}}$, samples $N$ command-conditioned candidates $\\mathcal{T}$, scores each with $J = \\sum_{t=1}^{T} (\\lambda_{\\text{col}} M_{\\text{bev}}(x_t, y_t) + \\lambda_{\\text{dyn}} \\lVert \\ddot{\\tau}_t \\rVert)$, selects $\\tau^* = \\arg\\min J$, and refines $\\tau^*$ with an autoregressive GRU. Because $\\lambda_{\\text{col}}$ is much larger than $\\lambda_{\\text{dyn}}$, one occupied cell adds a large penalty, so the free-space candidate wins even with larger acceleration. With $\\lambda_{\\text{col}} = 10$ and $\\lambda_{\\text{dyn}} = 1$, an occupied cell with smooth motion scores $10.3$ against $1.5$ for a free but jerkier path in the note. Because $\\tau^*$ is a coarse rigid path, the GRU refines waypoints sequentially via $p_t = p_{t-1} + \\Delta p_t$ using bird's-eye view (BEV) context and front-view features $F_{\\text{front}}$ to restore vertical cues like traffic lights and partially occluded pedestrians. A common mistake is to take $\\arg\\max$ or to let smoothness outweigh collisions.",
+            "answerText": "OccNet compresses $V_t$ along $Z$ into $M_{\\text{bev}}$, samples $N$ command-conditioned candidates $\\mathcal{T}$, scores each with $J = \\sum_{t=1}^{T} (\\lambda_{\\text{col}} M_{\\text{bev}}(x_t, y_t) + \\lambda_{\\text{dyn}} \\lVert \\ddot{\\tau}_t \\rVert)$, selects $\\tau^* = \\arg\\min J$, and refines $\\tau^*$ with an autoregressive gated recurrent unit (GRU). Because $\\lambda_{\\text{col}}$ is much larger than $\\lambda_{\\text{dyn}}$, one occupied cell adds a large penalty, so the free-space candidate wins even with larger acceleration. With $\\lambda_{\\text{col}} = 10$ and $\\lambda_{\\text{dyn}} = 1$, an occupied cell with smooth motion scores $10.3$ against $1.5$ for a free but jerkier path in the note. Because $\\tau^*$ is a coarse rigid path, the GRU refines waypoints sequentially via $p_t = p_{t-1} + \\Delta p_t$ using bird's-eye view (BEV) context and front-view features $F_{\\text{front}}$ to restore vertical cues like traffic lights and partially occluded pedestrians. A common mistake is to take $\\arg\\max$ or to let smoothness outweigh collisions.",
             "lectureReference": "Part 80: SurroundOcc (3D Spatial Cross-Attention) and OccNet (Occupancy Descriptor and Planning)",
             "eli5": "Pick the cheapest route, where bumping into something costs far more than a rough ride. Then adjust it as you drive, using what you see out the front.",
             "studyGuideFile": "guides/cmpe249/topics/80-surroundocc-3d-attention-and-occnet-two-stage-planning.md",
@@ -1758,7 +1760,7 @@
             "type": "sa",
             "question": "Explain the four steps of RangeNet++ and why the final k-nearest neighbors (kNN) step is needed.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "(A) Transform the point cloud into a range image. (B) Run 2D fully convolutional semantic segmentation. (C) Transfer the labels from the image back to every original 3D point. (D) Clean up discretization and inference artifacts with a fast GPU k-nearest neighbors (kNN) search on all points. The kNN step is needed because several points can map to one pixel and the CNN output is blurry, so projecting labels back leaves artifacts, and searching nearest neighbors in 3D recovers labels for points not directly represented in the image and smooths the edges.\n\nThe 2D network is fast, but it only sees the grid. With an average of about 3 points per cell in the note's example, points of different objects can share one pixel and all inherit its label. Looking at nearby points in real 3D space repairs this. The mistake is to say that kNN speeds up or replaces the CNN. It only cleans up after it.",
+            "answerText": "(A) Transform the point cloud into a range image. (B) Run 2D fully convolutional semantic segmentation. (C) Transfer the labels from the image back to every original 3D point. (D) Clean up discretization and inference artifacts with a fast GPU k-nearest neighbors (kNN) search on all points. The kNN step is needed because several points can map to one pixel and the convolutional neural network (CNN) output is blurry, so projecting labels back leaves artifacts, and searching nearest neighbors in 3D recovers labels for points not directly represented in the image and smooths the edges.\n\nThe 2D network is fast, but it only sees the grid. With an average of about 3 points per cell in the note's example, points of different objects can share one pixel and all inherit its label. Looking at nearby points in real 3D space repairs this. The mistake is to say that k-nearest neighbors (kNN) speeds up or replaces the convolutional neural network (CNN). It only cleans up after it.",
             "lectureReference": "Part 91: LiDAR Semantic Segmentation: Range-Image and Polar Methods",
             "eli5": "First color in a flat map, then walk back to each real place and check its neighbors to fix the colors near the edges.",
             "studyGuideFile": "guides/cmpe249/topics/91-lidar-semantic-segmentation-range-image-and-polar-methods.md",
@@ -1911,7 +1913,7 @@
           {
             "num": 5,
             "type": "tf",
-            "question": "In PyTorch, ViT's linear patch projection can be implemented identically and more efficiently using `nn.Conv2d` with `kernel_size = P` and `stride = P` rather than manually slicing patches for `nn.Linear`.",
+            "question": "In PyTorch, Vision Transformer (ViT)'s linear patch projection can be implemented identically and more efficiently using `nn.Conv2d` with `kernel_size = P` and `stride = P` rather than manually slicing patches for `nn.Linear`.",
             "tier": "Tier 1 — High Probability",
             "options": {
               "A": "True",
@@ -2344,7 +2346,7 @@
           {
             "num": 27,
             "type": "sa",
-            "question": "List the four main components of an onboard VLA/diffusion driving stack's end-to-end latency budget and explain which component shrinks when reducing diffusion denoising steps. Why does measuring all four matter before optimizing?",
+            "question": "List the four main components of an onboard vision-language-action (VLA)/diffusion driving stack's end-to-end latency budget and explain which component shrinks when reducing diffusion denoising steps. Why does measuring all four matter before optimizing?",
             "tier": "Tier 2 — Medium Probability",
             "answerText": "The terms are sensor encoding, context and reasoning, action sampling, and runtime overhead. Fewer diffusion steps shorten only the action sampling term (the number of steps times the time per step). Because the terms add, the largest term gives the largest saving for the same fractional cut, so it is worth measuring all four before optimizing one. In the note's illustrative numbers, cutting steps from 4 to 2 saves 6 ms of 70, while halving a 35 ms reasoning term saves 17.5 ms. This matches the deck's statement that reducing diffusion steps addresses only one part of the cost.",
             "lectureReference": "Part 102: Driving World Models, Simulators, and the Onboard Latency Budget",
@@ -2360,7 +2362,7 @@
             "type": "sa",
             "question": "Explain how RT-detection transformer (DETR) reduces the cost of DETR's encoder and why that does not cost accuracy.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "Original detection transformer (DETR) runs attention over a large set of image tokens at every scale, which is expensive. RT-DETR decouples intra-scale interaction from cross-scale fusion. Attention-based Intra-scale Feature Interaction (AIFI) runs a single transformer layer on the stride-32 map $S_5$, where there are few tokens, and CNN-based cross-scale feature fusion (CCFF) fuses $\\{S_3, S_4, F_5\\}$ with PAN-style convolutional blocks. Attention on the low-level maps adds cost but little accuracy, so skipping it cuts encoder cost by about 35 percent without a meaningful accuracy loss.\n\nAttention cost grows with the number of tokens. For a $640 \\times 640$ input, the three scales have 6400, 1600, and 400 tokens, so AIFI attends over 400 of 8400. The coarse map already holds the high-level context, and convolution handles the blending between scales cheaply. The mistake is to think that dropping attention from fine maps must hurt accuracy.",
+            "answerText": "Original detection transformer (DETR) runs attention over a large set of image tokens at every scale, which is expensive. RT-DETR decouples intra-scale interaction from cross-scale fusion. Attention-based Intra-scale Feature Interaction (AIFI) runs a single transformer layer on the stride-32 map $S_5$, where there are few tokens, and convolutional neural network (CNN)-based cross-scale feature fusion (CCFF) fuses $\\{S_3, S_4, F_5\\}$ with PAN-style convolutional blocks. Attention on the low-level maps adds cost but little accuracy, so skipping it cuts encoder cost by about 35 percent without a meaningful accuracy loss.\n\nAttention cost grows with the number of tokens. For a $640 \\times 640$ input, the three scales have 6400, 1600, and 400 tokens, so Attention-based Intra-scale Feature Interaction (AIFI) attends over 400 of 8400. The coarse map already holds the high-level context, and convolution handles the blending between scales cheaply. The mistake is to think that dropping attention from fine maps must hurt accuracy.",
             "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
             "eli5": "Put the long group discussion only with the few people who see the big picture, and use quick hallway chats to share it with everyone else.",
             "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
@@ -2638,7 +2640,7 @@
           {
             "num": 12,
             "type": "tf",
-            "question": "In Task-Aligned Assigner (TAL)'s alignment metric $t = s^{\\alpha} \\cdot u^{\\beta}$, the variable $s$ denotes the spatial stride of the feature pyramid level. *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU, $\\alpha$ = classification exponent, $\\beta$ = IoU exponent.)*",
+            "question": "In Task-Aligned Assigner (TAL)'s alignment metric $t = s^{\\alpha} \\cdot u^{\\beta}$, the variable $s$ denotes the spatial stride of the feature pyramid level. *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth intersection over union (IoU), $\\alpha$ = classification exponent, $\\beta$ = IoU exponent.)*",
             "tier": "Tier 3 — Low Probability",
             "options": {
               "A": "True",
@@ -2745,13 +2747,13 @@
             "question": "Which set of methods exemplifies the **Differentiable modular** paradigm?",
             "tier": "Tier 1 — High Probability",
             "options": {
-              "A": "Faster R-CNN, YOLOv5, and SORT",
+              "A": "Faster R-convolutional neural network (CNN), YOLOv5, and SORT",
               "B": "UniAD, VAD, and SparseDrive",
               "C": "End-to-End Multimodal Model for Autonomous Driving (EMMA), Alpamayo, and DriveVLM",
               "D": "TransFuser and Tesla FSD v12"
             },
             "answer": "B",
-            "explanation": "UniAD, VAD, and SparseDrive retain modular sub-networks with auxiliary losses while passing continuous feature queries between them. The pairing of Faster R-CNN, YOLOv5, and SORT describes classical perception and tracking parts. The group of End-to-End Multimodal Model for Autonomous Driving (EMMA), Alpamayo, and DriveVLM is the vision-language-action (VLA) paradigm. TransFuser and Tesla FSD v12 are the monolithic end-to-end (E2E) examples, which have one network rather than explicit modules.",
+            "explanation": "UniAD, VAD, and SparseDrive retain modular sub-networks with auxiliary losses while passing continuous feature queries between them. The pairing of Faster R-convolutional neural network (CNN), YOLOv5, and SORT describes classical perception and tracking parts. The group of End-to-End Multimodal Model for Autonomous Driving (EMMA), Alpamayo, and DriveVLM is the vision-language-action (VLA) paradigm. TransFuser and Tesla FSD v12 are the monolithic end-to-end (E2E) examples, which have one network rather than explicit modules.",
             "lectureReference": "Part 87: Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs",
             "studyGuideFile": "guides/cmpe249/topics/87-four-driving-stack-paradigms-and-e2e-tradeoffs.md",
             "points": 4,
@@ -2861,7 +2863,7 @@
             "tier": "Tier 1 — High Probability",
             "options": {
               "A": "Cross-Stage Partial (CSP)-style channel-split convolution and Parallel Spatial Attention (PSA) blocks",
-              "B": "Recurrent GRU cells and global max pooling",
+              "B": "Recurrent gated recurrent unit (GRU) cells and global max pooling",
               "C": "Two separate ResNet-50 backbones running in parallel",
               "D": "Distribution Focal Loss and Hard non-maximum suppression (NMS)"
             },
@@ -2942,7 +2944,7 @@
             "type": "sa",
             "question": "RT-detection transformer (DETR)-R50 has $53.1$ average precision (AP) at $108$ frames per second (FPS) and RT-DETR-R101 has $54.3$ AP at $74$ FPS. Describe the tradeoff between them, and explain what the decoder-depth lever offers as an alternative.",
             "tier": "Tier 2 — Medium Probability",
-            "answerText": "The deeper R101 backbone gives a small average precision (AP) gain but runs slower, so each extra bit of accuracy costs latency. Instead of switching backbones, RT-detection transformer (DETR) lets a deployment drop decoder layers (from 6 down to as few as 1) at inference to trade accuracy for speed without retraining. The deck gives no per-layer AP numbers, so how much each dropped layer costs is not stated.\n\nIn numbers, R101 adds 1.2 AP over R50 (54.3 against 53.1) and drops from 108 to 74 FPS, which is about 9.26 ms against 13.5 ms per frame. The decoder lever is attractive because it needs no new training run. The caution is that the gain or loss per layer is unknown, so it must be measured on the target hardware.",
+            "answerText": "The deeper R101 backbone gives a small average precision (AP) gain but runs slower, so each extra bit of accuracy costs latency. Instead of switching backbones, RT-detection transformer (DETR) lets a deployment drop decoder layers (from 6 down to as few as 1) at inference to trade accuracy for speed without retraining. The deck gives no per-layer AP numbers, so how much each dropped layer costs is not stated.\n\nIn numbers, R101 adds 1.2 average precision (AP) over R50 (54.3 against 53.1) and drops from 108 to 74 frames per second (FPS), which is about 9.26 ms against 13.5 ms per frame. The decoder lever is attractive because it needs no new training run. The caution is that the gain or loss per layer is unknown, so it must be measured on the target hardware.",
             "lectureReference": "Part 92: RT-DETR: Real-Time DETR and Its Successors",
             "eli5": "A bigger engine gets you slightly higher speed but burns more fuel. Skipping some of the final checking steps is like a quicker route that needs no new car.",
             "studyGuideFile": "guides/cmpe249/topics/92-rt-detr-real-time-detr-and-its-successors.md",
@@ -2955,7 +2957,7 @@
             "type": "sa",
             "question": "Trace the full pipeline of Dense Prediction Transformer (DPT) from input image to per-pixel dense prediction, naming each stage in order.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "First, the image is tokenized via non-overlapping linear patch projection (Dense Prediction Transformer (DPT)-Base/Large) or a ResNet-50 feature extractor (DPT-Hybrid). Second, positional embeddings are added so the 2D layout survives, and a patch-independent readout token is appended. Third, tokens pass through the ViT Transformer stages, and intermediate sequences are tapped at four stages. Fourth, four Reassemble modules (Read, spatial reshape, Project, Resample) convert each tapped token sequence into a 2D feature map at scales $1/32, 1/16, 1/8$, and $1/4$, since the convolutional decoder needs 2D maps. Fifth, coarse-to-fine Fusion blocks merge consecutive scales using Residual Convolutional Units and $2\\times$ Resample-0.5 upsampling. Finally, a task-specific head converts the fused map into the dense per-pixel prediction. A common mistake is to place Reassemble after the Fusion blocks, when it comes before them.",
+            "answerText": "First, the image is tokenized via non-overlapping linear patch projection (Dense Prediction Transformer (DPT)-Base/Large) or a ResNet-50 feature extractor (DPT-Hybrid). Second, positional embeddings are added so the 2D layout survives, and a patch-independent readout token is appended. Third, tokens pass through the Vision Transformer (ViT) Transformer stages, and intermediate sequences are tapped at four stages. Fourth, four Reassemble modules (Read, spatial reshape, Project, Resample) convert each tapped token sequence into a 2D feature map at scales $1/32, 1/16, 1/8$, and $1/4$, since the convolutional decoder needs 2D maps. Fifth, coarse-to-fine Fusion blocks merge consecutive scales using Residual Convolutional Units and $2\\times$ Resample-0.5 upsampling. Finally, a task-specific head converts the fused map into the dense per-pixel prediction. A common mistake is to place Reassemble after the Fusion blocks, when it comes before them.",
             "lectureReference": "Part 65: DPT: Vision Transformer for Dense Prediction",
             "eli5": "A photo is cut into stickers and each is read by all the others. The stickers are then laid back on several grids, from blurry and wide to sharp and fine, and merged until the picture is rebuilt at full detail.",
             "studyGuideFile": "guides/cmpe249/topics/65-dpt-vision-transformer-for-dense-prediction.md",
@@ -3293,20 +3295,18 @@
           {
             "num": 15,
             "type": "mcq",
-            "question": "Because $p_{lqhk} = p_{lqh}^{\\text{ref}} + \\Delta p_{lqhk}$ generally lands at non-integer $(x, y)$ feature-map coordinates, how does Deformable detection transformer (DETR) read the feature vector while remaining differentiable with respect to $\\Delta p_{lqhk}$?",
+            "question": "Which statement accurately summarizes Deformable detection transformer (DETR)'s contribution to the DETR family?",
             "tier": "Tier 1 — High Probability",
             "options": {
-              "A": "Rounds coordinates to the nearest integer pixel and stops gradients",
-              "B": "Discards any sampling point whose coordinate has a fractional part",
-              "C": "Runs nearest-neighbor k-means clustering across the feature map",
-              "D": "Uses bilinear interpolation over the four surrounding grid pixels"
+              "A": "Replaces bipartite matching with $k$-means anchors and Hard non-maximum suppression (NMS) for faster training",
+              "B": "Keeps set prediction while adding $O(N_q M L K)$ multi-scale attention for $10\\times$ faster training and higher $\\text{AP}_S$",
+              "C": "Drops the convolutional neural network (CNN) backbone and predicts boxes solely from $16 \\times 16$ Vision Transformer (ViT) patches",
+              "D": "Keeps dense $O((H' W')^2)$ global attention and trains for $500$ epochs to boost average precision (AP)"
             },
-            "answer": "D",
-            "explanation": "Sampling points land at fractional coordinates, so the feature is read by bilinear interpolation over the four surrounding grid cells. This is smooth in the coordinates, so gradients flow back to the offsets $\\Delta p_{lqhk}$ and the offsets can be learned. Rounding to the nearest pixel would stop gradients. Dropping fractional points would throw away almost every sample. A k-means search is a clustering method and is not how features are read.",
+            "answer": "B",
+            "explanation": "Deformable detection transformer (DETR) keeps set prediction and adds multi-scale attention with $O(N_q M L K) $ cost, which gives roughly $10\\times$ faster training and higher small-object average precision (AP). Replacing matching with $k$-means anchors and Hard non-maximum suppression (NMS) would give up the end-to-end design. Dropping the convolutional neural network (CNN) backbone for $16 \\times 16$ Vision Transformer (ViT) patches describes a different model. Keeping dense global attention for $500$ epochs describes the original DETR it improves on.",
             "lectureReference": "Part 55: Deformable DETR",
-            "eli5": "To find a spot between two tiles on a floor, you blend the four tiles around it. The blend changes smoothly if the spot moves a little, so the spot can be nudged and learned.",
             "studyGuideFile": "guides/cmpe249/topics/55-deformable-detr.md",
-            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "DETR family and RT-DETR"
@@ -3468,18 +3468,18 @@
           {
             "num": 24,
             "type": "mcq",
-            "question": "Which rule selects the best coarse candidate trajectory $\\tau^*$ in OccNet's planning pipeline?",
-            "tier": "Tier 1 — High Probability",
+            "question": "Which pairing of occupancy metric and primary caution is correct?",
+            "tier": "Tier 2 — Medium Probability",
             "options": {
-              "A": "$\\tau^* = \\arg\\max_{\\tau \\in \\mathcal{T}} J(\\tau, M_{\\text{bev}}, c)$",
-              "B": "$\\tau^* = \\arg\\min_{\\tau \\in \\mathcal{T}} J(\\tau, M_{\\text{bev}}, c)$",
-              "C": "$\\tau^* = \\sum_{\\tau \\in \\mathcal{T}} J(\\tau, M_{\\text{bev}}, c)$",
-              "D": "$\\tau^* = \\frac{1}{N} \\sum_{i=1}^{N} \\tau_i$"
+              "A": "Voxel mean intersection over union (mIoU): ignores semantic class identity",
+              "B": "Geo-intersection over union (IoU): suffers from high rare-class variance",
+              "C": "Tail-intersection over union (IoU): ignores visible surface depth error",
+              "D": "RayIoU: does not assess hidden or occluded volume"
             },
-            "answer": "B",
-            "explanation": "The planner wants the candidate with the lowest cost, because cost adds a collision penalty and a smoothness penalty. So it takes $\\arg\\min$. The tempting wrong pick is $\\arg\\max$, which would choose the worst path. A plain sum over all candidates yields one number, not a path. An average of all trajectories mixes different maneuvers into something nobody sampled.",
-            "lectureReference": "Part 80: SurroundOcc (3D Spatial Cross-Attention) and OccNet (Occupancy Descriptor and Planning)",
-            "studyGuideFile": "guides/cmpe249/topics/80-surroundocc-3d-attention-and-occnet-two-stage-planning.md",
+            "answer": "D",
+            "explanation": "RayIoU stops each ray at its first hit, so hidden volume is never tested. The tempting wrong pick says Geo-intersection over union (IoU) suffers from high rare-class variance, but the high variance belongs to Tail-IoU. Voxel mean intersection over union (mIoU) keeps class identity, so saying it ignores classes is wrong, and Tail-IoU scores classes, not the depth error of the visible surface.",
+            "lectureReference": "Part 81: Occupancy Metrics: Voxel mIoU, Geo-IoU, RayIoU, and Tail-IoU",
+            "studyGuideFile": "guides/cmpe249/topics/81-occupancy-metrics-voxel-miou-geo-iou-rayiou-tail-iou.md",
             "points": 4,
             "module": "m5",
             "topic": "3D occupancy networks"
@@ -3493,10 +3493,10 @@
               "A": "Both ground truths supervise that cell simultaneously with summed box targets",
               "B": "That cell is discarded as background for both objects",
               "C": "The cell is duplicated into two extra channels inside the detection head",
-              "D": "The conflict is resolved by assigning the cell strictly to the ground truth with higher complete IoU (CIoU)"
+              "D": "The conflict is resolved by assigning the cell strictly to the ground truth with higher complete intersection over union (IoU) (CIoU)"
             },
             "answer": "D",
-            "explanation": "Picking the highest-complete IoU (CIoU) target prevents contradictory box gradients at the same spatial cell. A cell predicts one box, so it cannot match two different ground-truth boxes at once. The tempting wrong choice of summing both targets would ask for a box that fits neither object. Discarding the cell wastes a good candidate, and duplicating it into extra channels is not part of the head design.",
+            "explanation": "Picking the highest-complete intersection over union (IoU) (CIoU) target prevents contradictory box gradients at the same spatial cell. A cell predicts one box, so it cannot match two different ground-truth boxes at once. The tempting wrong choice of summing both targets would ask for a box that fits neither object. Discarding the cell wastes a good candidate, and duplicating it into extra channels is not part of the head design.",
             "lectureReference": "Part 49: Label Assignment (TaskAlignedAssigner, TAL)",
             "studyGuideFile": "guides/cmpe249/topics/49-label-assignment-task-aligned-assigner.md",
             "focus": true,
@@ -3563,7 +3563,7 @@
             "type": "sa",
             "question": "State the Panoptic Quality metric, derive its segmentation quality (SQ) and recognition quality (RQ) factors, and explain what each factor tells you about a model.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "$\\text{PQ} = \\sum_{(p,g)\\in TP}\\text{IoU}(p,g) / (|TP| + \\tfrac12|FP| + \\tfrac12|FN|)$. Multiplying and dividing by $|TP|$ gives $\\text{PQ} = \\text{SQ} \\times \\text{RQ}$ with $\\text{SQ} = \\sum_{TP}\\text{IoU}/|TP|$ and $\\text{RQ} = |TP|/(|TP| + \\tfrac12|FP| + \\tfrac12|FN|)$. Segmentation quality (SQ) is the mean intersection over union (IoU) of matched segments, so it measures how well matched segments are outlined. Recognition quality (RQ) is an F1 score, so it measures how well segments are found without false alarms or misses. A model with a high SQ and a low RQ draws neat boundaries but finds the wrong set of objects.\n\nThe split is useful because the two failures are different. In the note's example with three matches of IoU 0.9, 0.8, and 0.7, one false positive, and two false negatives, SQ is 0.80, RQ is about 0.667, and PQ is about 0.533. A common mistake is to treat SQ as covering missed objects. It covers matched segments only.",
+            "answerText": "$\\text{PQ} = \\sum_{(p,g)\\in TP}\\text{IoU}(p,g) / (|TP| + \\tfrac12|FP| + \\tfrac12|FN|)$. Multiplying and dividing by $|TP|$ gives $\\text{PQ} = \\text{SQ} \\times \\text{RQ}$ with $\\text{SQ} = \\sum_{TP}\\text{IoU}/|TP|$ and $\\text{RQ} = |TP|/(|TP| + \\tfrac12|FP| + \\tfrac12|FN|)$. Segmentation quality (SQ) is the mean intersection over union (IoU) of matched segments, so it measures how well matched segments are outlined. Recognition quality (RQ) is an F1 score, so it measures how well segments are found without false alarms or misses. A model with a high SQ and a low RQ draws neat boundaries but finds the wrong set of objects.\n\nThe split is useful because the two failures are different. In the note's example with three matches of intersection over union (IoU) 0.9, 0.8, and 0.7, one false positive, and two false negatives, segmentation quality (SQ) is 0.80, recognition quality (RQ) is about 0.667, and panoptic quality (PQ) is about 0.533. A common mistake is to treat SQ as covering missed objects. It covers matched segments only.",
             "lectureReference": "Part 93: Panoptic Segmentation: Things, Stuff, and Panoptic Quality",
             "eli5": "One grade says how neatly you colored the shapes you found, and the other says how many of the real shapes you found without inventing extras.",
             "studyGuideFile": "guides/cmpe249/topics/93-panoptic-segmentation-things-stuff-and-panoptic-quality.md",
@@ -3908,19 +3908,19 @@
           {
             "num": 16,
             "type": "mcq",
-            "question": "Why is Hungarian bipartite matching unstable during the early epochs of vanilla detection transformer (DETR) training?",
+            "question": "Why does detection transformer (DETR) inject 2D spatial positional encodings into the flattened encoder tokens (and cross-attention keys)?",
             "tier": "Tier 1 — High Probability",
             "options": {
-              "A": "The Hungarian algorithm uses random tie-breaking on every forward pass",
-              "B": "Ground-truth boxes change location randomly from epoch to epoch",
-              "C": "Detection transformer (DETR) disables L1 and generalized IoU (GIoU) box losses for the first $100$ epochs",
-              "D": "Randomly initialized queries emit chaotic, overlapping early boxes, causing ground-truth assignments to switch back and forth between queries"
+              "A": "To reduce the channel dimension from $2{,}048$ down to $256$",
+              "B": "To restore 2D $(x, y)$ spatial coordinates lost when flattening $(H', W')$ into a 1D token sequence",
+              "C": "To enforce one-to-one bipartite matching without running the Hungarian algorithm",
+              "D": "To convert normalized box coordinates $(c_x, c_y, w, h)$ into absolute pixels"
             },
-            "answer": "D",
-            "explanation": "Early in training, random queries output chaotic overlapping boxes, so the best one-to-one assignment for a given object keeps switching between queries. The learning signal for that object keeps changing. Random tie-breaking on each pass is not what the note describes. Ground-truth boxes do not move between epochs, and detection transformer (DETR) does not switch off its box losses for the first $100$ epochs.",
-            "lectureReference": "Part 54: DETR Limitations",
-            "eli5": "A referee who keeps changing who must guard whom each round makes it hard for any player to practice one role.",
-            "studyGuideFile": "guides/cmpe249/topics/54-detr-limitations.md",
+            "answer": "B",
+            "explanation": "Flattening the $(H', W') $ grid into a sequence discards where each token sat, and attention treats tokens as an unordered set. Adding 2D positional encodings restores the $(x, y) $ location. Reducing channels from $2{,}048$ to $256$ is the job of the $1 \\times 1$ convolution. Positional encodings do not enforce one-to-one matching or convert box units.",
+            "lectureReference": "Part 53: DETR (Object Detection as Set Prediction)",
+            "eli5": "If you tear a map into strips and shuffle them, you need a number on each strip to know where it goes. The positional encodings are those numbers.",
+            "studyGuideFile": "guides/cmpe249/topics/53-detr-set-prediction.md",
             "focus": true,
             "points": 4,
             "module": "m1",
@@ -3987,19 +3987,19 @@
           {
             "num": 20,
             "type": "mcq",
-            "question": "Why does input preprocessing typically apply letterboxing and normalization before feeding a camera image into the backbone?",
+            "question": "Which set of intermediate ResNet stages is standardly exported as multi-scale feature maps to a detection neck?",
             "tier": "Tier 3 — Low Probability",
             "options": {
-              "A": "To compute ground-truth intersection over union (IoU) scores before convolutions execute",
-              "B": "To fit fixed batch tensor shapes without distorting object aspect ratios",
-              "C": "To eliminate the need for multi-scale feature extraction in the backbone",
-              "D": "To suppress duplicate bounding boxes across adjacent video frames"
+              "A": "$C_1$ and $C_2$ only",
+              "B": "$C_5$ and the final softmax vector",
+              "C": "Stem output and global average pool",
+              "D": "$C_3$, $C_4$, and $C_5$"
             },
-            "answer": "B",
-            "explanation": "Letterboxing pads the image to a uniform tensor size while keeping the aspect ratio, and normalization stabilizes activation scales for the backbone. The batch needs one fixed shape, and stretching the image to fit would distort object shapes. The claim that preprocessing computes intersection over union (IoU) scores fails because ground-truth matching happens in the assignment stage. The claim that it removes the need for multi-scale features fails because the backbone still exports several strides. It also does not suppress duplicate boxes.",
-            "lectureReference": "Part 36: Anatomy of a Modern Detector (Backbone/Neck/Head/Loss/NMS)",
-            "eli5": "Putting a wide photo in a square frame, you add plain borders on top and bottom instead of squashing the picture, so the faces keep their shape.",
-            "studyGuideFile": "guides/cmpe249/topics/36-anatomy-of-modern-detector-backbone-neck-head-loss-nms.md",
+            "answer": "D",
+            "explanation": "The standard export is $C_3$, $C_4$, and $C_5$, at strides 8, 16, and 32, which gives the neck features at three scales. The claim of only $C_1$ and $C_2$ would give maps too early in the network to carry much semantics. The claim of $C_5$ and the softmax vector keeps only one scale and a vector with no spatial layout. The claim of the stem output and the global average pool also lacks multi-scale spatial maps.",
+            "lectureReference": "Part 25: CNN Backbones: ResNet (Residual Learning and the Bottleneck Block)",
+            "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md",
+            "focus": true,
             "points": 4,
             "module": "m1",
             "topic": "CNN backbones and feature aggregation"
@@ -4027,18 +4027,18 @@
           {
             "num": 22,
             "type": "mcq",
-            "question": "Which description accurately characterizes the PointPillars bird's-eye view (BEV) backbone?",
+            "question": "What does the factor $(1 - p_t)^\\gamma$ do in focal loss?",
             "tier": "Tier 1 — High Probability",
             "options": {
-              "A": "A 3D sparse convolutional network with submanifold layers",
-              "B": "A 2D CNN with downsampling blocks and upsampling deblocks",
-              "C": "A fixed-resolution 2D CNN with no spatial downsampling",
-              "D": "A point-based transformer operating directly on raw returns"
+              "A": "Up-weights confident background anchors",
+              "B": "Down-weights well-classified easy anchors",
+              "C": "Normalizes box regression residuals",
+              "D": "Sets the positive intersection over union (IoU) matching threshold"
             },
             "answer": "B",
-            "explanation": "The backbone is a 2D CNN with three downsampling blocks and three transposed-convolution deblocks, which fuse features at three scales. A sparse 3D convolutional network is the tempting wrong choice, because the input is a point cloud, but pillarization has already removed the vertical axis, so the backbone runs on a 2D image. A fixed-resolution network would never produce the stride-$4$ and stride-$8$ maps. A transformer on raw returns is a different kind of model.",
-            "lectureReference": "Part 58: PointPillars BEV Backbone and Anchor Head",
-            "studyGuideFile": "guides/cmpe249/topics/58-pointpillars-bev-backbone-and-anchor-head.md",
+            "explanation": "For a confident correct anchor, $p_t \\to 1$, so $(1 - p_t)^\\gamma \\to 0$ and the anchor's loss nearly vanishes. Hard anchors keep most of their loss, so they dominate the gradient. The tempting wrong choice says the factor up-weights confident background, which is the opposite of what it does. The factor is unrelated to box residuals and has nothing to do with the intersection over union (IoU) matching threshold.",
+            "lectureReference": "Part 60: PointPillars Loss, Training Loop, and NMS Inference",
+            "studyGuideFile": "guides/cmpe249/topics/60-pointpillars-loss-training-and-nms-inference.md",
             "points": 4,
             "module": "m3",
             "topic": "PointPillars and CenterPoint"
@@ -4091,10 +4091,10 @@
               "A": "Direct regression of raw steering and brake values without candidate sampling",
               "B": "Distilling a 750 tera operations per second (TOPS) vision-language model (VLM) into a single linear layer",
               "C": "Predicting 2D bounding boxes and running A* on an HD map",
-              "D": "Sampling candidate trajectories with a bicycle model, scoring them with a learned cost, and refining with a GRU"
+              "D": "Sampling candidate trajectories with a bicycle model, scoring them with a learned cost, and refining with a gated recurrent unit (GRU)"
             },
             "answer": "D",
-            "explanation": "ST-P3 samples candidate trajectories with a bicycle model, scores them with a learned cost, and refines the best one with a GRU. Sampling with a physical model means every candidate is drivable, and the learned cost picks among them. Direct regression of steering and brake values skips the candidates, which is the opposite design. A 750 tera operations per second (TOPS) vision-language model (VLM) has nothing to do with it, and bounding boxes with A* on an HD map is a classical stack.",
+            "explanation": "ST-P3 samples candidate trajectories with a bicycle model, scores them with a learned cost, and refines the best one with a gated recurrent unit (GRU). Sampling with a physical model means every candidate is drivable, and the learned cost picks among them. Direct regression of steering and brake values skips the candidates, which is the opposite design. A 750 tera operations per second (TOPS) vision-language model (VLM) has nothing to do with it, and bounding boxes with A* on an HD map is a classical stack.",
             "lectureReference": "Part 88: Early End-to-End Driving (2018 to 2022)",
             "eli5": "It is like drawing several possible routes on a map, grading each one, and then tidying up the best.",
             "studyGuideFile": "guides/cmpe249/topics/88-early-end-to-end-driving-2018-to-2022.md",
@@ -4173,7 +4173,7 @@
             "type": "sa",
             "question": "Explain why removing anchor boxes does not automatically solve label assignment during training, and describe how modern anchor-free detectors address this challenge.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "Even without anchor templates, a ground-truth object covers dozens or hundreds of spatial feature cells across pyramid levels, and cells near outer corners sit largely on background and produce weak boxes. Naive assignment of every in-box cell degrades precision. Modern anchor-free detectors solve this by restricting candidates to cells inside the box (or near its center) and applying dynamic quality-aware label assigners such as SimOTA or Task-Aligned Assigner (TAL), which pick positives using live classification confidence and box complete IoU (CIoU) quality.\n\nAnchors used to answer the question of who is responsible for an object by an overlap test between anchors and boxes. With no anchors, that test is gone, but the question stays. A large vehicle can cover $12 \\times 20 = 240$ cells on P3, and many of them are poor choices. Center sampling cuts the candidates, and dynamic assigners then rank what is left by how well each cell currently predicts. The common mistake is to assume that removing anchors also removes the need for an assignment rule. It moves the rule into the assignment step.",
+            "answerText": "Even without anchor templates, a ground-truth object covers dozens or hundreds of spatial feature cells across pyramid levels, and cells near outer corners sit largely on background and produce weak boxes. Naive assignment of every in-box cell degrades precision. Modern anchor-free detectors solve this by restricting candidates to cells inside the box (or near its center) and applying dynamic quality-aware label assigners such as SimOTA or Task-Aligned Assigner (TAL), which pick positives using live classification confidence and box complete intersection over union (IoU) (CIoU) quality.\n\nAnchors used to answer the question of who is responsible for an object by an overlap test between anchors and boxes. With no anchors, that test is gone, but the question stays. A large vehicle can cover $12 \\times 20 = 240$ cells on P3, and many of them are poor choices. Center sampling cuts the candidates, and dynamic assigners then rank what is left by how well each cell currently predicts. The common mistake is to assume that removing anchors also removes the need for an assignment rule. It moves the rule into the assignment step.",
             "lectureReference": "Part 47: Anchor-Free Detection",
             "studyGuideFile": "guides/cmpe249/topics/47-anchor-free-detection.md",
             "focus": true,
@@ -4751,7 +4751,7 @@
             "type": "sa",
             "question": "Explain why front-view camera images alone are poorly suited for autonomous driving planning, naming the three core image-plane limitations and explaining how scale variation arises.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "Front-view reasoning suffers from perspective distortion (parallel lanes converge and metric gaps are warped), occlusion (foreground objects block background hazards from a single viewpoint), and scale variation (apparent pixel size changes inversely with depth). Under pinhole projection the image width is $fW/Z$, so a distant car spans far fewer pixels than the same car nearby. Moving to a metric bird's-eye view (BEV) grid eliminates this scale distortion and gives planning a consistent ground-plane layout.\n\nScale variation arises because the depth $Z$ sits in the denominator while the car's physical width $W$ and the focal length $f$ stay fixed. With $f = 1000$ px and $W = 2.0$ m, the car is 200 px wide at 10 m and 40 px wide at 50 m, a 5 times shrink. A detector or planner then has to cope with the same object at very different sizes. In BEV the same car is 4 cells wide at any distance with 0.5 m cells. A common mistake is to treat the three limitations as one effect. They are separate problems.",
+            "answerText": "Front-view reasoning suffers from perspective distortion (parallel lanes converge and metric gaps are warped), occlusion (foreground objects block background hazards from a single viewpoint), and scale variation (apparent pixel size changes inversely with depth). Under pinhole projection the image width is $fW/Z$, so a distant car spans far fewer pixels than the same car nearby. Moving to a metric bird's-eye view (BEV) grid eliminates this scale distortion and gives planning a consistent ground-plane layout.\n\nScale variation arises because the depth $Z$ sits in the denominator while the car's physical width $W$ and the focal length $f$ stay fixed. With $f = 1000$ px and $W = 2.0$ m, the car is 200 px wide at 10 m and 40 px wide at 50 m, a 5 times shrink. A detector or planner then has to cope with the same object at very different sizes. In bird's-eye view (BEV) the same car is 4 cells wide at any distance with 0.5 m cells. A common mistake is to treat the three limitations as one effect. They are separate problems.",
             "lectureReference": "Part 10: Why Everyone Moved to BEV (Representation Shift)",
             "eli5": "In a photo, a far car looks small, a near truck hides what is behind it, and straight roads bend toward a point. A map from above shows true sizes and true spacing.",
             "studyGuideFile": "guides/cmpe249/topics/10-why-everyone-moved-to-bev.md",
@@ -4886,7 +4886,7 @@
           {
             "num": 5,
             "type": "tf",
-            "question": "The course deck describes planning heads as progressing from Regression to vocabulary to diffusion to RL.",
+            "question": "The course deck describes planning heads as progressing from Regression to vocabulary to diffusion to reinforcement learning (RL).",
             "tier": "Tier 1 — High Probability",
             "options": {
               "A": "True",
@@ -5035,18 +5035,18 @@
           {
             "num": 13,
             "type": "mcq",
-            "question": "What does FlashOcc use in place of heavy 3D convolutions and a 3D occupancy head?",
+            "question": "Which rule selects the best coarse candidate trajectory $\\tau^*$ in OccNet's planning pipeline?",
             "tier": "Tier 1 — High Probability",
             "options": {
-              "A": "Dense 3D transformers attending over all voxels",
-              "B": "2D convolutions and a channel-to-height operator",
-              "C": "Radar range-Doppler fusion supplying vertical height",
-              "D": "Poisson surface reconstruction over sparse points"
+              "A": "$\\tau^* = \\arg\\max_{\\tau \\in \\mathcal{T}} J(\\tau, M_{\\text{bev}}, c)$",
+              "B": "$\\tau^* = \\arg\\min_{\\tau \\in \\mathcal{T}} J(\\tau, M_{\\text{bev}}, c)$",
+              "C": "$\\tau^* = \\sum_{\\tau \\in \\mathcal{T}} J(\\tau, M_{\\text{bev}}, c)$",
+              "D": "$\\tau^* = \\frac{1}{N} \\sum_{i=1}^{N} \\tau_i$"
             },
             "answer": "B",
-            "explanation": "FlashOcc runs 2D convolutions in the bird's-eye view (BEV) encoder and uses channel-to-height to recover the vertical axis. That avoids 3D convolutions and a 3D head, which scale poorly with resolution. The tempting wrong pick is dense 3D transformers, which would be heavier, and is closer to PanoOcc. Radar Doppler does not provide height here, and Poisson reconstruction belongs to label generation.",
-            "lectureReference": "Part 83: Efficient Occupancy: Lift-Splat Occupancy, BEVDet-Occ, FlashOcc, and PanoOcc",
-            "studyGuideFile": "guides/cmpe249/topics/83-efficient-occupancy-lift-splat-bevdet-occ-flashocc-and-panoocc.md",
+            "explanation": "The planner wants the candidate with the lowest cost, because cost adds a collision penalty and a smoothness penalty. So it takes $\\arg\\min$. The tempting wrong pick is $\\arg\\max$, which would choose the worst path. A plain sum over all candidates yields one number, not a path. An average of all trajectories mixes different maneuvers into something nobody sampled.",
+            "lectureReference": "Part 80: SurroundOcc (3D Spatial Cross-Attention) and OccNet (Occupancy Descriptor and Planning)",
+            "studyGuideFile": "guides/cmpe249/topics/80-surroundocc-3d-attention-and-occnet-two-stage-planning.md",
             "points": 4,
             "module": "m5",
             "topic": "3D occupancy networks"
@@ -5230,18 +5230,18 @@
           {
             "num": 23,
             "type": "mcq",
-            "question": "What core training barrier in very deep CNNs do ResNet's residual connections directly address?",
+            "question": "How does modern dynamic label assignment (such as SimOTA or Task-Aligned Assigner (TAL)) differ from static anchor-intersection over union (IoU) assignment?",
             "tier": "Tier 1 — High Probability",
             "options": {
-              "A": "Poor gradient flow and optimization degradation across many stacked layers",
-              "B": "Insufficient training image resolution in early convolutional stems",
-              "C": "Lack of color channel mixing in standard RGB input tensors",
-              "D": "Excessive spatial resolution in the final classification fully connected layer"
+              "A": "Dynamic assignment uses current prediction quality (class and box) to pick positives",
+              "B": "Dynamic assignment freezes positive cell indices once before epoch 1 begins",
+              "C": "Static assignment uses the Hungarian algorithm, while dynamic uses fixed intersection over union (IoU) $0.5$",
+              "D": "Dynamic assignment runs at inference time to replace Hard non-maximum suppression (NMS) post-processing"
             },
             "answer": "A",
-            "explanation": "Very deep plain networks became harder to optimize and often got worse as layers were added, which the note calls degradation. The identity shortcuts keep a direct path for the gradient, so early layers still get a useful signal. The claims about stem image resolution, color channel mixing, or the fully connected layer being too fine are not what the skip connection addresses. Those relate to input or output design, not training depth.",
-            "lectureReference": "Part 25: CNN Backbones: ResNet (Residual Learning and the Bottleneck Block)",
-            "studyGuideFile": "guides/cmpe249/topics/25-cnn-backbones-resnet.md",
+            "explanation": "Dynamic assigners such as SimOTA or Task-Aligned Assigner (TAL) use each candidate's current classification and localization quality to pick the positives, so the choice adapts as the model learns. Static assignment uses a fixed geometric rule on anchor priors, such as an intersection over union (IoU) threshold. The claim that dynamic assignment freezes positive cells before the first epoch fails because it is the static rule that is fixed ahead of training. The claim that dynamic assignment replaces non-maximum suppression (NMS) at inference fails because assignment is a training-time step. Static assignment does not use the Hungarian algorithm either.",
+            "lectureReference": "Part 36: Anatomy of a Modern Detector (Backbone/Neck/Head/Loss/NMS)",
+            "studyGuideFile": "guides/cmpe249/topics/36-anatomy-of-modern-detector-backbone-neck-head-loss-nms.md",
             "focus": true,
             "points": 4,
             "module": "m1",
@@ -5332,7 +5332,7 @@
             "type": "sa",
             "question": "Trace one light detection and ranging (LiDAR) point from raw $(x, y, z, r)$ coordinates to a scattered bird's-eye view (BEV) pseudo-image entry. Name each stage and its tensor shape for $M$ non-empty pillars, $N = 32$ points per pillar, $D = 10$ features, $C = 64$ channels, and a $496 \\times 432$ grid.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "First, range masking filters out points outside the $(x, y, z)$ bounds, so every retained point maps to a valid cell, and assigns each point to a pillar index $(i_x, i_y) $. Second, point augmentation appends pillar-mean and pillar-center offsets to form $D = 10$ features, so each point knows where it sits in its pillar, and the points are packed with zero padding into $[M, 32, 10]$ so the shape is fixed. Third, the Pillar Feature Net (PFN) applies a shared linear layer, batch normalization, and ReLU to produce $[M, 32, 64]$, then max-pools over the $32$-point axis to yield $[M, 64]$, which gives one order-invariant vector per pillar. Finally, scatter writes each $64$-dimensional vector to its $(i_x, i_y) $ cell on a zero-initialized $[B, 64, 496, 432]$ bird's-eye view (BEV) pseudo-image, so empty cells stay zero and 2D convolutions can run. A common mistake is to scatter raw points directly, forgetting that scatter acts on pooled pillar vectors after the PFN.",
+            "answerText": "First, range masking filters out points outside the $(x, y, z)$ bounds, so every retained point maps to a valid cell, and assigns each point to a pillar index $(i_x, i_y) $. Second, point augmentation appends pillar-mean and pillar-center offsets to form $D = 10$ features, so each point knows where it sits in its pillar, and the points are packed with zero padding into $[M, 32, 10]$ so the shape is fixed. Third, the Pillar Feature Net (PFN) applies a shared linear layer, batch normalization, and rectified linear unit (ReLU) to produce $[M, 32, 64]$, then max-pools over the $32$-point axis to yield $[M, 64]$, which gives one order-invariant vector per pillar. Finally, scatter writes each $64$-dimensional vector to its $(i_x, i_y) $ cell on a zero-initialized $[B, 64, 496, 432]$ bird's-eye view (BEV) pseudo-image, so empty cells stay zero and 2D convolutions can run. A common mistake is to scatter raw points directly, forgetting that scatter acts on pooled pillar vectors after the PFN.",
             "lectureReference": "Part 57: PointPillars: Pillarization and the Pillar Feature Net",
             "studyGuideFile": "guides/cmpe249/topics/57-pointpillars-pillarization-and-pfn.md",
             "focus": true,
@@ -5345,7 +5345,7 @@
             "type": "sa",
             "question": "Trace the Vision Transformer (ViT) forward pass from an input image $(H, W, C)$ to final class logits, naming the tensor shapes at key stages for $224 \\times 224 \\times 3$, $P = 16$, and $D = 768$.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "First, `nn.Conv2d(3, 768, kernel_size=16, stride=16)` splits the $224 \\times 224 \\times 3$ image into $N = (224/16)^2 = 196$ non-overlapping patches (each $16 \\times 16 \\times 3 = 768$ raw values) and linearly projects each into $D = 768$, flattening to shape $(196, 768)$. Second, a learnable `[CLS]` token is prepended, giving $(197, 768)$, and a learnable $(197, 768)$ position embedding is added element-wise. Third, $L$ pre-norm Transformer encoder blocks apply $\\mathbf{z}'_\\ell = \\text{MSA}(\\text{LN}(\\mathbf{z}_{\\ell-1})) + \\mathbf{z}_{\\ell-1}$ and $\\mathbf{z}_\\ell = \\text{MLP}(\\text{LN}(\\mathbf{z}'_\\ell)) + \\mathbf{z}'_\\ell$. Finally, the `[CLS]` state `x[:, 0]` passes through LayerNorm and a linear/multilayer perceptron (MLP) head to emit class logits.\n\nThe shape stays $(197, 768)$ through every block, because attention and the MLP mix information without changing the token count or width. The `[CLS]` token is the only token that is read out. A common mistake is to think the classifier averages over all patches. In this design the summary token collects the image content through attention.",
+            "answerText": "First, `nn.Conv2d(3, 768, kernel_size=16, stride=16)` splits the $224 \\times 224 \\times 3$ image into $N = (224/16)^2 = 196$ non-overlapping patches (each $16 \\times 16 \\times 3 = 768$ raw values) and linearly projects each into $D = 768$, flattening to shape $(196, 768)$. Second, a learnable `[CLS]` token is prepended, giving $(197, 768)$, and a learnable $(197, 768)$ position embedding is added element-wise. Third, $L$ pre-norm Transformer encoder blocks apply $\\mathbf{z}'_\\ell = \\text{MSA}(\\text{LN}(\\mathbf{z}_{\\ell-1})) + \\mathbf{z}_{\\ell-1}$ and $\\mathbf{z}_\\ell = \\text{MLP}(\\text{LN}(\\mathbf{z}'_\\ell)) + \\mathbf{z}'_\\ell$. Finally, the `[CLS]` state `x[:, 0]` passes through LayerNorm and a linear/multilayer perceptron (MLP) head to emit class logits.\n\nThe shape stays $(197, 768)$ through every block, because attention and the multilayer perceptron (MLP) mix information without changing the token count or width. The `[CLS]` token is the only token that is read out. A common mistake is to think the classifier averages over all patches. In this design the summary token collects the image content through attention.",
             "lectureReference": "Part 52: Vision Transformer (ViT)",
             "eli5": "The picture is cut into labeled puzzle pieces, and one extra piece that owns no part of the picture gathers reports from the rest and names the whole scene.",
             "studyGuideFile": "guides/cmpe249/topics/52-vision-transformer-vit.md",
@@ -5359,7 +5359,7 @@
             "type": "sa",
             "question": "Explain the architectural trade-off between pillars and 3D voxels for light detection and ranging (LiDAR) object detection.",
             "tier": "Tier 1 — High Probability",
-            "answerText": "Pillars collapse the entire vertical range into one bin per $(x, y)$ cell, allowing fast, standard 2D CNNs with simple dense tensor layouts at the cost of compressing fine vertical geometry. Multi-bin 3D voxels preserve vertical detail, which aids localization in cluttered or vertically layered scenes, but dense 3D convolutions suffer cubic memory scaling. In the worked example, a $4\\text{ m}$ range at $0.16\\text{ m}$ voxels needs $25$ vertical cells per column against one for a pillar. Practical voxel detectors therefore rely on 3D sparse convolutions and custom sparse-kernel engineering. The choice is speed and simplicity against vertical accuracy. A common mistake is to say voxels are simply better because they keep more detail, without counting the memory and engineering cost.",
+            "answerText": "Pillars collapse the entire vertical range into one bin per $(x, y)$ cell, allowing fast, standard 2D convolutional neural networks (CNNs) with simple dense tensor layouts at the cost of compressing fine vertical geometry. Multi-bin 3D voxels preserve vertical detail, which aids localization in cluttered or vertically layered scenes, but dense 3D convolutions suffer cubic memory scaling. In the worked example, a $4\\text{ m}$ range at $0.16\\text{ m}$ voxels needs $25$ vertical cells per column against one for a pillar. Practical voxel detectors therefore rely on 3D sparse convolutions and custom sparse-kernel engineering. The choice is speed and simplicity against vertical accuracy. A common mistake is to say voxels are simply better because they keep more detail, without counting the memory and engineering cost.",
             "lectureReference": "Part 62: 3D Data Representations and LiDAR Detector Families",
             "eli5": "A pillar is a quick one-line summary of a tall building. A voxel grid is a floor-by-floor plan. The plan is more detailed but takes much more paper.",
             "studyGuideFile": "guides/cmpe249/topics/62-lidar-3d-representations-and-detector-families.md",
@@ -5430,7 +5430,7 @@
           {
             "num": 2,
             "type": "tf",
-            "question": "With YOLOv8's default exponents $\\alpha = 0.5$ and $\\beta = 6.0$, Task-Aligned Assigner (TAL) weights localization quality $u$ much more heavily than classification confidence $s$. *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth IoU.)*",
+            "question": "With YOLOv8's default exponents $\\alpha = 0.5$ and $\\beta = 6.0$, Task-Aligned Assigner (TAL) weights localization quality $u$ much more heavily than classification confidence $s$. *(Here: $s$ = classification score, $u$ = predicted-to-ground-truth intersection over union (IoU).)*",
             "tier": "Tier 1 — High Probability",
             "options": {
               "A": "True",
@@ -5593,14 +5593,14 @@
           {
             "num": 11,
             "type": "tf",
-            "question": "SqueezeSeg projects the point cloud into a range image, runs a 2D CNN for point-wise semantic segmentation, and optionally clusters the foreground points into object instances during post-processing.",
+            "question": "SqueezeSeg projects the point cloud into a range image, runs a 2D convolutional neural network (CNN) for point-wise semantic segmentation, and optionally clusters the foreground points into object instances during post-processing.",
             "tier": "Tier 1 — High Probability",
             "options": {
               "A": "True",
               "B": "False"
             },
             "answer": "A",
-            "explanation": "The deck summarizes the SqueezeSeg idea as project to an image, run 2D CNN segmentation, then cluster object points, with conditional random field (CRF) or RNN refinement for local consistency. Projection lets an ordinary image network do the labeling. The clustering at the end is what turns labeled foreground points into objects.",
+            "explanation": "The deck summarizes the SqueezeSeg idea as project to an image, run 2D convolutional neural network (CNN) segmentation, then cluster object points, with conditional random field (CRF) or recurrent neural network (RNN) refinement for local consistency. Projection lets an ordinary image network do the labeling. The clustering at the end is what turns labeled foreground points into objects.",
             "lectureReference": "Part 91: LiDAR Semantic Segmentation: Range-Image and Polar Methods",
             "eli5": "Unroll the scan into a flat picture, color it in with a normal image tool, then group the same-colored dots into things.",
             "studyGuideFile": "guides/cmpe249/topics/91-lidar-semantic-segmentation-range-image-and-polar-methods.md",
@@ -5720,7 +5720,7 @@
             "options": {
               "A": "Removing all auxiliary losses maximizes closed-loop stability",
               "B": "Perturbation synthesis is essential for learning recovery behaviors",
-              "C": "Replacing RNNs with proportional-integral-derivative (PID) eliminates covariate shift",
+              "C": "Replacing recurrent neural networks (RNNs) with proportional-integral-derivative (PID) eliminates covariate shift",
               "D": "Front-only RGB outperforms top-down bird's-eye view (BEV) rendering"
             },
             "answer": "B",
@@ -5834,7 +5834,7 @@
           {
             "num": 23,
             "type": "mcq",
-            "question": "Why are positional embeddings added to patch embeddings before entering the ViT encoder in Dense Prediction Transformer (DPT)?",
+            "question": "Why are positional embeddings added to patch embeddings before entering the Vision Transformer (ViT) encoder in Dense Prediction Transformer (DPT)?",
             "tier": "Tier 2 — Medium Probability",
             "options": {
               "A": "To discard the patch-independent readout token early",
@@ -5934,7 +5934,7 @@
             "type": "sa",
             "question": "Compare the memory-resolution tradeoff of holding an explicitly upsampled $16X \\times 16Y \\times 16Z$ volume in memory versus storing a coarse 3D feature grid decoded on demand by a coordinate multilayer perceptron (MLP).",
             "tier": "Tier 2 — Medium Probability",
-            "answerText": "An explicitly upsampled $16X \\times 16Y \\times 16Z$ grid directly stores fine voxels for fast lookup, but memory scales cubically ($16^3 = 4{,}096\\times$ voxel growth) and becomes prohibitive on embedded chips at scales such as $1000^3$ ($16\\text{ GB}$ for $8$ FP16 channels). Storing a coarse grid of abstract feature vectors paired with trilinear interpolation and a small multilayer perceptron (MLP) keeps onboard memory finite while supporting continuous (\"infinite-resolution\") queries for occupancy probability, semantics, occupancy flow, and sub-voxel shape without jagged voxel steps.\n\nIn the note's example, a coarse $10^3$ grid with 8 FP16 channels is 16 KB, and the upsampled $160^3$ grid is about 65.5 MB. The coarse grid stores learned feature vectors, not occupancy probabilities, so the MLP can decode more than one signal at any coordinate. The common mistake is to treat the stored grid as raw occupancy values.",
+            "answerText": "An explicitly upsampled $16X \\times 16Y \\times 16Z$ grid directly stores fine voxels for fast lookup, but memory scales cubically ($16^3 = 4{,}096\\times$ voxel growth) and becomes prohibitive on embedded chips at scales such as $1000^3$ ($16\\text{ GB}$ for $8$ FP16 channels). Storing a coarse grid of abstract feature vectors paired with trilinear interpolation and a small multilayer perceptron (MLP) keeps onboard memory finite while supporting continuous (\"infinite-resolution\") queries for occupancy probability, semantics, occupancy flow, and sub-voxel shape without jagged voxel steps.\n\nIn the note's example, a coarse $10^3$ grid with 8 FP16 channels is 16 KB, and the upsampled $160^3$ grid is about 65.5 MB. The coarse grid stores learned feature vectors, not occupancy probabilities, so the multilayer perceptron (MLP) can decode more than one signal at any coordinate. The common mistake is to treat the stored grid as raw occupancy values.",
             "lectureReference": "Part 76: Tesla Occupancy Network: Volume Output, Queryable Outputs, and Surface Output",
             "eli5": "A few detailed sketches that you can blend between can answer questions about any spot on the page, while a giant photo of every spot takes too much room.",
             "studyGuideFile": "guides/cmpe249/topics/76-tesla-occupancy-volume-queryable-outputs-and-surface.md",
@@ -5945,7 +5945,7 @@
           {
             "num": 29,
             "type": "sa",
-            "question": "Explain the spatial-resolution versus semantic-depth mismatch across a CNN backbone and how Feature Pyramid Networks (FPN) address it.",
+            "question": "Explain the spatial-resolution versus semantic-depth mismatch across a convolutional neural network (CNN) backbone and how Feature Pyramid Networks (FPN) address it.",
             "tier": "Tier 1 — High Probability",
             "answerText": "Progressive downsampling gives shallow backbone layers high spatial resolution with weak semantics (\"where\" without \"what\") and deep layers strong semantics with coarse resolution (\"what\" without precise \"where\"). Using only the deep map loses small objects, and using only the shallow map cannot recognize them. Feature Pyramid Network (FPN) resolves this by introducing a top-down pathway that $2\\times$-upsamples deep semantic maps and merges them via lateral $1 \\times 1$ convolutions into higher-resolution shallow maps, giving every scale both fine resolution and strong semantics.\n\nThe lateral $1 \\times 1$ layers first project each stage to a shared width (256 in the note's example) so the maps can be added. On a $640 \\times 640$ frame, $P_3$, $P_4$, and $P_5$ are $80 \\times 80$, $40 \\times 40$, and $20 \\times 20$. A common mistake is to think fusion keeps only the coarse map.",
             "lectureReference": "Part 27: CNN Backbones: Feature Pyramids (FPN, PANet, BiFPN)",
