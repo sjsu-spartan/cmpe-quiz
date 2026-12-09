@@ -10,7 +10,11 @@
       "code": "CMPE 249",
       "name": "Intelligent Autonomous Systems",
       "description": "Weeks 1-13 · AV Architecture, R-CNN/YOLO, ViT/DETR, LiDAR, BEV, 3D Occupancy, Tesla Lanes, End-to-End Driving & UniAD",
-      "questionFile": "data/cmpe249.json",
+      "questionFiles": [
+        "data/cmpe249/tf.json",
+        "data/cmpe249/mcq.json",
+        "data/cmpe249/sa.json"
+      ],
       "formulaFile": "data/formulas-cmpe249.json",
       "examFile": "data/exams-cmpe249.json",
       "enableShuffle": true,
@@ -90,7 +94,11 @@
       "code": "CMPE 258",
       "name": "Deep Learning",
       "description": "Weeks 1-13 · Backprop, CNN/ResNet, RNN/LSTM, Transformers, BERT/GPT, RLHF/GRPO/DPO, OPD, Multi-Round RL, PRMs & LoRA",
-      "questionFile": "data/cmpe258.json",
+      "questionFiles": [
+        "data/cmpe258/tf.json",
+        "data/cmpe258/mcq.json",
+        "data/cmpe258/sa.json"
+      ],
       "formulaFile": "data/formulas-cmpe258.json",
       "examFile": "data/exams-cmpe258.json",
       "enableShuffle": true,
@@ -177,7 +185,11 @@
       "code": "CMPE 253",
       "name": "AI Threat Intelligence",
       "description": "Final Exam Focus · Fairness, xAI, Auditing, Human-Centered AI, Emerging AI TI, Operationalizing AI TI",
-      "questionFile": "data/cmpe253.json",
+      "questionFiles": [
+        "data/cmpe253/tf.json",
+        "data/cmpe253/mcq.json",
+        "data/cmpe253/sa.json"
+      ],
       "formulaFile": "data/formulas-cmpe253.json",
       "examFile": "data/exams-cmpe253.json",
       "enableShuffle": true,
