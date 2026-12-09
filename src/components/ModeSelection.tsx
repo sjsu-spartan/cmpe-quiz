@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { ExamModulesInfo, ExamPaper, Question } from '../types';
 
 interface ModeSelectionProps {
@@ -211,6 +211,16 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
   const [selectedPart, setSelectedPart] = useState('');
   const [selectedGroupId, setSelectedGroupId] = useState('');
   const [showIndividualParts, setShowIndividualParts] = useState(false);
+  const hasModules = !!examModules;
+  const hasMocks = !!examPapers && examPapers.length > 0;
+  const [activeTab, setActiveTab] = useState<'modules' | 'practice' | 'mock'>(hasModules ? 'modules' : 'practice');
+
+  useEffect(() => {
+    setActiveTab(examModules ? 'modules' : 'practice');
+    setSelectedPart('');
+    setSelectedGroupId('');
+    setShowIndividualParts(false);
+  }, [courseId, examModules]);
   const total = questions.length;
 
   const coarseGroups = COARSE_GROUPS_BY_COURSE[courseId];
@@ -288,30 +298,9 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
     return preferred.filter((n) => n < total && n <= total * 0.7);
   }, [total]);
 
-  // Splits the 10 mock-exam papers into two evenly sized groups by post-midterm
-  // share (lower half / higher half), rather than hardcoding specific percentage
-  // thresholds, so this stays correct if generate_mock_exams.py's gradient ever
-  // changes. Falls back to a single unlabeled group if there are not exactly 10
-  // papers (e.g. a future course with a different paper count).
-  const examPaperGroups = useMemo(() => {
+  const sortedExamPapers = useMemo(() => {
     if (!examPapers || examPapers.length === 0) return [];
-    if (examPapers.length !== 10) {
-      return [{ label: 'Mock Exams', papers: examPapers }];
-    }
-    const sorted = [...examPapers].sort((a, b) => a.postMidtermShare - b.postMidtermShare);
-    const lower = sorted.slice(0, 5);
-    const upper = sorted.slice(5);
-    const pct = (n: number) => Math.round(n * 100);
-    return [
-      {
-        label: `Lower post-midterm (${pct(lower[0].postMidtermShare)}-${pct(lower[lower.length - 1].postMidtermShare)}%)`,
-        papers: lower,
-      },
-      {
-        label: `Higher post-midterm (${pct(upper[0].postMidtermShare)}-${pct(upper[upper.length - 1].postMidtermShare)}%)`,
-        papers: upper,
-      },
-    ];
+    return [...examPapers].sort((a, b) => a.paperNum - b.paperNum);
   }, [examPapers]);
 
   const partTierLabels = useMemo(() => {
@@ -333,7 +322,43 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           <p className="mode-subtitle">{total} questions available</p>
         </div>
 
-        {examModules && (
+        {(hasModules || hasMocks) && (
+          <div className="mode-tabs" role="tablist" aria-label="Study mode">
+            {hasModules && (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'modules'}
+                className={`mode-tab ${activeTab === 'modules' ? 'active' : ''}`}
+                onClick={() => setActiveTab('modules')}
+              >
+                Modules <span className="mode-tab-count">{examModules!.modules.length}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'practice'}
+              className={`mode-tab ${activeTab === 'practice' ? 'active' : ''}`}
+              onClick={() => setActiveTab('practice')}
+            >
+              Practice <span className="mode-tab-count">{total}</span>
+            </button>
+            {hasMocks && (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'mock'}
+                className={`mode-tab ${activeTab === 'mock' ? 'active' : ''}`}
+                onClick={() => setActiveTab('mock')}
+              >
+                Mock Exams <span className="mode-tab-count">{sortedExamPapers.length}</span>
+              </button>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'modules' && examModules && (
           <div className="mode-section exam-weights">
             <h3 className="mode-section-title">📊 Final Exam Weights</h3>
             <p className="mode-section-hint">{examModules.note}</p>
@@ -447,41 +472,44 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           </div>
         )}
 
-        {examPapers && examPapers.length > 0 && (
+        {activeTab === 'mock' && sortedExamPapers.length > 0 && (
           <div className="mode-section">
-            <h3 className="mode-section-title">📝 Mock Exam</h3>
+            <h3 className="mode-section-title">📝 Mock Exams</h3>
             <p className="mode-section-hint">
-              {examPapers[0].totalQuestions} questions · {examPapers[0].totalPoints} pts · {examModules ? "drawn by the instructor's module weights" : 'cumulative, weighted toward recent material'}
+              {sortedExamPapers[0].totalQuestions} questions · {sortedExamPapers[0].totalPoints} pts · {examModules ? "drawn by the instructor's module weights" : 'cumulative, weighted toward recent material'}. Answers are graded when you finish.
             </p>
-            {examPaperGroups.map((group) => (
-              <div key={group.label} className="mode-exam-group">
-                <h4 className="mode-exam-group-title">{group.label}</h4>
-                <div className="mode-exam-grid">
-                  {group.papers.map((paper) => (
-                    <button
-                      key={paper.paperNum}
-                      className="mode-exam-btn"
-                      onClick={() => onStartExam(paper)}
-                    >
-                      <span className="exam-paper-label">Exam {paper.paperNum}</span>
-                      <span className="exam-paper-meta">{Math.round(paper.postMidtermShare * 100)}% post-midterm</span>
-                      {paper.moduleCounts && (
-                        <span className="exam-paper-meta" title="Questions per module in this paper">
-                          {Object.entries(paper.moduleCounts)
-                            .filter(([, n]) => n > 0)
-                            .map(([id, n]) => `${id.toUpperCase()} ${n}`)
-                            .join(' · ')}
-                        </span>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
+            <div className="mode-exam-grid">
+              {sortedExamPapers.map((paper) => (
+                <button
+                  key={paper.paperNum}
+                  className="mode-exam-btn"
+                  onClick={() => onStartExam(paper)}
+                >
+                  <div className="exam-paper-top">
+                    <span className="exam-paper-label">Exam {paper.paperNum}</span>
+                    <span className="exam-paper-badge">{Math.round(paper.postMidtermShare * 100)}% post-midterm</span>
+                  </div>
+                  <div className="exam-paper-sub">
+                    {paper.totalQuestions} questions · {paper.totalPoints} pts
+                  </div>
+                  {paper.moduleCounts && (
+                    <div className="exam-paper-chips" title="Questions per module in this paper">
+                      {Object.entries(paper.moduleCounts)
+                        .filter(([, n]) => n > 0)
+                        .map(([id, n]) => (
+                          <span key={id} className="exam-paper-chip">
+                            {id.toUpperCase()} {n}
+                          </span>
+                        ))}
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
-        {presets.length > 0 && (
+        {activeTab === 'practice' && presets.length > 0 && (
           <div className="mode-section">
             <h3 className="mode-section-title">Quick Practice</h3>
             <div className="mode-presets">
@@ -506,7 +534,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           </div>
         )}
 
-        {tiers.length > 0 && (
+        {activeTab === 'practice' && tiers.length > 0 && (
           <div className="mode-section">
             <h3 className="mode-section-title">By Exam Probability</h3>
             <div className="mode-tiers">
@@ -530,7 +558,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           </div>
         )}
 
-        {coarseGroups && coarseGroups.length > 0 && (
+        {activeTab === 'practice' && coarseGroups && coarseGroups.length > 0 && (
           <div className="mode-section">
             <h3 className="mode-section-title">By Study Group</h3>
             <div className="mode-part-row">
@@ -606,7 +634,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           </div>
         )}
 
-        {parts.length > 0 && (!coarseGroups || showIndividualParts) && (
+        {activeTab === 'practice' && parts.length > 0 && (!coarseGroups || showIndividualParts) && (
           <div className="mode-section">
             <h3 className="mode-section-title">By Individual Topic</h3>
             <div className="mode-part-row">
@@ -704,18 +732,20 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           </div>
         )}
 
-        <div className="mode-section">
-          <div className="mode-controls">
-            <label className="toggle-row">
-              <span className="toggle-label-text">Shuffle questions</span>
-              <div className="toggle" onClick={() => setShuffle((s) => !s)}>
-                <div className={`toggle-knob ${shuffle ? 'on' : ''}`} />
-              </div>
-            </label>
+        {activeTab !== 'mock' && (
+          <div className="mode-section">
+            <div className="mode-controls">
+              <label className="toggle-row">
+                <span className="toggle-label-text">Shuffle questions</span>
+                <div className="toggle" onClick={() => setShuffle((s) => !s)}>
+                  <div className={`toggle-knob ${shuffle ? 'on' : ''}`} />
+                </div>
+              </label>
+            </div>
           </div>
-        </div>
+        )}
 
-        {total > 10 && (
+        {activeTab === 'practice' && total > 10 && (
           <div className="mode-section">
             <h3 className="mode-section-title">Custom Random</h3>
             <div className="custom-row">
