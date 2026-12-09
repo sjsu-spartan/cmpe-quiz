@@ -4,7 +4,7 @@
 
 ## Overview
 
-While ReLU enabled the first generation of deep convolutional networks by solving positive-regime saturation, its hard cutoff at zero ($z \le 0 \implies 0 $) discards negative gradient information and causes dying neurons. Modern smooth, non-monotonic, and gated activation functions power contemporary Transformer architectures and Large Language Models (LLMs). Understanding Swish (SiLU), GELU, Gated Linear Units (GLU), SwiGLU, GeGLU, and Mixture-of-Experts (MoE) sparse top-$k$ routing explains how models like BERT, GPT-3, PaLM, and LLaMA achieve superior gradient flow and parameter efficiency.
+While ReLU enabled the first generation of deep convolutional networks by solving positive-regime saturation, its hard cutoff at zero ($z \le 0 \implies 0 $) discards negative gradient information and causes dying neurons. Modern smooth, non-monotonic, and gated activation functions power contemporary Transformer architectures and Large Language Models (LLMs). Understanding Swish (SiLU), GELU, Gated Linear Units (GLU), SwiGLU, GeGLU, and Mixture-of-Experts (MoE) sparse top-k routing explains how models like BERT, GPT-3, PaLM, and LLaMA achieve superior gradient flow and parameter efficiency.
 
 ## Key Concepts
 
@@ -85,19 +85,19 @@ $$
 Alongside feature-level gating (GLU/SwiGLU), modern sparse architectures use **module-level gating** in **Mixture-of-Experts (MoE)** layers:
 
 - **MoE Architecture:** Replaces a single dense FFN block with $N$ parallel "expert" sub-networks $\{E_1(x), \dots, E_N(x)\}$ and a learned **gating / routing network** $G(x)$ (typically using a linear router + Softmax).
-- **Top-$k$ Sparse Routing:** For each input token $x$, the router computes scores over all experts and selects only the **top-$k$** experts (e.g., $k = 1$ or $k = 2$ out of $8$ or $64$ experts):
+- **Top-k Sparse Routing:** For each input token $x$, the router computes scores over all experts and selects only the **top-k** experts (e.g., $k = 1$ or $k = 2$ out of $8$ or $64$ experts):
 
 $$
 y = \sum_{i \in \text{Top-}k(G(x))} G(x)_i \, E_i(x)
 $$
 
-- **Core Motivation:** Activating only a sparse top-$k$ subset of experts per token keeps the **active computation (FLOPs) per token small and manageable**, while allowing the model's **total parameter count (capacity)** to scale up massively.
+- **Core Motivation:** Activating only a sparse top-k subset of experts per token keeps the **active computation (FLOPs) per token small and manageable**, while allowing the model's **total parameter count (capacity)** to scale up massively.
 
 ### ELI5
 
 - **ReLU vs. Swish:** ReLU is like a rigid bouncer at a door who instantly slams it shut ($0 $) on any negative number, cutting off its signal. **Swish** is a smooth dimmer switch: as numbers go slightly negative, it lets a small negative signal through before gently fading to zero, so neurons avoid getting permanently locked out.
 - **GLU and SwiGLU:** Imagine reading a textbook with a highlighter. One hand (the **content path** $xW$) reads the text, while your other hand (the **gate path** $\text{Swish}(xV) $) holds a smart highlighter that decides word-by-word how important each piece of content is and multiplies them together.
-- **Mixture-of-Experts (MoE) Top-$k$ Routing:** Imagine a hospital with 64 specialist doctors (experts). When a patient (token) arrives, you do not make all 64 doctors examine every patient. A triage nurse (the **MoE gating router**) looks at the patient and sends them to just the **top 2** most relevant specialists. The hospital has the knowledge of 64 doctors, but you only pay the compute bill for 2 doctors per patient.
+- **Mixture-of-Experts (MoE) Top-k Routing:** Imagine a hospital with 64 specialist doctors (experts). When a patient (token) arrives, you do not make all 64 doctors examine every patient. A triage nurse (the **MoE gating router**) looks at the patient and sends them to just the **top 2** most relevant specialists. The hospital has the knowledge of 64 doctors, but you only pay the compute bill for 2 doctors per patient.
 
 ## Worked Examples
 
@@ -199,8 +199,8 @@ $$
 
 > **Answer:** (a) **BERT and GPT-3** (as well as GPT-2, ViT, and Gemma) use **GELU**-based activations. (b) **LLaMA and PaLM** use **SwiGLU** (Swish-gated linear unit) activations in their Transformer feed-forward blocks.
 
-**Q5.** How does gating in a Mixture-of-Experts (MoE) layer work, and what is the primary motivation for using "top-$k$" sparse routing?
+**Q5.** How does gating in a Mixture-of-Experts (MoE) layer work, and what is the primary motivation for using "top-k" sparse routing?
 
-> **Answer:** In an MoE layer, a gating/routing network computes a probability distribution (via softmax) over multiple parallel "expert" sub-networks and routes each input token to only the **top-$k$** highest-scoring experts. The main motivation is computational efficiency at scale: top-$k$ sparse routing activates only a small fraction of parameters for each input token, keeping per-token compute cost manageable while allowing the model to have a massive total parameter count.
+> **Answer:** In an MoE layer, a gating/routing network computes a probability distribution (via softmax) over multiple parallel "expert" sub-networks and routes each input token to only the **top-k** highest-scoring experts. The main motivation is computational efficiency at scale: top-k sparse routing activates only a small fraction of parameters for each input token, keeping per-token compute cost manageable while allowing the model to have a massive total parameter count.
 
 ---

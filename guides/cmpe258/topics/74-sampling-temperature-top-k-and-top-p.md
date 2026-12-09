@@ -14,7 +14,7 @@ For open-ended text, the most likely string is not what a human would write. Hol
 - **Top-p (nucleus) sampling.** Sample from the smallest set of tokens whose cumulative probability exceeds $p$.
   - It adapts the number of candidates to the shape of the distribution: few tokens when the model is confident, more when it is uncertain.
   - Low $p$ (for example $0.1$) is focused and less random. High $p$ (for example $0.9$) allows more varied output. The deck calls it the industry standard.
-- **Combined use.** Top-$k$ $= 50$ with top-$p$ $= 0.9$ first narrows to the top 50 tokens, then selects from those until the cumulative probability reaches 90 percent. Top-$k$ acts as a coarse safety net before top-$p$.
+- **Combined use.** Top-k $= 50$ with top-p $= 0.9$ first narrows to the top 50 tokens, then selects from those until the cumulative probability reaches 90 percent. Top-k acts as a coarse safety net before top-p.
 - **Temperature.** Divide the logits by a temperature $\tau$ before the softmax:
 
 $$
@@ -26,11 +26,11 @@ $$
   - Practical guidance in the deck: low $\tau$ for code and math (rigid), $\tau$ near 1 for brainstorming (creative). The default for GPT-4 is given as 1. Temperature can be applied with beam search as well as sampling.
 - **Softmax recap.** It normalizes a vector of real numbers into a probability distribution that sums to 1.
 - **A correction to two slides.** The deck's softmax pages say that if both inputs are below 1 their differences are reduced, and if at least one is above 1 the differences are amplified. That is not what softmax does. Softmax depends only on the differences between logits: adding a constant to every logit changes nothing (shift invariance). For example $[0.1, 0.2]$ and $[2.0, 2.1]$ both give $[0.475, 0.525]$. What changes the outcome is scaling the logits, and that is exactly what temperature does. Use temperature, not the size of the inputs, to explain sharpening and flattening.
-- **Choosing a method** (deck summary): top-$p$ is the standard for chat. Temperature is the foundation that is set first. Top-$k$ is a coarse filter and safety net. Beam search is a niche tool for translation and strict formal proofs.
+- **Choosing a method** (deck summary): top-p is the standard for chat. Temperature is the foundation that is set first. Top-k is a coarse filter and safety net. Beam search is a niche tool for translation and strict formal proofs.
 
 ### ELI5
 
-The model gives every possible next word a ticket count. Greedy always picks the biggest pile. Top-$k$ says only draw from the $k$ biggest piles. Top-$p$ says take the biggest piles until you have covered 90 percent of all tickets, so you take few piles when one word dominates and many when it is a toss-up. Temperature is a dial that makes the piles more equal (hot, creative) or more lopsided (cold, safe).
+The model gives every possible next word a ticket count. Greedy always picks the biggest pile. Top-k says only draw from the $k$ biggest piles. Top-p says take the biggest piles until you have covered 90 percent of all tickets, so you take few piles when one word dominates and many when it is a toss-up. Temperature is a dial that makes the piles more equal (hot, creative) or more lopsided (cold, safe).
 
 ## Worked Examples
 
@@ -48,22 +48,22 @@ Low temperature approaches greedy and very high temperature approaches uniform (
 
 **Temperature is gap scaling.** Dividing $[2, 1, 0.5]$ by $\tau = 2$ gives $[1, 0.5, 0.25]$, and softmax of that equals the $\tau = 2$ row above ($0.481, 0.292, 0.227 $).
 
-**Top-$p$ adapts, top-$k$ does not.** Take $p = 0.8$.
+**Top-p adapts, top-k does not.** Take $p = 0.8$.
 
-| Distribution | Probabilities | Tokens kept by top-$p$ | Tokens kept by top-$k$ with $k = 3$ |
+| Distribution | Probabilities | Tokens kept by top-p | Tokens kept by top-k with $k = 3$ |
 | :--- | :--- | :--- | :--- |
 | Peaked | $[0.90, 0.05, 0.03, 0.01, 0.01]$ | 1 | 3 |
 | Flat | $[0.25, 0.25, 0.20, 0.15, 0.15]$ | 4 | 3 |
 
-**Renormalization.** For $[0.5, 0.3, 0.1, 0.06, 0.04]$ and $p = 0.85$, the nucleus is the top three tokens (cumulative $0.9 > 0.85$). Renormalizing gives $[0.556, 0.333, 0.111]$. Top-$k$ with $k = 2$ gives $[0.625, 0.375]$.
+**Renormalization.** For $[0.5, 0.3, 0.1, 0.06, 0.04]$ and $p = 0.85$, the nucleus is the top three tokens (cumulative $0.9 > 0.85$). Renormalizing gives $[0.556, 0.333, 0.111]$. Top-k with $k = 2$ gives $[0.625, 0.375]$.
 
 **Shift invariance.** $[0.1, 0.2]$, $[2.0, 2.1]$, and $[50.0, 50.1]$ all give $[0.475, 0.525]$.
 
 ## Practice Questions
 
-**Q1.** Compare top-$k$ and top-$p$ and explain why top-$p$ is usually preferred.
+**Q1.** Compare top-k and top-p and explain why top-p is usually preferred.
 
-> **Answer:** Top-$k$ keeps a fixed number of tokens, which is too restrictive when the distribution is flat and too permissive when it is peaked. Top-$p$ keeps the smallest set whose cumulative probability exceeds $p$, so the number of candidates adapts to the model's confidence.
+> **Answer:** Top-k keeps a fixed number of tokens, which is too restrictive when the distribution is flat and too permissive when it is peaked. Top-p keeps the smallest set whose cumulative probability exceeds $p$, so the number of candidates adapts to the model's confidence.
 
 **Q2.** State the temperature formula and describe the limits $\tau \to 0$ and $\tau \to \infty$.
 

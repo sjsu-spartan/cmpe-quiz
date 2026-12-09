@@ -20,7 +20,7 @@ Moving beyond fixed-vector retrieval to general sequence-to-sequence mapping int
      - **General Multi-Document Recall@K:** Fraction of all relevant documents for a query that appear in the top $k$ retrieved items.
      - **Limitation:** Insensitive to rank position within the Top-K. A relevant document ranked 1st and one buried at rank 10 receive the exact same score under Recall@10.
   2. **Precision@K and MAP (Mean Average Precision):**
-     - **Precision@K ($P@k $):** Fraction of the top-$k$ retrieved documents that are relevant.
+     - **Precision@K ($P@k $):** Fraction of the top-k retrieved documents that are relevant.
      - **Average Precision (AP):** For a single query, averages $P@k$ across every rank position $k$ where a relevant document is retrieved (divided by the total number of relevant documents for that query).
      - **MAP:** Mean of AP across all queries, summarizing precision across ranks when multiple relevant documents exist.
   3. **MRR (Mean Reciprocal Rank):**
@@ -144,7 +144,7 @@ Suppose a query has 3 binary-relevant documents ($\text{rel} = 1 $) placed at ra
 
 **Q2.** In what two ways does NDCG improve upon MRR for evaluating ranked retrieval lists?
 
-> **Answer:** First, MRR evaluates only the rank of the single *first* relevant result and ignores all additional relevant passages, whereas NDCG evaluates all top-$k$ positions with logarithmic rank discounting ($\frac{\text{rel}_i}{\log_2(i+1)} $). Second, MRR assumes binary relevance, whereas NDCG supports graded relevance levels (such as $3$ for highly relevant down to $0$ for irrelevant) and normalizes by $\text{IDCG@k}$ so scores always lie in $[0, 1]$.
+> **Answer:** First, MRR evaluates only the rank of the single *first* relevant result and ignores all additional relevant passages, whereas NDCG evaluates all top-k positions with logarithmic rank discounting ($\frac{\text{rel}_i}{\log_2(i+1)} $). Second, MRR assumes binary relevance, whereas NDCG supports graded relevance levels (such as $3$ for highly relevant down to $0$ for irrelevant) and normalizes by $\text{IDCG@k}$ so scores always lie in $[0, 1]$.
 
 **Q3.** What is the BEIR benchmark (Thakur et al., 2021), who developed it, and what specific retrieval setting is it designed to test?
 

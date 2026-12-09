@@ -29,7 +29,7 @@ $$\mathcal{L}_{\mathrm{MOPD}}(\theta) = \mathbb{E}_{(x, d) \sim \mathcal{D},\; y
   - **Dense Per-Token Supervision:** Instead of a single sparse end-of-episode reward over a 10,000-token reasoning trace, the matched specialist teacher supplies a full token-level probability distribution at every step.
   - **Stable Capability Integration:** Routing prompts to domain-matched teachers combines multi-domain proficiencies smoothly without weight-averaging instability or sequential forgetting.
 - **Large-Scale Systems Engineering Trade-Offs:**
-  - **Full-Vocabulary Reverse KL vs. Top-$K$ Truncation:** Top-$K$ distillation retains only the top $K$ logits (for example, $K \approx 50$) and re-normalizes to save memory. Retaining the **full vocabulary distribution** for Reverse KL incurs a substantially larger memory footprint in exchange for lower-variance, more stable gradients across tail tokens.
+  - **Full-Vocabulary Reverse KL vs. Top-K Truncation:** Top-K distillation retains only the top $K$ logits (for example, $K \approx 50$) and re-normalizes to save memory. Retaining the **full vocabulary distribution** for Reverse KL incurs a substantially larger memory footprint in exchange for lower-variance, more stable gradients across tail tokens.
   - **Multi-Teacher Orchestration at Scale:** Serving 10+ specialist teachers concurrently against a massive unified student (at the trillion-parameter scale with long context windows up to 1M tokens) requires dedicated asynchronous rollout generation and teacher-scoring scheduling.
   - **Interruption Recovery and Long-Chain Bias:** Hardware faults or preemptions during long rollout generation disproportionately hit long reasoning chains. Naively discarding and resampling interrupted rollouts from scratch creates a selection bias against long System 2 chains; checkpointed interruption recovery preserves long rollouts without biasing length distribution.
 
@@ -63,7 +63,7 @@ Each rollout receives dense per-token gradients strictly from its domain-matched
 
 ### Example 2: Full-Vocabulary vs. Top-K Logit Memory Footprint
 
-Suppose a model has vocabulary size $V = 128{,}000$ and processes a rollout of length $L = 4{,}096$ tokens in `bf16` (2 bytes per logit value). Compare storing full-vocabulary teacher logits against Top-$K$ logits with $K = 50$ (2 bytes per logit plus 4 bytes per `int32` token index = 6 bytes per entry):
+Suppose a model has vocabulary size $V = 128{,}000$ and processes a rollout of length $L = 4{,}096$ tokens in `bf16` (2 bytes per logit value). Compare storing full-vocabulary teacher logits against Top-K logits with $K = 50$ (2 bytes per logit plus 4 bytes per `int32` token index = 6 bytes per entry):
 
 1. **Full-vocabulary storage per rollout:**
 
@@ -98,9 +98,9 @@ Without resumable interruption recovery, long reasoning chains are dropped at mo
 
 > **Answer:** MOPD achieves zero exposure bias because the student trains on its own on-policy rollouts; dense per-token supervision from the specialist teacher instead of a single sparse reward at the end of a long reasoning trace; and stable capability integration by routing trajectories in distribution space rather than averaging weights.
 
-**Q4.** What trade-off distinguishes full-vocabulary Reverse KL from Top-$K$ truncated KL in large-scale distillation?
+**Q4.** What trade-off distinguishes full-vocabulary Reverse KL from Top-K truncated KL in large-scale distillation?
 
-> **Answer:** Top-$K$ truncation (such as keeping the top 50 tokens and re-normalizing) drastically reduces logit memory and communication cost, whereas preserving the full vocabulary distribution incurs much higher memory overhead in exchange for unbiased tail probabilities and more stable gradients.
+> **Answer:** Top-K truncation (such as keeping the top 50 tokens and re-normalizing) drastically reduces logit memory and communication cost, whereas preserving the full vocabulary distribution incurs much higher memory overhead in exchange for unbiased tail probabilities and more stable gradients.
 
 **Q5.** Why does discarding and restarting interrupted rollouts harm System 2 reasoning training, and what engineering remedy prevents this bias?
 

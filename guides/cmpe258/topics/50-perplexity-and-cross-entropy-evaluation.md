@@ -85,7 +85,7 @@ A mean cross-entropy of $1.386\text{ nats}$ gives $\text{PPL} = e^{1.386} = 4.0$
 
 **Q4.** Why must perplexity be measured on held-out text rather than the training corpus, and what fails if training data leaks into the test set?
 
-> **Answer:** Evaluating on training data rewards memorization rather than generalization: an overfitted model can assign near-$1$ probability to memorized sequences and obtain artificially low perplexity while performing poorly on unseen text. Train-test contamination produces the same upward bias in likelihood and invalidates model comparisons.
+> **Answer:** Evaluating on training data rewards memorization rather than generalization: an overfitted model can assign near-1 probability to memorized sequences and obtain artificially low perplexity while performing poorly on unseen text. Train-test contamination produces the same upward bias in likelihood and invalidates model comparisons.
 
 **Q5.** A report states that a new model achieved $\text{PPL} = 8.0$ on a $50$-sentence evaluation set. Identify three methodological details that must be verified before interpreting or comparing this number.
 
