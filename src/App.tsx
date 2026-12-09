@@ -28,6 +28,7 @@ import {
   clearDriveToken,
   getActiveDriveToken,
   getStoredClientId,
+  isDriveLinked,
   loadFromDrive,
   requestDriveToken,
   saveToDrive,
@@ -55,6 +56,7 @@ export default function App() {
   const [driveError, setDriveError] = useState<string | null>(null);
   const [clientId, setClientId] = useState<string>(() => getStoredClientId());
   const hydratedRef = useRef(false);
+  const autoDriveSyncRef = useRef(false);
   const driveSaveTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -432,7 +434,7 @@ export default function App() {
   }, [clientId, config?.googleClientId]);
 
   const handleDisconnectDrive = useCallback(() => {
-    clearDriveToken();
+    clearDriveToken(true);
     setDriveStatus('local');
     setDriveError(null);
   }, []);
@@ -448,6 +450,16 @@ export default function App() {
     setPersisted(merged);
     setShowSyncModal(false);
   }, []);
+
+  useEffect(() => {
+    if (configLoading || dataLoading || autoDriveSyncRef.current) return;
+    const cid = clientId || getStoredClientId(config?.googleClientId);
+    if (!cid) return;
+    if (getActiveDriveToken() || isDriveLinked()) {
+      autoDriveSyncRef.current = true;
+      void handleSyncWithDrive(false, cid);
+    }
+  }, [configLoading, dataLoading, clientId, config?.googleClientId, handleSyncWithDrive]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {

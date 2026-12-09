@@ -1,6 +1,8 @@
 import type { PersistedAppState } from './storage';
 
 const CLIENT_ID_KEY = 'cmpe-quiz:gdrive-client-id';
+const TOKEN_KEY = 'cmpe-quiz:gdrive-token';
+const LINKED_KEY = 'cmpe-quiz:gdrive-linked';
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
 const FILE_NAME = 'cmpe-quiz-state.json';
 
@@ -28,8 +30,48 @@ declare global {
 }
 
 let gisLoadPromise: Promise<void> | null = null;
-let cachedToken: { token: string; expiresAt: number } | null = null;
+let cachedToken: { token: string; expiresAt: number } | null = loadStoredToken();
 let cachedFileId: string | null = null;
+
+function loadStoredToken(): { token: string; expiresAt: number } | null {
+  try {
+    const raw = localStorage.getItem(TOKEN_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { token?: string; expiresAt?: number };
+    if (typeof parsed.token === 'string' && typeof parsed.expiresAt === 'number') {
+      return { token: parsed.token, expiresAt: parsed.expiresAt };
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function saveStoredToken(entry: { token: string; expiresAt: number } | null): void {
+  try {
+    if (entry) localStorage.setItem(TOKEN_KEY, JSON.stringify(entry));
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+export function isDriveLinked(): boolean {
+  try {
+    return localStorage.getItem(LINKED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setDriveLinked(linked: boolean): void {
+  try {
+    if (linked) localStorage.setItem(LINKED_KEY, '1');
+    else localStorage.removeItem(LINKED_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 export function getStoredClientId(configClientId?: string): string {
   try {
@@ -70,15 +112,18 @@ function loadGisScript(): Promise<void> {
 }
 
 export function getActiveDriveToken(): string | null {
+  if (!cachedToken) cachedToken = loadStoredToken();
   if (cachedToken && Date.now() < cachedToken.expiresAt - 30_000) {
     return cachedToken.token;
   }
   return null;
 }
 
-export function clearDriveToken(): void {
+export function clearDriveToken(unlink = true): void {
   cachedToken = null;
   cachedFileId = null;
+  saveStoredToken(null);
+  if (unlink) setDriveLinked(false);
 }
 
 export async function requestDriveToken(clientId: string, interactive = true): Promise<string> {
@@ -101,6 +146,8 @@ export async function requestDriveToken(clientId: string, interactive = true): P
         }
         const ttl = (resp.expires_in ?? 3600) * 1000;
         cachedToken = { token: resp.access_token, expiresAt: Date.now() + ttl };
+        saveStoredToken(cachedToken);
+        setDriveLinked(true);
         resolve(resp.access_token);
       },
       error_callback: (err) => {
@@ -113,7 +160,7 @@ export async function requestDriveToken(clientId: string, interactive = true): P
 
 async function readDriveError(res: Response, action: string): Promise<Error> {
   if (res.status === 401 || res.status === 403) {
-    cachedToken = null;
+    clearDriveToken(false);
   }
   try {
     const data = (await res.json()) as { error?: { message?: string } };
