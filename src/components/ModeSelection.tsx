@@ -212,15 +212,15 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
   const hasModules = !!examModules;
   const hasMocks = !!examPapers && examPapers.length > 0;
   const [activeTab, setActiveTab] = useState<'modules' | 'practice' | 'mock'>(hasModules ? 'modules' : 'practice');
-  const [probScope, setProbScope] = useState<'all' | 'focus'>('all');
+  const total = questions.length;
+  const allFocusQuestions = useMemo(() => questions.filter((q) => q.focus), [questions]);
+  const [probScope, setProbScope] = useState<'all' | 'focus'>(allFocusQuestions.length > 0 ? 'focus' : 'all');
 
   useEffect(() => {
     setActiveTab(examModules ? 'modules' : 'practice');
-    setProbScope('all');
+    setProbScope(allFocusQuestions.length > 0 ? 'focus' : 'all');
     setSelectedPart('');
-  }, [courseId, examModules]);
-  const total = questions.length;
-  const allFocusQuestions = useMemo(() => questions.filter((q) => q.focus), [questions]);
+  }, [courseId, examModules, allFocusQuestions.length]);
 
   const partByNum = useMemo(() => {
     const map = new Map<number, string>();
@@ -469,17 +469,17 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
                 <div className="scope-switch" role="group" aria-label="Question source">
                   <button
                     type="button"
-                    className={`scope-btn ${probScope === 'all' ? 'active' : ''}`}
-                    onClick={() => setProbScope('all')}
-                  >
-                    All ({total})
-                  </button>
-                  <button
-                    type="button"
                     className={`scope-btn ${probScope === 'focus' ? 'active' : ''}`}
                     onClick={() => setProbScope('focus')}
                   >
                     Focus set ({allFocusQuestions.length})
+                  </button>
+                  <button
+                    type="button"
+                    className={`scope-btn ${probScope === 'all' ? 'active' : ''}`}
+                    onClick={() => setProbScope('all')}
+                  >
+                    All ({total})
                   </button>
                 </div>
               )}
