@@ -527,7 +527,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           </div>
         )}
 
-        {activeTab === 'practice' && parts.length > 0 && (
+        {activeTab === 'practice' && !hasModules && parts.length > 0 && (
           <div className="mode-section">
             <h3 className="mode-section-title">By Individual Topic</h3>
             <div className="mode-part-row">
