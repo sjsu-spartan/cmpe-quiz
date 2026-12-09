@@ -209,8 +209,6 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
   const tiers = useMemo(() => getAvailableTiers(questions), [questions]);
   const parts = useMemo(() => getAvailableParts(questions), [questions]);
   const [selectedPart, setSelectedPart] = useState('');
-  const [selectedGroupId, setSelectedGroupId] = useState('');
-  const [showIndividualParts, setShowIndividualParts] = useState(false);
   const hasModules = !!examModules;
   const hasMocks = !!examPapers && examPapers.length > 0;
   const [activeTab, setActiveTab] = useState<'modules' | 'practice' | 'mock'>(hasModules ? 'modules' : 'practice');
@@ -220,13 +218,10 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
     setActiveTab(examModules ? 'modules' : 'practice');
     setProbScope('all');
     setSelectedPart('');
-    setSelectedGroupId('');
-    setShowIndividualParts(false);
   }, [courseId, examModules]);
   const total = questions.length;
   const allFocusQuestions = useMemo(() => questions.filter((q) => q.focus), [questions]);
 
-  const coarseGroups = COARSE_GROUPS_BY_COURSE[courseId];
   const partByNum = useMemo(() => {
     const map = new Map<number, string>();
     for (const p of parts) {
@@ -235,49 +230,6 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
     }
     return map;
   }, [parts]);
-
-  /** Text like "exam weight 20%" when every counted Part of a study group sits in one module,
-   * "exam weight 15% to 20%" when it spans several, or "not in the outline" when none do. */
-  const groupWeight = (partNums: number[]): string => {
-    if (!examModules) return '';
-    const hit = new Map<number, number>();
-    let outside = 0;
-    for (const n of partNums) {
-      const mod = examModules.modules.find((m) => m.parts.includes(n));
-      if (mod) hit.set(mod.number, mod.weight);
-      else outside++;
-    }
-    if (hit.size === 0) return 'not in the outline';
-    const ws = [...hit.values()].sort((a, b) => a - b);
-    const lo = Math.round(ws[0] * 100);
-    const hi = Math.round(ws[ws.length - 1] * 100);
-    const base = lo === hi ? `exam weight ${lo}%` : `exam weight ${lo}% to ${hi}%`;
-    return outside > 0 ? `${base}, some topics outside the outline` : base;
-  };
-
-  const activeGroup = useMemo(
-    () => coarseGroups?.find((g) => g.id === selectedGroupId) ?? null,
-    [coarseGroups, selectedGroupId]
-  );
-
-  const activeGroupPartRefs = useMemo(
-    () =>
-      activeGroup
-        ? activeGroup.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p)
-        : [],
-    [activeGroup, partByNum]
-  );
-
-  const activeGroupQuestions = useMemo(() => {
-    if (activeGroupPartRefs.length === 0) return [];
-    const set = new Set(activeGroupPartRefs);
-    return questions.filter((q) => !!q.lectureReference && set.has(q.lectureReference));
-  }, [questions, activeGroupPartRefs]);
-
-  const activeGroupTiers = useMemo(
-    () => getAvailableTiers(activeGroupQuestions),
-    [activeGroupQuestions]
-  );
 
   const partTiers = useMemo(
     () => getAvailableTiers(questions.filter((q) => q.lectureReference === selectedPart)),
@@ -584,83 +536,7 @@ export function ModeSelection({ courseId, courseTitle, questions, examPapers, ex
           </div>
         )}
 
-        {activeTab === 'practice' && coarseGroups && coarseGroups.length > 0 && (
-          <div className="mode-section">
-            <h3 className="mode-section-title">By Study Group</h3>
-            <div className="mode-part-row">
-              <select
-                className="review-tier-select mode-part-select"
-                value={selectedGroupId}
-                onChange={(e) => setSelectedGroupId(e.target.value)}
-              >
-                <option value="">Choose a study group (1 to {coarseGroups.length})…</option>
-                {coarseGroups.map((g) => {
-                  const refs = new Set(g.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p));
-                  const qCount = questions.filter((q) => !!q.lectureReference && refs.has(q.lectureReference)).length;
-                  const w = groupWeight(g.parts);
-                  return (
-                    <option key={g.id} value={g.id}>
-                      {g.label} ({qCount}q{w ? `, ${w}` : ''})
-                    </option>
-                  );
-                })}
-              </select>
-              {activeGroup && activeGroupQuestions.length > 0 && (
-                <div className="mode-part-tier-pills">
-                  <button
-                    className="mode-part-tier-pill"
-                    onClick={() =>
-                      onStartQuiz(
-                        activeGroupQuestions.length,
-                        undefined,
-                        undefined,
-                        shuffle,
-                        activeGroupPartRefs,
-                        activeGroup.label
-                      )
-                    }
-                  >
-                    All <span className="pill-count">{activeGroupQuestions.length}q</span>
-                  </button>
-                  {activeGroupTiers.map((tier) => {
-                    const shortLabel = tier.replace(/^Tier \d+ — /, '');
-                    const isHigh = tier.includes('Highest') || tier.includes('Tier 1');
-                    const tCount = activeGroupQuestions.filter((q) => q.tier === tier).length;
-                    return (
-                      <button
-                        key={tier}
-                        className={`mode-part-tier-pill ${isHigh ? 'tier-high' : ''}`}
-                        onClick={() =>
-                          onStartQuiz(
-                            tCount,
-                            tier,
-                            undefined,
-                            shuffle,
-                            activeGroupPartRefs,
-                            activeGroup.label
-                          )
-                        }
-                      >
-                        {shortLabel} <span className="pill-count">{tCount}q</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-            {parts.length > 0 && (
-              <button
-                className="sg-back"
-                style={{ marginTop: 10 }}
-                onClick={() => setShowIndividualParts((s) => !s)}
-              >
-                {showIndividualParts ? '▾ Hide individual topics' : `▸ Or pick a single topic (${parts.length} topics)`}
-              </button>
-            )}
-          </div>
-        )}
-
-        {activeTab === 'practice' && parts.length > 0 && (!coarseGroups || showIndividualParts) && (
+        {activeTab === 'practice' && parts.length > 0 && (
           <div className="mode-section">
             <h3 className="mode-section-title">By Individual Topic</h3>
             <div className="mode-part-row">
