@@ -4,7 +4,7 @@
 
 ## Overview
 
-Object detection benchmarks and toolchains store bounding boxes in incompatible numeric and file-layout conventions. Mixing conventions silently corrupts coordinates and IoU calculations because the same four numbers carry different geometric meanings across formats.
+Object detection benchmarks and toolchains store bounding boxes in incompatible numeric and file-layout conventions. Mixing conventions silently corrupts coordinates and intersection over union (IoU) calculations because the same four numbers carry different geometric meanings across formats.
 
 | Format | File layout | Bounding-box representation | Units |
 | :--- | :--- | :--- | :--- |
@@ -13,7 +13,7 @@ Object detection benchmarks and toolchains store bounding boxes in incompatible 
 | YOLO | One TXT file per image | $[\text{class\_id}, x_c / W, y_c / H, w / W, h / H]$ | Normalized to $[0, 1]$ |
 | KITTI | One TXT label file plus one calibration file per image | 15 fields: `type`, `truncated`, `occluded`, `alpha`, 2D bbox ($4$ values), 3D `dimensions` $(h, w, l)$, 3D `location` $(x, y, z)$, `rotation_y` | Mixed (pixels for 2D, meters for 3D, radians for angles) |
 
-**Critical trap: YOLO normalization.** YOLO divides center coordinates and box extents by the image width $W$ and height $H$, producing fractional values in $[0, 1]$. Computing pixel-space IoU or converting to VOC/COCO requires multiplying $x_c$ and $w$ by $W$, and $y_c$ and $h$ by $H$, to recover pixel coordinates. Comparing raw YOLO boxes directly is only valid when both boxes belong to images of identical pixel dimensions.
+**Critical trap: You Only Look Once (YOLO) normalization.** YOLO divides center coordinates and box extents by the image width $W$ and height $H$, producing fractional values in $[0, 1]$. Computing pixel-space IoU or converting to VOC/COCO requires multiplying $x_c$ and $w$ by $W$, and $y_c$ and $h$ by $H$, to recover pixel coordinates. Comparing raw YOLO boxes directly is only valid when both boxes belong to images of identical pixel dimensions.
 
 **Conversion formulas.** Converting COCO $[x_{\min}, y_{\min}, w, h]$ to VOC $[x_{\min}, y_{\min}, x_{\max}, y_{\max}]$ computes $x_{\max} = x_{\min} + w$ and $y_{\max} = y_{\min} + h$. Converting VOC to YOLO on an image of size $W \times H$ computes:
 
@@ -27,8 +27,8 @@ followed by normalizing $(x_c / W, y_c / H, w / W, h / H)$.
 
 - **Corner vs. size conventions (VOC vs. COCO):** Both VOC and COCO use absolute pixels, but VOC's last two values specify the bottom-right corner $(x_{\max}, y_{\max})$ while COCO's specify box size $(w, h)$. Confusing these pairs or mixing inclusive ($1$-indexed or $+1$-pixel) and exclusive ($0$-indexed) pixel conventions shifts boxes and degrades IoU, especially on small objects.
 - **Resolution independence in YOLO:** Normalized $[0, 1]$ labels remain valid if an image is uniformly resized, which is convenient for multi-scale training, but requires exact image dimensions $(W, H)$ whenever converting back to pixels.
-- **Visual verification after conversion:** Format conversion bugs (swapped $W$ and $H$, wrong normalization denominator, or top-left vs. center confusion) show up immediately as visibly shifted or mis-scaled boxes when rendering roughly $100$ random converted samples, well before they can be diagnosed from aggregate mAP drops.
-- **KITTI multi-modal richness:** KITTI combines stereo cameras, Velodyne LiDAR, and GPS/IMU to support 2D detection, 3D detection, tracking, stereo, optical flow, and odometry. Each label line encodes visibility (`truncated`, `occluded`), observation angle (`alpha`), a 2D pixel box, 3D box dimensions $(h, w, l)$ in meters, 3D center `location` $(x, y, z)$ in camera coordinates, and yaw `rotation_y` around the camera vertical axis.
+- **Visual verification after conversion:** Format conversion bugs (swapped $W$ and $H$, wrong normalization denominator, or top-left vs. center confusion) show up immediately as visibly shifted or mis-scaled boxes when rendering roughly $100$ random converted samples, well before they can be diagnosed from aggregate mean average precision (mAP) drops.
+- **KITTI multi-modal richness:** KITTI combines stereo cameras, Velodyne light detection and ranging (LiDAR), and GPS/IMU to support 2D detection, 3D detection, tracking, stereo, optical flow, and odometry. Each label line encodes visibility (`truncated`, `occluded`), observation angle (`alpha`), a 2D pixel box, 3D box dimensions $(h, w, l)$ in meters, 3D center `location` $(x, y, z)$ in camera coordinates, and yaw `rotation_y` around the camera vertical axis.
 
 ### ELI5
 

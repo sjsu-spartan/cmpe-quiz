@@ -4,9 +4,9 @@
 
 ## Overview
 
-Building an accurate bird's-eye-view (BEV) perception stack requires more than choosing a backbone or attention block; it requires identifying which pipeline stage introduces errors and verifying whether upgrades such as depth supervision or sensor fusion genuinely add information. Errors in BEV perception arise across four distinct stages: **depth estimation**, **sensor calibration**, **spatial discretization**, and **learning dynamics**. Because a single aggregate benchmark score (such as mAP or NDS) rarely identifies which stage broke, engineers diagnose failures sequentially across **image space**, **ray space**, and **BEV space**.
+Building an accurate bird's-eye-view (BEV) perception stack requires more than choosing a backbone or attention block; it requires identifying which pipeline stage introduces errors and verifying whether upgrades such as depth supervision or sensor fusion genuinely add information. Errors in BEV perception arise across four distinct stages: **depth estimation**, **sensor calibration**, **spatial discretization**, and **learning dynamics**. Because a single aggregate benchmark score (such as mean average precision (mAP) or nuScenes Detection Score (NDS)) rarely identifies which stage broke, engineers diagnose failures sequentially across **image space**, **ray space**, and **BEV space**.
 
-This guide covers stage-wise BEV error diagnosis, BEVDepth's cross-entropy LiDAR depth supervision, camera-LiDAR BEV feature fusion (BEVFusion) with its mandatory three-arm ablation rule, query-based BEV sampling mechanics (`grid_sample` and resolution scaling), and representative multi-sensor automotive compute platforms.
+This guide covers stage-wise BEV error diagnosis, BEVDepth's cross-entropy light detection and ranging (LiDAR) depth supervision, camera-LiDAR BEV feature fusion (BEVFusion) with its mandatory three-arm ablation rule, query-based BEV sampling mechanics (`grid_sample` and resolution scaling), and representative multi-sensor automotive compute platforms.
 
 ## Key Concepts
 

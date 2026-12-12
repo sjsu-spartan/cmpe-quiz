@@ -1,10 +1,10 @@
 # RT-DETR: Real-Time DETR and Its Successors
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Detection transformer (DETR) family and Real-Time Detection Transformer (RT-DETR), about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-DETR made detection a set-prediction problem with Hungarian matching and no NMS, but it trained slowly and ran too slowly for real-time use. Deformable DETR and DINO fixed convergence (Part 55 and Part 56). RT-DETR (Zhao et al., CVPR 2024, "DETRs Beat YOLOs on Real-time Object Detection") fixes speed, so end-to-end detection becomes competitive with real-time YOLO-style detectors. This topic covers its three design moves (a hybrid encoder, uncertainty-minimal query selection, and a tunable decoder depth), its IoU-aware loss, how denoising groups stabilize training, and the family that followed (RT-DETRv2, D-FINE, DEIM, RF-DETR). It builds on Parts 53 to 56 and links to the DINOv2 foundation backbone used in Part 66.
+DETR made detection a set-prediction problem with Hungarian matching and no non-maximum suppression (NMS), but it trained slowly and ran too slowly for real-time use. Deformable DETR and DINO fixed convergence (Part 55 and Part 56). RT-DETR (Zhao et al., CVPR 2024, "DETRs Beat You Only Look Onces (YOLOs) on Real-time Object Detection") fixes speed, so end-to-end detection becomes competitive with real-time YOLO-style detectors. This topic covers its three design moves (a hybrid encoder, uncertainty-minimal query selection, and a tunable decoder depth), its IoU-aware loss, how denoising groups stabilize training, and the family that followed (RT-DETRv2, D-FINE, DEIM, RF-DETR). It builds on Parts 53 to 56 and links to the DINOv2 foundation backbone used in Part 66.
 
 ## Key Concepts
 
@@ -12,11 +12,11 @@ DETR made detection a set-prediction problem with Hungarian matching and no NMS,
   1. **Efficient hybrid encoder.** Attention only where it pays (the coarsest scale), with convolutions for multi-scale fusion.
   2. **Better initial queries.** Pick the 300 encoder features whose class score and box quality agree.
   3. **Tunable at inference.** Drop decoder layers to trade accuracy for speed without retraining.
-  - Headline from the deck: R50 reaches $53.1$ AP at $108$ FPS on a T4 (TensorRT FP16), and there is no NMS step to tune.
+  - Headline from the deck: R50 reaches $53.1$ average precision (AP) at $108$ frames per second (FPS) on a T4 (TensorRT FP16), and there is no NMS step to tune.
 - **Why decouple intra-scale interaction from cross-scale fusion.** Original DETR applies transformer attention over a large set of image tokens, which is expensive. RT-DETR separates:
   - *Intra-scale interaction:* features at the same resolution communicate.
   - *Cross-scale fusion:* information is combined across resolutions.
-- **Architecture** (deck): backbone, then hybrid encoder (AIFI plus CCFF), then query selection, then a deformable decoder.
+- **Architecture** (deck): backbone, then hybrid encoder (Attention-based Intra-scale Feature Interaction (AIFI) plus CNN-based cross-scale feature fusion (CCFF)), then query selection, then a deformable decoder.
   - **AIFI:** one transformer layer on the $S_5$ feature map only (stride 32). Attention on lower-level maps adds cost but little accuracy.
   - **CCFF:** PAN-style top-down and bottom-up fusion of $\{S_3, S_4, F_5\}$ using convolutional fusion blocks. Decoupling cuts encoder cost by about 35 percent.
   - **Query selection:** the top $K = 300$ encoder tokens become the initial queries (positions and content), chosen by uncertainty.
@@ -33,7 +33,7 @@ $$
 \qquad \alpha = 0.75,\ \gamma = 2.0
 $$
 
-  - The target $q$ is the IoU between the predicted box and the ground truth for the true class, and $q = 0$ elsewhere.
+  - The target $q$ is the intersection over union (IoU) between the predicted box and the ground truth for the true class, and $q = 0$ elsewhere.
   - Positives are weighted by $q$, so good boxes matter most. Negatives get the $\alpha p^{\gamma}$ weight, so easy background is almost silent.
   - Payoff: the score approximates the IoU, so top-$K$ selection and the final ranking prefer well-placed boxes.
   - Total loss per matched query (deck): $L = \text{VFL} + 5\,L_1 + 2\,L_{\text{GIoU}}$, with the same one-to-one Hungarian matching as DETR and deep supervision on the encoder top-$K$ outputs and after each decoder layer.
@@ -50,7 +50,7 @@ $$
   - **DEIM** (2025): dense one-to-one matching for more positives and a matchability-aware loss, so far fewer epochs.
   - **RF-DETR** (2025): a DINOv2 backbone (windowed and global attention) with a weight-sharing architecture search over 6,468 configurations. Deck results on COCO (T4): N $48.0$ AP at $2.3$ ms, S $52.9$ AP at $3.5$ ms, M $54.7$ AP at $4.4$ ms, 2XL $60.1$ AP at $17.2$ ms.
   - Trend named in the deck: YOLO-style training tricks, DETR-style NMS-free heads, and foundation-model backbones.
-- **DINOv2 inside RF-DETR.** Self-supervised ViT features that work frozen across domains. The student CLS output matches an EMA teacher's distribution over prototypes (DINO loss), masked patches predict the teacher's patch features (iBOT), the data is LVD-142M (142 million curated and de-duplicated images), and ViT-g/14 with 1.1 billion parameters is trained first, with ViT-S, B, and L distilled from it. No labels are used, so the features are not tied to COCO's 80 classes, which is why they transfer.
+- **DINOv2 inside RF-DETR.** Self-supervised Vision Transformer (ViT) features that work frozen across domains. The student CLS output matches an exponential moving average (EMA) teacher's distribution over prototypes (DINO loss), masked patches predict the teacher's patch features (iBOT), the data is LVD-142M (142 million curated and de-duplicated images), and ViT-g/14 with 1.1 billion parameters is trained first, with ViT-S, B, and L distilled from it. No labels are used, so the features are not tied to COCO's 80 classes, which is why they transfer.
 
 ### ELI5
 

@@ -1,6 +1,6 @@
 # PointPillars Loss, Training Loop, and NMS Inference
 
-> **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 3, 3D light detection and ranging (LiDAR) Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -35,7 +35,7 @@ $$
   This gives smooth gradients near zero while limiting sensitivity to large outlier errors.
 - **Direction classification loss.** Standard cross-entropy over the $2$ discretized orientation bins (applied to positive anchors) resolves the $180^\circ$ heading ambiguity that continuous angle regression leaves open.
 - **Training loop structure.** One training iteration executes:
-  1. Forward pass through the voxel/pillar feature encoder (PFN/VFE), BEV scatter, 2D backbone, and anchor head.
+  1. Forward pass through the voxel/pillar feature encoder (PFN/VFE), bird's-eye view (BEV) scatter, 2D backbone, and anchor head.
   2. Anchor-to-ground-truth target assignment (positive, negative, ignored masks).
   3. Computation of $L_{\text{cls}}$, $L_{\text{box}}$, and $L_{\text{dir}}$, summed into a single scalar total loss (`rpn_loss` in OpenPCDet) for `loss.backward()`, while individual components are stored in a separate logging dictionary (`tb_dict`) for monitoring only.
   4. Backpropagation and optimizer step.
@@ -44,7 +44,7 @@ $$
   2. Filtering low-confidence candidates below a score threshold.
   3. Decoding residual box predictions and direction bin outputs into metric boxes $[x, y, z, l, w, h, \theta]$.
   4. Running BEV or 3D NMS (class-agnostic or per-class) to retain the highest-scoring box and suppress overlapping duplicates around the same object.
-- **NMS threshold trade-off.** Lowering the NMS IoU threshold suppresses more nearby boxes, eliminating duplicates at the risk of suppressing closely spaced true objects (such as pedestrians walking side by side). Raising it retains closely spaced objects at the risk of duplicate false positives.
+- **NMS threshold trade-off.** Lowering the NMS intersection over union (IoU) threshold suppresses more nearby boxes, eliminating duplicates at the risk of suppressing closely spaced true objects (such as pedestrians walking side by side). Raising it retains closely spaced objects at the risk of duplicate false positives.
 
 ### ELI5: why focal loss needs the modulating factor
 

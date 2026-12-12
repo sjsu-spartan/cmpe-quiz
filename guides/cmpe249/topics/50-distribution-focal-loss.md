@@ -6,7 +6,7 @@
 
 Standard box regression predicts one continuous number for each edge distance. Distribution Focal Loss (DFL) changes the target. It quantizes the continuous box target (for example, $x_{\min}$, $y_{\min}$, $x_{\max}$, $y_{\max}$) into discrete bins, and the network predicts a probability distribution over those bins instead of a single value. The predicted box edge is the expectation of that distribution, which gives sub-bin precision.
 
-The lecture deck presents DFL as the localization method used in YOLOv8's anchor-free head, and cites Generalized Focal Loss as its source. In the YOLOv8 detection loss, DFL is combined with a CIoU loss for the box term.
+The lecture deck presents DFL as the localization method used in YOLOv8's anchor-free head, and cites Generalized Focal Loss as its source. In the YOLOv8 detection loss, DFL is combined with a complete IoU (CIoU) loss for the box term.
 
 ## Key Concepts
 
@@ -15,7 +15,7 @@ The lecture deck presents DFL as the localization method used in YOLOv8's anchor
 - **Expectation gives sub-bin precision.** Neighboring bins carry the uncertainty, and the expected value falls between bins. The deck states that this allows sub-bin precision.
 - **Loss.** DFL compares the predicted distribution with the ground-truth distribution, which sits on the two bins adjacent to the true value.
 - **reg_max.** In YOLOv8, reg_max is the number of bins per edge. The continuous offset range is divided into reg_max bins, and the model predicts which bin the true offset falls into.
-- **Where it appears.** The deck places GFL and DFL-style localization in many modern YOLO heads, including YOLOv8. The YOLOv8 loss is BCE for classification plus DFL with CIoU for regression.
+- **Where it appears.** The deck places GFL and DFL-style localization in many modern You Only Look Once (YOLO) heads, including YOLOv8. The YOLOv8 loss is binary cross-entropy (BCE) for classification plus DFL with CIoU for regression.
 
 ### ELI5
 

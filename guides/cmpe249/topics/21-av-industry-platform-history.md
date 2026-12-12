@@ -6,7 +6,7 @@
 
 Over roughly fifteen years of autonomous vehicle (AV) development, major industry programs followed a clear pattern: heavily funded initiatives either survived by iterating hardware and adapting their business model, or scaled back and shut down when capital burn, regulatory scrutiny, and safety operations proved unsustainable.
 
-**Waymo**, a continuation of Google's self-driving project, was officially established as a separate Alphabet company in 2016. Its hardware evolved from a 5th-generation platform built on the Jaguar I-PACE (29 cameras, 5 LiDAR units, 6 radar units) to a 6th-generation platform with 13 higher-resolution cameras, 4 LiDAR units, and 6 radar units, paired with a purpose-built all-electric robotaxi called the **Ojai**. **Baidu** took an open-ecosystem route, officially launching its **Apollo** open-source autonomous driving platform in April 2017 and later introducing the **Apollo RT6** as its next-generation robotaxi vehicle.
+**Waymo**, a continuation of Google's self-driving project, was officially established as a separate Alphabet company in 2016. Its hardware evolved from a 5th-generation platform built on the Jaguar I-PACE (29 cameras, 5 light detection and ranging (LiDAR) units, 6 radar units) to a 6th-generation platform with 13 higher-resolution cameras, 4 LiDAR units, and 6 radar units, paired with a purpose-built all-electric robotaxi called the **Ojai**. **Baidu** took an open-ecosystem route, officially launching its **Apollo** open-source autonomous driving platform in April 2017 and later introducing the **Apollo RT6** as its next-generation robotaxi vehicle.
 
 Several high-profile robotaxi efforts did not survive in their original form:
 

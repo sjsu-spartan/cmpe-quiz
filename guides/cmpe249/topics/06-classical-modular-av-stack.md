@@ -6,13 +6,13 @@
 
 The classical autonomous driving stack is structured as a strict, forward-flowing pipeline of five discrete stages: Sensors, Perception, Prediction, Planning, and Control. Each stage consumes the explicit output of the preceding stage and produces a well-defined intermediate representation for the next:
 
-- **Sensors:** Cameras, LiDAR, radar, and GNSS/IMU capture raw environmental observations and ego-motion measurements.
+- **Sensors:** Cameras, light detection and ranging (LiDAR), radar, and GNSS/IMU capture raw environmental observations and ego-motion measurements.
 - **Perception:** Detects, segments, and tracks structure from raw sensor streams, outputting objects, lanes, free space, and occupancy.
 - **Prediction:** Consumes Perception's detections and forecasts surrounding agents' future trajectories and intent. Unlike Perception, which estimates what exists right now, Prediction models how those detected agents will behave next.
 - **Planning:** Consumes Prediction's forecasts to make route, behavior, and trajectory decisions (maneuver and trajectory optimization) subject to goals, physical constraints, and safety risk.
 - **Control:** Executes the planned trajectory through stable real-time steering, throttle, and brake commands.
 
-The classical AV stack became modular by necessity. Dividing the system along explicit stage boundaries yielded four major engineering benefits:
+The classical autonomous vehicle (AV) stack became modular by necessity. Dividing the system along explicit stage boundaries yielded four major engineering benefits:
 
 - **Clear interfaces** specifying exact input and output schemas between teams and modules.
 - **Independent unit tests** allowing Perception, Prediction, Planning, and Control to be verified separately.

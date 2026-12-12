@@ -4,7 +4,7 @@
 
 ## Overview
 
-The SAE International framework defines six levels of driving automation, L0 through L5, distinguished by how control, monitoring, fallback duty, and legal accountability are divided between the human driver and the automated driving system:
+The Society of Automotive Engineers (SAE) International framework defines six levels of driving automation, L0 through L5, distinguished by how control, monitoring, fallback duty, and legal accountability are divided between the human driver and the automated driving system:
 
 - **Level 0 (No Automation):** The human driver maintains full and sole control of steering, braking, throttle, and motive power at all times.
 - **Level 1 (Driver Assistance):** The human driver permanently controls either longitudinal or lateral motion while the system automates the other function (such as adaptive cruise control or lane centering), but never both simultaneously.

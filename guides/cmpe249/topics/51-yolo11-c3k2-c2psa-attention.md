@@ -1,20 +1,20 @@
 # YOLO11: C3k2, SPPF, and C2PSA Attention
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-YOLO11 is the Ultralytics release that the lecture deck places in 2024 with YOLOv9 and YOLOv10. The deck describes it as a practical production stack: detection, segmentation, classification, pose, oriented boxes, tracking, export, and deployment workflows. Its architecture changes the YOLOv8 building blocks in two main ways. The C3 blocks become C3k2 blocks, which allow a custom kernel size inside the bottleneck, and a C2PSA block adds parallel spatial attention at the end of the backbone.
+YOLO11 is the Ultralytics release that the lecture deck places in 2024 with YOLOv9 and YOLOv10. The deck describes it as a practical production stack: detection, segmentation, classification, pose, oriented boxes, tracking, export, and deployment workflows. Its architecture changes the YOLOv8 building blocks in two main ways. The C3 blocks become cross-stage partial block with configurable kernel size (C3k2) blocks, which allow a custom kernel size inside the bottleneck, and a cross-stage partial block with parallel spatial attention (C2PSA) block adds parallel spatial attention at the end of the backbone.
 
-The deck frames the design pressure as deployment: a detector must export cleanly to ONNX, TensorRT, OpenVINO, CoreML, mobile, or edge accelerators, and must keep post-processing and branch complexity low. YOLO11 and YOLOv12 are shown side by side as efficiency and attention trade-offs.
+The deck frames the design pressure as deployment: a detector must export cleanly to Open Neural Network Exchange (ONNX), TensorRT, OpenVINO, CoreML, mobile, or edge accelerators, and must keep post-processing and branch complexity low. YOLO11 and YOLOv12 are shown side by side as efficiency and attention trade-offs.
 
 ## Key Concepts
 
 - **C3k2.** A variant of the C3 block that allows custom kernel sizes inside its bottleneck. The deck describes C3k as a C3 with configurable kernels, and C3k2 as the YOLO11 block built on it.
-- **SPPF.** Spatial Pyramid Pooling, Fast. The deck lists it with C3k2 and C2PSA as the new modules of YOLO11.
-- **C2PSA.** A Cross Stage Partial block with Parallel Spatial Attention. It applies a series of PSA blocks, each with self-attention and a feed-forward step, to enhance spatial features.
+- **Spatial Pyramid Pooling Fast (SPPF).** Spatial Pyramid Pooling, Fast. The deck lists it with C3k2 and C2PSA as the new modules of YOLO11.
+- **C2PSA.** A Cross Stage Partial block with Parallel Spatial Attention. It applies a series of parallel spatial attention (PSA) blocks, each with self-attention and a feed-forward step, to enhance spatial features.
 - **Attention in YOLO11.** The deck calls YOLO11's attention block C2PSA. YOLOv12 is the attention-centric release that goes further; YOLO11 keeps the convolutional design and adds attention at one stage.
-- **Head.** The YOLOv8 decoupled, anchor-free head with DFL remains in YOLO11 (Parts 48 and 50).
+- **Head.** The YOLOv8 decoupled, anchor-free head with Distribution Focal Loss (DFL) remains in YOLO11 (Parts 48 and 50).
 - **Production focus.** The deck's point is that YOLO11 is designed to export and deploy, not only to score well on a benchmark.
 
 ### ELI5

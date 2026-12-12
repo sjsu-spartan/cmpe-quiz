@@ -10,7 +10,7 @@ This connects three closely related ideas in autonomous driving perception:
 
 - **Ray-based depth-to-occupancy conversion:** Turning metric per-pixel depth maps into 3D free, occupied, and unknown voxel labels along camera rays.
 - **Direct vector-space occupancy and fleet auto-labeling:** Building multi-camera occupancy and flow directly in 3D vector space (as described in Tesla's public talks) and generating dense supervision offline by aligning multi-trip fleet clips into 3D world reconstructions.
-- **Label-efficient research strategy:** Using strong offline depth teachers (with temporal filtering and optional LiDAR prompting) to supervise a camera-only student (such as BEVDet or FlashOcc) under strict experimental controls, validated on downstream autonomy metrics rather than depth error alone.
+- **Label-efficient research strategy:** Using strong offline depth teachers (with temporal filtering and optional light detection and ranging (LiDAR) prompting) to supervise a camera-only student (such as BEVDet or FlashOcc) under strict experimental controls, validated on downstream autonomy metrics rather than depth error alone.
 
 ## Key Concepts
 
@@ -21,7 +21,7 @@ This connects three closely related ideas in autonomous driving perception:
 - **Depth-to-occupancy supervision pipeline:** Metric depth $\to$ 3D surface samples $\to$ ray tracing (marking free space before each surface) $\to$ 3D occupancy grid (free, occupied, unknown) $\to$ semantic head adding object class and motion labels.
 - **Why planners prefer occupancy over depth maps:** Occupancy explicitly represents free space, occluded unknown regions, and dynamic obstacles, whereas a depth map only describes visible 2D surfaces and says nothing directly about regions behind occluders.
 - **Caveats of depth teachers:** Depth teachers supply scalable, low-cost geometry labels, but semantics and long-tail obstacle classes still require dedicated supervision. In addition, per-frame depth flickering creates **unstable occupancy** targets as voxels oscillate between free and occupied across frames, making temporal consistency essential.
-- **Tesla public stack architecture:** Public disclosures describe 8 surround camera video streams (12-bit raw imagery) feeding a shared backbone, feature pyramid, 3D spatial queries/attention, and vector-space features that directly output 3D **occupancy and flow**, treating depth as an internal geometric ingredient rather than the final deliverable. Public safety documentation explicitly characterizes FSD as **supervised** and requiring active driver attention.
+- **Tesla public stack architecture:** Public disclosures describe 8 surround camera video streams (12-bit raw imagery) feeding a shared backbone, feature pyramid, 3D spatial queries/attention, and vector-space features that directly output 3D **occupancy and flow**, treating depth as an internal geometric ingredient rather than the final deliverable. Public safety documentation explicitly characterizes Full Self-Driving (FSD) as **supervised** and requiring active driver attention.
 - **Fleet multi-trip auto-labeling:** Offline pipelines aggregate multi-trip fleet video clips, perform multi-trip pose alignment and static/dynamic 3D scene reconstruction, auto-label lanes, objects, and occupancy in 3D world coordinates, and project labels back into individual camera frames via camera pose:
 
 $$\text{labels}_t = \mathrm{Project}(\text{3D\_world\_model}, \text{camera}_t, \text{pose}_t)$$
@@ -86,7 +86,7 @@ Because the vehicle's pose changes at every frame, auto-labeling requires accura
 
 > **Answer:** Changing the backbone or head confounds teacher supervision gains with architectural capacity; changing the data budget or fine-tuning schedule confounds them with extra training compute or data exposure. Fixing all four controls isolates the true causal effect of the teacher's ray-traced supervision on downstream performance.
 
-**Q5.** A research proposal argues that a depth teacher improves a camera-only driving stack solely because the teacher lowers monocular AbsRel. What is missing from this claim, and what experiment closes the gap?
+**Q5.** A research proposal argues that a depth teacher improves a camera-only driving stack solely because the teacher lowers monocular absolute relative error (AbsRel). What is missing from this claim, and what experiment closes the gap?
 
 > **Answer:** Depth error is only an intermediate diagnostic, not proof of better driving perception. Closing the gap requires running the full teacher $\to$ temporally filtered ray labels $\to$ camera-only student (such as BEVDet or FlashOcc) pipeline under fixed controls (same backbone, head, data budget, and schedule) and demonstrating measurable gains on downstream autonomy benchmarks such as 3D occupancy, object detection, map estimation, or motion forecasting.
 

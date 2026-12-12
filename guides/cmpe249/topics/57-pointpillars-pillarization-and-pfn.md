@@ -1,6 +1,6 @@
 # PointPillars: Pillarization and the Pillar Feature Net
 
-> **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 3, 3D light detection and ranging (LiDAR) Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -15,14 +15,14 @@ From that pseudo-image onward, a standard 2D convolutional backbone and detectio
 - **Why one vertical bin.** Height is not discretized into stacked 3D voxels. Instead, each grid cell forms one full-height column, and the network learns height cues from per-point vertical offsets inside each pillar.
 - **Sparsity caps and dense tensor packing.** Only non-empty pillars are encoded. A frame is capped at $P$ non-empty pillars and $N$ points per pillar, producing a fixed-size padded tensor of shape $(D, P, N)$ (or $[P, N, D]$ in channel-last implementations). Common settings include $P = 12,000, N = 100$ in the original paper and $P = 16,000, N = 32$ in OpenPCDet KITTI training configurations.
 - **Augmented point features.** Each raw LiDAR point $(x, y, z, r)$ (where $r$ is reflectance/intensity) is augmented with offsets from the arithmetic mean of all points in its pillar $(x_c, y_c, z_c)$ and offsets from the pillar's geometric horizontal center $(x_p, y_p)$, yielding $D = 9$ features. OpenPCDet implementations also append the offset from the pillar's vertical center $z_p$, yielding $D = 10$ features.
-- **Pillar Feature Net (PFN).** Each augmented point $p_i \in \mathbb{R}^D$ passes through a shared linear layer, batch normalization, and ReLU: $h_i = \text{ReLU}(\text{BN}(W p_i)) \in \mathbb{R}^C$. Max pooling over the points in the pillar produces the pillar descriptor $f_p = \max_i h_i$. Because max is symmetric, the descriptor is invariant to point ordering.
+- **Pillar Feature Net (PFN).** Each augmented point $p_i \in \mathbb{R}^D$ passes through a shared linear layer, batch normalization, and rectified linear unit (ReLU): $h_i = \text{ReLU}(\text{BN}(W p_i)) \in \mathbb{R}^C$. Max pooling over the points in the pillar produces the pillar descriptor $f_p = \max_i h_i$. Because max is symmetric, the descriptor is invariant to point ordering.
 - **Scatter to BEV pseudo-image.** Each pillar vector $f_p \in \mathbb{R}^C$ is written back to its 2D grid location using the flat index $\text{index} = i_x + i_y N_x + i_z N_x N_y$ (with $i_z = 0$ for a single $z$-bin). Empty cells remain zero, yielding a dense tensor of shape $[B, C, N_y, N_x]$.
 - **Pitfall: symmetry alone does not uniquely select max.** Mean and sum pooling are also permutation invariant. Max pooling is an architectural choice inherited from PointNet, not the only symmetric aggregation.
 - **Pitfall: vertical compression.** Collapsing all points in a column into one vector compresses vertical structure, which degrades localization in tall or vertically layered scenes (such as pedestrians under overhangs or stacked structures).
 
 ### ELI5: a pillar is a stack of points summarized into one vote
 
-Picture a vertical column of LiDAR returns rising above one square tile on the ground. The Pillar Feature Net inspects every point in that column, computes per-channel responses, and keeps the strongest response per channel across the column. That tile then holds one summary vector instead of raw points, so a 2D CNN can read the whole scene like a multi-channel image.
+Picture a vertical column of LiDAR returns rising above one square tile on the ground. The Pillar Feature Net inspects every point in that column, computes per-channel responses, and keeps the strongest response per channel across the column. That tile then holds one summary vector instead of raw points, so a 2D convolutional neural network (CNN) can read the whole scene like a multi-channel image.
 
 ## Worked Examples
 
@@ -62,7 +62,7 @@ $$
 \text{index} = 100 + 200 \times 432 + 0 = 86,500
 $$
 
-**PFN tensor sizes.** For $M = 14,290$ pillars, $N = 32$ points per pillar, and $4$ raw features, the raw voxel tensor holds $14,290 \times 32 \times 4 = 1,829,120$ values. After augmenting to $D = 10$ features, the PFN input holds $14,290 \times 32 \times 10 = 4,572,800$ values. After the shared MLP ($10 \to 64 $) and max pooling over the $32$-point axis, the PFN output has shape $[14,290, 64]$.
+**PFN tensor sizes.** For $M = 14,290$ pillars, $N = 32$ points per pillar, and $4$ raw features, the raw voxel tensor holds $14,290 \times 32 \times 4 = 1,829,120$ values. After augmenting to $D = 10$ features, the PFN input holds $14,290 \times 32 \times 10 = 4,572,800$ values. After the shared multilayer perceptron (MLP) ($10 \to 64 $) and max pooling over the $32$-point axis, the PFN output has shape $[14,290, 64]$.
 
 ## Practice Questions
 

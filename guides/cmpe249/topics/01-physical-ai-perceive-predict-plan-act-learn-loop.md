@@ -4,7 +4,7 @@
 
 ## Overview
 
-Physical AI systems are autonomous agents that perceive the physical world, reason under uncertainty, act in real time, and learn from feedback. This framing defines Physical AI by a closed functional capability loop rather than by hardware traits. Running on embedded hardware instead of cloud servers does not by itself make a system Physical AI, nor does equipping a machine with specific sensors such as cameras or LiDAR.
+Physical AI systems are autonomous agents that perceive the physical world, reason under uncertainty, act in real time, and learn from feedback. This framing defines Physical AI by a closed functional capability loop rather than by hardware traits. Running on embedded hardware instead of cloud servers does not by itself make a system Physical AI, nor does equipping a machine with specific sensors such as cameras or light detection and ranging (LiDAR).
 
 That capability loop is structured as a five-stage architecture: Perception, Prediction, Planning, Control, and the Learning loop. Each stage owns a distinct engineering responsibility:
 

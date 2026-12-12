@@ -4,17 +4,17 @@
 
 ## Overview
 
-Image classification and object detection frequently share the exact same CNN backbone, yet they diverge sharply in how they consume that backbone's outputs. In the classification pathway, the deepest backbone stage $C_5$ passes through global adaptive average pooling ($\text{AdaptiveAvgPool2d}(1, 1) $), which collapses the entire 2D spatial grid down to a single scalar per channel. The resulting tensor is flattened and passed through a fully connected linear layer to emit one vector of class logits per image. By design, global pooling removes spatial position information because whole-image classification asks only "what is in this image" rather than "where are all the objects."
+Image classification and object detection frequently share the exact same convolutional neural network (CNN) backbone, yet they diverge sharply in how they consume that backbone's outputs. In the classification pathway, the deepest backbone stage $C_5$ passes through global adaptive average pooling ($\text{AdaptiveAvgPool2d}(1, 1) $), which collapses the entire 2D spatial grid down to a single scalar per channel. The resulting tensor is flattened and passed through a fully connected linear layer to emit one vector of class logits per image. By design, global pooling removes spatial position information because whole-image classification asks only "what is in this image" rather than "where are all the objects."
 
-The object detection pathway preserves and aggregates spatial geometry across multiple scales. Instead of taking only $C_5$, a detector extracts intermediate stages $C_3$, $C_4$, and $C_5$ and feeds them through a multi-scale neck such as FPN, PANet, or BiFPN. The fused pyramid maps feed into dense anchor heads, anchor-free point/center heads, or sparse Transformer object queries, outputting many localized bounding boxes and class scores per image rather than a single global vector.
+The object detection pathway preserves and aggregates spatial geometry across multiple scales. Instead of taking only $C_5$, a detector extracts intermediate stages $C_3$, $C_4$, and $C_5$ and feeds them through a multi-scale neck such as Feature Pyramid Network (FPN), Path Aggregation Network (PANet), or Bidirectional Feature Pyramid Network (BiFPN). The fused pyramid maps feed into dense anchor heads, anchor-free point/center heads, or sparse Transformer object queries, outputting many localized bounding boxes and class scores per image rather than a single global vector.
 
 Within object detection itself, modern architectures span a broad **detector design space** defined by how candidate objects are represented and decoded:
-- **Two-stage region-proposal detectors** (R-CNN, Fast R-CNN, Faster R-CNN): generate candidate regions first, then pool per-region features for classification and box refinement.
-- **Anchor-based one-stage detectors** (SSD, RetinaNet, YOLOv3 to YOLOv5): tile predefined anchor boxes across every pyramid grid cell and predict offsets and classes in one pass.
+- **Two-stage region-proposal detectors** (Regions with Convolutional Neural Networks (R-CNN), Fast R-CNN, Faster R-CNN): generate candidate regions first, then pool per-region features for classification and box refinement.
+- **Anchor-based one-stage detectors** (Single Shot MultiBox Detector (SSD), RetinaNet, YOLOv3 to YOLOv5): tile predefined anchor boxes across every pyramid grid cell and predict offsets and classes in one pass.
 - **Anchor-free detectors** (FCOS, CenterNet, YOLOv8): represent objects directly by spatial points or object centers and regress distances to box edges or width/height, eliminating hand-tuned anchor hyperparameters.
-- **Query-based Transformer detectors** (DETR, Deformable DETR, DINO): use learned object queries with cross-attention and bipartite matching to predict an unordered set of boxes directly, modeling global scene context.
+- **Query-based Transformer detectors** (detection transformer (DETR), Deformable DETR, DINO): use learned object queries with cross-attention and bipartite matching to predict an unordered set of boxes directly, modeling global scene context.
 
-In production autonomous driving stacks, no single point in this design space dominates every perception requirement. Consequently, AV perception systems commonly deploy **hybrid architectures**: dense convolutional heads handle latency-critical 2D/3D object detection, Transformer query heads supply global scene context and cross-camera association, and task-specific heads produce non-box outputs such as lane geometry, dense depth, and 3D occupancy.
+In production autonomous driving stacks, no single point in this design space dominates every perception requirement. Consequently, autonomous vehicle (AV) perception systems commonly deploy **hybrid architectures**: dense convolutional heads handle latency-critical 2D/3D object detection, Transformer query heads supply global scene context and cross-camera association, and task-specific heads produce non-box outputs such as lane geometry, dense depth, and 3D occupancy.
 
 ## Key Concepts
 
@@ -46,7 +46,7 @@ $$
 N_{\text{cells}} = 80^2 + 40^2 + 20^2 = 6{,}400 + 1{,}600 + 400 = 8{,}400
 $$
 
-  3. With $A = 3$ anchors per cell, the dense head evaluates $8{,}400 \times 3 = 25{,}200$ localized candidate boxes per image (each with box coordinates and class scores) before confidence thresholding and NMS.
+  3. With $A = 3$ anchors per cell, the dense head evaluates $8{,}400 \times 3 = 25{,}200$ localized candidate boxes per image (each with box coordinates and class scores) before confidence thresholding and non-maximum suppression (NMS).
 
 ## Practice Questions
 

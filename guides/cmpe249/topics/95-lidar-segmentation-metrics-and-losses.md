@@ -1,6 +1,6 @@
 # LiDAR Segmentation: mIoU, Class Imbalance, and Loss Functions
 
-> **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 2, light detection and ranging (LiDAR) Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -38,7 +38,7 @@ $$
   - **mIoU:** rewards balanced class-wise overlap. Failure mode: unstable for extremely rare classes.
   - **Frequency-weighted IoU:** rewards population-weighted quality. Failure mode: can hide pedestrians and bikes.
   - **Boundary F1:** rewards edge precision. Failure mode: less common in LiDAR scans.
-  - **Latency / FPS:** rewards deployability. Failure mode: may ignore memory and post-process cost.
+  - **Latency / frames per second (FPS):** rewards deployability. Failure mode: may ignore memory and post-process cost.
   - The deck adds that the right metric is often task dependent: planning may care more about drivable space and obstacles than the average class score.
 - **Frequency-weighted IoU definition.** Background, not on the slides: the standard definition weights each class IoU by the fraction $f_c$ of points that belong to class $c$.
 
@@ -69,7 +69,7 @@ $$
   - **Lovasz-Softmax.** A surrogate for the IoU ranking error that optimizes closer to mIoU than CE does. The deck says it takes the softmax probabilities directly as input.
   - **The IoU staircase problem.** IoU is built from discrete counts (points are right or wrong), so as a function of the network outputs it is flat with sudden jumps, like a staircase. Gradient descent gets no useful signal from it. The Lovasz extension turns the discrete set function into a continuous one that can be differentiated. The loss is the surrogate for $1 - \text{IoU}$ (see Part 82).
   - **Hybrid recipe.** The deck says the common recipe in modern LiDAR segmentation is Lovasz-Softmax combined with CE (or focal loss). CE gives a dense per-point gradient, and Lovasz pulls training toward overlap.
-- **PolarNet** (short note; the full range-image and polar discussion is in Part 91). The deck's PolarNet slide bins points by range and angle in a polar bird's-eye-view grid, which spreads points more evenly over cells than a Cartesian grid for a spinning LiDAR. Each cell is described by a learnable simplified PointNet followed by max-pooling, with only fully-connected, batch-norm, and ReLU layers. The input is not quantized along $z$, so the learned feature summarizes the whole vertical column of the cell.
+- **PolarNet** (short note; the full range-image and polar discussion is in Part 91). The deck's PolarNet slide bins points by range and angle in a polar bird's-eye-view grid, which spreads points more evenly over cells than a Cartesian grid for a spinning LiDAR. Each cell is described by a learnable simplified PointNet followed by max-pooling, with only fully-connected, batch-norm, and rectified linear unit (ReLU) layers. The input is not quantized along $z$, so the learned feature summarizes the whole vertical column of the cell.
 - **Deck notes on overstated wording.**
   - The deck says the Lovasz extension "perfectly stretches a smooth canvas" over IoU and lets the network "directly optimize mIoU". What is correct: the Lovasz-Softmax loss is a surrogate. On hard 0/1 predictions it equals $1 - \text{IoU}$ (Example 6), but on soft probabilities it only approximates it, and it is computed per class and batch, not over the whole dataset.
   - "Convex surrogate" holds for the Lovasz extension as a function of the per-point error vector (background, from the submodularity of the Jaccard loss). It does not make the training loss convex in the network weights.
@@ -160,7 +160,7 @@ If training raises point 2 to $0.9$, then $m = (0.2, 0.1, 0.3)$, the sorted orde
 
 ## Practice Questions
 
-**Q1.** Write the per-class IoU and mIoU formulas, and say what TP, FP, and FN mean for the pedestrian class.
+**Q1.** Write the per-class IoU and mIoU formulas, and say what true positive (TP), false positive (FP), and false negative (FN) mean for the pedestrian class.
 
 > **Answer:** $\text{IoU}_c = TP_c/(TP_c + FP_c + FN_c)$ and $\text{mIoU} = \tfrac{1}{C}\sum_c \text{IoU}_c$. For pedestrians, $TP$ is points correctly labeled pedestrian, $FP$ is points labeled pedestrian that are something else (the deck's mailbox example), and $FN$ is pedestrian points the model labeled as something else (the deck's example is "road").
 

@@ -1,6 +1,6 @@
 # Detection Metrics Across KITTI, nuScenes, and Waymo
 
-> **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D detection benchmarks and metrics, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 3, 3D light detection and ranging (LiDAR) Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D detection benchmarks and metrics, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -8,8 +8,8 @@ A 3D detector's reported accuracy depends heavily on how predictions are matched
 
 ## Key Concepts
 
-- **KITTI 3D detection benchmark.** Evaluates $\text{AP}_{3\text{D}}$ using strict 3D IoU matching: $\text{IoU} \ge 0.7$ for cars and $\text{IoU} \ge 0.5$ for pedestrians and cyclists. Results are partitioned into Easy, Moderate, and Hard difficulty tiers and integrated over $40$ recall positions ($\text{R40} $). KITTI emphasizes tight 3D box localization on a relatively small, mature benchmark.
-- **nuScenes matching rule.** Rather than 3D IoU, nuScenes matches predictions to ground truth using 2D BEV center distance across four thresholds ($0.5\text{ m}, 1\text{ m}, 2\text{ m}, 4\text{ m} $), averaged over $10$ object classes to compute $\text{mAP}$.
+- **KITTI 3D detection benchmark.** Evaluates $\text{AP}_{3\text{D}}$ using strict 3D intersection over union (IoU) matching: $\text{IoU} \ge 0.7$ for cars and $\text{IoU} \ge 0.5$ for pedestrians and cyclists. Results are partitioned into Easy, Moderate, and Hard difficulty tiers and integrated over $40$ recall positions ($\text{R40} $). KITTI emphasizes tight 3D box localization on a relatively small, mature benchmark.
+- **nuScenes matching rule.** Rather than 3D IoU, nuScenes matches predictions to ground truth using 2D bird's-eye view (BEV) center distance across four thresholds ($0.5\text{ m}, 1\text{ m}, 2\text{ m}, 4\text{ m} $), averaged over $10$ object classes to compute $\text{mAP}$.
 - **nuScenes Detection Score (NDS).** Because center-distance $\text{mAP}$ ignores box size, orientation, velocity, and attributes, nuScenes pairs $\text{mAP}$ with five mean True Positive ($\text{mTP} $) error metrics: Average Translation Error ($\text{ATE} $), Scale ($\text{ASE} $), Orientation ($\text{AOE} $), Velocity ($\text{AVE} $), and Attribute ($\text{AAE} $):
 
 $$
@@ -34,7 +34,7 @@ $$
 - **Benchmark sensor suites:**
   - **nuScenes** (standard multi-camera 3D benchmark): one $32$-beam HDL-32E spinning LiDAR at $20\text{ Hz}$ and $6$ surround cameras at $12\text{ Hz}$.
   - **Waymo Open Dataset**: one $64$-beam mid-range top LiDAR at $10\text{ Hz}$, four short-range LiDARs, and $5$ cameras (front camera resolution $1920 \times 1280 $).
-- **Pitfall: matcher mismatch.** Evaluating the exact same detector checkpoint under a strict 3D IoU threshold versus a BEV center-distance matcher can produce drastically different AP values (for instance, a checkpoint with modest size/yaw noise can score near zero at 3D IoU $0.5$ while achieving $0.27+$ AP under center-distance matching). Always state the matching rule alongside AP.
+- **Pitfall: matcher mismatch.** Evaluating the exact same detector checkpoint under a strict 3D IoU threshold versus a BEV center-distance matcher can produce drastically different average precision (AP) values (for instance, a checkpoint with modest size/yaw noise can score near zero at 3D IoU $0.5$ while achieving $0.27+$ AP under center-distance matching). Always state the matching rule alongside AP.
 - **Pitfall: split-name confusion in evaluation frameworks.** In toolkits such as MMDetection3D, running the `test` evaluation command on nuScenes frequently evaluates on the $6,019$-frame validation split (`val`) rather than the held-out online test server. Always verify the dataset split configured in the evaluation config before comparing against published test-set tables.
 
 ### ELI5: the same predicted boxes earn different scores under different rules

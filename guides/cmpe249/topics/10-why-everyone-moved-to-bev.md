@@ -12,7 +12,7 @@ Front-view camera images alone are poorly suited for autonomous driving planning
 
 Moving perception into a bird's-eye-view (BEV) representation resolves these image-plane issues by aligning perception directly with the frame in which driving decisions are made. In BEV, objects, lanes, drivable free space, maps, and candidate trajectories all live in one shared ground-plane coordinate system. Because motion planning and collision checking operate on that same ground plane, BEV is not merely a visualization convenience; it eliminates error-prone coordinate translations between perception outputs and planning inputs.
 
-A unified BEV frame also simplifies multi-sensor fusion. Once camera features and LiDAR point clouds are projected into the same ground-plane spatial grid, camera semantics and LiDAR 3D geometry can be fused before downstream task heads run, rather than reconciling separate per-sensor bounding boxes late in the pipeline. This representation shift was established by a foundational family of BEV perception and fusion architectures: Lift-Splat-Shoot (LSS), BEVDet, BEVFormer, BEVFusion, TransFusion, and 3D occupancy networks.
+A unified BEV frame also simplifies multi-sensor fusion. Once camera features and light detection and ranging (LiDAR) point clouds are projected into the same ground-plane spatial grid, camera semantics and LiDAR 3D geometry can be fused before downstream task heads run, rather than reconciling separate per-sensor bounding boxes late in the pipeline. This representation shift was established by a foundational family of BEV perception and fusion architectures: Lift-Splat-Shoot (LSS), BEVDet, BEVFormer, BEVFusion, TransFusion, and 3D occupancy networks.
 
 ## Key Concepts
 

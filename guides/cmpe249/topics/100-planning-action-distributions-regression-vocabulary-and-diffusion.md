@@ -1,21 +1,21 @@
 # Planning Action Distributions: Regression Averaging, Vocabulary Scoring, and Diffusion Training
 
-> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Post-UniAD planning paradigms, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and vision-language-action (VLA) Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Post-UniAD planning paradigms, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-Lecture 26 opens its research-methods section with a slide called "After UniAD: three design decisions". The three axes are scene representation (which evidence reaches the planner), action distribution (how valid alternatives are represented), and training and validation (where labels and outcome feedback come from). This topic covers the second axis, plus the PARA-Drive slide that sits next to it. The deck's own caution applies to all of it: an end-to-end label alone does not identify the model's representation, decoder, or training method.
+Lecture 26 opens its research-methods section with a slide called "After Unified Autonomous Driving (UniAD): three design decisions". The three axes are scene representation (which evidence reaches the planner), action distribution (how valid alternatives are represented), and training and validation (where labels and outcome feedback come from). This topic covers the second axis, plus the Parallelized Modular Autonomous Driving (PARA-Drive) slide that sits next to it. The deck's own caution applies to all of it: an end-to-end label alone does not identify the model's representation, decoder, or training method.
 
-Part 94 already covers the papers behind these slides (PARA-Drive, VADv2, Hydra-MDP, DiffusionDrive) and their reported numbers. This note stays on the slides and adds the arithmetic the slides only hint at: why a squared-error regressor lands on the mean of two valid maneuvers, how a softmax over candidate scores and a hard collision filter pick a trajectory, how a diffusion training pair is built from the forward noising equation, and what a truncated schedule saves. Every figure in the worked examples is either computed here or marked illustrative. Any figure from the DiffusionDrive paper itself is attributed to Part 94, not to the deck.
+Part 94 already covers the papers behind these slides (PARA-Drive, VADv2, Hydra Multi-target Distillation Policy (Hydra-MDP), DiffusionDrive) and their reported numbers. This note stays on the slides and adds the arithmetic the slides only hint at: why a squared-error regressor lands on the mean of two valid maneuvers, how a softmax over candidate scores and a hard collision filter pick a trajectory, how a diffusion training pair is built from the forward noising equation, and what a truncated schedule saves. Every figure in the worked examples is either computed here or marked illustrative. Any figure from the DiffusionDrive paper itself is attributed to Part 94, not to the deck.
 
 ## Key Concepts
 
 ### What the deck says (Lecture 26, slides 27 to 36)
 
-- **Three design decisions** (slide 27). Scene representation, action distribution (regression, vocabulary scoring, diffusion or flow), and training and validation (imitation, privileged scoring, simulation, RL).
+- **Three design decisions** (slide 27). Scene representation, action distribution (regression, vocabulary scoring, diffusion or flow), and training and validation (imitation, privileged scoring, simulation, reinforcement learning (RL)).
 - **PARA-Drive** (slide 31, Weng et al., CVPR 2024).
   - The architectural test varies which modules exist, what they pass, and whether planning waits for their outputs.
-  - The parallel alternative: map, motion, occupancy, and planning heads share BEV features, and auxiliary task losses shape those features.
+  - The parallel alternative: map, motion, occupancy, and planning heads share bird's-eye view (BEV) features, and auxiliary task losses shape those features.
   - The deck's takeaway: a module can improve training even when its decoded output is absent from the planning path.
 - **Multiple valid maneuvers and regression averaging** (slide 32).
   - Teaching example: two valid lateral targets, $-2$ m and $+2$ m, appear equally often under the available context.
@@ -100,7 +100,7 @@ $$
 - A vanilla schedule starts denoising from pure noise at the highest level $K$. A truncated schedule starts from a lower level $K'$, using an anchor-based prior as the starting point instead of pure noise.
 - If one network evaluation is used per noise level, the number of denoising evaluations scales with the starting level, so the ratio is $K / K'$.
 - The deck says the truncated schedule is trained. Training and sampling must use the same distribution over starting levels and starting points. Cutting steps from a model trained on the full schedule is a different experiment.
-- The deck gives no step counts or speeds. For the paper's reported figures (a $10\times$ reduction, 2 steps, 88.1 PDMS, 45 FPS), see Part 94.
+- The deck gives no step counts or speeds. For the paper's reported figures (a $10\times$ reduction, 2 steps, 88.1 PDMS, 45 frames per second (FPS)), see Part 94.
 
 ### ELI5
 

@@ -1,6 +1,6 @@
 # Deformable DETR
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Detection transformer (DETR) family and Real-Time Detection Transformer (RT-DETR), about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -69,7 +69,7 @@ For that stride-$8$ level, deformable attention performs $1{,}000\times$ fewer a
 > **Answer:** Each query's deformable attention layer directly samples $K$ points from every backbone feature level $l \in \{1, \dots, L\}$ (e.g., strides $8, 16, 32, 64 $) in one unified operation, aggregating multi-scale features directly inside attention.
 
 **Q4.** How do Deformable DETR's training schedule and small-object accuracy compare to vanilla DETR?
-> **Answer:** Deformable DETR converges in roughly $50$ epochs instead of vanilla DETR's roughly $500$ epochs (a $10\times$ reduction) while achieving higher COCO AP, especially on small objects.
+> **Answer:** Deformable DETR converges in roughly $50$ epochs instead of vanilla DETR's roughly $500$ epochs (a $10\times$ reduction) while achieving higher COCO average precision (AP), especially on small objects.
 
 **Q5.** Why are Deformable DETR's sampling offsets described as content-adaptive?
 > **Answer:** Rather than using fixed hand-crafted grid offsets, a linear layer predicts $\Delta p_{lqhk}$ and attention weights directly from each query's feature vector, allowing each query to focus dynamically on salient object regions.

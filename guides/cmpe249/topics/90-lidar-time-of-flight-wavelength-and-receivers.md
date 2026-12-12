@@ -1,6 +1,6 @@
 # LiDAR Time-of-Flight, Wavelength, and Receivers
 
-> **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: LiDAR time-of-flight sensing, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 2, light detection and ranging (LiDAR) Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: LiDAR time-of-flight sensing, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -24,7 +24,7 @@ $$
 
   - A point carries more than coordinates: $p_i = (x_i, y_i, z_i, I_i, t_i, r_i)$, with intensity $I$, timestamp $t$, and return index $r$ (multiple returns are possible).
 - **Why point clouds are hard** (deck list): sparse and irregular rather than an image grid; density falls roughly with distance; occlusion leaves missing surfaces; different LiDAR models give different scan patterns; weather and surface reflectivity change the point statistics.
-- **The six optical blocks.** Laser source (EEL, fiber laser, VCSEL array, at 905 nm or 1550 nm), beam steering, optics, receiver (APD, SPAD, SiPM, InGaAs), timing and signal processing (TDC or a coherent I/Q receiver, ambient-light filtering, multi-return handling), and the point cloud. Pulse energy, chirp linearity, and thermal and eye-safety limits constrain the source.
+- **The six optical blocks.** Laser source (edge-emitting laser (EEL), fiber laser, vertical-cavity surface-emitting laser (VCSEL) array, at 905 nm or 1550 nm), beam steering, optics, receiver (avalanche photodiode (APD), single-photon avalanche diode (SPAD), silicon photomultiplier (SiPM), indium gallium arsenide (InGaAs)), timing and signal processing (time-to-digital converter (TDC) or a coherent I/Q receiver, ambient-light filtering, multi-return handling), and the point cloud. Pulse energy, chirp linearity, and thermal and eye-safety limits constrain the source.
 - **905 nm versus 1550 nm** (deck table):
 
 | Wavelength | Detector ecosystem | Advantages | Tradeoffs |
@@ -32,12 +32,12 @@ $$
 | 905 nm NIR | Silicon APD, SPAD, SiPM | Low cost, mature CMOS-compatible supply chain, common in ADAS LiDAR | Lower maximum permissible exposure, more ambient sunlight sensitivity |
 | 1550 nm SWIR | InGaAs or coherent receiver | Higher eye-safe transmit power, long range, FMCW compatibility | Detector and laser cost, integration and manufacturing complexity |
 
-  - Design takeaway from the deck: passenger-car ADAS often prioritizes cost and manufacturability, while robotaxi and long-range highway systems may justify higher cost for range, redundancy, and velocity sensing.
+  - Design takeaway from the deck: passenger-car advanced driver-assistance systems (ADAS) often prioritizes cost and manufacturability, while robotaxi and long-range highway systems may justify higher cost for range, redundancy, and velocity sensing.
 - **Receivers.**
-  - **APD** (linear avalanche): good sensitivity, mature at 905 nm, used in scanning ToF LiDAR.
+  - **APD** (linear avalanche): good sensitivity, mature at 905 nm, used in scanning time of flight (ToF) LiDAR.
   - **SPAD** (Geiger-mode single photon): very high sensitivity and precise timing, used in flash dToF and solid-state arrays.
   - **SiPM** (an array of SPAD microcells): high gain and reliable photon counting, used in automotive 905 nm receiver arrays.
-  - **InGaAs** (SWIR photodiode): works at 1550 nm and supports coherent detection, used in long-range and FMCW systems.
+  - **InGaAs** (short-wave infrared (SWIR) photodiode): works at 1550 nm and supports coherent detection, used in long-range and FMCW systems.
 - **Detection statistics** (deck): the signal-to-noise ratio and the detection probability of a photon-counting detector are
 
 $$
@@ -45,7 +45,7 @@ $$
 $$
 
   - Photon budget and noise statistics limit range. SPAD and SiPM receivers also need ambient-light filtering and pile-up correction.
-- **Beam steering is the hidden bottleneck.** Steering enough optical power over enough angles at enough speed is often harder than measuring distance. Options: spinning mechanical (360 degrees, mature, high power, but large and costly), MEMS or hybrid solid-state (compact, limited aperture), flash or addressable array (no scanner, power spread over the field), and optical phased array (chip-scale, efficiency and thermal limits).
+- **Beam steering is the hidden bottleneck.** Steering enough optical power over enough angles at enough speed is often harder than measuring distance. Options: spinning mechanical (360 degrees, mature, high power, but large and costly), micro-electro-mechanical systems (MEMS) or hybrid solid-state (compact, limited aperture), flash or addressable array (no scanner, power spread over the field), and optical phased array (chip-scale, efficiency and thermal limits).
 - **VCSEL arrays with SPAD receivers.** A scalable 905 nm direction: 2D semiconductor arrays are manufacturable and can be addressed for electronic scanning, with single-photon, picosecond-scale timing on the receive side. Eye safety and photon budget still limit range.
 - **Hardware examples named in the deck.**
   - Hesai AT128: 905 nm, 128 multi-junction VCSEL arrays for 128-channel electronic scanning, 200 m range at 10 percent reflectivity, ground detection out to about 70 m, over 1.53 million points per second (single return).

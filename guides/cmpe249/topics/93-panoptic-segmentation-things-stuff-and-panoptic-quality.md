@@ -1,6 +1,6 @@
 # Panoptic Segmentation: Things, Stuff, and Panoptic Quality
 
-> **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: Panoptic segmentation and PQ, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 2, light detection and ranging (LiDAR) Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: Panoptic segmentation and PQ, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -16,7 +16,7 @@ Semantic segmentation labels every point or pixel with a class but cannot tell t
 - **Panoptic tracking** extends the idea over time by keeping instance identity across frames.
 - **Panoptic occupancy.** The same split applies to voxels (Part 78 and Part 83): Panoptic-FlashOcc adds instance identities on top of semantic occupancy.
 - **Panoptic Quality.** For each class, predicted segments and ground-truth segments are matched, then scored with one number.
-  - **Matching rule.** A predicted and a ground-truth segment can match only if their IoU is strictly greater than $0.5$. Because panoptic segments do not overlap, this gives a unique matching: each ground-truth segment has at most one matching predicted segment, and the reverse. This is a theorem in the original paper, and it means the matching is simple and needs no optimization.
+  - **Matching rule.** A predicted and a ground-truth segment can match only if their intersection over union (IoU) is strictly greater than $0.5$. Because panoptic segments do not overlap, this gives a unique matching: each ground-truth segment has at most one matching predicted segment, and the reverse. This is a theorem in the original paper, and it means the matching is simple and needs no optimization.
   - **Three sets per class.** $TP$ is matched pairs, $FP$ is predicted segments with no match, and $FN$ is ground-truth segments with no match.
   - **Definition.**
 

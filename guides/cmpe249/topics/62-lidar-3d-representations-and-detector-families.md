@@ -1,20 +1,20 @@
 # 3D Data Representations and LiDAR Detector Families
 
-> **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 2, light detection and ranging (LiDAR) Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-In 3D autonomous-driving perception, the choice of input representation shapes an architecture even more deeply than the loss function. The representation dictates what operators (2D CNNs, 3D sparse convolutions, set MLPs, or transformers) can run on the data, how memory scales with range and resolution, and what geometric or semantic cues are discarded before the first learned layer. Comparing the six primary 3D representations and five LiDAR detector families clarifies where PointPillars and CenterPoint sit in the broader design space.
+In 3D autonomous-driving perception, the choice of input representation shapes an architecture even more deeply than the loss function. The representation dictates what operators (2D convolutional neural networks (CNNs), 3D sparse convolutions, set multilayer perceptrons (MLPs), or transformers) can run on the data, how memory scales with range and resolution, and what geometric or semantic cues are discarded before the first learned layer. Comparing the six primary 3D representations and five LiDAR detector families clarifies where PointPillars and CenterPoint sit in the broader design space.
 
 ## Key Concepts
 
 - **Six core 3D perception representations:**
   - **Raw points** ($N \times [x, y, z, r] $): Preserve exact 3D geometry without quantization, but points are unordered with irregular spatial density, requiring specialized set or neighbor-search operators (PointNet++, PointRCNN, PTv3).
-  - **3D voxels**: Discretize space into a regular 3D grid with per-cell features. Retaining full 3D structure preserves fine height detail, but dense 3D convolutions incur cubic memory growth, so practical detectors rely on 3D sparse convolutions (VoxelNet, SECOND, CenterPoint).
+  - **3D voxels**: Discretize space into a regular 3D grid with per-cell features. Retaining full 3D structure preserves fine height detail, but dense 3D convolutions incur cubic memory growth, so practical detectors rely on 3D sparse convolutions (VoxelNet, Sparsely Embedded Convolutional Detection (SECOND), CenterPoint).
   - **Pillars**: Collapse the vertical axis into a single bin per $(x, y)$ cell so a pure 2D CNN can run at high speed with simple tensor shapes, at the cost of compressing fine vertical structure (PointPillars).
   - **Range image**: Projects LiDAR returns into a dense 2D matrix indexed by laser beam (elevation) and azimuth angle. Standard 2D image CNNs run quickly on the native sensor layout, but physical object size shrinks dramatically with distance (RangeNet++, SalsaNext, RangeDet).
-  - **BEV grid**: Top-down 2D feature map aligned directly with the motion planner's coordinate frame. It simplifies multi-sensor and temporal fusion, but squashes vertical geometry (BEVFusion, BEVFormer, LSS).
-  - **Camera frustum**: Dense 2D image pixels representing camera rays with unknown depth. It delivers rich visual semantics at low sensor cost, but metric depth must be inferred (LSS, BEVDepth, PETR).
+  - **Bird's-eye view (BEV) grid**: Top-down 2D feature map aligned directly with the motion planner's coordinate frame. It simplifies multi-sensor and temporal fusion, but squashes vertical geometry (BEVFusion, BEVFormer, Lift-Splat-Shoot (LSS)).
+  - **Camera frustum**: Dense 2D image pixels representing camera rays with unknown depth. It delivers rich visual semantics at low sensor cost, but metric depth must be inferred (LSS, BEVDepth, Position Embedding Transformation (PETR)).
 - **Sensor complementarity rule of thumb.** LiDAR provides direct metric 3D geometry without depth inference, whereas cameras provide dense visual semantics without an active range sensor. Multi-modal fusion combines both strengths in a shared space such as BEV.
 - **Five LiDAR detector families and their primary engineering costs:**
   - **Voxel / sparse CNN** (SECOND, VoxelNeXt, LargeKernel3D): Strong 3D spatial fidelity; main cost is custom sparse convolution kernel engineering.
@@ -71,7 +71,7 @@ In this example the denser sensor gives about three times as many returns per fr
 
 > **Answer:** A BEV center-based detector (such as CenterPoint) simplifies detection and tracking, but its accuracy depends heavily on the quality and spatial resolution of the upstream BEV feature map. A temporal 4D detector aggregates multiple sweeps to handle sparsity and estimate motion, but pays for ego-motion compensation (temporal alignment of past sweeps into the current frame) and higher compute latency.
 
-**Q5.** A student claims that 3D voxel detectors are unusable on modern GPUs because dense 3D grids exhaust memory. Correct this statement.
+**Q5.** A student claims that 3D voxel detectors are unusable on modern graphics processing units (GPUs) because dense 3D grids exhaust memory. Correct this statement.
 
 > **Answer:** Dense 3D convolutions indeed exhibit cubic memory growth, which makes high-resolution dense 3D CNNs impractical. However, modern voxel detectors (such as SECOND, VoxelNeXt, and voxel-backbone CenterPoint) exploit the fact that over $90\%$ of 3D space is empty by using 3D sparse convolutions that compute only on occupied voxels, trading memory pressure for sparse kernel engineering complexity.
 

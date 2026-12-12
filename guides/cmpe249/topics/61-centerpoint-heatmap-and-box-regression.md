@@ -1,10 +1,10 @@
 # CenterPoint: Heatmap Detection and Box Regression
 
-> **Final exam weight:** Module 3, 3D LiDAR Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 3, 3D light detection and ranging (LiDAR) Object Detection and Multi-Benchmark Evaluation: **15% of the exam** (post-midterm), the instructor's figure. Topic: PointPillars and CenterPoint, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-CenterPoint (Yin et al., CVPR 2021) replaces dense 3D anchor grids with an anchor-free, center-based detection framework. Given a BEV feature map from a pillar or sparse-voxel backbone, CenterPoint predicts one center heatmap per object class where local peaks indicate object centers. A lightweight regression head then extracts features directly at each detected peak to regress the 3D bounding box dimensions, elevation, yaw orientation, and velocity.
+CenterPoint (Yin et al., CVPR 2021) replaces dense 3D anchor grids with an anchor-free, center-based detection framework. Given a bird's-eye view (BEV) feature map from a pillar or sparse-voxel backbone, CenterPoint predicts one center heatmap per object class where local peaks indicate object centers. A lightweight regression head then extracts features directly at each detected peak to regress the 3D bounding box dimensions, elevation, yaw orientation, and velocity.
 
 ## Key Concepts
 
@@ -16,7 +16,7 @@ $$
 
   The target equals $1$ at the exact center and decays smoothly toward $0$ with distance.
 - **Object-size-dependent Gaussian radius.** The Gaussian spread $\sigma_c$ scales with the physical footprint of the object (following CenterNet's IoU-derived radius rule), giving larger vehicles wider target peaks than pedestrians.
-- **Peak extraction and lightweight deduplication.** At inference, a $3 \times 3$ max-pooling filter retains only local maxima on each heatmap, and the top-$K$ peaks (for example, $K = 500 $) are selected as candidate detections. Because center points rarely overlap compared with dense rotated anchors, post-processing needs far less aggressive NMS, though lightweight NMS or local max-pooling still removes adjacent duplicate peaks.
+- **Peak extraction and lightweight deduplication.** At inference, a $3 \times 3$ max-pooling filter retains only local maxima on each heatmap, and the top-$K$ peaks (for example, $K = 500 $) are selected as candidate detections. Because center points rarely overlap compared with dense rotated anchors, post-processing needs far less aggressive non-maximum suppression (NMS), though lightweight NMS or local max-pooling still removes adjacent duplicate peaks.
 - **Per-center regression head.** At each positive center location, parallel $1 \times 1$ regression heads predict the sub-cell horizontal refinement $(\delta_x, \delta_y)$, vertical center $z$, 3D dimensions $(w, l, h)$, yaw $\theta$ (typically via $\sin \theta, \cos \theta $), and BEV velocity $(v_x, v_y)$. This yields a $9$-parameter state vector:
 
 $$
@@ -41,7 +41,7 @@ $$
 
   Standard CenterNet hyperparameters are $\alpha = 2$ and $\beta = 4$.
 - **Near-miss forgiveness.** For non-center pixels ($y < 1 $), the factor $(1 - y)^\beta$ shrinks the false-positive penalty near an object center where $y$ is close to $1$, while imposing full penalty far away where $y = 0$.
-- **Anchor-free versus anchor-based heads.** Anchor-based heads (such as PointPillars) place multiple class- and rotation-specific boxes at every BEV cell and require hand-tuned anchor sizes, yaw priors, and IoU matching thresholds. Anchor-free center heads predict one heatmap channel per class, replace anchor priors with a Gaussian target radius, and naturally support velocity estimation and center-based tracking.
+- **Anchor-free versus anchor-based heads.** Anchor-based heads (such as PointPillars) place multiple class- and rotation-specific boxes at every BEV cell and require hand-tuned anchor sizes, yaw priors, and intersection over union (IoU) matching thresholds. Anchor-free center heads predict one heatmap channel per class, replace anchor priors with a Gaussian target radius, and naturally support velocity estimation and center-based tracking.
 
 ### ELI5: find the peak of a hill, then read the box at the summit
 

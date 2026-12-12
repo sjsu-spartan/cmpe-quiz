@@ -1,12 +1,12 @@
 # The Degradation Problem and the ELAN and CSPNet Motivation
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
 Adding layers to a network does not always help. The lecture deck calls this the degradation problem: as blocks are stacked, accuracy gains shrink, and past a certain depth the deeper network is worse. The deck's example is ResNet, where a 200-layer network reports lower accuracy than ResNet-152. Residual connections (ResNet) reduce the vanishing-gradient part of this, but the deck argues that very deep networks still suffer from optimization difficulty and information loss.
 
-CSPNet (2019) and ELAN are two responses. CSPNet splits a stage's channels into two paths so that each channel sees a different gradient path and only part of the feature map enters the expensive computation. ELAN controls the shortest and longest gradient paths inside a block so that deeper networks converge more reliably. Both aim at the same thing: the same accuracy with fewer parameters, less compute, and less memory traffic.
+CSPNet (2019) and Efficient Layer Aggregation Network (ELAN) are two responses. CSPNet splits a stage's channels into two paths so that each channel sees a different gradient path and only part of the feature map enters the expensive computation. ELAN controls the shortest and longest gradient paths inside a block so that deeper networks converge more reliably. Both aim at the same thing: the same accuracy with fewer parameters, less compute, and less memory traffic.
 
 ## Key Concepts
 
@@ -25,7 +25,7 @@ Think of a long line of students passing a message. If the line is too long, the
 
 ### Example 1: Channel split in a CSP block
 
-Take a stage with 128 input channels. A CSP split sends 64 channels through the computation block and carries the other 64 directly to the merge.
+Take a stage with 128 input channels. A Cross-Stage Partial (CSP) split sends 64 channels through the computation block and carries the other 64 directly to the merge.
 
 - Computed channels: 64 of 128, so the block processes half the channels.
 - Carried channels: 64 of 128, which skip the block.

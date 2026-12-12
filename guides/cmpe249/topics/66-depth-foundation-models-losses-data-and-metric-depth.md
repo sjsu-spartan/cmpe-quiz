@@ -7,8 +7,8 @@
 A depth foundation model learns general-purpose scene geometry across diverse cameras, environments, and supervision sources, and is then reused or adapted for downstream perception tasks. Modern depth foundation recipes (from MiDaS through Depth Anything V2 and metric depth models) rest on three core pillars:
 
 - **Scale-shift-invariant loss:** Aligns each prediction to ground truth by an optimal scale and shift before computing error, letting heterogeneous datasets with conflicting depth units train together.
-- **Large-scale teacher-student pseudo-labeling:** Pairs a self-supervised visual backbone (such as DINOv2) and dense decoder (such as DPT) with millions of pseudo-labeled unlabelled real images and strong student augmentations.
-- **Metric scale recovery and rigorous evaluation:** Recovers absolute meters via camera intrinsics, sparse LiDAR fitting, or multi-view geometry, and evaluates models on held-out LiDAR points broken down by depth range rather than relying on one global error average.
+- **Large-scale teacher-student pseudo-labeling:** Pairs a self-supervised visual backbone (such as DINOv2) and dense decoder (such as Dense Prediction Transformer (DPT)) with millions of pseudo-labeled unlabelled real images and strong student augmentations.
+- **Metric scale recovery and rigorous evaluation:** Recovers absolute meters via camera intrinsics, sparse light detection and ranging (LiDAR) fitting, or multi-view geometry, and evaluates models on held-out LiDAR points broken down by depth range rather than relying on one global error average.
 
 ## Key Concepts
 
@@ -21,7 +21,7 @@ $$L = \sum_k \lambda_k L_k(\hat{D}, D_k)$$
 - **Teacher-student pseudo-labeling pipeline:** A teacher built from DINOv2 + DPT trains on a labeled mix of $1.5\text{M}$ images and generates pseudo-labels for $62\text{M}$ unlabelled real images (about $41.3\times$ the labeled set). A student learns from those pseudo-labels under strong input perturbations (color jitter, blur, and CutMix) to improve generalization, followed by optional metric fine-tuning with camera intrinsics or a canonical camera model.
 - **Depth Anything V2 recipe:** Trains a large teacher on roughly $595\text{K}$ clean, dense synthetic depth labels, pseudo-labels $62\text{M}+$ real unlabelled images, and distills into Small, Base, and Large student models with a DPT-style dense head. Its outdoor metric variant (DA-V2-Metric-Outdoor) uses synthetic outdoor supervision (Virtual KITTI 2) with a $0$ to $80\text{ m}$ output range, though standalone outdoor metric checkpoints still face synthetic-to-real mismatch, camera intrinsic shifts, long-range scale drift, and temporal jitter.
 - **Sources of metric scale:** Turning relative depth into meters requires an external scale signal from one of three sources: camera intrinsics (focal length), sparse LiDAR points, or multi-view geometry.
-- **Focal-length scaling and cross-camera failure:** Under focal-length-scaled conventions such as $\text{metric} = f \cdot \text{output} / 300$ (used in DA3-style scaling), focal length directly governs metric depth. Because KITTI has focal length $f \approx 721\text{ px}$ whereas nuScenes has $f \approx 1266\text{ px}$ (a $1.76\times$ difference), a model without focal-length input (such as DA-V2-Metric) suffers severe scale error when transferred across cameras: on nuScenes, raw AbsRel reaches $0.555$, while median-scaling on a half-split of LiDAR drops AbsRel to $0.185$. Fixes include intrinsics-aware models (such as DA3-Metric, UniDepth, or Metric3D v2) or fitting scale on a held-out LiDAR split.
+- **Focal-length scaling and cross-camera failure:** Under focal-length-scaled conventions such as $\text{metric} = f \cdot \text{output} / 300$ (used in DA3-style scaling), focal length directly governs metric depth. Because KITTI has focal length $f \approx 721\text{ px}$ whereas nuScenes has $f \approx 1266\text{ px}$ (a $1.76\times$ difference), a model without focal-length input (such as DA-V2-Metric) suffers severe scale error when transferred across cameras: on nuScenes, raw absolute relative error (AbsRel) reaches $0.555$, while median-scaling on a half-split of LiDAR drops AbsRel to $0.185$. Fixes include intrinsics-aware models (such as DA3-Metric, UniDepth, or Metric3D v2) or fitting scale on a held-out LiDAR split.
 - **Evaluation protocol and range-bin diagnostics:** Rigorous driving benchmarks evaluate on held-out LiDAR returns (such as KITTI with Garg crop or nuScenes), report both aligned and raw metric numbers, treat "metric" as a checkpoint-and-camera property, and report error per range bin. For example, on nuScenes, raw vs. LiDAR-aligned AbsRel degrades sharply with distance: $0.140$ raw / $0.030$ aligned at $0$ to $10\text{ m}$, $0.423$ raw / $0.294$ aligned at $35$ to $60\text{ m}$, and $0.412$ raw / $0.270$ aligned beyond $60\text{ m}$.
 - **Depth completion vs. monocular reasoning:** Conditioning on sparse LiDAR rings lowers AbsRel sharply (for example, $0.069$ with $32$ LiDAR rings and $0.099$ with $8$ rings), reflecting a LiDAR geometric side channel rather than improved pure monocular inference.
 - **Core depth error metrics:**
@@ -33,7 +33,7 @@ $$\text{AbsRel} = \frac{1}{N} \sum_{i=1}^{N} \frac{\lvert \hat{D}_i - D_i \rvert
 
 $$\delta_1 = \frac{1}{N} \sum_{i=1}^{N} \mathbb{I}\!\left(\max\!\left(\frac{\hat{D}_i}{D_i}, \frac{D_i}{\hat{D}_i}\right) < 1.25\right)$$
 
-  - **SILog and Boundary F1:** SILog measures scale-invariant logarithmic error across valid pixels, while Boundary F1 measures depth sharpness around object edges. Depth metrics serve as necessary diagnostics rather than the final autonomous driving objective.
+  - **Scale-invariant logarithmic error (SILog) and Boundary F1:** SILog measures scale-invariant logarithmic error across valid pixels, while Boundary F1 measures depth sharpness around object edges. Depth metrics serve as necessary diagnostics rather than the final autonomous driving objective.
 
 ### ELI5: Learning Scene Shape Without a Ruler
 
@@ -69,7 +69,7 @@ $$\text{AbsRel} = \frac{1}{2}\left(\frac{\lvert 9 - 10 \rvert}{10} + \frac{\lver
 
 - **Pseudo-label ratio:** $62\text{M} / 1.5\text{M} \approx 41.3\times$ more pseudo-labeled unlabelled images than labeled images.
 - **Focal-length shift (nuScenes vs. KITTI):** $f_{\text{nuScenes}} / f_{\text{KITTI}} = 1266 / 721 \approx 1.76$. Under $\text{metric} = f \cdot \text{output} / 300$, an identical network output maps to a metric depth $1.76\times$ larger on nuScenes than on KITTI. A model without focal-length conditioning cannot correct this factor internally, explaining the large raw AbsRel ($0.555 $) on nuScenes.
-- **BEV voxel impact of AbsRel:** At $D = 20\text{ m}$, a median-scaled AbsRel of $0.185$ equals an absolute radial error of $0.185 \times 20 = 3.70\text{ m}$. On a $0.4\text{ m}$ BEV voxel grid, that error spans $3.70 / 0.4 = 9.25$ voxels (over $9$ voxels of displacement), illustrating why monocular depth error remains substantial for downstream 3D grids.
+- **Bird's-eye view (BEV) voxel impact of AbsRel:** At $D = 20\text{ m}$, a median-scaled AbsRel of $0.185$ equals an absolute radial error of $0.185 \times 20 = 3.70\text{ m}$. On a $0.4\text{ m}$ BEV voxel grid, that error spans $3.70 / 0.4 = 9.25$ voxels (over $9$ voxels of displacement), illustrating why monocular depth error remains substantial for downstream 3D grids.
 
 ### 4. Temperature Sharpening in DINOv2
 

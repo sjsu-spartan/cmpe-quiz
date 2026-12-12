@@ -1,15 +1,15 @@
 # YOLOv4 as a Systems Recipe (CSPDarknet53, Mosaic, DropBlock, Bag-of-Freebies/Specials)
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
 YOLOv4 is best understood not as one isolated architectural invention, but as a systematically validated systems recipe combining a backbone, a neck, a detection head, training-time optimizations (Bag of Freebies), and low-overhead inference-time modules (Bag of Specials).
 
-- **Backbone (CSPDarknet53):** Cross-Stage Partial (CSP) connections split the base feature map into two branches so only part of the channels pass through the dense residual block while the rest bypass it and merge across the stage. This cuts computation (roughly $20\%$ fewer FLOPs) while increasing gradient-path diversity across channels.
-- **Neck (SPP + PANet):** Spatial Pyramid Pooling (SPP, using parallel $5 \times 5$, $9 \times 9$, and $13 \times 13$ max-pooling kernels) expands the effective receptive field without changing spatial size. Path Aggregation Network (PANet) adds a bottom-up path after FPN's top-down path, fusing fine low-level localization cues back up into coarse high-level semantic maps.
+- **Backbone (CSPDarknet53):** Cross-Stage Partial (CSP) connections split the base feature map into two branches so only part of the channels pass through the dense residual block while the rest bypass it and merge across the stage. This cuts computation (roughly $20\%$ fewer floating-point operations (FLOPs)) while increasing gradient-path diversity across channels.
+- **Neck (SPP + PANet):** Spatial Pyramid Pooling (SPP, using parallel $5 \times 5$, $9 \times 9$, and $13 \times 13$ max-pooling kernels) expands the effective receptive field without changing spatial size. Path Aggregation Network (PANet) adds a bottom-up path after Feature Pyramid Network (FPN)'s top-down path, fusing fine low-level localization cues back up into coarse high-level semantic maps.
 - **Head:** A YOLOv3-style anchor-based, multi-scale detection head operating at P3, P4, and P5.
-- **Bag of Freebies (BoF):** Training-time methods that improve accuracy with zero extra inference latency because they only alter training data, regularization, or losses. Examples include Mosaic augmentation (stitching four training images into one frame), CutMix, DropBlock regularization, CIoU bounding-box loss, and label smoothing.
+- **Bag of Freebies (BoF):** Training-time methods that improve accuracy with zero extra inference latency because they only alter training data, regularization, or losses. Examples include Mosaic augmentation (stitching four training images into one frame), CutMix, DropBlock regularization, complete IoU (CIoU) bounding-box loss, and label smoothing.
 - **Bag of Specials (BoS):** Architecture or post-processing plugins that add a small inference cost in exchange for a strong accuracy gain. Examples include the Mish activation function, SPP, PANet's bottom-up path, and DIoU-NMS.
 
 The Mish activation function is defined as:
@@ -20,12 +20,12 @@ $$
 
 ## Key Concepts
 
-- **Freebies vs. Specials trade-off axis:** BoF techniques are free at deployment because they vanish once training ends (augmentations, regularization, loss functions). BoS techniques remain active at inference time (activations, pooling modules, feature fusion paths, NMS rules) and are selected only when their accuracy gain outweighs their latency cost.
+- **Freebies vs. Specials trade-off axis:** BoF techniques are free at deployment because they vanish once training ends (augmentations, regularization, loss functions). BoS techniques remain active at inference time (activations, pooling modules, feature fusion paths, non-maximum suppression (NMS) rules) and are selected only when their accuracy gain outweighs their latency cost.
 - **CSPNet gradient diversity:** Routing every channel through every residual block duplicates gradient updates across layers. Splitting channels in CSPDarknet53 gives distinct gradient paths while lowering compute and memory traffic.
 - **DropBlock vs. standard Dropout and Cutout:** Standard Dropout zeroes scattered individual activations, which spatial convolutions easily reconstruct from neighboring pixels. DropBlock zeroes contiguous spatial blocks of feature maps, forcing the network to rely on broader spatial evidence. Unlike Cutout (which masks only the input image), DropBlock can be applied to feature maps at any depth.
 - **PANet bottom-up path:** Standard top-down FPN propagates strong semantics from deep coarse layers to shallow fine layers, but shallow localization cues still travel a long path to reach coarse heads. PANet adds a short bottom-up pathway so fine localization detail reaches every detection scale.
 - **Mosaic augmentation for small objects:** Combining four images into one composite frame exposes the detector to smaller apparent object scales and varied backgrounds within a single mini-batch image, improving small-object recall and BatchNorm statistics without larger batch sizes.
-- **IoU loss progression (IoU to GIoU to DIoU to CIoU):** Plain IoU loss gives zero gradient when two boxes do not overlap. GIoU adds an enclosing-box penalty so gradients exist at zero overlap. DIoU directly penalizes normalized center distance $\rho^2 / c^2$ for faster convergence. CIoU adds an aspect-ratio consistency penalty on top of overlap and center distance.
+- **Intersection over union (IoU) loss progression (IoU to generalized IoU (GIoU) to distance IoU (DIoU) to CIoU):** Plain IoU loss gives zero gradient when two boxes do not overlap. GIoU adds an enclosing-box penalty so gradients exist at zero overlap. DIoU directly penalizes normalized center distance $\rho^2 / c^2$ for faster convergence. CIoU adds an aspect-ratio consistency penalty on top of overlap and center distance.
 
 ### ELI5
 
@@ -40,7 +40,7 @@ Consider modifying a YOLOv4 pipeline with five changes: (1) adding Mosaic augmen
 - Changes (1), (2), and (3) are **Bag of Freebies**: none of them execute during forward inference, so deployment latency is unchanged ($+0\text{ ms} $).
 - Changes (4) and (5) are **Bag of Specials**: SPP executes three pooling branches on every inference frame, and DIoU-NMS computes box center distances and enclosing diagonals during post-processing, adding small inference overhead for better receptive-field coverage and crowded-scene recall.
 
-**Evaluating Mish vs. ReLU at $x = -1$ and $x = 0$:**
+**Evaluating Mish vs. Rectified linear unit (ReLU) at $x = -1$ and $x = 0$:**
 
 $$
 \text{Mish}(0) = 0 \cdot \tanh(\ln 2) = 0, \qquad \text{Mish}(-1) = -1 \cdot \tanh(\ln(1 + e^{-1})) \approx -0.303

@@ -1,10 +1,10 @@
 # YOLOv8 Architecture: Decoupled Head, Task-Aligned Learning, and Distribution Focal Loss
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-Starting with YOLOX (2021), modern YOLO detectors moved away from pre-defined anchor boxes. Earlier versions (v2 through v5) regress offsets $(t_x, t_y, t_w, t_h)$ relative to fixed anchor priors, requiring $k$-means clustering on training boxes and dataset-specific anchor hyperparameters (scales, aspect ratios, counts).
+Starting with YOLOX (2021), modern You Only Look Once (YOLO) detectors moved away from pre-defined anchor boxes. Earlier versions (v2 through v5) regress offsets $(t_x, t_y, t_w, t_h)$ relative to fixed anchor priors, requiring $k$-means clustering on training boxes and dataset-specific anchor hyperparameters (scales, aspect ratios, counts).
 
 **Anchor-free detection.** Each spatial cell on P3, P4, and P5 predicts box distances $(l, t, r, b)$ directly from its own cell center, with no pre-defined anchor shapes. This removes anchor clustering and anchor hyperparameter tuning while adapting smoothly to diverse object aspect ratios.
 
@@ -15,9 +15,9 @@ Starting with YOLOX (2021), modern YOLO detectors moved away from pre-defined an
 | Anchor hyperparameters | Scales, aspect ratios, and count $k$ | None |
 | Shape generalization | Fixed anchor priors at deployment | Adapts to unseen aspect ratios without re-clustering |
 
-**Backbone and neck (C2f).** YOLOv8 replaces YOLOv5's `C3` block (CSP Bottleneck with $3$ convolutions) with `C2f` (faster CSP Bottleneck with $2$ main convolutions), drawing on ELAN's richer gradient-flow idea. Instead of concatenating only two branches, `C2f` splits `cv1(x)` into two chunks and appends every intermediate Bottleneck output to a list before concatenating all of them into `cv2`. Inside each Bottleneck, the residual shortcut $x + F(x)$ is enabled only when `shortcut=True` and input channels equal output channels ($c_1 = c_2 $).
+**Backbone and neck (C2f).** YOLOv8 replaces YOLOv5's `C3` block (Cross-Stage Partial (CSP) Bottleneck with $3$ convolutions) with `C2f` (faster CSP Bottleneck with $2$ main convolutions), drawing on Efficient Layer Aggregation Network (ELAN)'s richer gradient-flow idea. Instead of concatenating only two branches, `C2f` splits `cv1(x)` into two chunks and appends every intermediate Bottleneck output to a list before concatenating all of them into `cv2`. Inside each Bottleneck, the residual shortcut $x + F(x)$ is enabled only when `shortcut=True` and input channels equal output channels ($c_1 = c_2 $).
 
-**Decoupled head without objectness.** Rather than a single shared head producing class logits, objectness, and box offsets together, YOLOv8 removes the separate objectness branch and splits the head into two independent branches: a classification branch (predicting $C$ class logits with BCE loss) and a regression branch (predicting $4 \times \text{reg\_max}$ DFL bin logits). Separating the branches avoids gradient conflict between translation-invariant semantics (classification) and boundary-sensitive geometry (regression).
+**Decoupled head without objectness.** Rather than a single shared head producing class logits, objectness, and box offsets together, YOLOv8 removes the separate objectness branch and splits the head into two independent branches: a classification branch (predicting $C$ class logits with binary cross-entropy (BCE) loss) and a regression branch (predicting $4 \times \text{reg\_max}$ DFL bin logits). Separating the branches avoids gradient conflict between translation-invariant semantics (classification) and boundary-sensitive geometry (regression).
 
 **Task-Aligned Learning (TAL).** Pure spatial proximity ignores whether a candidate cell actually predicts a good class score or a tight box. Adopted from TOOD, YOLOv8's `TaskAlignedAssigner` keeps candidate cells inside each ground-truth box and ranks them using an alignment score:
 
@@ -25,11 +25,11 @@ $$
 t = s^{\alpha} \cdot u^{\beta}
 $$
 
-where $s$ is the predicted classification score for the ground-truth class, $u$ is the CIoU between the predicted and ground-truth boxes, and default exponents are $\alpha = 0.5$ and $\beta = 6.0$. The top-$k$ cells by $t$ become positive samples, and their classification targets are re-normalized so the best-aligned cell receives the strongest supervision.
+where $s$ is the predicted classification score for the ground-truth class, $u$ is the complete IoU (CIoU) between the predicted and ground-truth boxes, and default exponents are $\alpha = 0.5$ and $\beta = 6.0$. The top-$k$ cells by $t$ become positive samples, and their classification targets are re-normalized so the best-aligned cell receives the strongest supervision.
 
 **Why Smooth L1 gave way to IoU-family losses.** Smooth L1 regresses $(x, y, w, h)$ with two core flaws: (1) it is **not scale-invariant** (a $5$-pixel error is a $33\%$ distortion on a $15$-pixel box vs. $1\%$ on a $500$-pixel box), and (2) **coordinate independence** (it treats the four coordinates as uncoupled scalars rather than one geometric box, so low per-coordinate loss can still yield poor overlap or aspect ratio).
 
-**IoU loss progression (GIoU, DIoU, CIoU).** Plain IoU loss fixes scale invariance and coordinate coupling, but has **zero gradient specifically when boxes do not overlap**. GIoU subtracts an enclosing-box penalty, giving gradients at zero overlap, yet converges slowly on horizontal/vertical alignment and reduces to plain IoU when one box strictly contains the other:
+**Intersection over union (IoU) loss progression (generalized IoU (GIoU), distance IoU (DIoU), CIoU).** Plain IoU loss fixes scale invariance and coordinate coupling, but has **zero gradient specifically when boxes do not overlap**. GIoU subtracts an enclosing-box penalty, giving gradients at zero overlap, yet converges slowly on horizontal/vertical alignment and reduces to plain IoU when one box strictly contains the other:
 
 $$
 \text{GIoU} = \text{IoU} - \frac{\lvert C \setminus (B \cup G) \rvert}{\lvert C \rvert}
@@ -80,7 +80,7 @@ $$
 
 ## Key Concepts
 
-- **Anchor-free grids vs. DETR object queries:** Both eliminate hand-designed anchor boxes, but anchor-free YOLO heads still operate densely on P3/P4/P5 spatial grids, whereas DETR uses a small set of learned abstract object queries decoded via cross-attention.
+- **Anchor-free grids vs. Detection transformer (DETR) object queries:** Both eliminate hand-designed anchor boxes, but anchor-free YOLO heads still operate densely on P3/P4/P5 spatial grids, whereas DETR uses a small set of learned abstract object queries decoded via cross-attention.
 - **Why $\beta = 6.0 \gg \alpha = 0.5$ in TAL:** Weighting CIoU much more steeply than classification score ensures that well-localized boxes dominate positive selection once a candidate cell predicts the right class reasonably well.
 - **Complementary roles of CIoU and DFL:** CIoU optimizes global box geometry (overlap, center distance, aspect ratio), while DFL shapes the discrete per-edge probability distributions so the regression head can represent boundary uncertainty and recover sub-bin precision via expectation.
 

@@ -1,19 +1,19 @@
 # DETR: Object Detection as Set Prediction
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Detection transformer (DETR) family and Real-Time Detection Transformer (RT-DETR), about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-DETR (Carion et al., 2020) reframes object detection as direct set prediction rather than proposal-then-classify (Faster R-CNN) or dense grid regression (YOLO). Because an image contains an unknown number $M$ of objects, DETR always predicts a fixed set of $N$ candidate slots (typically $N = 100 $) and uses Hungarian bipartite matching during training to establish a unique one-to-one pairing between predictions and ground-truth objects, removing hand-designed anchors and NMS post-processing.
+DETR (Carion et al., 2020) reframes object detection as direct set prediction rather than proposal-then-classify (Faster Regions with Convolutional Neural Networks (R-CNN)) or dense grid regression (YOLO). Because an image contains an unknown number $M$ of objects, DETR always predicts a fixed set of $N$ candidate slots (typically $N = 100 $) and uses Hungarian bipartite matching during training to establish a unique one-to-one pairing between predictions and ground-truth objects, removing hand-designed anchors and non-maximum suppression (NMS) post-processing.
 
 **End-to-end DETR pipeline:**
 
-1. **CNN backbone:** Extracts a compact spatial feature map (e.g., ResNet-50 output with $2{,}048$ channels at stride $32 $), followed by a $1 \times 1$ convolution reducing channels to $d = 256$.
+1. **Convolutional neural network (CNN) backbone:** Extracts a compact spatial feature map (e.g., ResNet-50 output with $2{,}048$ channels at stride $32 $), followed by a $1 \times 1$ convolution reducing channels to $d = 256$.
 2. **Flattening and 2D positional encoding:** The spatial map of shape $(d, H', W')$ is flattened into $H' W'$ image tokens, and 2D sinusoidal or learned positional encodings are added so the Transformer retains spatial layout.
 3. **Transformer encoder:** Multi-head self-attention across all $H' W'$ image tokens lets every spatial region exchange global scene context.
 4. **Learned object queries:** $N$ learned embeddings (typically $N = 100 $) act as abstract object slots, initialized independently of any fixed spatial grid cell.
 5. **Transformer decoder:** Object queries interact via decoder self-attention (preventing duplicate slots from targeting the same object) and cross-attend to the encoder memory ($Q$ from object queries; $K, V$ from encoder memory).
-6. **FFN prediction heads:** Applied independently to each of the $N$ refined query embeddings: a classification linear head outputting $C + 1$ logits ($C$ object classes plus one "no object" class $\varnothing $) and a box MLP outputting normalized $(c_x, c_y, w, h) \in [0, 1]^4$.
+6. **Feed-forward network (FFN) prediction heads:** Applied independently to each of the $N$ refined query embeddings: a classification linear head outputting $C + 1$ logits ($C$ object classes plus one "no object" class $\varnothing $) and a box multilayer perceptron (MLP) outputting normalized $(c_x, c_y, w, h) \in [0, 1]^4$.
 
 **Bipartite matching and Hungarian loss.** Given $N$ predictions and $M \le N$ ground-truth objects padded with $N - M$ $\varnothing$ entries, the Hungarian algorithm finds the optimal one-to-one permutation $\hat{\sigma} \in \mathfrak{S}_N$ minimizing total pairwise matching cost:
 
@@ -27,7 +27,7 @@ $$
 \mathcal{L}_{\text{Hungarian}}(y, \hat{y}) = \sum_{i=1}^{N} \left[ -\log \hat{p}_{\hat{\sigma}(i)}(c_i) + \mathbb{1}_{\{c_i \neq \varnothing\}} \, \mathcal{L}_{\text{box}}(b_i, \hat{b}_{\hat{\sigma}(i)}) \right]
 $$
 
-where the box loss combines L1 coordinate distance and Generalized IoU (with typical weights $\lambda_{\text{L1}} = 5$, $\lambda_{\text{giou}} = 2 $):
+where the box loss combines L1 coordinate distance and Generalized intersection over union (IoU) (with typical weights $\lambda_{\text{L1}} = 5$, $\lambda_{\text{giou}} = 2 $):
 
 $$
 \mathcal{L}_{\text{box}}(b, \hat{b}) = \lambda_{\text{L1}} \lVert b - \hat{b} \rVert_1 + \lambda_{\text{giou}} \left(1 - \text{GIoU}(b, \hat{b})\right)
@@ -37,7 +37,7 @@ Because every ground-truth object is assigned to exactly one query and the remai
 
 **Paradigm comparison:**
 
-- **Faster R-CNN (proposal-centric):** Proposes dense spatial candidates via RPN, pools RoI features, refines and classifies each proposal, and suppresses duplicates with NMS.
+- **Faster R-CNN (proposal-centric):** Proposes dense spatial candidates via Region Proposal Network (RPN), pools region of interest (RoI) features, refines and classifies each proposal, and suppresses duplicates with NMS.
 - **YOLO (grid-centric):** Predicts boxes densely across P3/P4/P5 grid cells and removes duplicates with NMS (until NMS-free dual-assignment designs).
 - **DETR (set-centric):** Predicts $N$ global object slots in parallel and enforces uniqueness through one-to-one bipartite matching.
 
@@ -45,7 +45,7 @@ Because every ground-truth object is assigned to exactly one query and the remai
 
 - **Why DETR needs no NMS:** One-to-one Hungarian matching combined with decoder self-attention trains the $N$ queries to coordinate and emit at most one detection per ground-truth object, training away the duplicate boxes that NMS removes in dense detectors.
 - **Role of the "no object" ($\varnothing $) class:** Because $N$ is fixed (e.g., $100 $) while most images contain far fewer objects, the extra $(C+1)$-th class gives unmatched queries an explicit negative target during training and lets them be discarded at inference.
-- **Why both L1 and GIoU appear in $\mathcal{L}_{\text{box}}$:** L1 loss measures raw coordinate discrepancy but varies with box scale, whereas scale-invariant GIoU aligns box overlap and shape; combining both stabilizes box regression across object sizes.
+- **Why both L1 and generalized IoU (GIoU) appear in $\mathcal{L}_{\text{box}}$:** L1 loss measures raw coordinate discrepancy but varies with box scale, whereas scale-invariant GIoU aligns box overlap and shape; combining both stabilizes box regression across object sizes.
 - **Known practical limitations of vanilla DETR:** Slow training convergence (roughly $300$ to $500$ epochs on COCO) from unstructured initial queries and unstable early matching, plus weak small-object localization caused by single-scale stride-$32$ features and quadratic encoder self-attention cost.
 
 ### Intuition: How Hungarian Matching Prevents Duplicates Without NMS

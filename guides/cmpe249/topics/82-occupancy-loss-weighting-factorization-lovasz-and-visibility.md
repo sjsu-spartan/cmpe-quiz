@@ -1,6 +1,6 @@
 # Occupancy Loss: Weighted Cross-Entropy, Factorization, Lovasz, and Visibility Masking
 
-> **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 2, light detection and ranging (LiDAR) Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -27,7 +27,7 @@ L = L_{\text{geo}}(1 - p_{\text{free}},\, o_v) + \lambda L_{\text{sem}}(p_{c \mi
 $$
 
   Here $1 - p_{\text{free}}$ is the predicted occupancy probability, $o_v$ is the binary occupancy target, $p_{c \mid \text{occ}}$ is the conditional class distribution normalized over occupied classes only, $q_v$ is the semantic target, and $\lambda$ balances the two terms. If a model is confident an obstacle exists but splits probability $50/50$ between car and truck, a coupled loss penalizes the uncertain class heavily and can bias the network toward predicting free space. Factorization rewards accurate obstacle geometry independently of semantic confusion.
-- **Lovasz-Softmax loss.** Cross-entropy scores every voxel independently, whereas occupancy evaluation measures contiguous set overlap via IoU. Because IoU is discrete and non-differentiable, the Lovasz extension provides a continuous, differentiable surrogate for $1 - \text{IoU}$ so gradient descent optimizes mIoU directly.
+- **Lovasz-Softmax loss.** Cross-entropy scores every voxel independently, whereas occupancy evaluation measures contiguous set overlap via intersection over union (IoU). Because IoU is discrete and non-differentiable, the Lovasz extension provides a continuous, differentiable surrogate for $1 - \text{IoU}$ so gradient descent optimizes mean intersection over union (mIoU) directly.
 - **Visibility masking.** Sets per-voxel loss weights according to sensor line of sight:
 
 $$

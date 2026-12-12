@@ -1,10 +1,10 @@
 # VLA Driving Models: EMMA, OmniDrive, ORION, MindVLA, and Alpamayo
 
-> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal LLM and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and vision-language-action (VLA) Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal large language model (LLM) and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-Part 14 introduced EMMA and MindVLA at the level of inputs, outputs, and EMMA's three reported limits. Part 16 gave the Vision, Language, Action, Feedback pipeline and the robot VLA lineage (RT-2, Open X-Embodiment, OpenVLA). Part 15 covered why LLM maturity changed driving, Part 86 the industry move to end-to-end stacks, Part 87 the four stack paradigms, and Part 94 the planning heads (regression, vocabulary, diffusion, RL). This topic adds what those parts leave out: the Lecture 26 slides that put EMMA, OmniDrive, Hydra-MDP, ORION, MindVLA, MindVLA-U1, and Alpamayo 2 Edge side by side, and the question each one answers differently, namely how the action is decoded.
+Part 14 introduced End-to-End Multimodal Model for Autonomous Driving (EMMA) and MindVLA at the level of inputs, outputs, and EMMA's three reported limits. Part 16 gave the Vision, Language, Action, Feedback pipeline and the robot VLA lineage (RT-2, Open X-Embodiment, OpenVLA). Part 15 covered why LLM maturity changed driving, Part 86 the industry move to end-to-end stacks, Part 87 the four stack paradigms, and Part 94 the planning heads (regression, vocabulary, diffusion, reinforcement learning (RL)). This topic adds what those parts leave out: the Lecture 26 slides that put EMMA, OmniDrive, Hydra Multi-target Distillation Policy (Hydra-MDP), ORION, MindVLA, MindVLA-U1, and Alpamayo 2 Edge side by side, and the question each one answers differently, namely how the action is decoded.
 
 The second thread is evidence. The deck separates a research paper, a company disclosure, and a shipped product, using Li Auto as the worked case. A conference talk or a preprint says what a design could do, not what runs in a car. The slides date into 2026, so every dated claim below is attributed to the deck. Latency budgets, simulators, and world models are in Part 102.
 
@@ -14,14 +14,14 @@ The second thread is evidence. The deck separates a research paper, a company di
   - Planning head: ego trajectory waypoints.
   - Perception head: 3D bounding boxes for objects.
   - Road graph head: lane graph elements (connectivity, drivable area).
-  - New relative to Part 14: the three named heads and the autoregressive token view. Part 14 already covers the limits (frame context, no LiDAR or radar, compute cost).
+  - New relative to Part 14: the three named heads and the autoregressive token view. Part 14 already covers the limits (frame context, no light detection and ranging (LiDAR) or radar, compute cost).
 - **OmniDrive (NVIDIA, 2024; deck p18).** Frames driving as a Drive LLM-Agent problem with four parts.
   - Perception grounding: video becomes symbolic scene tokens.
   - Reasoning with instructions: DriveGPT fuses navigation and scene.
   - Action generation: diffusion or transformer decoding of continuous trajectories.
   - Self-reflection: during training the model also predicts explanations (why it picked the action).
   - The slide notes the Q-Former comes from BLIP-2.
-- **Hydra-MDP (NVIDIA; deck p19, with p14).** The slide describes a Transfuser baseline with an image backbone, a LiDAR backbone, and perception heads for 3D detection and BEV segmentation. The trajectory decoder follows VADv2, and training uses multi-target Hydra distillation. The slide shows no language component. The vocabulary and scoring mechanism is in Part 94.
+- **Hydra-MDP (NVIDIA; deck p19, with p14).** The slide describes a Transfuser baseline with an image backbone, a LiDAR backbone, and perception heads for 3D detection and bird's-eye view (BEV) segmentation. The trajectory decoder follows VADv2, and training uses multi-target Hydra distillation. The slide shows no language component. The vocabulary and scoring mechanism is in Part 94.
 - **ORION (Xiaomi, ICCV 2025; deck p20).** Surround-view image features are projected to BEV with a lift-splat-like method. Lanes, agents, and map elements get vector encodings. A DETR-style query-based decoder predicts the ego trajectory and surrounding agent behavior. The title describes vision-language instructed action generation.
 - **MindVLA (Li Auto, GTC March 2025; deck p21).** Three listed ideas.
   - Gaussian encoding: features attach to 3D Gaussians instead of rasterized voxels or BEV.
@@ -38,7 +38,7 @@ The second thread is evidence. The deck separates a research paper, a company di
   - The long tail cannot be written rule by rule.
   - Fleets supply data at a scale no lab can.
   - No information is lost at hand-designed interfaces.
-  - The deck's modular stack (until about 2023) is perception, prediction, planning rules, control. The end-to-end stack is cameras into a VLM backbone plus action expert, out to a trajectory.
+  - The deck's modular stack (until about 2023) is perception, prediction, planning rules, control. The end-to-end stack is cameras into a vision-language model (VLM) backbone plus action expert, out to a trajectory.
 - **Shared recipe with robots (deck p26).**
   - VLM backbone plus a diffusion or flow action expert (driving: Alpamayo with a Cosmos-Reason backbone; robots: GR00T N1.x, pi0, SmolVLA).
   - Reasoning before acting (driving: chain-of-causation traces; robots: Gemini Robotics ER, pi0.5 subtasks).

@@ -56,4 +56,4 @@ If the ground-truth box is $[100, 60, 220, 180]$ in pixels, its center is $((100
 
 **Q5.** Does anchor-free detection remove the need to decide which cells are positives? Explain.
 
-> **Answer:** No. The deck says the model still needs a principled rule for choosing positives. Anchor-free changes the rule's inputs (center and distances instead of anchor IoU), not the need for one.
+> **Answer:** No. The deck says the model still needs a principled rule for choosing positives. Anchor-free changes the rule's inputs (center and distances instead of anchor intersection over union (IoU)), not the need for one.

@@ -1,6 +1,6 @@
 # Early End-to-End Driving (2018 to 2022)
 
-> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and UniAD, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and vision-language-action (VLA) Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and Unified Autonomous Driving (UniAD), about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -9,18 +9,18 @@ This topic covers the foundational 2018 to 2022 era of end-to-end autonomous dri
 ## Key Concepts
 
 - **ChauffeurNet (RSS 2019, Waymo):**
-  - **Input:** Rendered top-down perception (mid-level BEV inputs rather than raw camera pixels).
+  - **Input:** Rendered top-down perception (mid-level bird's-eye view (BEV) inputs rather than raw camera pixels).
   - **Planning head:** `AgentRNN` producing **waypoint heatmaps**.
   - **Loss:** Imitation loss plus explicit **collision**, **on-road**, and **geometry** auxiliary losses.
   - **Key finding:** **Perturbation synthesis is essential**; pure behavioral cloning fails even on 30M examples because expert demonstrations never show recovery from off-center drift or near-collisions.
 - **Learning by Cheating / LBC (CoRL 2019):**
   - **Input:** Front RGB camera (for the deployed student policy).
-  - **Planning head:** **Waypoint heatmaps -> PID** controller.
+  - **Planning head:** **Waypoint heatmaps -> proportional-integral-derivative (PID)** controller.
   - **Loss:** `L1` loss plus **distillation from a privileged GT-BEV teacher** that sees ground-truth layout and actors during training.
   - **Reported headline:** **NoCrash dense 85 vs 67** (strong closed-loop gain over direct image imitation).
 - **TransFuser (CVPR 2021 / TPAMI 2023):**
-  - **Input:** Multi-view **cameras + LiDAR BEV** fused via transformers.
-  - **Planning head:** **GRU predicting 4 waypoints -> PID** controller.
+  - **Input:** Multi-view **cameras + light detection and ranging (LiDAR) BEV** fused via transformers.
+  - **Planning head:** **Gated recurrent unit (GRU) predicting 4 waypoints -> PID** controller.
   - **Loss:** `L1` waypoint loss plus auxiliary **depth, semantic segmentation, and detection** losses.
   - **Reported headline:** **Longest6 Driving Score (DS) 47.3**.
 - **ST-P3 (ECCV 2022):**
@@ -30,7 +30,7 @@ This topic covers the foundational 2018 to 2022 era of end-to-end autonomous dri
   - **Reported headline:** **nuScenes collision rate 0.23% / 0.62% / 1.27%** (at 1 s / 2 s / 3 s horizons).
 - **Shared Architectural Pattern and Modern Legacy:**
   - **Pattern:** Monolithic networks with auxiliary supervision heads; the planner is a direct regressor, heatmap decoder, or sampled cost selector.
-  - **Legacy (2025 to 2026):** The **privileged teacher -> student** distillation paradigm pioneered by Learning by Cheating returns in modern 2025 to 2026 E2E systems including **Hydra-MDP**, **DriveZero**, and **OPTED**.
+  - **Legacy (2025 to 2026):** The **privileged teacher -> student** distillation paradigm pioneered by Learning by Cheating returns in modern 2025 to 2026 end-to-end (E2E) systems including **Hydra Multi-target Distillation Policy (Hydra-MDP)**, **DriveZero**, and **OPTED**.
 
 ### Common Pitfalls
 

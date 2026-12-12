@@ -1,10 +1,10 @@
 # Lift-Splat-Shoot Code Walkthrough: Frustum, Depth Distribution, and Voxel Pooling
 
-> **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera bird's-eye view (BEV) paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-Part 64 introduced depth bins and the lift to BEV, and Part 69 compared LSS, BEVDet, and BEVDepth at the idea level. This note follows the Lecture 20 code slides line by line and attaches concrete tensor shapes, point counts, and memory sizes to each step. For a camera image of $128 \times 352$ with a stride of 16, the feature map is $8 \times 22$. With 41 depth bins the frustum holds $7{,}216$ points per camera, and with six cameras and a batch of four the pooling step handles $173{,}184$ points. Those numbers explain why LSS needs a fast pooling routine and why the pooled BEV tensor is about the same size as the lifted tensor.
+Part 64 introduced depth bins and the lift to BEV, and Part 69 compared Lift-Splat-Shoot (LSS), BEVDet, and BEVDepth at the idea level. This note follows the Lecture 20 code slides line by line and attaches concrete tensor shapes, point counts, and memory sizes to each step. For a camera image of $128 \times 352$ with a stride of 16, the feature map is $8 \times 22$. With 41 depth bins the frustum holds $7{,}216$ points per camera, and with six cameras and a batch of four the pooling step handles $173{,}184$ points. Those numbers explain why LSS needs a fast pooling routine and why the pooled BEV tensor is about the same size as the lifted tensor.
 
 The deck also shows PanopticBEV (Freiburg), which produces dense panoptic maps in BEV from monocular frontal images with a dense transformer instead of an explicit frustum. It is covered briefly as a contrast to the LSS computation graph. Query-based alternatives to explicit lifting are in Parts 71 to 75. The deck calls the LSS pipeline an explicit computation graph: each stage is a named tensor operation with a known shape, which is what makes the arithmetic below possible.
 

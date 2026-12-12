@@ -37,15 +37,15 @@ YOLOv3 uses independent binary cross-entropy (BCE) per class rather than softmax
 - **Strides and scale assignment:** The three output strides from fine to coarse are $8$ (P3, small), $16$ (P4, medium), and $32$ (P5, large).
 - **Why scale-specific heads improve regression conditioning and recall:** Pairing small objects with stride $8$ (`P3`, $80 \times 80$ at $640 \times 640$, retaining fine spatial detail) and large objects with stride $32$ (`P5`, $20 \times 20$, providing broader context) keeps each head's regression offsets close to its own anchor scale. This avoids forcing a single head to predict extreme regression targets across tiny-to-huge boxes and improves recall across all object sizes.
 - **Anchor clustering across scales:** Each scale uses $k = 3$ anchors per location ($9$ total priors), selected via $k$-means clustering on the training set's ground-truth box shapes and partitioned from smallest to largest across P3, P4, and P5.
-- **Box decoding and gradient stability:** YOLOv3 decodes box widths and heights via $b_w = p_w e^{t_w}$ and $b_h = p_h e^{t_h}$. Because the exponential function is unbounded, large raw predictions $t_w$ or $t_h$ can produce exploding box sizes and unstable gradients, motivating bounded parameterizations in later YOLO designs.
-- **Comparing anchor counts across detector families:** YOLOv3's $10{,}647$ candidate boxes at $416 \times 416$ should not be conflated with Faster R-CNN's roughly $16{,}650$ RPN anchors at $800 \times 600$ (stride $16 $). They belong to different detector families (one-stage multi-scale grid vs. two-stage single-scale RPN) evaluated at different input sizes.
+- **Box decoding and gradient stability:** YOLOv3 decodes box widths and heights via $b_w = p_w e^{t_w}$ and $b_h = p_h e^{t_h}$. Because the exponential function is unbounded, large raw predictions $t_w$ or $t_h$ can produce exploding box sizes and unstable gradients, motivating bounded parameterizations in later You Only Look Once (YOLO) designs.
+- **Comparing anchor counts across detector families:** YOLOv3's $10{,}647$ candidate boxes at $416 \times 416$ should not be conflated with Faster Regions with Convolutional Neural Networks (R-CNN)'s roughly $16{,}650$ Region Proposal Network (RPN) anchors at $800 \times 600$ (stride $16 $). They belong to different detector families (one-stage multi-scale grid vs. two-stage single-scale RPN) evaluated at different input sizes.
 - **YOLOv1 square-root coordinate loss:** Earlier YOLOv1 used $\sqrt{w}$ and $\sqrt{h}$ rather than raw $(w, h)$ in its squared-error coordinate loss to address relative scale sensitivity. A $5$-pixel error on a $15$-pixel box is a $33\%$ distortion, whereas the same $5$-pixel error on a $500$-pixel box is only $1\%$. Since $\frac{d}{dw}\sqrt{w} = \frac{1}{2\sqrt{w}}$, gradients are magnified for small $w$ relative to large $w$. The mechanism is relative scale weighting, not coordinate normalization or non-negativity enforcement.
 
 ### Intuition: Why Stride Matters for Small-Object Detection
 
 Scanning a crowd from far away resembles a stride-$32$ ($13 \times 13 $) grid: the overall scene layout is clear, but distant pedestrians collapse into tiny dots within a single cell. Moving closer to inspect fine regions resembles a stride-$8$ ($52 \times 52 $) grid, where each cell covers $8 \times 8$ pixels so a $16$-pixel pedestrian spans $2 \times 2$ cells. Multi-scale prediction pairs each object size with an appropriate spatial stride so both small distant targets and large nearby vehicles receive accurate localization features.
 
-**Architecture sketch:** Darknet-53 (a $53$-layer residual CNN backbone optimized for detection) feeds a top-down feature-pyramid neck that merges deep semantic maps with shallower high-detail maps. Three independent $1 \times 1$ convolutional detection heads produce $255$-channel output tensors at strides $32$ (P5), $16$ (P4), and $8$ (P3).
+**Architecture sketch:** Darknet-53 (a $53$-layer residual convolutional neural network (CNN) backbone optimized for detection) feeds a top-down feature-pyramid neck that merges deep semantic maps with shallower high-detail maps. Three independent $1 \times 1$ convolutional detection heads produce $255$-channel output tensors at strides $32$ (P5), $16$ (P4), and $8$ (P3).
 
 ### ELI5
 
@@ -75,7 +75,7 @@ $$
 52 \times 52 \times 3 \times 85 = 2{,}704 \times 255 = 689{,}520 \text{ values}
 $$
 
-The fine P3 branch alone generates nearly $700{,}000$ raw scalars before confidence thresholding and NMS, illustrating the compute cost of fine-scale detection.
+The fine P3 branch alone generates nearly $700{,}000$ raw scalars before confidence thresholding and non-maximum suppression (NMS), illustrating the compute cost of fine-scale detection.
 
 ## Practice Questions
 

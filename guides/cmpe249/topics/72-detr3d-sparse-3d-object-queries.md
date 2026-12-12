@@ -1,10 +1,10 @@
 # DETR3D: Sparse 3D Object Queries
 
-> **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera bird's-eye view (BEV) paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-Camera-only 3D object detection architectures fall into three primary families: depth-lifted BEV grids (such as BEVDet and BEVDepth), dense BEV query transformers (such as BEVFormer), and sparse object-centric query detectors (such as DETR3D, PETR, StreamPETR, and Sparse4D). DETR3D carries the end-to-end set-prediction paradigm of 2D DETR directly into 3D multi-camera space.
+Camera-only 3D object detection architectures fall into three primary families: depth-lifted BEV grids (such as BEVDet and BEVDepth), dense BEV query transformers (such as BEVFormer), and sparse object-centric query detectors (such as DETR3D, Position Embedding Transformation (PETR), StreamPETR, and Sparse4D). DETR3D carries the end-to-end set-prediction paradigm of 2D detection transformer (DETR) directly into 3D multi-camera space.
 
 Rather than lifting every image pixel into a dense 3D frustum or maintaining tens of thousands of dense BEV grid queries, DETR3D maintains a fixed sparse set of learnable 3D object queries (commonly $N = 900 $). Each query predicts a 3D reference point in the ego frame, projects that point into all camera views using known calibration matrices, samples 2D multi-scale image features at the projected pixels, and iteratively refines its 3D bounding box through a Transformer decoder. Combined with one-to-one Hungarian matching during training, this design removes dense BEV grids, 3D anchor boxes, and Non-Maximum Suppression (NMS).
 
