@@ -1,6 +1,6 @@
 # CNN Backbones: ResNet (Residual Learning and the Bottleneck Block)
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -10,11 +10,11 @@ $$
 y = F(x) + x
 $$
 
-followed by a ReLU activation. During backpropagation, the identity shortcut provides an unimpeded additive path for gradients to flow backward across dozens or hundreds of layers, preventing vanishing gradients and making deep backbones reliably trainable.
+followed by a rectified linear unit (ReLU) activation. During backpropagation, the identity shortcut provides an unimpeded additive path for gradients to flow backward across dozens or hundreds of layers, preventing vanishing gradients and making deep backbones reliably trainable.
 
-When ResNet serves as an object detection backbone, its final global average pooling and fully connected classification layers are truncated. Detection requires spatial location cues across multiple object scales rather than a single image-level class vector. Intermediate stages, commonly denoted $C_3$, $C_4$, and $C_5$ (at spatial strides $8$, $16$, and $32 $), are extracted as multi-scale feature maps and passed into a detection neck such as an FPN.
+When ResNet serves as an object detection backbone, its final global average pooling and fully connected classification layers are truncated. Detection requires spatial location cues across multiple object scales rather than a single image-level class vector. Intermediate stages, commonly denoted $C_3$, $C_4$, and $C_5$ (at spatial strides $8$, $16$, and $32 $), are extracted as multi-scale feature maps and passed into a detection neck such as an Feature Pyramid Network (FPN).
 
-To keep deep variants such as ResNet-50, ResNet-101, and ResNet-152 computationally tractable, ResNet replaces pairs of full-width $3 \times 3$ convolutions with a three-layer bottleneck block: a $1 \times 1$ convolution that reduces channels from $C$ to $C/4$, a $3 \times 3$ spatial convolution operating at width $C/4$, and a second $1 \times 1$ convolution that expands channels back from $C/4$ to $C$. Surrounding the expensive $3 \times 3$ spatial filter with lightweight $1 \times 1$ projections lowers both parameter count and FLOPs dramatically while preserving channel capacity at the residual interface.
+To keep deep variants such as ResNet-50, ResNet-101, and ResNet-152 computationally tractable, ResNet replaces pairs of full-width $3 \times 3$ convolutions with a three-layer bottleneck block: a $1 \times 1$ convolution that reduces channels from $C$ to $C/4$, a $3 \times 3$ spatial convolution operating at width $C/4$, and a second $1 \times 1$ convolution that expands channels back from $C/4$ to $C$. Surrounding the expensive $3 \times 3$ spatial filter with lightweight $1 \times 1$ projections lowers both parameter count and floating-point operations (FLOPs) dramatically while preserving channel capacity at the residual interface.
 
 Even with residual learning and bottlenecks, detection backbones face an inherent tension between semantic depth and spatial resolution. Deeper stages like $C_5$ undergo heavy downsampling and encode rich semantic identity, but lose fine spatial detail needed to localize small or distant road objects. Earlier stages like $C_3$ preserve fine spatial grids at the cost of weaker semantics. Balancing semantic depth against spatial resolution is therefore a central design constraint in detection backbones.
 
@@ -74,7 +74,7 @@ A distant pedestrian measuring $16 \times 32\text{ px}$ in the input image spans
 
 **Q3.** Trace the channel flow through a ResNet bottleneck block starting at width $C$ and explain why it reduces compute.
 
-> **Answer:** The block maps $C \to C/4$ via a $1 \times 1$ convolution, processes spatially at $C/4 \to C/4$ via a $3 \times 3$ convolution, expands $C/4 \to C$ via a second $1 \times 1$ convolution, and computes $\text{ReLU}(F(x) + x)$. Running the costly $3 \times 3$ spatial filter on $C/4$ channels instead of $C$ reduces its parameters and MACs by $16\times$.
+> **Answer:** The block maps $C \to C/4$ via a $1 \times 1$ convolution, processes spatially at $C/4 \to C/4$ via a $3 \times 3$ convolution, expands $C/4 \to C$ via a second $1 \times 1$ convolution, and computes $\text{ReLU}(F(x) + x)$. Running the costly $3 \times 3$ spatial filter on $C/4$ channels instead of $C$ reduces its parameters and multiply-accumulate operations (MACs) by $16\times$.
 
 **Q4.** Why is relying exclusively on the deepest ResNet stage ($C_5 $) problematic for automotive object detection?
 

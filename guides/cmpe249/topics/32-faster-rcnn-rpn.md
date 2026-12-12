@@ -4,7 +4,7 @@
 
 ## Overview
 
-Faster R-CNN (Ren et al., NeurIPS 2015 / TPAMI 2016) removes Fast R-CNN's final external bottleneck (Selective Search on CPU) by introducing a learned, fully convolutional **Region Proposal Network (RPN)** that shares feature maps directly with the Fast R-CNN detection head. This completes the end-to-end two-stage pipeline: $\text{Image} \to \text{Shared CNN Backbone} \to \text{RPN (learned proposals)} \to \text{RoI Pooling (fixed-size features)} \to \text{R-CNN Head (multi-class classification + box refinement)}$. Because both proposal generation and detection run on GPU over one shared convolutional map, Faster R-CNN achieves near-real-time GPU inference (roughly $20\text{ ms}$ to $50\text{ ms}$ per image depending on backbone and hardware, versus $\approx 45\text{ s}$ for R-CNN).
+Faster Regions with Convolutional Neural Networks (R-CNN) (Ren et al., NeurIPS 2015 / TPAMI 2016) removes Fast R-CNN's final external bottleneck (Selective Search on CPU) by introducing a learned, fully convolutional **Region Proposal Network (RPN)** that shares feature maps directly with the Fast R-CNN detection head. This completes the end-to-end two-stage pipeline: $\text{Image} \to \text{Shared CNN Backbone} \to \text{RPN (learned proposals)} \to \text{RoI Pooling (fixed-size features)} \to \text{R-CNN Head (multi-class classification + box refinement)}$. Because both proposal generation and detection run on graphics processing unit (GPU) over one shared convolutional map, Faster R-CNN achieves near-real-time GPU inference (roughly $20\text{ ms}$ to $50\text{ ms}$ per image depending on backbone and hardware, versus $\approx 45\text{ s}$ for R-CNN).
 
 **RPN architecture:** A small $3 \times 3$ sliding convolutional layer runs densely across the shared backbone feature map (stride $16$ in standard ResNet/VGG configurations), followed by two sibling $1 \times 1$ convolutional branches predicting across $k$ reference **anchor boxes** at every spatial location:
 - **Objectness classification branch ($2k$ scores):** Binary foreground (object) versus background probabilities for each of the $k$ anchors.
@@ -16,9 +16,9 @@ $$
 w_a = s \sqrt{1/r}, \qquad h_a = s \sqrt{r}
 $$
 
-On an image of size $W \times H$ with backbone stride $S$, the feature map has spatial size $W_{\text{feat}} = \lfloor W / S \rfloor$ by $H_{\text{feat}} = \lfloor H / S \rfloor$, yielding $N_{\text{anchors}} = W_{\text{feat}} \times H_{\text{feat}} \times k$ total anchors. After scoring and regressing all anchors, Non-Maximum Suppression (NMS) filters the top candidates (typically $\approx 2{,}000$ during training and $300$ at test time) to feed RoI Pooling.
+On an image of size $W \times H$ with backbone stride $S$, the feature map has spatial size $W_{\text{feat}} = \lfloor W / S \rfloor$ by $H_{\text{feat}} = \lfloor H / S \rfloor$, yielding $N_{\text{anchors}} = W_{\text{feat}} \times H_{\text{feat}} \times k$ total anchors. After scoring and regressing all anchors, Non-Maximum Suppression (NMS) filters the top candidates (typically $\approx 2{,}000$ during training and $300$ at test time) to feed region of interest (RoI) Pooling.
 
-**Anchor labeling and balanced mini-batch sampling:** During RPN training, every anchor is assigned one of three roles based on IoU with ground-truth boxes. Under the canonical Faster R-CNN rule:
+**Anchor labeling and balanced mini-batch sampling:** During RPN training, every anchor is assigned one of three roles based on intersection over union (IoU) with ground-truth boxes. Under the canonical Faster R-CNN rule:
 - **Positive (foreground):** $\text{IoU} \ge 0.7$ with any ground-truth box, **or** the single anchor achieving highest IoU for a ground-truth box (guaranteeing every object gets at least one positive anchor even if its best IoU falls below $0.7 $).
 - **Negative (background):** $\text{IoU} < 0.3$ with all ground-truth boxes.
 - **Neutral (ignored):** $\text{IoU} \in [0.3, 0.7)$, excluded from the loss so ambiguous partial overlaps do not inject conflicting gradients.

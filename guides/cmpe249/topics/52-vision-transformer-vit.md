@@ -1,6 +1,6 @@
 # Vision Transformer (ViT)
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: DETR family and RT-DETR, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Detection transformer (DETR) family and Real-Time Detection Transformer (RT-DETR), about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -14,7 +14,7 @@ $$
 
 Each patch is linearly projected into a $D$-dimensional embedding space (e.g., $D = 768 $). In PyTorch, this patch extraction plus linear projection is implemented in one step via `nn.Conv2d(in_channels=3, out_channels=D, kernel_size=P, stride=P)`. A learnable `[CLS]` token is prepended to the $N$ patch embeddings, yielding $N + 1 = 197$ tokens. A learnable position embedding of shape $(N + 1) \times D$ is then added element-wise to inject spatial order.
 
-**Transformer encoder.** The $197$ tokens pass through $L$ stacked pre-norm Transformer encoder blocks, each applying Multi-Head Self-Attention (MSA) and an MLP with LayerNorm before each sublayer and residual connections after each sublayer:
+**Transformer encoder.** The $197$ tokens pass through $L$ stacked pre-norm Transformer encoder blocks, each applying Multi-Head Self-Attention (MSA) and an multilayer perceptron (MLP) with LayerNorm before each sublayer and residual connections after each sublayer:
 
 $$
 \mathbf{z}'_\ell = \text{MSA}(\text{LN}(\mathbf{z}_{\ell-1})) + \mathbf{z}_{\ell-1}, \qquad \mathbf{z}_\ell = \text{MLP}(\text{LN}(\mathbf{z}'_\ell)) + \mathbf{z}'_\ell
@@ -22,13 +22,13 @@ $$
 
 **Classification head.** After the final encoder layer, the `[CLS]` token embedding at index $0$ (`x[:, 0]`) is extracted and passed through a LayerNorm and linear/MLP head to predict class logits.
 
-**Inductive bias and data scaling.** Because ViT discards convolutional inductive biases (spatial locality and translation equivariance), it underperforms comparable CNNs when trained from scratch on moderate datasets like ImageNet-1k alone. Pretraining on large-scale datasets (ImageNet-21k, JFT-300M) or via self-supervised frameworks such as DINOv2 allows ViT to learn strong, transferable visual features that outperform CNNs at scale.
+**Inductive bias and data scaling.** Because ViT discards convolutional inductive biases (spatial locality and translation equivariance), it underperforms comparable convolutional neural networks (CNNs) when trained from scratch on moderate datasets like ImageNet-1k alone. Pretraining on large-scale datasets (ImageNet-21k, JFT-300M) or via self-supervised frameworks such as DINOv2 allows ViT to learn strong, transferable visual features that outperform CNNs at scale.
 
 ## Key Concepts
 
 - **Token count and scaling:** For $224 \times 224$ input with $P = 16$, ViT processes $N = 196$ patches plus $1$ `[CLS]` token ($197$ total tokens). Doubling patch size $P$ reduces sequence length $N$ by $4\times$ (cutting quadratic self-attention cost by $16\times $) while quadrupling raw patch size $P^2 C$.
 - **Why position embeddings are mandatory:** Self-attention computes pairwise dot products purely from token content and is permutation-invariant. Without position embeddings, permuting all image patches leaves the set of attention outputs unchanged, erasing spatial structure.
-- **Equivalence of strided `Conv2d` to patch projection:** A `Conv2d` with `kernel_size = stride = P` slides non-overlapping $P \times P$ windows across the image and applies the same learned linear weights to each patch, matching manual patch flattening followed by `nn.Linear` in a single fused GPU kernel.
+- **Equivalence of strided `Conv2d` to patch projection:** A `Conv2d` with `kernel_size = stride = P` slides non-overlapping $P \times P$ windows across the image and applies the same learned linear weights to each patch, matching manual patch flattening followed by `nn.Linear` in a single fused graphics processing unit (GPU) kernel.
 - **Role of the `[CLS]` token:** Prepended at index $0$ (following BERT), the `[CLS]` token carries no fixed image patch of its own and aggregates a global image representation across layers via self-attention.
 
 ### ELI5

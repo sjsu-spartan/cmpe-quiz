@@ -4,7 +4,7 @@
 
 ## Overview
 
-Average Precision (AP) is the area under the interpolated precision-recall (PR) curve at a fixed IoU threshold (commonly $0.50 $). To compute AP for a single class: sort all detections of that class in descending order of confidence score; mark each detection as TP or FP using greedy one-to-one IoU matching; compute cumulative precision and recall after each detection; plot the resulting $(r, p)$ points; and integrate under the monotone precision envelope.
+Average Precision (AP) is the area under the interpolated precision-recall (PR) curve at a fixed intersection over union (IoU) threshold (commonly $0.50 $). To compute AP for a single class: sort all detections of that class in descending order of confidence score; mark each detection as true positive (TP) or false positive (FP) using greedy one-to-one IoU matching; compute cumulative precision and recall after each detection; plot the resulting $(r, p)$ points; and integrate under the monotone precision envelope.
 
 **Monotone precision envelope.** At each recall level $r$, replace raw precision $p(r)$ with the maximum precision achieved at any recall $r' \ge r$. This removes zig-zag drops in the raw PR curve and stabilizes area integration:
 

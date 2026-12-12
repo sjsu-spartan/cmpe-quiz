@@ -4,7 +4,7 @@
 
 ## Overview
 
-In KITTI, each sensor uses its own native 3D coordinate convention. Because camera and LiDAR axes point in different physical directions and the sensors sit at different mounting poses on the vehicle, a 3D LiDAR point cannot be treated as a camera coordinate directly; it must pass through a strict chain of rigid-body, rectification, and projection matrices.
+In KITTI, each sensor uses its own native 3D coordinate convention. Because camera and light detection and ranging (LiDAR) axes point in different physical directions and the sensors sit at different mounting poses on the vehicle, a 3D LiDAR point cannot be treated as a camera coordinate directly; it must pass through a strict chain of rigid-body, rectification, and projection matrices.
 
 | Sensor | $X$ axis | $Y$ axis | $Z$ axis |
 | :--- | :--- | :--- | :--- |

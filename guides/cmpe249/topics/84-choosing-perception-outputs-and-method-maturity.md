@@ -1,6 +1,6 @@
 # Choosing a Perception Output: Detection, Segmentation, Panoptic, Occupancy, and Method Maturity
 
-> **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: Panoptic segmentation and PQ, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 2, light detection and ranging (LiDAR) Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: Panoptic segmentation and PQ, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -25,7 +25,7 @@ No single output is universally optimal. Modern driving stacks combine complemen
 | 3D Occupancy | Dense voxel semantics and free space | Planning, occlusion reasoning, unknown obstacles | mIoU, Geo-IoU, RayIoU | Very active in camera and fusion research |
 | Tracking and Forecasting | Objects or occupancy over time | Motion prediction and trajectory planning | AMOTA, minADE, FDE, occupancy forecasting | Increasingly central |
 
-- **Panoptic Quality (PQ).** Standard panoptic segmentation quality factors into segmentation quality ($\text{SQ}$, mean IoU across matched segments) and recognition quality ($\text{RQ}$, an $F_1$-style matching score):
+- **Panoptic Quality (PQ).** Standard panoptic segmentation quality factors into segmentation quality ($\text{SQ}$, mean intersection over union (IoU) across matched segments) and recognition quality ($\text{RQ}$, an $F_1$-style matching score):
 
 $$
 \text{PQ} = \text{SQ} \times \text{RQ}
@@ -33,8 +33,8 @@ $$
 
 - **What "less used" means in practice.** When a perception method is described as "less used", it usually means it is no longer the primary final interface for planning, not that its underlying idea is obsolete. Method families fall into three practical tiers:
   - *Mostly historical:* Hand-designed multi-view proposals (such as MV3D), front-view-only scene completion pipelines, and standalone hand-crafted ground segmentation as a primary network.
-  - *Still used as baselines:* PointPillars, SECOND, RangeNet++, SqueezeSeg-style range-image models, and PointNet-style modules remain valuable for teaching, ablation controls, and resource-constrained embedded systems.
-  - *Modern and active:* Center-based BEV detection (CenterPoint-style), sparse-convolution LiDAR encoders, camera-LiDAR BEV fusion, semantic occupancy, temporal occupancy, and planning-aware end-to-end representations (such as unified lane-to-planning stacks).
+  - *Still used as baselines:* PointPillars, Sparsely Embedded Convolutional Detection (SECOND), RangeNet++, SqueezeSeg-style range-image models, and PointNet-style modules remain valuable for teaching, ablation controls, and resource-constrained embedded systems.
+  - *Modern and active:* Center-based bird's-eye view (BEV) detection (CenterPoint-style), sparse-convolution LiDAR encoders, camera-LiDAR BEV fusion, semantic occupancy, temporal occupancy, and planning-aware end-to-end representations (such as unified lane-to-planning stacks).
 - **Planning-interface rule of thumb.** If a perception output cannot express free space, sensor occlusion, or arbitrary obstacle shapes, it is less likely to serve as the final planning representation. Methods lose centrality not because they are old, but when their output format no longer matches what the planner requires.
 - **Method maturity versus research momentum.**
 
@@ -53,7 +53,7 @@ $$
 - **Treating older baselines as obsolete.** PointPillars and SECOND are no longer frontier research topics, yet their speed, simplicity, and stability make them standard embedded baselines and ablation controls.
 - **Assuming occupancy replaces 3D detection completely.** Dense occupancy excels at irregular hazards, overhangs, and free space, but planners still require actor-level box states and velocities to track and forecast individual road users.
 - **Using a 2D BEV map for overhanging obstacles.** Collapsing height onto a 2D ground plane merges overhead structures (such as low tree branches or bridge clearances) with the drivable road underneath; a volumetric representation with an explicit height axis is required.
-- **Evaluating an output with a mismatched metric.** Applying box-based mAP to a dense occupancy grid or semantic mIoU to multi-object tracking fails because each metric matches a specific representation structure.
+- **Evaluating an output with a mismatched metric.** Applying box-based mean average precision (mAP) to a dense occupancy grid or semantic mean intersection over union (mIoU) to multi-object tracking fails because each metric matches a specific representation structure.
 
 ### ELI5
 
@@ -73,7 +73,7 @@ $$
 - *Low-power embedded LiDAR controller:* Needs a fast, high-maturity, well-understood baseline $\rightarrow$ **PointPillars**.
 - *Tree branch overhanging the lane at truck height:* A flat 2D BEV map collapses height and conflates the branch with the road $\rightarrow$ **volumetric occupancy with a height axis**.
 
-**3. Matching metrics to perception tasks.** In a multi-task stack, evaluate the camera occupancy head with voxel mIoU and RayIoU, the CenterPoint-style detector with mAP and NDS, and the multi-object tracker with AMOTA (plus minADE/FDE for trajectory forecasting). Applying mAP directly to the occupancy grid is invalid because occupancy grids do not output bounding boxes to match.
+**3. Matching metrics to perception tasks.** In a multi-task stack, evaluate the camera occupancy head with voxel mIoU and RayIoU, the CenterPoint-style detector with mAP and nuScenes Detection Score (NDS), and the multi-object tracker with AMOTA (plus minADE/FDE for trajectory forecasting). Applying mAP directly to the occupancy grid is invalid because occupancy grids do not output bounding boxes to match.
 
 ## Practice Questions
 

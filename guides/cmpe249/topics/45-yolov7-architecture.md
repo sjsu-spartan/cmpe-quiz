@@ -1,10 +1,10 @@
 # YOLOv7 Architecture: ELAN Backbone and Trainable Bag-of-Freebies
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-YOLOv7 (Wang, Bochkovskiy, and Liao, CVPR 2023) is a real-time one-stage detector built on the ELAN design. Its main claims, as the lecture deck gives them, are an efficient backbone that controls gradient paths, and a training recipe (the trainable bag-of-freebies) that improves accuracy during training without adding inference cost. The deck places YOLOv7 in the 2022 deployment entries of the family timeline and contrasts it with YOLOv8, which keeps the ELAN idea and changes the head.
+YOLOv7 (Wang, Bochkovskiy, and Liao, CVPR 2023) is a real-time one-stage detector built on the Efficient Layer Aggregation Network (ELAN) design. Its main claims, as the lecture deck gives them, are an efficient backbone that controls gradient paths, and a training recipe (the trainable bag-of-freebies) that improves accuracy during training without adding inference cost. The deck places YOLOv7 in the 2022 deployment entries of the family timeline and contrasts it with YOLOv8, which keeps the ELAN idea and changes the head.
 
 The architecture keeps the standard stages: a backbone, a feature aggregation neck, and a detection head at three scales. The distinctive part is the ELAN block in the backbone and neck, which splits and recombines features so that gradient paths stay short and varied.
 
@@ -16,7 +16,7 @@ The architecture keeps the standard stages: a backbone, a feature aggregation ne
 - **Gradient path design.** The deck emphasizes that a deeper network needs its gradient paths managed, not just more layers. This is the same concern as the degradation problem in Part 44.
 - **Trainable bag-of-freebies.** Training-time improvements that add no inference cost. The deck names this as a defining feature of the 2022 deployment entries.
 - **Heads and scales.** YOLOv7 predicts at three scales (P3, P4, P5), following the YOLOv3 to YOLOv5 pattern of dense heads on a feature pyramid.
-- **Relation to YOLOv8.** The deck notes that YOLOv8's backbone follows the ELAN concept, with C3 blocks replaced by C2f. YOLOv8 also changes the head to decoupled and anchor-free.
+- **Relation to YOLOv8.** The deck notes that YOLOv8's backbone follows the ELAN concept, with C3 blocks replaced by cross-stage partial bottleneck with two convolutions (C2f). YOLOv8 also changes the head to decoupled and anchor-free.
 
 ### ELI5
 
@@ -31,7 +31,7 @@ YOLOv7 predicts on P3, P4, and P5 like YOLOv3 to YOLOv5. For a $640 \times 640$ 
 - P3: $80 \times 80 \times 3 = 19{,}200$ predictions.
 - P4: $40 \times 40 \times 3 = 4{,}800$ predictions.
 - P5: $20 \times 20 \times 3 = 1{,}200$ predictions.
-- Total: $25{,}200$ predictions before NMS.
+- Total: $25{,}200$ predictions before non-maximum suppression (NMS).
 
 This is the same count as YOLOv3 for the same input and anchor setup. The change in YOLOv7 is in the backbone and training recipe, not in the number of candidate predictions.
 

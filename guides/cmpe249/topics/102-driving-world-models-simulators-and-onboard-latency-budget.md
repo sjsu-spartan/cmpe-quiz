@@ -1,6 +1,6 @@
 # Driving World Models, Simulators, and the Onboard Latency Budget
 
-> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal LLM and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and vision-language-action (VLA) Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal large language model (LLM) and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -43,7 +43,7 @@ $$
 - **Tesla public principles (deck p31).** The slide focuses on the data and optimization loop and does not infer a V15 block diagram.
   - Loop: collect informative cases, build supervision, train, evaluate, target the next failures.
   - Data and evaluation: mine fleet clips that expose failure modes, combine observations across time for richer supervision, use regression suites, simulation, and hardware-aware testing.
-  - Policy improvement: Tesla publicly reports an upgraded RL training stage. Its update also discusses encoder and inference improvements.
+  - Policy improvement: Tesla publicly reports an upgraded reinforcement learning (RL) training stage. Its update also discusses encoder and inference improvements.
   - Exact V15 losses and the full action decoder remain unspecified. This topic says nothing about Tesla internals beyond these slide statements.
 - **V15 Reality View (deck p32).** A short case in generative visualization. A conditional generator can synthesize a coherent virtual camera view. The deck asks students to compare temporal consistency, geometry, and display latency with driving behavior after learning the principles.
 - **Closing statement (deck p31).** Data coverage, action learning, and deployment engineering improve the same driving loop.
@@ -78,7 +78,7 @@ Baseline total:
 Option A: cut diffusion steps from 4 to 2.
 
 - New action term: $2 \times 3 = 6$ ms, saving $12 - 6 = 6$ ms.
-- New total: $70 - 6 = 64$ ms, about $1000 / 64 \approx 15.6$ FPS.
+- New total: $70 - 6 = 64$ ms, about $1000 / 64 \approx 15.6$ frames per second (FPS).
 - Saving as a fraction of the baseline: $6 / 70 \approx 8.6\%$.
 
 Option B: halve the reasoning time.

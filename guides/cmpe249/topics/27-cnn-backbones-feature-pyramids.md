@@ -1,6 +1,6 @@
 # CNN Backbones: Feature Pyramids (FPN, PANet, BiFPN)
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -10,7 +10,7 @@ Feature Pyramid Networks (FPN, Lin et al., CVPR 2017) resolve this mismatch with
 
 Path Aggregation Network (PANet, Liu et al., CVPR 2018) observes that in standard FPN, fine localization cues from low-level layers still have to traverse dozens of backbone layers to reach the coarsest pyramid outputs. PANet keeps FPN's top-down semantic path and appends a second **bottom-up augmentation pathway** that short-circuits low-level spatial features upward via strided convolutions and elementwise merging. Complementing FPN's downward semantic flow, **PANet sends localization evidence upward**, improving large-object box accuracy as well. The FPN + PANet neck became the standard feature-aggregation design in real-time detectors such as YOLOv4 and YOLOv5.
 
-BiFPN (Bidirectional Feature Pyramid Network, Tan et al., CVPR 2020, introduced in EfficientDet) extends PANet in two key ways. First, rather than executing a single top-down pass and a single bottom-up pass, BiFPN treats one bidirectional (top-down plus bottom-up) block as a modular feature-network layer and repeats it multiple times for deeper cross-scale fusion (while pruning single-input nodes and adding same-level skip edges). Second, BiFPN introduces **learnable weighted fusion**, assigning non-negative learned scalar weights to each incoming feature branch so the network adaptively emphasizes whichever scales or directions contribute most at each fusion node instead of summing all inputs with equal weight.
+Bidirectional Feature Pyramid Network (BiFPN) (Bidirectional Feature Pyramid Network, Tan et al., CVPR 2020, introduced in EfficientDet) extends PANet in two key ways. First, rather than executing a single top-down pass and a single bottom-up pass, BiFPN treats one bidirectional (top-down plus bottom-up) block as a modular feature-network layer and repeats it multiple times for deeper cross-scale fusion (while pruning single-input nodes and adding same-level skip edges). Second, BiFPN introduces **learnable weighted fusion**, assigning non-negative learned scalar weights to each incoming feature branch so the network adaptively emphasizes whichever scales or directions contribute most at each fusion node instead of summing all inputs with equal weight.
 
 ## Key Concepts
 
@@ -59,7 +59,7 @@ The node automatically allocates $60\%$ weight to the top-down semantic input an
 
 > **Answer:** FPN propagates semantically strong features from deep, low-resolution layers downward into shallower, high-resolution layers. It implements this using $2\times$ spatial upsampling from deeper levels combined with lateral $1 \times 1$ convolutions that match channel counts before merging with earlier backbone maps.
 
-**Q3.** How does PANet extend FPN, what information flows along its added path, and which YOLO versions adopt it?
+**Q3.** How does PANet extend FPN, what information flows along its added path, and which You Only Look Once (YOLO) versions adopt it?
 
 > **Answer:** PANet keeps FPN's top-down semantic path and appends a bottom-up augmentation path that downsamples and merges lower-level features back upward. This short-circuits fine localization evidence from high-resolution shallow maps up to deep pyramid levels. Both YOLOv4 and YOLOv5 implement a PANet neck.
 
@@ -69,6 +69,6 @@ The node automatically allocates $60\%$ weight to the top-down semantic input an
 
 **Q5.** Why does BiFPN normalize its learned weights with $w_i / (\epsilon + \sum_j w_j)$ (with $w_i \ge 0 $) instead of leaving weights unconstrained or using standard softmax?
 
-> **Answer:** Constraining $w_i \ge 0$ via ReLU and dividing by the sum keeps normalized weights bounded in $[0, 1]$ for training stability, while avoiding the extra GPU latency of exponential softmax computations.
+> **Answer:** Constraining $w_i \ge 0$ via rectified linear unit (ReLU) and dividing by the sum keeps normalized weights bounded in $[0, 1]$ for training stability, while avoiding the extra graphics processing unit (GPU) latency of exponential softmax computations.
 
 ---

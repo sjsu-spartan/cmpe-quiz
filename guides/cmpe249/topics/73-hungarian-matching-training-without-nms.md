@@ -1,10 +1,10 @@
 # Hungarian Matching: Training Without NMS
 
-> **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera BEV paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 5, Multi-Camera 3D Perception and 3D Occupancy Networks: **15% of the exam** (post-midterm), the instructor's figure. Topic: Multi-camera bird's-eye view (BEV) paradigms, about **7.5% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-Query-based 3D object detectors such as DETR3D, PETR, and PETRv2 output an unordered set of $N$ predicted boxes rather than a spatial grid of anchor or heatmap predictions. Computing a supervised training loss requires deciding which predicted box corresponds to each ground-truth object in the scene.
+Query-based 3D object detectors such as DETR3D, Position Embedding Transformation (PETR), and PETRv2 output an unordered set of $N$ predicted boxes rather than a spatial grid of anchor or heatmap predictions. Computing a supervised training loss requires deciding which predicted box corresponds to each ground-truth object in the scene.
 
 Bipartite **Hungarian matching** solves this set-to-set assignment problem by finding the optimal one-to-one pairing between predictions and ground-truth objects that minimizes a combined classification and 3D geometry cost. Because every ground-truth object is assigned to exactly one query and every leftover query is trained as a "no-object" background class, the loss penalizes duplicate predictions directly during training and removes the need for Non-Maximum Suppression (NMS) at inference.
 
@@ -22,7 +22,7 @@ $$C(\hat{y}_i, y_j) = \lambda_{\text{cls}} \mathrm{CE}(p_i, c_j) + \lambda_{L_1}
 
   - **Classification term ($\mathrm{CE} $):** Favors queries predicting high probability for the true class $c_j$.
   - **$L_1$ box distance ($\lVert \hat{b}_i - b_j \rVert_1 $):** Favors predictions whose box parameters are numerically close to ground truth.
-  - **3D IoU cost ($1 - \mathrm{IoU}_{\text{3D}} $):** Favors predictions with high 3D volumetric overlap, providing scale-invariant geometric feedback.
+  - **3D intersection over union (IoU) cost ($1 - \mathrm{IoU}_{\text{3D}} $):** Favors predictions with high 3D volumetric overlap, providing scale-invariant geometric feedback.
   - The geometric matching box typically uses $(x, y, z, w, h, l, \sin\theta, \cos\theta)$; velocity $(v_x, v_y)$ is included in the full 3D regression loss computed after matching.
 - **Why one-to-one matching eliminates NMS.** If two queries sit on the same vehicle, strict one-to-one matching assigns only the lower-cost query as a positive match. The second query is forced to predict "no-object" during training. Over training iterations, query self-attention learns to coordinate across slots so only one query fires per object, removing the need for heuristic NMS post-processing.
 - **Dense heatmap assignment versus query-based and hybrid detectors.**

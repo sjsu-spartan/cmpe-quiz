@@ -18,18 +18,18 @@ $$s_{\text{bev}} = H_{\text{bev}} \cdot W_{\text{bev}}$$
 
 $$s_c = N_c \cdot H_c \cdot W_c$$
 
-- **Encoder self-attention.** Inside the Transformer encoder (analogous to ViT or Swin Transformer stages), $Q$, $K$, and $V$ all originate from the same input tensor (multi-camera image features). Self-attention fuses visual information across cameras and strengthens feature representations before view transformation. The encoder block is typically stacked $N$ times.
+- **Encoder self-attention.** Inside the Transformer encoder (analogous to Vision Transformer (ViT) or Swin Transformer stages), $Q$, $K$, and $V$ all originate from the same input tensor (multi-camera image features). Self-attention fuses visual information across cameras and strengthens feature representations before view transformation. The encoder block is typically stacked $N$ times.
 - **Decoder cross-attention ($Q$, $K$, and $V$ assignment).** Unlike self-attention, cross-attention draws $Q$ from one modality/coordinate frame and $K, V$ from another:
   - **Queries ($Q $):** Processed BEV features plus BEV positional encodings.
   - **Keys ($K $):** Encoded camera features plus camera feature positional encodings.
   - **Values ($V $):** Encoded camera features (without adding positional encodings).
   - All $s_{\text{bev}}$ BEV queries are processed in parallel across the layer. Including camera positional encodings in $K$ while keeping $V$ pure lets each BEV cell match camera tokens by spatial location and appearance while copying clean visual content into the BEV representation.
 - **Decoder block architecture.** Each Transformer decoder layer contains three submodules in sequence: a **self-attention** module (allowing BEV queries to exchange spatial context with one another), a **cross-attention** module (transforming encoded camera features into the BEV frame), and a **feed-forward network (FFN)**. Stacking $M$ decoder layers outputs the final dense BEV feature map.
-- **BEV queries versus DETR object queries.** Both DETR and BEV Transformers use learned queries decoded in parallel at every decoder layer, but each query represents something different:
+- **BEV queries versus detection transformer (DETR) object queries.** Both DETR and BEV Transformers use learned queries decoded in parallel at every decoder layer, but each query represents something different:
   - In **DETR**, each learned query is an **object slot**; the decoder outputs $N$ object embeddings passed to a shared FFN that emits bounding-box predictions or a "no-object" class, requiring set-based matching during training.
   - In a **BEV Transformer**, each learned query is a **metric ground-plane grid cell**; the decoder outputs a dense spatial BEV feature map that downstream heads (3D detection, BEV segmentation, or occupancy) read.
 - **Necessity of BEV positional encodings.** Standard attention is permutation-equivariant with respect to token order. Without distinct BEV positional encodings tying each query to its $(x, y)$ ground coordinate, two grid cells with identical initial features would compute identical attention weights and produce identical outputs.
-- **Dense cross-attention memory bottleneck.** Full global cross-attention between $s_{\text{bev}}$ BEV queries and $s_c$ camera tokens forms an $s_{\text{bev}} \times s_c$ attention score matrix per head per layer. For realistic BEV grids (such as $200 \times 200 $) and multi-camera feature maps, this dense query cost quickly exhausts GPU memory, motivating sparse and deformable cross-attention methods that sample only a small set of projected image locations per query.
+- **Dense cross-attention memory bottleneck.** Full global cross-attention between $s_{\text{bev}}$ BEV queries and $s_c$ camera tokens forms an $s_{\text{bev}} \times s_c$ attention score matrix per head per layer. For realistic BEV grids (such as $200 \times 200 $) and multi-camera feature maps, this dense query cost quickly exhausts graphics processing unit (GPU) memory, motivating sparse and deformable cross-attention methods that sample only a small set of projected image locations per query.
 
 ### ELI5
 

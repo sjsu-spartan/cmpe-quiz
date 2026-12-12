@@ -59,7 +59,7 @@ Following the Tesla AI Day 2022 rollout:
 
 ### Example 2: Coarse-to-Fine Grid Indexing Benefit (Conceptual)
 
-Suppose a 2D BEV intersection covers $80\text{ m} \times 80\text{ m}$ and is quantized into coarse Level 1 bins (say $10 \times 10 = 100$ coarse cells of $8\text{ m} \times 8\text{ m} $) and fine Level 2 sub-bins (say $16 \times 16 = 256$ fine offsets of $0.5\text{ m}$ inside each coarse cell; dimensions are illustrative).
+Suppose a 2D bird's-eye view (BEV) intersection covers $80\text{ m} \times 80\text{ m}$ and is quantized into coarse Level 1 bins (say $10 \times 10 = 100$ coarse cells of $8\text{ m} \times 8\text{ m} $) and fine Level 2 sub-bins (say $16 \times 16 = 256$ fine offsets of $0.5\text{ m}$ inside each coarse cell; dimensions are illustrative).
 
 - A single flat lookup table at $0.5\text{ m}$ resolution would require $160 \times 160 = 25{,}600$ classes per step.
 - Factoring prediction into Level 1 (`100` indices) + Level 2 (`256` indices) requires only $100 + 256 = 356$ classification logits per node while reaching the same $0.5\text{ m}$ spatial precision.

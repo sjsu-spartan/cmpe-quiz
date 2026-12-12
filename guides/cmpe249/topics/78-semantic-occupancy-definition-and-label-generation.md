@@ -6,7 +6,7 @@
 
 In 3D driving perception, bounding boxes describe discrete actors, whereas semantic occupancy describes the entire scene: free space, continuous surfaces, and irregular geometry. Rather than detecting only predefined object categories, 3D semantic occupancy assigns a geometric and semantic state to every voxel in a 3D volume around the vehicle.
 
-Crucially, dense 3D occupancy ground truth is not measured directly by sensors. LiDAR sweeps return sparse surface points with wide gaps between laser beams. Training labels must therefore be constructed through multi-sweep aggregation, semantic painting, surface reconstruction, and visibility reasoning. Because supervised models cannot exceed the fidelity of their targets, every design choice in label generation directly bounds downstream occupancy accuracy.
+Crucially, dense 3D occupancy ground truth is not measured directly by sensors. Light detection and ranging (LiDAR) sweeps return sparse surface points with wide gaps between laser beams. Training labels must therefore be constructed through multi-sweep aggregation, semantic painting, surface reconstruction, and visibility reasoning. Because supervised models cannot exceed the fidelity of their targets, every design choice in label generation directly bounds downstream occupancy accuracy.
 
 ## Key Concepts
 
@@ -18,7 +18,7 @@ $$Y: \mathbb{Z}^3 \to \{\text{free},\, c_1, \dots, c_C,\, \text{unknown}\}$$
 - **Stuff vs. things:** Semantic classes divide into *stuff* (amorphous background surfaces such as road, sidewalk, terrain, vegetation, and buildings) and *things* (countable objects such as cars, trucks, pedestrians, bicycles, cones, and barriers).
 - **Free vs. unknown visibility semantics:** The distinction between `free` and `unknown` is a visibility statement rather than an ordinary semantic class. `free` means a sensor ray verified the voxel as empty; `unknown` means the voxel was never observed (for example, occluded behind a truck or wall).
 - **Multi-view task formulation and benchmarks:** Given $N$ multi-view camera images $I_1, \dots, I_N$, an occupancy network predicts a 4D tensor $V \in \mathbb{R}^{X \times Y \times Z \times C}$ holding a probability distribution over $C$ classes (including `free` or `unknown`) at each voxel. Dense grids support planning, neural rendering, forecasting, and multi-task transfer, and are evaluated on standard benchmarks such as Occ3D and OpenOccupancy.
-- **Why occupancy complements boxes and BEV:** Bounding boxes cannot represent irregular obstacles such as debris, construction zones, or articulated buses. BEV maps collapse the height dimension $Z$, making overhanging branches, bridges, and multi-level structures hard to model.
+- **Why occupancy complements boxes and bird's-eye view (BEV):** Bounding boxes cannot represent irregular obstacles such as debris, construction zones, or articulated buses. BEV maps collapse the height dimension $Z$, making overhanging branches, bridges, and multi-level structures hard to model.
 - **General five-stage label pipeline:**
   1. **LiDAR sweeps:** Collect sparse 3D surface returns across time.
   2. **Ego alignment:** Transform sweeps into a single reference frame to densify static geometry.

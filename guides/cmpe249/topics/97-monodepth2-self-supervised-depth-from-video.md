@@ -4,14 +4,14 @@
 
 ## Overview
 
-Training a monocular depth network normally needs per-pixel depth labels, which come from LiDAR or stereo rigs and are expensive to collect. Monodepth2 removes the labels by turning depth estimation into view synthesis. A depth network predicts the depth of the current (target) frame, a pose network predicts how the camera moved to a neighbouring (source) frame, and the source image is warped into the target view. If depth and pose are right, the warped image matches the real target image, so the photometric difference is the training signal. This topic covers the Lecture 20 deck: the four equations (warping, photometric error, minimum over sources with auto-mask, edge-aware smoothness), the timeline slide that places Monodepth2 between supervised models and foundation models, and the scale limitation.
+Training a monocular depth network normally needs per-pixel depth labels, which come from light detection and ranging (LiDAR) or stereo rigs and are expensive to collect. Monodepth2 removes the labels by turning depth estimation into view synthesis. A depth network predicts the depth of the current (target) frame, a pose network predicts how the camera moved to a neighbouring (source) frame, and the source image is warped into the target view. If depth and pose are right, the warped image matches the real target image, so the photometric difference is the training signal. This topic covers the Lecture 20 deck: the four equations (warping, photometric error, minimum over sources with auto-mask, edge-aware smoothness), the timeline slide that places Monodepth2 between supervised models and foundation models, and the scale limitation.
 
-The method needs no labels but it also has no metric ruler. Scaling the whole scene and the camera translation by the same factor produces the same images, so the learned depth is correct only up to one global factor, as the deck states. Camera geometry for the warp is the pinhole model from Part 42 (KITTI calibration). The later zero-shot relative and metric models (DPT, Depth Anything) are covered in Parts 65 and 66, including the scale-shift-invariant loss, and are not repeated here.
+The method needs no labels but it also has no metric ruler. Scaling the whole scene and the camera translation by the same factor produces the same images, so the learned depth is correct only up to one global factor, as the deck states. Camera geometry for the warp is the pinhole model from Part 42 (KITTI calibration). The later zero-shot relative and metric models (Dense Prediction Transformer (DPT), Depth Anything) are covered in Parts 65 and 66, including the scale-shift-invariant loss, and are not repeated here.
 
 ## Key Concepts
 
 - **Timeline** (deck, Lecture 20 "Monocular depth: timeline and self-supervision"):
-  - Supervised regression: Eigen et al. (2014) reach AbsRel 0.203 on KITTI, AdaBins (2021) reach 0.058, trained with direct supervision such as LiDAR.
+  - Supervised regression: Eigen et al. (2014) reach absolute relative error (AbsRel) 0.203 on KITTI, AdaBins (2021) reach 0.058, trained with direct supervision such as LiDAR.
   - Self-supervised from video: SfMLearner (2017) and Monodepth2 (2019). The deck reports Monodepth2 at AbsRel 0.115 without depth ground truth during training.
   - Zero-shot relative: MiDaS, DPT, Depth Anything (Part 65, Part 66).
   - Zero-shot metric and multi-view: ZoeDepth, Metric3D, Depth Pro.
@@ -33,7 +33,7 @@ $$
 pe(I_a, I_b) = \frac{\alpha}{2}\bigl(1 - \text{SSIM}(I_a, I_b)\bigr) + (1 - \alpha)\,\lVert I_a - I_b \rVert_1, \qquad \alpha = 0.85
 $$
 
-  - The deck says the total error "heavily favors SSIM". With $\alpha = 0.85$ the weights are $0.425$ on $1 - \text{SSIM}$ and $0.15$ on L1.
+  - The deck says the total error "heavily favors structural similarity index (SSIM)". With $\alpha = 0.85$ the weights are $0.425$ on $1 - \text{SSIM}$ and $0.15$ on L1.
 - **Minimum over sources.** Instead of averaging the error from the previous and next frames, take the smaller one:
 
 $$
@@ -114,7 +114,7 @@ Background, not on the slides: to compare with ground truth, scale the predictio
 - AbsRel before: $(0.6 + 0.571 + 0.6 + 0.583 + 0.6)/5 = 0.591$.
 - AbsRel after: $(0 + 1/14 + 0 + 1/24 + 0)/5 = (0.0714 + 0.0417)/5 = 0.0226$.
 
-The shape is nearly right and only the ruler was wrong. Median scaling uses ground truth at test time, so it is an evaluation convention and not a deployable metric depth method. In deployment, scale must come from a known camera height, wheel odometry, IMU, or sparse LiDAR (compare Part 66).
+The shape is nearly right and only the ruler was wrong. Median scaling uses ground truth at test time, so it is an evaluation convention and not a deployable metric depth method. In deployment, scale must come from a known camera height, wheel odometry, inertial measurement unit (IMU), or sparse LiDAR (compare Part 66).
 
 ## Practice Questions
 

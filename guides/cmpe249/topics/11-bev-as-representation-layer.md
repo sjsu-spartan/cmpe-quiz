@@ -11,7 +11,7 @@ Because no single method optimizes all five requirements simultaneously, BEV arc
 - **IPM / Homography:** Projects camera pixels onto the ground plane using fixed projective geometry. It is fast and interpretable, but relies on a flat-ground assumption that breaks down on slopes, bumps, or elevated obstacles.
 - **Depth-based lift:** Predicts per-pixel depth distributions to lift camera features into 3D frustums and pool them into BEV. It enables camera-only 3D reasoning, but suffers from depth uncertainty that smears distant objects radially.
 - **Transformer BEV queries:** Uses learned spatial queries and cross-attention to pull features from multi-camera images into BEV cells. It captures long-range global context, at the cost of expensive attention computation.
-- **LiDAR-camera fusion:** Projects both LiDAR points and camera features into a common BEV space. It combines accurate 3D geometry with rich semantics, but incurs sensor calibration and time-synchronization latency overhead.
+- **LiDAR-camera fusion:** Projects both light detection and ranging (LiDAR) points and camera features into a common BEV space. It combines accurate 3D geometry with rich semantics, but incurs sensor calibration and time-synchronization latency overhead.
 - **Occupancy and voxel grids:** Models 3D space explicitly as occupied, free, or unknown cells. It uniquely prioritizes free-space and occlusion modeling, at the cost of heavy 3D memory usage and dense supervision requirements.
 
 Choosing among these options depends on the operating domain. For instance, a warehouse robot driving on a known flat floor aligns well with IPM/Homography because the flat-ground assumption actually holds, leaving fast, interpretable execution as the decisive factor.

@@ -6,12 +6,12 @@
 
 Evaluating a 3D semantic occupancy network requires multiple metrics because each metric probes a different property of the predicted 3D grid.
 
-- **Voxel mIoU** compares predicted and ground-truth volumes voxel by voxel across semantic classes.
+- **Voxel mean intersection over union (mIoU)** compares predicted and ground-truth volumes voxel by voxel across semantic classes.
 - **Geo-IoU** ignores semantic labels and scores binary occupied versus free geometry.
-- **RayIoU** casts simulated LiDAR rays from the ego vehicle and scores the class and depth of the first surface each ray hits.
-- **Tail-IoU** macro-averages IoU over rare, thin, or small classes so safety-critical obstacles are not masked by large background classes.
+- **RayIoU** casts simulated light detection and ranging (LiDAR) rays from the ego vehicle and scores the class and depth of the first surface each ray hits.
+- **Tail-IoU** macro-averages intersection over union (IoU) over rare, thin, or small classes so safety-critical obstacles are not masked by large background classes.
 
-No single score captures full volumetric quality, surface collision accuracy, and rare-object recall at once. In addition, occupancy benchmarks depend on how ground-truth visibility masks mark observable versus occluded voxels, whereas object-level detectors are evaluated with box metrics such as mAP and NDS.
+No single score captures full volumetric quality, surface collision accuracy, and rare-object recall at once. In addition, occupancy benchmarks depend on how ground-truth visibility masks mark observable versus occluded voxels, whereas object-level detectors are evaluated with box metrics such as mean average precision (mAP) and nuScenes Detection Score (NDS).
 
 ## Key Concepts
 

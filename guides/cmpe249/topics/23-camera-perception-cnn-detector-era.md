@@ -4,9 +4,9 @@
 
 ## Overview
 
-By 2016, real-time object detection and semantic segmentation had matured enough to deploy inside autonomous vehicle (AV) perception stacks. During this CNN detector era, camera perception bifurcated into two primary architectural families: two-stage detectors and one-stage detectors, alongside dense pixel-wise segmentation models.
+By 2016, real-time object detection and semantic segmentation had matured enough to deploy inside autonomous vehicle (AV) perception stacks. During this convolutional neural network (CNN) detector era, camera perception bifurcated into two primary architectural families: two-stage detectors and one-stage detectors, alongside dense pixel-wise segmentation models.
 
-Two-stage detectors, exemplified by the R-CNN lineage (R-CNN, Fast R-CNN, Faster R-CNN), prioritize high localization and classification accuracy by first generating candidate region proposals and then classifying and refining each region. They became standard choices for safety-critical road classes such as vehicles, pedestrians, and traffic signs. One-stage detectors, including YOLO, SSD, and RetinaNet, eliminate the separate region-proposal stage and predict class probabilities and bounding boxes directly from dense feature maps. Because real-time latency is their primary design objective, one-stage detectors fit embedded automotive compute budgets more naturally than heavier two-stage pipelines.
+Two-stage detectors, exemplified by the Regions with Convolutional Neural Networks (R-CNN) lineage (R-CNN, Fast R-CNN, Faster R-CNN), prioritize high localization and classification accuracy by first generating candidate region proposals and then classifying and refining each region. They became standard choices for safety-critical road classes such as vehicles, pedestrians, and traffic signs. One-stage detectors, including You Only Look Once (YOLO), Single Shot MultiBox Detector (SSD), and RetinaNet, eliminate the separate region-proposal stage and predict class probabilities and bounding boxes directly from dense feature maps. Because real-time latency is their primary design objective, one-stage detectors fit embedded automotive compute budgets more naturally than heavier two-stage pipelines.
 
 Despite steady accuracy gains, both families share a structural limitation: 2D CNN detectors operate in, and output predictions within, the 2D image plane. Image-plane boxes lack direct metric depth, physical dimensions, and road-plane coordinates needed by downstream planning. In addition, when a vehicle mounts multiple cameras, running an independent 2D detector per camera and fusing boxes afterward is brittle because there is no shared 3D coordinate frame to reconcile occlusions, perspective distortion, or overlapping detections across camera seams.
 
@@ -54,7 +54,7 @@ Both vehicles produce identical $50\text{ px}$ 2D bounding-box heights despite d
 
 > **Answer:** Two-stage detectors (such as R-CNN, Fast R-CNN, and Faster R-CNN) generate candidate region proposals first and then classify and refine each proposal, prioritizing high accuracy on vehicles, pedestrians, and traffic signs. One-stage detectors (such as YOLO, SSD, and RetinaNet) predict classes and boxes directly on dense feature maps without a proposal stage, prioritizing real-time latency for embedded automotive compute.
 
-**Q3.** Even if a 2D CNN detector achieves near-perfect mAP on vehicles and pedestrians, why is it still insufficient for autonomous driving decisions?
+**Q3.** Even if a 2D CNN detector achieves near-perfect mean average precision (mAP) on vehicles and pedestrians, why is it still insufficient for autonomous driving decisions?
 
 > **Answer:** Accurate 2D perception is necessary but not sufficient because driving decisions require metric 3D spatial understanding (true distances and physical extents), temporal consistency across frames (stable object identity and velocity), and interaction reasoning (predicting how agents respond to one another). None of these are provided by single-frame 2D bounding boxes alone.
 

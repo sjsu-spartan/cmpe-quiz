@@ -4,11 +4,11 @@
 
 ## Overview
 
-R-CNN (Girshick et al., CVPR 2014) demonstrated that deep convolutional features dramatically outperform hand-crafted descriptors (such as HOG) for object detection. Its pipeline executes in four strictly sequential stages:
+Regions with Convolutional Neural Networks (R-CNN) (Girshick et al., CVPR 2014) demonstrated that deep convolutional features dramatically outperform hand-crafted descriptors (such as HOG) for object detection. Its pipeline executes in four strictly sequential stages:
 
 1. **Input Image and Region Proposal.** Selective Search runs on the raw image on CPU (roughly $1.5$ to $2\text{ s}$ per frame) and outputs approximately $2{,}000$ class-agnostic region-of-interest (RoI) bounding boxes ranked by objectness likelihood.
-2. **Warp and CNN Feature Extraction.** Because each proposal has arbitrary aspect ratio and size while an AlexNet-style CNN requires a fixed spatial input ($227 \times 227 $), every proposal is cropped, warped to $227 \times 227$, and passed independently through the CNN backbone. Each pass produces a $4{,}096$-dimensional feature vector from the final fully connected hidden layer. At roughly $0.02\text{ s}$ per GPU pass across $2{,}000$ proposals, this stage accounts for roughly $40\text{ s}$ and dominates total runtime.
-3. **Per-Class SVM Classification.** An independent binary linear SVM is trained for each object category on the cached $4{,}096$-dimensional CNN features. At inference time, each region's feature vector is scored across all $K$ class SVMs to assign category scores (followed by per-class Non-Maximum Suppression).
+2. **Warp and convolutional neural network (CNN) Feature Extraction.** Because each proposal has arbitrary aspect ratio and size while an AlexNet-style CNN requires a fixed spatial input ($227 \times 227 $), every proposal is cropped, warped to $227 \times 227$, and passed independently through the CNN backbone. Each pass produces a $4{,}096$-dimensional feature vector from the final fully connected hidden layer. At roughly $0.02\text{ s}$ per graphics processing unit (GPU) pass across $2{,}000$ proposals, this stage accounts for roughly $40\text{ s}$ and dominates total runtime.
+3. **Per-Class support vector machine (SVM) Classification.** An independent binary linear SVM is trained for each object category on the cached $4{,}096$-dimensional CNN features. At inference time, each region's feature vector is scored across all $K$ class SVMs to assign category scores (followed by per-class Non-Maximum Suppression).
 4. **Bounding-Box Regression.** A linear ridge regressor takes the same cached CNN features and predicts four continuous coordinate refinements $(\Delta x, \Delta y, \Delta w, \Delta h)$ that adjust the proposed box's location and size $(x_0, y_0, w, h)$. Unlike classification, which outputs a discrete category label, regression outputs continuous numerical coordinates.
 
 **Why R-CNN cannot train end-to-end:** CNN features are extracted once and cached to disk as frozen vectors before the SVMs and linear regressors are fit in separate offline steps ("ad hoc objectives"). Selective Search is also non-differentiable. Consequently, gradients from classification and bounding-box regression never backpropagate into the CNN backbone during those stages.
@@ -36,7 +36,7 @@ Because many of those $2{,}000$ boxes overlap heavily on the same car or pedestr
 
 ## Worked Examples
 
-**Runtime breakdown on an $800 \times 600$ image with $2{,}000$ proposals.** Assume Selective Search takes $1.5\text{ s}$ on CPU, each warped CNN forward pass takes $0.02\text{ s}$ ($20\text{ ms} $), and post-processing (SVM scoring, box regression, and NMS) takes $0.5\text{ s}$ total:
+**Runtime breakdown on an $800 \times 600$ image with $2{,}000$ proposals.** Assume Selective Search takes $1.5\text{ s}$ on CPU, each warped CNN forward pass takes $0.02\text{ s}$ ($20\text{ ms} $), and post-processing (SVM scoring, box regression, and non-maximum suppression (NMS)) takes $0.5\text{ s}$ total:
 
 $$
 T_{\text{CNN}} = 2{,}000 \times 0.02\text{ s} = 40.0\text{ s}

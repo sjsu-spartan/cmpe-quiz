@@ -1,16 +1,16 @@
 # Scaled-YOLOv4: Scaling the Whole Detector
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
 Scaled-YOLOv4 (Wang, Bochkovskiy, and Liao, CVPR 2021) asks how to make a CSP-based detector bigger or smaller without breaking its balance. The lecture deck's answer is that scaling must change the whole detector together: input resolution, depth, width, neck levels, head levels, and the label assignment. Scaling the backbone alone is not enough, because a larger backbone feeding a small neck and head leaves the extra capacity unused, and stacking depth alone can create optimization problems and memory bottlenecks.
 
-The deck presents three model sizes, P5, P6, and P7, that add levels and larger inputs for higher accuracy at higher cost. It calls Scaled-YOLOv4 a bridge between YOLOv4 engineering and later systematic scaling. The paper's contribution is the recipe for scaling a CSP detector, not a new backbone.
+The deck presents three model sizes, P5, P6, and P7, that add levels and larger inputs for higher accuracy at higher cost. It calls Scaled-YOLOv4 a bridge between YOLOv4 engineering and later systematic scaling. The paper's contribution is the recipe for scaling a Cross-Stage Partial (CSP) detector, not a new backbone.
 
 ## Key Concepts
 
-- **Why scaling is hard.** The deck lists three problems: adding depth alone can create optimization difficulty, CSP splits feature flows to reduce duplicate gradients and memory traffic, and larger models add deeper levels and larger inputs for higher AP at higher cost.
+- **Why scaling is hard.** The deck lists three problems: adding depth alone can create optimization difficulty, CSP splits feature flows to reduce duplicate gradients and memory traffic, and larger models add deeper levels and larger inputs for higher average precision (AP) at higher cost.
 - **Scale the detector, not the backbone.** The deck defines the scale as the set {input resolution, depth, width, neck levels, head levels, assignment}. Changing one element without the others leaves the detector unbalanced.
 - **CSP principle.** Split the feature map into two paths, send one through the computation block and merge the other back. The gradient paths stay distinct, which reduces duplicate gradient information and the memory traffic of the block.
 - **P5, P6, and P7.** The model names refer to the number of pyramid levels in the output. P5 predicts on strides 8, 16, and 32. P6 and P7 add the strides 64 and 128 levels, which suit larger inputs and larger objects.

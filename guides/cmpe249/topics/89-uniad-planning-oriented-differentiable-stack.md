@@ -1,15 +1,15 @@
 # UniAD: Planning-Oriented Differentiable Autonomous Driving
 
-> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and UniAD, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and vision-language-action (VLA) Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and Unified Autonomous Driving (UniAD), about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-This topic covers **UniAD** (CVPR 2023 Best Paper), the canonical "modular but end-to-end differentiable" autonomous driving stack. UniAD preserves interpretable perception and prediction modules (`TrackFormer`, `MapFormer`, `MotionFormer`, `OccFormer`, and `Planner`) as transformer decoders connected via continuous queries rather than thresholded boxes, allowing every module to be trained jointly toward planning while exposing its compute bottleneck (`1.8 FPS` on an A100) that motivated faster successors (`VAD`, `SparseDrive`, `PARA-Drive`).
+This topic covers **UniAD** (CVPR 2023 Best Paper), the canonical "modular but end-to-end differentiable" autonomous driving stack. UniAD preserves interpretable perception and prediction modules (`TrackFormer`, `MapFormer`, `MotionFormer`, `OccFormer`, and `Planner`) as transformer decoders connected via continuous queries rather than thresholded boxes, allowing every module to be trained jointly toward planning while exposing its compute bottleneck (`1.8 FPS` on an A100) that motivated faster successors (Vectorized Autonomous Driving (`VAD`), `SparseDrive`, Parallelized Modular Autonomous Driving (`PARA-Drive`)).
 
 ## Key Concepts
 
 - **Query-Based Differentiable Modular Architecture:**
-  - **Input and BEV Encoding:** `6 cameras` feed a **BEVFormer encoder** producing a **`200 x 200` BEV feature grid**.
+  - **Input and bird's-eye view (BEV) Encoding:** `6 cameras` feed a **BEVFormer encoder** producing a **`200 x 200` BEV feature grid**.
   - **Parallel Perception Decoders:** The BEV grid feeds **TrackFormer** (producing `track queries` for dynamic agents) and **MapFormer** (producing `map queries` for road elements).
   - **Motion Forecasting (`MotionFormer`):** Takes both `track queries` and `map queries` and applies **agent-agent, agent-map, and agent-goal attention** to forecast multi-agent motion.
   - **Future Occupancy (`OccFormer`):** Takes motion/scene context to predict **future occupancy**.
@@ -34,17 +34,17 @@ $$L_{\text{plan}} = \lambda_{\text{imi}} \lVert \hat{\tau} - \tau^* \rVert_2 + \
   - **nuScenes (UniAD protocol):**
     - L2 displacement error: **0.48 m / 0.96 m / 1.65 m** (at 1 s / 2 s / 3 s).
     - Collision rate: **0.05% / 0.17% / 0.71%** (at 1 s / 2 s / 3 s).
-  - **Runtime cost:** **1.8 FPS on an NVIDIA A100** (~555.6 ms per frame), which directly motivated lighter vectorized/sparse/parallel successors: **VAD**, **SparseDrive**, and **PARA-Drive**.
+  - **Runtime cost:** **1.8 frames per second (FPS) on an NVIDIA A100** (~555.6 ms per frame), which directly motivated lighter vectorized/sparse/parallel successors: **VAD**, **SparseDrive**, and **PARA-Drive**.
 
 ### Common Pitfalls
 
-- Confusing the training collision loss with the inference-only Newton step: training uses a differentiable **inflated-box IoU collision term** weighted by $\lambda_{\text{col}} = 2.5$, whereas **Newton refinement** runs at **inference time only** using predicted occupied cells.
+- Confusing the training collision loss with the inference-only Newton step: training uses a differentiable **inflated-box intersection over union (IoU) collision term** weighted by $\lambda_{\text{col}} = 2.5$, whereas **Newton refinement** runs at **inference time only** using predicted occupied cells.
 - Thinking UniAD trains all five modules from scratch in a single stage: Stage 1 pre-trains `track + map` for **6 epochs** from BEVFormer before Stage 2 trains all five modules jointly for **20 epochs**.
 - Assuming `1.8 FPS` is fast enough for real-time 10 Hz or 20 Hz driving control: `1.8 FPS` corresponds to `555.6 ms/frame` on a datacenter A100, which is why efficiency-focused follow-ups (`VAD`, `SparseDrive`, `PARA-Drive`) became necessary.
 
 ### ELI5
 
-UniAD is an assembly line of five transformer specialists: a tracker, a mapper, a motion forecaster, an occupancy forecaster, and a planner. Instead of handing each other stiff paper boxes that lose blurry details, they pass rich electronic notes (queries) so that when the final planner makes a mistake, feedback flows all the way back to improve the tracker and mapper too. At driving time, a quick Newton nudge pushes the planned dots away from any occupied cells. The catch is that running all five heavy specialists takes over half a second per frame on an A100 GPU.
+UniAD is an assembly line of five transformer specialists: a tracker, a mapper, a motion forecaster, an occupancy forecaster, and a planner. Instead of handing each other stiff paper boxes that lose blurry details, they pass rich electronic notes (queries) so that when the final planner makes a mistake, feedback flows all the way back to improve the tracker and mapper too. At driving time, a quick Newton nudge pushes the planned dots away from any occupied cells. The catch is that running all five heavy specialists takes over half a second per frame on an A100 graphics processing unit (GPU).
 
 ## Worked Examples
 

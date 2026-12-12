@@ -9,7 +9,7 @@ Routine driving accounts for the vast majority of miles driven by an autonomous 
 The data engine is organized into six sequential stages:
 
 1. **Fleet / robot logs:** Capture rare real-world events, human interventions, near misses, route diversity, weather changes, and regional differences.
-2. **Auto-labeling:** Transform raw multi-sensor recordings into usable training signal using a hybrid stack of sensor fusion, foundation models, VLM verification, and human audit.
+2. **Auto-labeling:** Transform raw multi-sensor recordings into usable training signal using a hybrid stack of sensor fusion, foundation models, vision-language model (VLM) verification, and human audit.
 3. **Simulation / world models:** Proactively generate counterfactuals and stress tests (such as cut-ins, occlusions, unusual actors, bad weather, and construction zones) without waiting for rare hazards to occur naturally.
 4. **Training curriculum:** Deliberately shape the training data mixture by balancing five dimensions: domains, classes, difficulty, safety relevance, and source retention.
 5. **Evaluation:** Assess candidate models across six distinct dimensions: open-loop metrics, closed-loop behavior, safety interventions, calibration, long-tail performance, and regressions.
@@ -47,7 +47,7 @@ Most driving is boring, and the danger hides in rare events, like a cyclist dart
 Suppose a robotaxi fleet encounters a rare hazard: a cyclist darting out from behind a double-parked delivery van in heavy rain.
 
 1. **Fleet / robot logs:** A safety driver intervenes and brakes early; the onboard trigger uploads the multi-sensor clip tagged with rain, occlusion, and human intervention metadata.
-2. **Auto-labeling:** Offline multi-frame sensor fusion (LiDAR + radar + camera) reconstructs the cyclist's 3D trajectory, a foundation model proposes dense semantic labels, a VLM verifies scene attributes (rain, double-parked van), and a human auditor confirms the critical occlusion boundary.
+2. **Auto-labeling:** Offline multi-frame sensor fusion (light detection and ranging (LiDAR) + radar + camera) reconstructs the cyclist's 3D trajectory, a foundation model proposes dense semantic labels, a VLM verifies scene attributes (rain, double-parked van), and a human auditor confirms the critical occlusion boundary.
 3. **Simulation / world models:** Engineers generate 200 counterfactual stress tests varying cyclist speed, occlusion gap, rain density, lighting, and nearby cut-in vehicles to expand coverage beyond the single recorded incident.
 4. **Training curriculum:** The curated real and simulated clips are mixed into training with elevated weight on safety relevance and high-difficulty occlusions, while retaining sufficient nominal clear-weather driving (source retention) and balanced object classes and domains.
 5. **Evaluation:** The retrained candidate is measured on open-loop trajectory accuracy, closed-loop collision avoidance in the occlusion stress suite, safety intervention rates, confidence calibration, overall long-tail performance, and regression checks on standard highway and urban routes.

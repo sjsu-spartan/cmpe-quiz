@@ -12,7 +12,7 @@ The deck names YOLOX as the 2021 release that introduced the decoupled head with
 
 - **Coupled head.** One shared feature stream predicts class scores and box offsets at each location. The deck says this forces a single stream to optimize incompatible gradients.
 - **Decoupled head.** Two branches, one for classification and one for regression. Each branch can learn features suited to its task.
-- **What the regression branch predicts.** Box location, scale, IoU quality, and, in YOLOv8, a distribution over edge distances (Part 50).
+- **What the regression branch predicts.** Box location, scale, intersection over union (IoU) quality, and, in YOLOv8, a distribution over edge distances (Part 50).
 - **What the classification branch predicts.** The class score for each location.
 - **Where it appears.** YOLOX (2021), YOLOv6, and YOLOv8 in the deck. The deck notes that YOLOv8's decoupled head is also anchor-free.
 - **Relation to assignment.** A decoupled head is often trained with dynamic assignment (Part 49), since the classification score and the box quality are then learned together.

@@ -1,10 +1,10 @@
 # Industry Shift to End-to-End Driving and VLA/VLM Stacks
 
-> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and UniAD, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and Unified Autonomous Driving (UniAD), about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-This topic covers the architectural transition from traditional modular autonomous driving pipelines to full deep learning, end-to-end (E2E) neural networks, and Vision-Language-Action (VLA) / Vision-Language Model (VLM) systems. It traces the two-step evolution from hand-coded planning to unified perception-planning networks and compares three real-world production deployments: Tesla FSD v12+, Li Auto OTA 6.4, and Xpeng P7.
+This topic covers the architectural transition from traditional modular autonomous driving pipelines to full deep learning, end-to-end (E2E) neural networks, and Vision-Language-Action (VLA) / Vision-Language Model (VLM) systems. It traces the two-step evolution from hand-coded planning to unified perception-planning networks and compares three real-world production deployments: Tesla Full Self-Driving (FSD) v12+, Li Auto over-the-air (OTA) 6.4, and Xpeng P7.
 
 ## Key Concepts
 
@@ -22,7 +22,7 @@ This topic covers the architectural transition from traditional modular autonomo
 - **Xpeng P7 (Camera-Primary VLA/VLM Stack and Turing AI Chips):**
   - Supports both **VLA (Vision-Language-Action)** and **VLM (Vision-Language Models)** so the vehicle can reason and respond to diverse driving scenarios.
   - Relies primarily on **cameras** for driver assistance functions rather than a LiDAR-heavy sensor suite.
-  - Processes camera inputs on **three self-developed Turing AI chips**; each SoC provides **750 TOPS**, giving a total compute budget of $3 \times 750 = 2{,}250\text{ TOPS}$.
+  - Processes camera inputs on **three self-developed Turing AI chips**; each SoC provides **750 tera operations per second (TOPS)**, giving a total compute budget of $3 \times 750 = 2{,}250\text{ TOPS}$.
 - **End-to-End Driving Research Themes (Four Core Areas):**
   - **Why E2E:** Avoiding information loss at hand-designed module interfaces.
   - **UniAD & co.:** Modular but differentiable architectures.

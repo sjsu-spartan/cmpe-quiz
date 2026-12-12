@@ -7,7 +7,7 @@
 Camera-based 3D occupancy models face a sharp memory and compute trade-off because dense 3D convolutions scale cubically with spatial resolution. Four representative architectures span this efficiency spectrum:
 
 - **Lift-Splat Occupancy** lifts per-pixel image context features with a predicted depth distribution and splats them into a 3D voxel grid.
-- **BEVDet-Occ** and **FlashOcc** keep processing inside a fast 2D BEV trunk and recover the vertical $Z$ axis via a zero-parameter channel-to-height reshape.
+- **BEVDet-Occ** and **FlashOcc** keep processing inside a fast 2D bird's-eye view (BEV) trunk and recover the vertical $Z$ axis via a zero-parameter channel-to-height reshape.
 - **Panoptic-FlashOcc** extends the 2D BEV trunk with BEV instance-center heads and parameter-free nearest-center assignment for panoptic occupancy.
 - **PanoOcc** operates directly in 3D space using coarse-to-fine 3D voxel queries with self-attention and cross-attention, preserving explicit height modeling at higher memory cost.
 
@@ -15,8 +15,8 @@ Camera-based 3D occupancy models face a sharp memory and compute trade-off becau
 
 - **Lift-Splat Occupancy (BEVDepth-style).** Combines an image encoder (such as ResNet-18 or frozen DINOv2) with a DepthNet that outputs a $D$-bin depth distribution (for example $D = 112$ bins) and a $C$-channel context vector per pixel.
   - *Lift:* Computes the outer product of the context vector and depth probabilities at every pixel, placing weighted features along the camera frustum.
-  - *Splat:* Projects frustum points into ego coordinates using camera calibration and aggregates features into a voxel grid (such as $200 \times 200 \times 16 $) via `index_add`, followed by a 3D CNN decoder predicting semantic logits (for example $18$ classes).
-  - *Auxiliary depth supervision (BEVDepth trick):* Projects LiDAR points into each camera to compute an auxiliary depth cross-entropy loss. Lecture 20 gives about $4\%$ to $5\%$ of image pixels receiving LiDAR depth in the KITTI setting. The deck does not give a coverage figure for a downsampled feature grid, so the $69\%$ used in the examples below is an assumed value. The auxiliary loss sharpens depth distributions; the deck does not report a measured mIoU change.
+  - *Splat:* Projects frustum points into ego coordinates using camera calibration and aggregates features into a voxel grid (such as $200 \times 200 \times 16 $) via `index_add`, followed by a 3D convolutional neural network (CNN) decoder predicting semantic logits (for example $18$ classes).
+  - *Auxiliary depth supervision (BEVDepth trick):* Projects light detection and ranging (LiDAR) points into each camera to compute an auxiliary depth cross-entropy loss. Lecture 20 gives about $4\%$ to $5\%$ of image pixels receiving LiDAR depth in the KITTI setting. The deck does not give a coverage figure for a downsampled feature grid, so the $69\%$ used in the examples below is an assumed value. The auxiliary loss sharpens depth distributions; the deck does not report a measured mean intersection over union (mIoU) change.
 - **BEVDet-Occ.** Retrofits occupancy prediction onto an existing 2D BEV detection pipeline without heavy 3D backbones.
   - *Pipeline:* Image backbone (ResNet-50 or Swin) $\rightarrow$ neck outputting image features $N \times 64 \times \frac{H}{16} \times \frac{W}{16}$ and depth distributions $N \times D \times \frac{H}{16} \times \frac{W}{16}$ $\rightarrow$ depth lift via outer product $\rightarrow$ BEVPool splat (collapsing vertical pillars along $Z$ into a 2D BEV grid, e.g., $64 \times 128 \times 128 $) $\rightarrow$ 2D BEV encoder (downsampling to $512 \times 32 \times 32$ and upsampling back to $256 \times 128 \times 128 $) $\rightarrow$ channel-to-height decode and head producing an $X \times Y \times Z \times C$ semantic grid.
   - *Shared infrastructure and pretraining guardrail:* 3D detection and occupancy share the same camera-to-BEV trunk. Public checkpoints pretrained with supervised Occ3D labels serve as an expensive-label upper bound, but they must never be used to initialize a method claiming to train without 3D labels, as doing so leaks 3D supervision into the proposed arm.
@@ -33,7 +33,7 @@ $$
   - A **parameter-free panoptic fusion block** extracting an $M \times 3$ list of instance centers and assigning every "thing" voxel to its nearest predicted center, while "stuff" classes retain semantic labels only.
 - **PanoOcc.** Unifies dense semantic occupancy and sparse instance segmentation directly in 3D space using query-based attention.
   - *Pipeline:* Multi-frame camera features $\rightarrow$ coarse 3D voxel queries updated via voxel self-attention and deformable cross-attention to image features $\rightarrow$ temporal alignment and fusion using ego odometry $\rightarrow$ coarse-to-fine voxel upsampling with 3D deconvolution $\rightarrow$ dual task head.
-  - *Dual head:* A dense semantic MLP branch predicts semantic occupancy, while a sparse instance branch applies voxel selection, pooling, and DETR object queries; a refinement module merges both into semantic occupancy plus instance centers and offsets.
+  - *Dual head:* A dense semantic multilayer perceptron (MLP) branch predicts semantic occupancy, while a sparse instance branch applies voxel selection, pooling, and detection transformer (DETR) object queries; a refinement module merges both into semantic occupancy plus instance centers and offsets.
   - *Trade-off:* Explicit 3D queries model height and temporal completion directly, but remain memory intensive at high voxel resolutions compared to 2D-trunk designs like FlashOcc.
 
 ### Common Pitfalls

@@ -1,10 +1,10 @@
 # Driving as Vision-Language-Action (VLA), and VLA + Robotics
 
-> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal LLM and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Multimodal large language model (LLM) and VLA driving, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-Framing autonomous driving as a Vision-Language-Action (VLA) problem does not mean a conversational chatbot literally drives the car by issuing spoken instructions. Instead, VLA means that perception, semantics, goals, and physical actions are trained inside a unified representation. In driving, this architecture follows a four-stage closed-loop pipeline: **Vision** (cameras, LiDAR, radar), **Language** (goals, rules, explanations), **Action** (trajectory, control), and **Feedback** (closed-loop outcomes).
+Framing autonomous driving as a Vision-Language-Action (VLA) problem does not mean a conversational chatbot literally drives the car by issuing spoken instructions. Instead, VLA means that perception, semantics, goals, and physical actions are trained inside a unified representation. In driving, this architecture follows a four-stage closed-loop pipeline: **Vision** (cameras, light detection and ranging (LiDAR), radar), **Language** (goals, rules, explanations), **Action** (trajectory, control), and **Feedback** (closed-loop outcomes).
 
 Applying VLA models to driving introduces a harder bottleneck than standard laboratory robotics: **grounding**. Every driving action must simultaneously obey physics, vehicle dynamics, maps, traffic laws, and strict safety constraints. Whereas a tabletop robot arm operates at low speed in a controlled workspace with low physical stakes, a passenger vehicle operates in open traffic where violating kinematic or legal constraints has severe consequences.
 
@@ -29,7 +29,7 @@ Driving VLA builds directly on a broader robotics lineage aimed at generalist em
 ### Common Pitfalls
 
 - **Interpreting VLA as a voice-controlled chatbot:** VLA trains visual perception, language semantics, and action outputs in one unified representation; it is not a conversational assistant sending text commands to a separate steering module.
-- **Confusing RT-2, Open X-Embodiment (RT-X), and OpenVLA:** RT-2 is the action-tokenization model transferring web-scale VLM knowledge to control; Open X-Embodiment / RT-X is the cross-embodiment standardized dataset and policy effort; OpenVLA is an open-source 7B VLA model pretrained on 970k real-world Open X-Embodiment demonstrations.
+- **Confusing RT-2, Open X-Embodiment (RT-X), and OpenVLA:** RT-2 is the action-tokenization model transferring web-scale vision-language model (VLM) knowledge to control; Open X-Embodiment / RT-X is the cross-embodiment standardized dataset and policy effort; OpenVLA is an open-source 7B VLA model pretrained on 970k real-world Open X-Embodiment demonstrations.
 - **Treating driving as just another robot-arm task:** Tabletop manipulation usually runs at low speed in a structured, observable workspace, whereas driving combines high speed, high mass, social negotiation, partial observability, and strict safety requirements.
 
 ### ELI5

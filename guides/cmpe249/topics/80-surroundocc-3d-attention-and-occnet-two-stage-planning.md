@@ -20,7 +20,7 @@ $$H \times W \times Z \;\to\; 2H \times 2W \times 2Z \;\to\; 4H \times 4W \times
 
   At each stage, upsampled features are fused with aggregated 2D-to-3D features from the corresponding scale so fine geometric detail from the camera views is preserved while keeping attention confined to cheaper coarser grids.
 - **OccNet motivation:** Bounding boxes oversimplify irregular geometry such as a vehicle with a protruding load or overhanging tail. OccNet quantizes 3D space into a structured semantic grid that captures arbitrary shape details and serves as a unified scene representation.
-- **OccNet Stage I (reconstruction):** A visual backbone extracts multi-view image features $F_t$. A BEV encoder combines current BEV queries $Q_t$ with historical BEV features $B_{t-1}$ to build a top-down representation. A cascade voxel decoder then constructs the 3D grid progressively, fusing early-stage current voxels $V'_{t,i}$ with historical voxels $V'_{t-1,i}$ and applying 3D deformable attention over $F_t$ to produce the final volume $V_t$, called the **occupancy descriptor**.
+- **OccNet Stage I (reconstruction):** A visual backbone extracts multi-view image features $F_t$. A bird's-eye view (BEV) encoder combines current BEV queries $Q_t$ with historical BEV features $B_{t-1}$ to build a top-down representation. A cascade voxel decoder then constructs the 3D grid progressively, fusing early-stage current voxels $V'_{t,i}$ with historical voxels $V'_{t-1,i}$ and applying 3D deformable attention over $F_t$ to produce the final volume $V_t$, called the **occupancy descriptor**.
 - **OccNet Stage II (multi-task exploitation):** The shared occupancy descriptor $V_t$ drives four downstream tasks without rebuilding separate perception backbones: 3D semantic scene completion, 3D object detection (boxes regressed from the descriptor), BEV segmentation (compressed along $Z $), and motion planning.
 - **OccNet planning pipeline:**
   1. **Spatial compression:** Compress the 3D descriptor $V \in \mathbb{R}^{X \times Y \times Z \times C}$ along the height axis $Z$ into a BEV feature and occupancy map $M_{\text{bev}} \in \mathbb{R}^{X \times Y \times C'}$.
@@ -34,7 +34,7 @@ $$\tau^* = \arg\min_{\tau \in \mathcal{T}} J(\tau, M_{\text{bev}}, c)$$
 $$J(\tau, M_{\text{bev}}) = \sum_{t=1}^{T} \left( \lambda_{\text{col}}\, M_{\text{bev}}(x_t, y_t) + \lambda_{\text{dyn}}\, \lVert \ddot{\tau}_t \rVert \right)$$
 
      where $\lambda_{\text{col}}\, M_{\text{bev}}(x_t, y_t)$ penalizes waypoints entering occupied cells and $\lambda_{\text{dyn}}\, \lVert \ddot{\tau}_t \rVert$ penalizes harsh acceleration or jerk (second-derivative norm of the path).
-  4. **Autoregressive GRU refinement:** Because $\tau^*$ is a coarse, rigid curve, a GRU refines waypoints sequentially using the previous hidden state, previous waypoint, local BEV features, and front-view image features $F_{\text{front}}$:
+  4. **Autoregressive gated recurrent unit (GRU) refinement:** Because $\tau^*$ is a coarse, rigid curve, a GRU refines waypoints sequentially using the previous hidden state, previous waypoint, local BEV features, and front-view image features $F_{\text{front}}$:
 
 $$h_t = \mathrm{GRU}\!\left(h_{t-1},\, p_{t-1},\, F_{\text{bev}}(p_{t-1}),\, F_{\text{front}}\right), \qquad \Delta p_t = \mathrm{MLP}(h_t), \qquad p_t = p_{t-1} + \Delta p_t$$
 
@@ -93,7 +93,7 @@ Taking $\arg\min$ selects **Candidate C** ($J_C = 0.6 $), which avoids collision
 
 **4. Single autoregressive GRU waypoint refinement step.**
 
-Given the previous waypoint $p_{t-1} = (10.0, 2.0)\text{ m}$ and an MLP offset output $\Delta p_t = (1.0, -0.5)\text{ m}$, the updated waypoint is:
+Given the previous waypoint $p_{t-1} = (10.0, 2.0)\text{ m}$ and an multilayer perceptron (MLP) offset output $\Delta p_t = (1.0, -0.5)\text{ m}$, the updated waypoint is:
 
 $$p_t = p_{t-1} + \Delta p_t = (10.0 + 1.0,\; 2.0 - 0.5)\text{ m} = (11.0, 1.5)\text{ m}$$
 

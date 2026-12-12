@@ -4,16 +4,16 @@
 
 ## Overview
 
-Fast R-CNN (Girshick, ICCV 2015) resolves two core flaws of the original R-CNN: redundant per-proposal CNN computation and disjoint offline training stages. Sitting between SPP-Net (which introduced shared feature extraction but could not fine-tune convolutional layers easily) and Faster R-CNN (which replaced external region proposals with a learned network), Fast R-CNN runs the CNN backbone once per full image, pools fixed-size per-region features with **RoI Pooling**, and trains classification and bounding-box regression jointly under a single differentiable multi-task loss.
+Fast Regions with Convolutional Neural Networks (R-CNN) (Girshick, ICCV 2015) resolves two core flaws of the original R-CNN: redundant per-proposal convolutional neural network (CNN) computation and disjoint offline training stages. Sitting between SPP-Net (which introduced shared feature extraction but could not fine-tune convolutional layers easily) and Faster R-CNN (which replaced external region proposals with a learned network), Fast R-CNN runs the CNN backbone once per full image, pools fixed-size per-region features with **region of interest (RoI) Pooling**, and trains classification and bounding-box regression jointly under a single differentiable multi-task loss.
 
 **SPP-Net's intermediate step:** Because R-CNN's $\approx 2{,}000$ proposals overlap heavily across the same pixels, running a full CNN pass per crop wastes compute. SPP-Net (He et al., 2014) runs the CNN once on the full image to produce a shared convolutional feature map, projects each proposal onto that map, and applies Spatial Pyramid Pooling (SPP) across multiple grid scales (such as $4 \times 4$, $2 \times 2$, and $1 \times 1 $) to output a fixed-length vector for downstream fully connected layers. While SPP-Net sped up inference substantially, fine-tuning convolutional layers beneath the multi-scale SPP layer across proposals drawn from many images was impractical, leaving backbone features partially frozen.
 
 **Fast R-CNN's three key innovations:**
 1. **Shared full-image CNN pass plus RoI Pooling:** The entire image passes through the CNN backbone once. Each external proposal (from Selective Search) is projected onto the shared feature map and divided into a single fixed $H \times W$ grid (commonly $7 \times 7 $), max-pooling within each cell to produce a fixed-size tensor regardless of original proposal dimensions.
-2. **Unified multi-task loss:** Offline per-class SVMs and separate ridge regressors are replaced by two sibling fully connected heads trained jointly: a softmax classifier over $K + 1$ classes (including background) using log loss (cross-entropy) and a bounding-box regressor using **Smooth L1** loss.
+2. **Unified multi-task loss:** Offline per-class support vector machines (SVMs) and separate ridge regressors are replaced by two sibling fully connected heads trained jointly: a softmax classifier over $K + 1$ classes (including background) using log loss (cross-entropy) and a bounding-box regressor using **Smooth L1** loss.
 3. **Single-stage end-to-end training:** Using hierarchical mini-batch sampling (sampling many RoIs from just $2$ images per batch), gradients flow cleanly through RoI Pooling all the way back into the CNN backbone weights.
 
-On VGG-16 (PASCAL VOC 2007), Fast R-CNN cut training time by $8.8\times$ ($9.5\text{ h}$ vs. $84\text{ h} $) and test time excluding proposals by $146\times$ ($0.32\text{ s}$ vs. $47.0\text{ s}$ per image, and about $213\times$ with truncated SVD), while slightly improving detection accuracy ($66.9\%$ vs. $66.0\%$ mAP).
+On VGG-16 (PASCAL VOC 2007), Fast R-CNN cut training time by $8.8\times$ ($9.5\text{ h}$ vs. $84\text{ h} $) and test time excluding proposals by $146\times$ ($0.32\text{ s}$ vs. $47.0\text{ s}$ per image, and about $213\times$ with truncated singular value decomposition (SVD)), while slightly improving detection accuracy ($66.9\%$ vs. $66.0\%$ mean average precision (mAP)).
 
 **Remaining bottleneck:** Once Fast R-CNN reduces neural inference to roughly $0.3\text{ s}$ per frame, external CPU region-proposal generation (Selective Search at $\approx 1.5$ to $2.0\text{ s}$ per frame) dominates total runtime. Eliminating this external proposal bottleneck directly motivated Faster R-CNN's Region Proposal Network.
 
@@ -67,7 +67,7 @@ Picture a shared $64 \times 64$ convolutional feature map. A region proposal mig
 
 Clamping gradients to $\pm 1$ for $\lvert x \rvert \ge 1$ keeps training stable even when coarse Selective Search proposals produce large coordinate residuals, while retaining smooth quadratic behavior ($0.5 x^2$, derivative $x $) near $x = 0$ for precise fine localization.
 
-**Why external proposals dominate total Fast R-CNN runtime.** With VGG-16 Fast R-CNN taking $0.32\text{ s}$ on GPU and Selective Search taking $2.0\text{ s}$ on CPU:
+**Why external proposals dominate total Fast R-CNN runtime.** With VGG-16 Fast R-CNN taking $0.32\text{ s}$ on graphics processing unit (GPU) and Selective Search taking $2.0\text{ s}$ on CPU:
 
 $$
 T_{\text{total}} = 2.0\text{ s} + 0.32\text{ s} = 2.32\text{ s}, \qquad \frac{2.0}{2.32} \approx 86.2\%

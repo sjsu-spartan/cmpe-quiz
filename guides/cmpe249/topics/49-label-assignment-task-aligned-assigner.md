@@ -4,7 +4,7 @@
 
 ## Overview
 
-Label assignment decides which predictions are trained as positives for each ground-truth object. The lecture deck calls it "the hidden engine of modern detectors." The old rule in anchor-based detectors is fixed: a box is positive if its anchor's IoU with the ground truth crosses a threshold. That rule is easy to implement but brittle, because it ignores how well the prediction actually scores.
+Label assignment decides which predictions are trained as positives for each ground-truth object. The lecture deck calls it "the hidden engine of modern detectors." The old rule in anchor-based detectors is fixed: a box is positive if its anchor's intersection over union (IoU) with the ground truth crosses a threshold. That rule is easy to implement but brittle, because it ignores how well the prediction actually scores.
 
 Modern detectors choose positives dynamically. The deck contrasts the old view (fixed anchors) with the modern one (dynamic matching by a cost that combines classification confidence, localization quality, and a center prior). The Task-Aligned Assigner (TAL) is the deck's example of the modern rule. It comes from TOOD and is used in YOLOv6, PP-YOLOE, and YOLOv8.
 

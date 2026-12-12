@@ -1,6 +1,6 @@
 # Four Driving Stack Paradigms and End-to-End vs Modular Tradeoffs
 
-> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and UniAD, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and vision-language-action (VLA) Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: End-to-end driving and Unified Autonomous Driving (UniAD), about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -10,12 +10,12 @@ This topic covers the four architectural paradigms for building an autonomous dr
 
 - **Four Ways to Build a Driving Stack (Differentiated by Gradient Flow):**
   1. **Modular (classical):** `sensors -> detection & tracking -> prediction -> rule/optimisation planner -> control`. Interfaces are **non-differentiable** (dashed arrows: thresholded bounding boxes, argmax tracks, discrete lanes, hand-crafted rules). Each module is trained alone, so **uncertainty is discarded at every interface** and information is lost.
-  2. **Differentiable modular (`UniAD`, `VAD`, `SparseDrive`):** `sensors -> BEV/sparse encoder -> track & map queries -> motion & occ queries -> planner query`. Modules remain explicit (with their own auxiliary losses), but communicate via continuous **feature queries** over solid differentiable arrows so the **planning loss trains all of them** jointly.
+  2. **Differentiable modular (`UniAD`, Vectorized Autonomous Driving (`VAD`), `SparseDrive`):** `sensors -> BEV/sparse encoder -> track & map queries -> motion & occ queries -> planner query`. Modules remain explicit (with their own auxiliary losses), but communicate via continuous **feature queries** over solid differentiable arrows so the **planning loss trains all of them** jointly.
   3. **Monolithic E2E (`TransFuser`, `Tesla FSD v12`):** `sensors -> one network -> trajectory`. A single network maps pixels directly to trajectories; optional auxiliary heads serve only to regularize shared representations.
-  4. **VLA (`EMMA`, `Alpamayo`, `Qwen-Drive`, `DriveVLM`):** `cameras + nav text -> VLM (reasoning) -> action expert -> trajectory`. A Vision-Language Model brings world knowledge and language reasoning over the scene, and an **action head** (discrete tokens or a flow/diffusion expert) outputs the driving plan.
+  4. **VLA (End-to-End Multimodal Model for Autonomous Driving (`EMMA`), `Alpamayo`, `Qwen-Drive`, `DriveVLM`):** `cameras + nav text -> VLM (reasoning) -> action expert -> trajectory`. A Vision-Language Model brings world knowledge and language reasoning over the scene, and an **action head** (discrete tokens or a flow/diffusion expert) outputs the driving plan.
 - **What End-to-End Buys You (Chen et al., TPAMI 2024):**
   - **No information loss at hand-designed interfaces:** confidence scores, uncertainty, and rich visual context survive into planning.
-  - **One unified objective:** every layer is optimized for driving performance rather than proxy perception metrics like mAP.
+  - **One unified objective:** every layer is optimized for driving performance rather than proxy perception metrics like mean average precision (mAP).
   - **Scales with data** rather than with expanding hand-written rulebases.
   - **Shared features:** reduces duplicated computation across perception, prediction, and planning.
 - **What End-to-End Costs (Chen et al., TPAMI 2024):**
@@ -62,7 +62,7 @@ Suppose a classical detector outputs probability $p(\text{pedestrian}) = 0.48$ f
 
 **Q2.** How do Monolithic E2E stacks differ from VLA stacks in architecture and action generation?
 
-> **Answer:** Monolithic E2E stacks (such as TransFuser and Tesla FSD v12) use a single network mapping sensor pixels directly to a trajectory, with optional auxiliary heads used only for regularization. VLA stacks (such as EMMA, Alpamayo, Qwen-Drive, and DriveVLM) take cameras plus navigation text into a VLM for world-knowledge and language reasoning, followed by an action expert (emitting discrete tokens or using a flow/diffusion head) to produce the trajectory.
+> **Answer:** Monolithic E2E stacks (such as TransFuser and Tesla Full Self-Driving (FSD) v12) use a single network mapping sensor pixels directly to a trajectory, with optional auxiliary heads used only for regularization. VLA stacks (such as EMMA, Alpamayo, Qwen-Drive, and DriveVLM) take cameras plus navigation text into a vision-language model (VLM) for world-knowledge and language reasoning, followed by an action expert (emitting discrete tokens or using a flow/diffusion head) to produce the trajectory.
 
 **Q3.** List the four main benefits of End-to-End driving over classical modular stacks cited from Chen et al. (TPAMI 2024).
 

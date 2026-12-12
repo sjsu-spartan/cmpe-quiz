@@ -1,18 +1,18 @@
 # Post-UniAD Planning: Parallel Stacks, Vocabulary Scoring, and Diffusion
 
-> **Final exam weight:** Module 6, End-to-End Autonomous Driving and VLA Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Post-UniAD planning paradigms, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 6, End-to-End Autonomous Driving and vision-language-action (VLA) Models: **20% of the exam** (post-midterm), the instructor's figure. Topic: Post-UniAD planning paradigms, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-UniAD (Part 89) showed that a modular but differentiable stack can be trained from the planning loss, but it runs at only 1.8 FPS. Lecture 25 gives one line for what came next: planning heads evolved along `Regression -> vocabulary -> diffusion -> RL`, and several systems attack UniAD's cost and its single-answer planner. The course deck names the methods without developing them, so this topic combines the deck's lines with the abstracts and introductions of the original papers, and it marks which is which. The four ideas are parallel task heads (PARA-Drive), the problem of multimodality and regression averaging, trajectory vocabulary scoring (VADv2 and Hydra-MDP), and diffusion planning (DiffusionDrive). It follows Part 89 and sits before the VLA topics in Parts 14 to 16.
+Unified Autonomous Driving (UniAD) (Part 89) showed that a modular but differentiable stack can be trained from the planning loss, but it runs at only 1.8 frames per second (FPS). Lecture 25 gives one line for what came next: planning heads evolved along `Regression -> vocabulary -> diffusion -> RL`, and several systems attack UniAD's cost and its single-answer planner. The course deck names the methods without developing them, so this topic combines the deck's lines with the abstracts and introductions of the original papers, and it marks which is which. The four ideas are parallel task heads (PARA-Drive), the problem of multimodality and regression averaging, trajectory vocabulary scoring (VADv2 and Hydra Multi-target Distillation Policy (Hydra-MDP)), and diffusion planning (DiffusionDrive). It follows Part 89 and sits before the VLA topics in Parts 14 to 16.
 
 ## Key Concepts
 
 ### What the deck says (Lecture 25)
 
-- Planning heads progress **Regression, then vocabulary, then diffusion, then RL**.
+- Planning heads progress **Regression, then vocabulary, then diffusion, then reinforcement learning (RL)**.
 - The Hydra-MDP, DriveZero, and OPTED methods bring back the privileged teacher to student idea from Learning by Cheating in 2025 to 2026.
-- UniAD runs at 1.8 FPS on an A100, which motivated VAD, SparseDrive, and PARA-Drive.
+- UniAD runs at 1.8 FPS on an A100, which motivated Vectorized Autonomous Driving (VAD), SparseDrive, and PARA-Drive.
 - Evaluation concerns include ego-status shortcuts, evaluation protocols, and the NAVSIM and Bench2Drive benchmarks.
 - A VLA stack outputs the plan from an action head that is either tokens or a flow or diffusion expert.
 
@@ -20,7 +20,7 @@ UniAD (Part 89) showed that a modular but differentiable stack can be trained fr
 
 - **Parallel task heads: PARA-Drive** (Weng et al., NVIDIA, CVPR 2024).
   - It studies the design space of end-to-end modular stacks along three axes: module necessity, placement, and information flow.
-  - Findings: state-of-the-art performance is possible with sequential, hybrid, or fully parallel designs. Planning can reach state-of-the-art using only BEV features as input (with proper auxiliary tasks and high-level commands). Modules that are redundant when placed sequentially can be complementary when placed in parallel.
+  - Findings: state-of-the-art performance is possible with sequential, hybrid, or fully parallel designs. Planning can reach state-of-the-art using only bird's-eye view (BEV) features as input (with proper auxiliary tasks and high-level commands). Modules that are redundant when placed sequentially can be complementary when placed in parallel.
   - PARA-Drive is a fully parallel architecture: perception, prediction, and mapping heads co-train the BEV features, and planning reads those features without waiting for upstream outputs. Reported benefits: nearly $3\times$ faster runtime, and up to a 28.8 percent reduction in L2 error and a 43.3 percent reduction in collision rate on nuScenes.
 - **Multimodality and regression averaging.** Several actions can all be reasonable in the same scene, such as keeping the lane or overtaking, or yielding or overtaking. A deterministic regressor trained with an L2 or L1 loss predicts a single trajectory. When the feasible solutions form a non-convex set, the regressor can output an intermediate action that matches none of the real modes (VADv2 paper). For example, if half of the demonstrations pass an obstacle on its left and half on its right, a regressor can learn the average and drive straight at the obstacle.
 - **Trajectory vocabulary scoring: VADv2** (Jiang et al.; the lecture 26 deck labels it the original 2024 formulation).
@@ -68,7 +68,7 @@ $$
 \frac{1000}{45} \approx 22.2\text{ ms (DiffusionDrive on an RTX 4090)}, \qquad \frac{1000}{1.8} \approx 555.6\text{ ms (UniAD on an A100)}
 $$
 
-The GPUs differ, so this comparison shows the order of magnitude and is not a controlled speed test. The two FPS figures come from different papers and hardware.
+The graphics processing units (GPUs) differ, so this comparison shows the order of magnitude and is not a controlled speed test. The two FPS figures come from different papers and hardware.
 
 **PARA-Drive speedup.** A nearly $3\times$ speedup from a baseline of $1.8$ FPS would give about $5.4$ FPS if the baseline were UniAD. This is an illustration of what "$3\times$" means, since the paper compares against its own sequential baselines and not against UniAD's 1.8 FPS.
 

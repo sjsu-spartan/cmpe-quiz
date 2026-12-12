@@ -9,7 +9,7 @@ In autonomy engineering, agentic AI is **not just a chat interface**. Its core e
 Three concrete workflows demonstrate how this controller role operates in practice:
 
 - **Failure mining:** Systematically searching millions of miles of recorded fleet logs to surface rare failure modes, anomalies, and edge cases that manual log review cannot locate at scale.
-- **Auto-labeling QA:** Auditing existing labels by cross-checking them against four independent consistency sources: **sensors**, **VLMs**, **maps**, and **rules**. This is a quality-assurance verification step distinct from generating the initial labels.
+- **Auto-labeling question answering (QA):** Auditing existing labels by cross-checking them against four independent consistency sources: **sensors**, **vision-language models (VLMs)**, **maps**, and **rules**. This is a quality-assurance verification step distinct from generating the initial labels.
 - **Safety case support:** Maintaining structured multi-hop traceability across four linked safety-assurance artifacts in sequence: **requirement -> test -> evidence -> model change**.
 
 Across all of these applications, agentic AI accelerates offline development, verification, and data operations while operating within engineering tooling rather than acting as an unchecked real-time vehicle controller.
@@ -24,7 +24,7 @@ Across all of these applications, agentic AI accelerates offline development, ve
   - Automates large-scale search and clustering over multi-modal telemetry that would be infeasible for manual reviewers.
 - **Auto-Labeling QA:**
   - Cross-checking existing labels against **sensors, VLMs, maps, and rules**.
-  - Distinct from initial label generation: QA detects inconsistencies (for example, a predicted bounding box floating outside drivable map geometry or contradicting LiDAR returns) before bad labels enter model training.
+  - Distinct from initial label generation: QA detects inconsistencies (for example, a predicted bounding box floating outside drivable map geometry or contradicting light detection and ranging (LiDAR) returns) before bad labels enter model training.
 - **Safety Case Support:**
   - Tracing the four-link assurance chain in order: **requirement -> test -> evidence -> model change**.
   - Links safety specifications to verification tests, test outputs, and concrete software or model updates so release audits remain traceable.

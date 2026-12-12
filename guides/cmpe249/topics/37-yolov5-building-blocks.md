@@ -1,10 +1,10 @@
 # YOLOv5 Building Blocks (Focus, C3, SPP/SPPF, PAN Head)
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
-YOLOv5 preserves the anchor-based, multi-scale P3/P4/P5 detection structure of YOLOv3 and YOLOv4 while streamlining PyTorch engineering and deployment (Focus/Conv stem, C3 CSP bottlenecks, SPPF pooling, PAN neck) and fixing two numerical flaws in anchor box decoding: grid sensitivity and dimension instability.
+YOLOv5 preserves the anchor-based, multi-scale P3/P4/P5 detection structure of YOLOv3 and YOLOv4 while streamlining PyTorch engineering and deployment (Focus/Conv stem, C3 Cross-Stage Partial (CSP) bottlenecks, Spatial Pyramid Pooling Fast (SPPF) pooling, PAN neck) and fixing two numerical flaws in anchor box decoding: grid sensitivity and dimension instability.
 
 **Grid sensitivity fix.** YOLOv2 and YOLOv3 decode the box center as:
 
@@ -36,11 +36,11 @@ Since $2\sigma(t_w) \in (0, 2)$, squaring maps the multiplier into $(0, 4)$, bou
 
 ## Key Concepts
 
-- **Focus vs. ordinary Conv stem:** Early YOLOv5 used a Focus layer that slices pixels spatially (e.g., mapping $640 \times 640 \times 3$ into $320 \times 320 \times 12 $) followed by a convolution to cut early FLOPs. Later versions replaced Focus with a single stride-$2$ $6 \times 6$ Conv layer for simpler ONNX and TensorRT deployment.
+- **Focus vs. ordinary Conv stem:** Early YOLOv5 used a Focus layer that slices pixels spatially (e.g., mapping $640 \times 640 \times 3$ into $320 \times 320 \times 12 $) followed by a convolution to cut early floating-point operations (FLOPs). Later versions replaced Focus with a single stride-$2$ $6 \times 6$ Conv layer for simpler Open Neural Network Exchange (ONNX) and TensorRT deployment.
 - **C3 block (CSP Bottleneck with 3 convolutions):** Splits the input into a bottleneck stack path (`cv1`) and a parallel shortcut path (`cv2`), then concatenates both and projects with `cv3`, maintaining gradient diversity at lower compute.
-- **SPP vs. SPPF (Spatial Pyramid Pooling Fast):** SPP runs parallel max-pooling branches ($5 \times 5$, $9 \times 9$, $13 \times 13 $) to enlarge the receptive field. SPPF achieves an equivalent receptive field by chaining three sequential $5 \times 5$ max-pooling layers (two chained $5 \times 5$ pools equal $9 \times 9$; three equal $13 \times 13 $), running faster at inference.
+- **Spatial Pyramid Pooling (SPP) vs. SPPF (Spatial Pyramid Pooling Fast):** SPP runs parallel max-pooling branches ($5 \times 5$, $9 \times 9$, $13 \times 13 $) to enlarge the receptive field. SPPF achieves an equivalent receptive field by chaining three sequential $5 \times 5$ max-pooling layers (two chained $5 \times 5$ pools equal $9 \times 9$; three equal $13 \times 13 $), running faster at inference.
 - **Matching consistency with box bounds:** The anchor ratio cutoff ($< 4.0 $) and squared-sigmoid box ceiling ($4 p_w $) are coupled by design so training targets lie strictly within the decoder's reachable range.
-- **Deployment workflow:** Practical YOLOv5 deployment pairs ONNX/TensorRT export with pruning or INT8/FP16 quantization and operating-point tuning of confidence and NMS thresholds.
+- **Deployment workflow:** Practical YOLOv5 deployment pairs ONNX/TensorRT export with pruning or INT8/FP16 quantization and operating-point tuning of confidence and non-maximum suppression (NMS) thresholds.
 
 ### Intuition: Why Grid Sensitivity Matters in Practice
 
@@ -80,13 +80,13 @@ Adding grid cell index $c_x$ yields $b_x \in (c_x - 0.5, c_x + 1.5)$, extending 
 **Q2.** Derive YOLOv5's bounded width formula for $b_w$ and contrast it with YOLOv3's exponential decoding.
 > **Answer:** $b_w = p_w (2\sigma(t_w))^2$. Since $\sigma(t_w) \in (0, 1)$, $(2\sigma(t_w))^2 \in (0, 4)$, so $b_w$ is strictly bounded in $(0, 4 p_w)$. YOLOv3 uses $b_w = p_w e^{t_w}$, which is unbounded above and can produce exploding widths and gradients early in training.
 
-**Q3.** How does YOLOv5's anchor matching differ from Faster R-CNN's RPN matching, and why is the ratio threshold set to $4.0$?
-> **Answer:** Faster R-CNN assigns anchors via IoU thresholds ($0.7$ positive, $0.3$ negative). YOLOv5 matches anchors by dimension ratio, keeping pairs with $\max(w_{\text{gt}}/p_w, p_w/w_{\text{gt}}, h_{\text{gt}}/p_h, p_h/h_{\text{gt}}) < 4.0$. The value $4.0$ aligns with the decoder's $(0, 4p_w)$ upper bound so anchors are only assigned ground-truth boxes they can represent.
+**Q3.** How does YOLOv5's anchor matching differ from Faster Regions with Convolutional Neural Networks (R-CNN)'s Region Proposal Network (RPN) matching, and why is the ratio threshold set to $4.0$?
+> **Answer:** Faster R-CNN assigns anchors via intersection over union (IoU) thresholds ($0.7$ positive, $0.3$ negative). YOLOv5 matches anchors by dimension ratio, keeping pairs with $\max(w_{\text{gt}}/p_w, p_w/w_{\text{gt}}, h_{\text{gt}}/p_h, p_h/h_{\text{gt}}) < 4.0$. The value $4.0$ aligns with the decoder's $(0, 4p_w)$ upper bound so anchors are only assigned ground-truth boxes they can represent.
 
 **Q4.** How does SPPF match SPP's receptive field while running faster?
 > **Answer:** Instead of running parallel $5 \times 5$, $9 \times 9$, and $13 \times 13$ max-pooling layers, SPPF applies three sequential $5 \times 5$ max-pooling layers and concatenates the input with each stage's output. Two chained $5 \times 5$ pools produce an effective $9 \times 9$ receptive field and three produce $13 \times 13$, with lower compute overhead.
 
 **Q5.** Why does YOLOv5 apply objectness loss weights of $4.0$ (P3), $1.0$ (P4), and $0.4$ (P5)?
-> **Answer:** Objectness BCE loss is averaged over all cells in each feature map. Because P3 ($80 \times 80 $) has $16 \times$ more cells than P5 ($20 \times 20 $), most P3 cells are easy background negatives, diluting the mean gradient contributed by positive small objects. Up-weighting P3 ($4.0\times $) and down-weighting P5 ($0.4\times $) balances objectness supervision across object scales.
+> **Answer:** Objectness binary cross-entropy (BCE) loss is averaged over all cells in each feature map. Because P3 ($80 \times 80 $) has $16 \times$ more cells than P5 ($20 \times 20 $), most P3 cells are easy background negatives, diluting the mean gradient contributed by positive small objects. Up-weighting P3 ($4.0\times $) and down-weighting P5 ($0.4\times $) balances objectness supervision across object scales.
 
 ---

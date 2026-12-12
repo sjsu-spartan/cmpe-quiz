@@ -4,7 +4,7 @@
 
 ## Overview
 
-Camera-based 3D semantic occupancy evolved in two clear steps: first proving that dense 3D semantic scenes can be inferred from 2D images without LiDAR priors, and then compressing the 3D representation to overcome the cubic memory bottleneck of dense voxel grids.
+Camera-based 3D semantic occupancy evolved in two clear steps: first proving that dense 3D semantic scenes can be inferred from 2D images without light detection and ranging (LiDAR) priors, and then compressing the 3D representation to overcome the cubic memory bottleneck of dense voxel grids.
 
 MonoScene (CVPR 2022) demonstrated monocular 3D semantic scene completion (SSC) from a single RGB image using Feature Line of Sight Projection (FLoSP), 3D spatial context reasoning, and a multi-objective affinity loss. However, applying 3D convolutions or attention directly over a dense voxel grid scales poorly in memory. TPVFormer (CVPR 2023) addresses this bottleneck by factorizing 3D space onto three orthogonal 2D planes ($XY$, $XZ$, and $YZ $), reducing spatial feature storage from $O(XYZ)$ to $O(XY + XZ + YZ)$ while reconstructing any 3D point feature by summing the three plane lookups.
 
@@ -27,7 +27,7 @@ $$F_{\text{3D}}(\mathbf{x}_i) = \sum_{s} F_{\text{2D}, s}\!\left(\pi_s(\mathbf{x
 
 $$f_{\text{3D}}(x, y, z) = F_{xy}(x, y) + F_{xz}(x, z) + F_{yz}(y, z)$$
 
-- **Deformable cross-attention lifting into TPV planes:** Each query on a TPV plane samples a pillar of 3D reference points along the collapsed orthogonal axis, projects those 3D points into each camera view $c$, and aggregates image features via deformable attention. For a query $q_{xy}$ on the $XY$ plane, lifting samples a vertical pillar along $z$:
+- **Deformable cross-attention lifting into Tri-Perspective View (TPV) planes:** Each query on a TPV plane samples a pillar of 3D reference points along the collapsed orthogonal axis, projects those 3D points into each camera view $c$, and aggregates image features via deformable attention. For a query $q_{xy}$ on the $XY$ plane, lifting samples a vertical pillar along $z$:
 
 $$q'_{xy} = \sum_{c} \sum_{z} \mathrm{DeformAttn}\!\left(q_{xy},\, \pi_c(x, y, z),\, F_c\right)$$
 
@@ -38,7 +38,7 @@ $$q'_{xy} = \sum_{c} \sum_{z} \mathrm{DeformAttn}\!\left(q_{xy},\, \pi_c(x, y, z
 - **Assuming FLoSP estimates depth per pixel:** FLoSP is purely geometric back-projection using camera intrinsics $K$; it copies the same 2D feature to all voxels along a ray and relies on downstream 3D context layers to disambiguate depth and occlusion.
 - **Multiplying or averaging TPV plane features instead of summing:** TPVFormer reconstructs a 3D point feature by element-wise addition $F_{xy}(x, y) + F_{xz}(x, z) + F_{yz}(y, z)$, not by multiplication, max pooling, or averaging.
 - **Quoting the $67\times$ reduction factor for a $200 \times 200 \times 16$ grid:** The $N/3 \approx 66.7\times$ ratio holds for a cubic $200 \times 200 \times 200$ grid; on a $200 \times 200 \times 16$ driving grid, the location ratio is $640{,}000 / 46{,}400 \approx 13.8\times$.
-- **Confusing feature-location reduction with end-to-end GPU memory reduction:** The $O(XYZ) \to O(XY + XZ + YZ)$ ratio applies to the 3D scene representation tensors assuming identical channel width; image backbones and intermediate activations still consume substantial memory.
+- **Confusing feature-location reduction with end-to-end graphics processing unit (GPU) memory reduction:** The $O(XYZ) \to O(XY + XZ + YZ)$ ratio applies to the 3D scene representation tensors assuming identical channel width; image backbones and intermediate activations still consume substantial memory.
 
 ### ELI5
 

@@ -1,6 +1,6 @@
 # CNN Backbones: RegNet, Grouped Convolution, and Squeeze-and-Excitation
 
-> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: CNN backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 1, Modern 2D Object Detection and Transformer Detectors: **20% of the exam** (pre-midterm), the instructor's figure. Topic: Convolutional neural network (CNN) backbones and feature aggregation, about **6.7% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -24,7 +24,7 @@ The tradeoff is representation mixing: as $G$ grows large, channels in distinct 
 
 Squeeze-and-Excitation (SE) blocks address channel-level feature adaptation rather than spatial compute reduction. An SE block executes three steps:
 1. **Squeeze:** Global average pooling collapses each channel's $H \times W$ spatial map into a single scalar summary statistic, forming a vector $z \in \mathbb{R}^C$.
-2. **Excitation:** A compact two-layer MLP with a bottleneck reduction ratio $r$ (mapping $C \to C/r \to C$ with ReLU and sigmoid activations) predicts per-channel importance weights $s \in (0, 1)^C$.
+2. **Excitation:** A compact two-layer multilayer perceptron (MLP) with a bottleneck reduction ratio $r$ (mapping $C \to C/r \to C$ with rectified linear unit (ReLU) and sigmoid activations) predicts per-channel importance weights $s \in (0, 1)^C$.
 3. **Scale:** Each original feature map channel is multiplied by its scalar weight $s_c$, amplifying informative channels and suppressing less relevant ones.
 
 Because SE operates on 1D channel summary vectors ($C$ scalars) instead of dense $H \times W$ spatial attention maps, its FLOP overhead is tiny. SE blocks boost accuracy cheaply in RegNetY, EfficientNet, and automotive perception backbones such as Tesla's RegNet-based vision trunk.
@@ -32,12 +32,12 @@ Because SE operates on 1D channel summary vectors ($C$ scalars) instead of dense
 ## Key Concepts
 
 - **RegNet design-space paradigm:** Searches a low-dimensional family of regular networks parameterized by stage widths, depths, group count/width, bottleneck ratio, and stage structure to deliver predictable scaling across compute budgets.
-- **Autonomous driving fit:** Real-time AV deployment prioritizes accuracy per FLOP, clean memory locality, and predictable latency scaling across hardware tiers rather than maximum parameter count.
+- **Autonomous driving fit:** Real-time autonomous vehicle (AV) deployment prioritizes accuracy per FLOP, clean memory locality, and predictable latency scaling across hardware tiers rather than maximum parameter count.
 - **Grouped convolution MAC reduction:** Dividing channels into $G$ groups cuts both parameters and MACs by a factor of $G$: $\text{MAC}_{\text{grp}} = \frac{1}{G} H W K^2 C_{\text{in}} C_{\text{out}}$.
 - **Grouped convolution tradeoff and mitigation:** Large $G$ weakens cross-channel interaction because groups do not communicate; $1 \times 1$ pointwise convolutions are paired around the grouped layer to restore full cross-channel mixing.
 - **Grouped convolution lineage:** Central to RegNet and ResNeXt, reducing spatial compute while preserving expressive multi-branch capacity.
 - **Squeeze-and-Excitation (SE) steps:** Squeeze (global average pooling per channel), Excitation (bottleneck MLP producing per-channel sigmoid gates), Scale (channel-wise multiplication with the input feature map).
-- **Why SE is computationally cheap:** It computes attention over $C$ global channel statistics rather than $H \times W$ pixel pairs, adding minimal FLOPs for consistent accuracy gains.
+- **Why SE is computationally cheap:** It computes attention over $C$ global channel statistics rather than $H \times W$ pixel pairs, adding minimal floating-point operations (FLOPs) for consistent accuracy gains.
 - **SE adoption:** Used in RegNetY, EfficientNet, and Tesla's multi-camera visual backbone.
 
 ### ELI5

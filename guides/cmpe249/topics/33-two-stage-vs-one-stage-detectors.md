@@ -4,15 +4,15 @@
 
 ## Overview
 
-Modern object detection splits into three major architectural paradigms: **two-stage detectors** (the R-CNN to Faster R-CNN lineage), **one-stage detectors** (YOLO, SSD, RetinaNet), and **Transformer-based set-prediction detectors** (DETR, Deformable DETR, DINO). In autonomous driving perception, the central deployment decision has historically centered on the **two-stage versus one-stage tradeoff**, alongside the rapid maturation of YOLO's architecture and newer set-prediction models.
+Modern object detection splits into three major architectural paradigms: **two-stage detectors** (the Regions with Convolutional Neural Networks (R-CNN) to Faster R-CNN lineage), **one-stage detectors** (You Only Look Once (YOLO), Single Shot MultiBox Detector (SSD), RetinaNet), and **Transformer-based set-prediction detectors** (detection transformer (DETR), Deformable DETR, DINO). In autonomous driving perception, the central deployment decision has historically centered on the **two-stage versus one-stage tradeoff**, alongside the rapid maturation of YOLO's architecture and newer set-prediction models.
 
 ### Paradigm 1: Two-Stage Detectors (R-CNN to Faster R-CNN)
 
 - **Philosophy:** First generate candidate object regions ("where might objects be?"), then pool per-region features to classify and refine each proposal ("what is each object, and what is its exact box?").
 - **Pipeline:** $\text{Shared Backbone} \to \text{Region Proposal Network (RPN)} \to \text{RoI Feature Extraction} \to \text{Classifier + Box Regressor}$.
-- **Progression:** R-CNN (external Selective Search, $2{,}000$ independent CNN passes) $\to$ SPP-Net (shared feature map, multi-scale pooling) $\to$ Fast R-CNN (RoI Pooling, unified multi-task loss) $\to$ Faster R-CNN (learned RPN, fully end-to-end).
+- **Progression:** R-CNN (external Selective Search, $2{,}000$ independent convolutional neural network (CNN) passes) $\to$ SPP-Net (shared feature map, multi-scale pooling) $\to$ Fast R-CNN (region of interest (RoI) Pooling, unified multi-task loss) $\to$ Faster R-CNN (learned RPN, fully end-to-end).
 - **Strengths:** Strong accuracy and explicit second-stage localization refinement.
-- **Weaknesses:** Higher latency and pipeline complexity (multiple stages, per-RoI compute, intermediate and final NMS).
+- **Weaknesses:** Higher latency and pipeline complexity (multiple stages, per-RoI compute, intermediate and final non-maximum suppression (NMS)).
 - **Role in autonomous driving:** Less common for low-latency on-vehicle production heads, yet highly valuable offline for **high-quality auto-labeling** and as **teacher models** for knowledge distillation into faster student detectors.
 
 ### Paradigm 2: One-Stage Detectors (YOLO, SSD, RetinaNet)
@@ -25,9 +25,9 @@ $$
 $$
 
 - **Evolution of YOLO heads:**
-  - **Older YOLO (v1 to v5):** Coupled, anchor-based dense detection heads with an explicit objectness branch (introducing k-means anchors in v2, three output scales $52 \times 52, 26 \times 26, 13 \times 13$ in v3, CSPDarknet + PANet + bag of tricks in v4, and grid-sensitivity fixes in v5).
+  - **Older YOLO (v1 to v5):** Coupled, anchor-based dense detection heads with an explicit objectness branch (introducing k-means anchors in v2, three output scales $52 \times 52, 26 \times 26, 13 \times 13$ in v3, CSPDarknet + Path Aggregation Network (PANet) + bag of tricks in v4, and grid-sensitivity fixes in v5).
   - **Newer YOLO (v6 to v11):** **Decoupled, anchor-free heads** (separating classification and regression branches) paired with **Task-Aligned Learning (TAL)** assignment and **distributional box regression (DFL)**; YOLOv10 additionally introduces NMS-free training via dual-label assignment.
-- **Strengths:** High real-time throughput ($45$ to $100+$ FPS on GPU) and simple, deterministic deployment on embedded hardware.
+- **Strengths:** High real-time throughput ($45$ to $100+$ frames per second (FPS) on graphics processing unit (GPU)) and simple, deterministic deployment on embedded hardware.
 - **Weaknesses:** Severe foreground-background **class imbalance** caused by tens of thousands of dense negative anchors/grid locations (mitigated by Focal Loss in RetinaNet or dynamic assigners like TAL), and historically fewer explicit box-refinement passes than two-stage detectors.
 
 ### Paradigm 3: Transformer-Based Set-Prediction Detectors (DETR and Successors)
@@ -56,7 +56,7 @@ There are three ways to find objects. Two-stage detectors first propose places a
 
 ## Worked Examples
 
-**Dense negative imbalance in one-stage detectors vs. two-stage filtering.** Consider a $640 \times 640$ frame processed at FPN strides $8, 16, 32$ ($80 \times 80$, $40 \times 40$, $20 \times 20 $) with $A = 3$ anchors per cell:
+**Dense negative imbalance in one-stage detectors vs. two-stage filtering.** Consider a $640 \times 640$ frame processed at Feature Pyramid Network (FPN) strides $8, 16, 32$ ($80 \times 80$, $40 \times 40$, $20 \times 20 $) with $A = 3$ anchors per cell:
 
 $$
 N_{\text{total}} = (6{,}400 + 1{,}600 + 400) \times 3 = 25{,}200\text{ dense anchor slots}
@@ -90,6 +90,6 @@ In a two-stage detector, the RPN first discards nearly all easy background ancho
 
 **Q5.** Evaluate the claim: "Two-stage detectors are always more accurate than one-stage detectors."
 
-> **Answer:** The claim is outdated. While early two-stage models outperformed early one-stage models (like YOLOv1 to v3) due to explicit proposal refinement, modern one-stage architectures (YOLOv8 to v11) incorporate decoupled heads, anchor-free DFL regression, and task-aligned assignment to match or exceed classic two-stage COCO mAP at much lower latency.
+> **Answer:** The claim is outdated. While early two-stage models outperformed early one-stage models (like YOLOv1 to v3) due to explicit proposal refinement, modern one-stage architectures (YOLOv8 to v11) incorporate decoupled heads, anchor-free DFL regression, and task-aligned assignment to match or exceed classic two-stage COCO mean average precision (mAP) at much lower latency.
 
 ---

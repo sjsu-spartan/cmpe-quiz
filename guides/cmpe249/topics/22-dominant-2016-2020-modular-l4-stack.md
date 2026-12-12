@@ -31,7 +31,7 @@ Even as bird's-eye-view (BEV) and end-to-end (E2E) architectures have gained pro
 - **Why the Modular Architecture Was Chosen (2016-2020):**
   - **Debuggable failure modes:** Faults can be attributed to a specific stage (e.g., missed detection vs. poor trajectory optimization).
   - **Easier safety case and verification:** Defined module contracts allow component-level validation and clearer safety arguments.
-  - **Mixing classical robotics and deep learning:** Combines learned perception (e.g., CNNs) with classical state estimation and control (e.g., Kalman filters, graph search, MPC).
+  - **Mixing classical robotics and deep learning:** Combines learned perception (e.g., convolutional neural networks (CNNs)) with classical state estimation and control (e.g., Kalman filters, graph search, MPC).
 - **Structural Weaknesses of the Modular Stack:**
   - **Error propagation between modules:** Upstream errors pass forward without raw sensor context and amplify downstream.
   - **High map and operations cost:** Heavy reliance on detailed HD maps and localization upkeep slows geographic scaling.
@@ -51,7 +51,7 @@ From 2016 to 2020, robotaxi teams built their software like a relay race with si
 
 Consider a robotaxi approaching an urban intersection where a cyclist is partially occluded by a parked SUV:
 
-1. **Sensors:** Multi-camera and LiDAR streams capture only the front wheel and handlebars of the cyclist.
+1. **Sensors:** Multi-camera and light detection and ranging (LiDAR) streams capture only the front wheel and handlebars of the cyclist.
 2. **Perception:** Because of partial occlusion, the object detector outputs a low-confidence bounding box with a $25^\circ$ heading error and discards the raw point-cloud uncertainty at the module interface.
 3. **Localization & Map:** The ego vehicle localizes accurately against the HD map, placing the misoriented cyclist box near the bike-lane boundary.
 4. **Prediction:** Consuming only the deterministic box and skewed heading, the predictor forecasts the cyclist continuing straight along the curb instead of turning into the travel lane.

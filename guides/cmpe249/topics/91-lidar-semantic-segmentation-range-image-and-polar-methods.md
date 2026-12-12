@@ -1,6 +1,6 @@
 # LiDAR Semantic Segmentation: Range-Image and Polar Methods
 
-> **Final exam weight:** Module 2, LiDAR Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
+> **Final exam weight:** Module 2, light detection and ranging (LiDAR) Sensing Physics, 3D Segmentation and Panoptic Perception: **15% of the exam** (post-midterm), the instructor's figure. Topic: 3D representations and segmentation losses, about **5.0% of the exam** (an equal split of the module across its outline bullets, which is an assumption).
 
 ## Overview
 
@@ -22,11 +22,11 @@ LiDAR semantic segmentation gives every LiDAR return a class label. Lecture 17 c
 | Pillar or BEV | Vertical columns collapsed to BEV | 2D CNN in BEV | Efficient, detection-friendly | Less vertical detail |
 | Raw points | Set of points | PointNet or attention | Permutation-invariant, no quantization | Hard to scale to dense scenes |
 
-- **SqueezeSeg recipe** (deck): project the LiDAR sweep into an image, run a 2D CNN segmentation, then cluster the object points.
+- **SqueezeSeg recipe** (deck): project the LiDAR sweep into an image, run a 2D convolutional neural network (CNN) segmentation, then cluster the object points.
   1. Spherical projection maps each point $(x, y, z)$ to image coordinates $(\tilde\theta, \tilde\varphi)$ discretized by resolutions $\Delta\theta$ and $\Delta\varphi$.
   2. The input tensor is $H \times W \times C$ with $C \approx [\text{range}, x, y, z, \text{intensity}]$, so $C = 5$.
   3. A CNN encoder-decoder labels each pixel, with output $H \times W \times \#\text{classes}$.
-  4. A CRF or RNN refinement encourages local consistency, and foreground points are clustered into objects.
+  4. A conditional random field (CRF) or recurrent neural network (RNN) refinement encourages local consistency, and foreground points are clustered into objects.
   - In the deck's configuration, a Velodyne HDL-64E gives $H = 64$ vertical channels. Because the KITTI annotations cover the front view, only a $90^\circ$ sector is used, divided into 512 columns, so $W = 512$.
   - SqueezeSeg is derived from SqueezeNet, a lightweight CNN that matched AlexNet-level accuracy with about 50 times fewer parameters.
 - **Range-view versus camera image-view** (deck table). These are different projections.
@@ -39,7 +39,7 @@ LiDAR semantic segmentation gives every LiDAR return a class label. Lecture 17 c
 | Use | LiDAR-only semantic segmentation | Camera-LiDAR fusion, depth supervision, point painting |
 | Weakness | Discretization and boundary bleeding | Calibration sensitivity, missed non-camera points |
 
-- **RangeNet++** (deck): projection plus point-space cleanup. The four steps are (A) transform the cloud into a range image, (B) run 2D fully convolutional segmentation (RangeNet53, inspired by Darknet53), (C) transfer the labels from 2D back to every original 3D point, and (D) clean up discretization and blur with a fast GPU kNN search over all points.
+- **RangeNet++** (deck): projection plus point-space cleanup. The four steps are (A) transform the cloud into a range image, (B) run 2D fully convolutional segmentation (RangeNet53, inspired by Darknet53), (C) transfer the labels from 2D back to every original 3D point, and (D) clean up discretization and blur with a fast graphics processing unit (GPU) k-nearest neighbors (kNN) search over all points.
   - Core issue: multiple points can map to the same range-image pixel, and discretization and blur create label artifacts. Points that share a pixel get the same label after back-projection.
   - Compared with SqueezeSeg, RangeNet++ replaces the image-domain CRF with a GPU nearest-neighbor search acting directly on the full unordered point cloud, which recovers labels even for points not directly represented in the range image.
 - **Polar and cylindrical grids** (deck). A spinning LiDAR samples angularly, so a polar grid fits the sensor better than a Cartesian one:
@@ -48,7 +48,7 @@ $$
 \rho = \sqrt{x^2 + y^2}, \qquad \varphi = \mathrm{atan2}(y, x), \qquad z = z
 $$
 
-  - Benefits: more uniform occupancy under angular scanning, better far-range allocation than a Cartesian BEV, and a natural fit for spinning LiDAR.
+  - Benefits: more uniform occupancy under angular scanning, better far-range allocation than a Cartesian bird's-eye view (BEV), and a natural fit for spinning LiDAR.
   - PolarNet (CVPR 2020) uses a polar bird's-eye-view grid that balances points across cells, lets the CNN's receptive field follow the ring structure, and learns a fixed-length feature per cell with a simplified PointNet followed by max-pooling, with no quantization along $z$. The PolarNet and Cylinder3D family is listed for semantic segmentation.
 
 ### ELI5
