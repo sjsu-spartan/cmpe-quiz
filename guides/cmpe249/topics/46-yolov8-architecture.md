@@ -27,19 +27,21 @@ $$
 
 where $s$ is the predicted classification score for the ground-truth class, $u$ is the CIoU between the predicted and ground-truth boxes, and default exponents are $\alpha = 0.5$ and $\beta = 6.0$. The top-$k$ cells by $t$ become positive samples, and their classification targets are re-normalized so the best-aligned cell receives the strongest supervision.
 
-**IoU loss progression (GIoU, DIoU, CIoU).** Plain IoU loss gives zero gradient whenever boxes do not overlap. GIoU subtracts an enclosing-box penalty, giving gradients at zero overlap, but reduces to plain IoU when one box strictly contains the other:
+**Why Smooth L1 gave way to IoU-family losses.** Smooth L1 regresses $(x, y, w, h)$ with two core flaws: (1) it is **not scale-invariant** (a $5$-pixel error is a $33\%$ distortion on a $15$-pixel box vs. $1\%$ on a $500$-pixel box), and (2) **coordinate independence** (it treats the four coordinates as uncoupled scalars rather than one geometric box, so low per-coordinate loss can still yield poor overlap or aspect ratio).
+
+**IoU loss progression (GIoU, DIoU, CIoU).** Plain IoU loss fixes scale invariance and coordinate coupling, but has **zero gradient specifically when boxes do not overlap**. GIoU subtracts an enclosing-box penalty, giving gradients at zero overlap, yet converges slowly on horizontal/vertical alignment and reduces to plain IoU when one box strictly contains the other:
 
 $$
 \text{GIoU} = \text{IoU} - \frac{\lvert C \setminus (B \cup G) \rvert}{\lvert C \rvert}
 $$
 
-DIoU directly penalizes normalized squared center distance $\rho^2(b, b^{\text{gt}}) / c^2$, where $c$ is the diagonal of the smallest enclosing box $C$:
+DIoU directly penalizes normalized squared Euclidean center distance $\rho^2(b, b^{\text{gt}}) / c^2$, where $c$ is the diagonal of the smallest enclosing box $C$:
 
 $$
 \text{DIoU} = \text{IoU} - \frac{\rho^2(b, b^{\text{gt}})}{c^2}
 $$
 
-CIoU adds an aspect-ratio consistency penalty on top of DIoU:
+CIoU's newly added factor over DIoU is **aspect-ratio consistency** ($\alpha v$), giving CIoU three geometric factors in total (overlap area, normalized center distance, and aspect-ratio consistency):
 
 $$
 \text{CIoU} = \text{DIoU} - \alpha v, \qquad v = \frac{4}{\pi^2}\left(\arctan\frac{w^{\text{gt}}}{h^{\text{gt}}} - \arctan\frac{w}{h}\right)^2, \qquad \alpha = \frac{v}{(1 - \text{IoU}) + v}

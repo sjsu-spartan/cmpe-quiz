@@ -42,6 +42,10 @@ $$
 
 Unlike plain L2 loss, whose gradient $2x$ grows without bound on large coordinate errors, Smooth L1 clamps its gradient magnitude to $1$ for $\lvert x \rvert \ge 1$, preventing outlier proposals from causing exploding gradients.
 
+- **Two limitations of Smooth L1 motivating IoU-family losses:**
+  1. **Not scale-invariant:** Smooth L1 measures raw pixel-coordinate error with no normalization by the target box size. A $5$-pixel error on a $15$-pixel box is roughly a $33\%$ distortion, whereas the same $5$-pixel error on a $500$-pixel box is $1\%$ (compare YOLOv1's $\sqrt{w}$ trick in Part 34).
+  2. **Coordinate independence:** Smooth L1 regresses $(x, y, w, h)$ as four independent scalar targets without coupling them as one geometric box, so low per-coordinate error can still produce poor box overlap or an implausible aspect ratio.
+
 - **Benchmark speed and accuracy (VGG-16, VOC 2007):** Roughly $8.8\times$ faster training ($9.5\text{ h}$ vs. $84\text{ h} $), $146\times$ faster test time excluding proposals ($0.32\text{ s}$ vs. $47.0\text{ s} $), and slightly higher mAP ($66.9\%$ vs. $66.0\% $).
 - **Remaining bottleneck:** External CPU region proposals (Selective Search) still take $\approx 2\text{ s}$ per frame, dominating end-to-end latency and motivating Faster R-CNN.
 

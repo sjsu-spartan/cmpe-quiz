@@ -359,11 +359,24 @@ export function ModeSelection({
                         {m.topics.map((t) => {
                           const trefs = new Set(t.parts.map((n) => partByNum.get(n)).filter((p): p is string => !!p));
                           const tq = questions.filter((q) => !!q.lectureReference && trefs.has(q.lectureReference));
+                          const tfq = tq.filter((q) => q.focus);
+                          const tfrefs = [...new Set(tfq.map((q) => q.lectureReference).filter((p): p is string => !!p))];
                           return (
                             <li key={t.name}>
                               <span className="exam-weight-topic-name">{t.name}</span>
                               <span className="exam-weight-topic-pct">{(t.weight * 100).toFixed(1)}%</span>
                               <span className="exam-weight-topic-q">{tq.length}q</span>
+                              {tfq.length > 0 && (
+                                <button
+                                  className="exam-weight-practice exam-weight-practice-small"
+                                  onClick={() =>
+                                    onStartQuiz(tfq.length, undefined, undefined, shuffle, tfrefs, `${t.name} focus`, true)
+                                  }
+                                  title="Critical focus questions for this topic"
+                                >
+                                  Focus ({tfq.length})
+                                </button>
+                              )}
                               {tq.length > 0 && (
                                 <button
                                   className="exam-weight-practice exam-weight-practice-small"
